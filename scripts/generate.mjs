@@ -25,6 +25,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runBlog, blogHomeSection } from './blog.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DAY = 86_400_000;
@@ -367,7 +368,7 @@ function page(title, body) {
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="feed.xml">
 <style>${CSS}</style></head><body><div class="wrap">
 <header><div class="brand">★ Repository <span>Of The Day</span></div>
-<nav><a href="index.html">今日精选</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a></nav></header>
+<nav><a href="index.html">今日精选</a><a href="blog/index.html">a/ Blog</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a></nav></header>
 ${body}
 <footer>由 GitHub Actions 每日自动生成 · 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
 </div></body></html>`;
@@ -419,7 +420,12 @@ function historicalRowHtml(r, i) {
 <span class="d">${esc(r.description || '')}${r.velocity != null ? `（终身平均增速约 ${r.velocity} stars/天）` : ''}</span></div>`;
 }
 
-const indexBody = todayHeroHtml() + `
+// Anthropic blog 双语对照（失败不拖垮主站）
+let blogArticles = [];
+try { blogArticles = await runBlog(config); }
+catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
+
+const indexBody = todayHeroHtml() + blogHomeSection(blogArticles, esc) + `
 <section><h2>历史爆款榜</h2>
 <p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p>
 ${historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p style="color:var(--muted)">今日无历史榜数据。</p>'}
