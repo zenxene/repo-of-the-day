@@ -277,7 +277,7 @@ function feedXml() {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
   <title>${esc(config.site.title)}</title>
-  <link>https://github.com/</link>
+  <link>${config.site.url || "https://github.com/"}</link>
   <description>${esc(config.site.subtitle)}</description>
   <language>${esc(config.site.language)}</language>
   <lastBuildDate>${now.toUTCString()}</lastBuildDate>
