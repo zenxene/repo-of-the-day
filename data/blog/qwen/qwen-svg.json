@@ -1,0 +1,29 @@
+{
+  "vendor": "qwen",
+  "slug": "qwen-svg",
+  "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+  "titleZh": "Qwen-SVG：以纯代码表示统一生成视觉、语言与音频",
+  "summary": "A central challenge in multimodal intelligence is semantic alignment across modalities. Language conveys explicit meaning through symbols, vision records changes in space and time as pixels, and audio captures acoustic dynamics as waveforms. Visual and audio signals are typically mapped into latent spaces to extract meaning, but these representations often remain implicit and difficult to interpret.",
+  "summaryZh": "多模态智能的核心挑战在于模态间的语义对齐。 语言以符号承载显式语义，视觉以像素记录时空变化，音频以波形刻画声学动态。视觉与音频通常需映射至隐空间以提取语义，但其表征往往隐式且难以解释。 要从根本上弥合模态间的语义鸿沟，就需要一种显式、统一且可解释的表征。",
+  "category": null,
+  "articleType": "research",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-12-09",
+  "url": "https://qwen.ai/blog?id=qwen-svg",
+  "summaryOnly": true,
+  "fetchedAt": "2026-12-10T11:34:24.412Z",
+  "translator": "official-zh-rss",
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A central challenge in multimodal intelligence is semantic alignment across modalities. Language conveys explicit meaning through symbols, vision records changes in space and time as pixels, and audio captures acoustic dynamics as waveforms. Visual and audio signals are typically mapped into latent spaces to extract meaning, but these representations often remain implicit and difficult to interpret.",
+      "zh": "多模态智能的核心挑战在于模态间的语义对齐。 语言以符号承载显式语义，视觉以像素记录时空变化，音频以波形刻画声学动态。视觉与音频通常需映射至隐空间以提取语义，但其表征往往隐式且难以解释。 要从根本上弥合模态间的语义鸿沟，就需要一种显式、统一且可解释的表征。"
+    }
+  ],
+  "translationStatus": "summary",
+  "translatedBlocks": 1,
+  "totalBlocks": 1
+}

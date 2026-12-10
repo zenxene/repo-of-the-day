@@ -1,0 +1,169 @@
+{
+  "vendor": "chatgpt",
+  "slug": "violence-interventions-in-chatgpt",
+  "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+  "titleZh": null,
+  "summary": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.",
+  "summaryZh": null,
+  "category": null,
+  "articleType": "news",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-12-09",
+  "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-10T11:34:55.003Z",
+  "translator": null,
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Share New product interventions when risk escalates New product interventions when risk escalates Restricting account access What we’re seeing so far Our partnership with Moonshot A layered approach to violence prevention How we’ll keep improving New product interventions when risk escalates Restricting account access What we’re seeing so far Our partnership with Moonshot A layered approach to violence prevention How we’ll keep improving People use ChatGPT to find information, think through problems, and get things done. We’re continuing to build safeguards that better account for the context of these wide-ranging conversations and help us respond more effectively when they raise concerns about harm. Today, we’re sharing details about new interventions in ChatGPT that help interrupt potentially harmful interactions earlier, including in-chat warnings, ending concerning conversations and, in some cases, temporarily pausing account access.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Our recent update on community safety outlined improvements that help ChatGPT respond more carefully to signs of possible violence. We also previewed plans for these interventions, which are designed to interrupt concerning behavioral patterns earlier, reinforce safety boundaries, and encourage safer next steps. They allow us to intervene at different points in a person’s interactions with ChatGPT and work alongside our existing safeguards, including model refusals, account deactivation, and referrals to law enforcement.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "We developed these interventions in partnership with Moonshot ⁠ (opens in a new window) , an organization focused on online safety and violence prevention, drawing on internal expertise in violence threat assessment and input from outside specialists.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "New product interventions when risk escalates",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "We are introducing automated, in-chat warnings for situations where a person appears to be fixated on violence. These warnings can complement the model’s refusals and give the person a chance to change course.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "When a conversation raises concerns about the safety of others , ChatGPT may end the exchange and display a message explaining why. The conversation is then no longer accessible to the user. The message also encourages the person to reach out to a crisis support service, a professional, or someone they trust. For teens, it will suggest reaching out to a parent, guardian, counselor, teacher, or another trusted adult.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Discussing violence is not, by itself, a reason to end a chat. For example, people may ask about violence in the news or how to avoid it. These interventions are designed for a specific kind of risk: conversations that show persistent and concerning interest in violence . They allow us to respond to potential safety risks even when there’s no policy violation serious enough to warrant deactivating an account.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Restricting account access",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "When concerning use continues across conversations , we may temporarily pause access to the account for 24 hours. Once that period ends, the person can sign back in unless we’ve taken separate action on the account. The conversation that prompted the pause remains unavailable to the user. For the most serious violations of our Usage Policies , we may permanently deactivate an account.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "In July, we expanded safety notifications to include cases where a linked teen account has been deactivated for violating our usage policies on violent threats or acts of violence online. As these new interventions gradually roll out, parents or guardians with linked accounts may receive a safety notification if their teen’s conversation is closed or if the account is paused because of serious concerns about violence.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "What we’re seeing so far",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "We’re evaluating how these new protections can help us intervene in different ways to reduce potentially harmful exchanges. Our initial findings suggest:",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "The new protections could help us intervene sooner. Looking back at accounts that qualified for review by our safety experts, we estimate that about 60% would have received a warning, had a conversation ended, or had access to ChatGPT temporarily paused before that review.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "The new protections can also help reduce requests for help with violence. During the rollout, we compared two groups of accounts: one with the new protections enabled and one without. On average, accounts with the protections enabled sent 43% fewer messages indicating a potential risk of harm to others.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "As these interventions roll out, we’ll continue to evaluate their performance and refine our approach.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Our partnership with Moonshot",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Effective violence prevention requires understanding the complex pathways to violence and how to intervene. This is why we have partnered with Moonshot ⁠ (opens in a new window) , a global leader in online safety and violence prevention, with more than a decade of experience reaching people at risk of violence and connecting them with support. This partnership builds on our work with violence prevention experts in our Global Physicians Network and with independent consultants. Through its AI Safety Lab ⁠ (opens in a new window) , Moonshot brings this expertise to AI developers to help strengthen how AI systems recognize and respond to signs of potential harm.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Over the past several months, Moonshot has brought together clinicians, threat assessment specialists and violence prevention practitioners from around the world to work with us. They’ve helped test model responses against real-world cases and refine how ChatGPT responds to concerning conversations.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "The interventions we’re introducing today are the first public result of this partnership. Moonshot helped identify the right moments for early intervention and shaped the design of the notices people see when a conversation ends or an account is paused. For teens, the guidance includes encouragement to reach out to a trusted adult. We’ll continue working with Moonshot to evaluate how ChatGPT responds in difficult situations and refine these interventions as our protections scale and evolve.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "A layered approach to violence prevention",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Our approach to violence prevention combines model training, safeguards built into ChatGPT, and account enforcements. We train our models to set clear boundaries around harmful assistance. When a conversation moves in a concerning direction, additional safeguards can reinforce those boundaries by redirecting or ending the interaction. We can also take action on accounts that violate our Usage Policies . Where appropriate, we may refer imminent threats to law enforcement .",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Our Model Spec ⁠ (opens in a new window) explains how ChatGPT should respond to requests involving violence. We train our models to refuse help that may facilitate harm and, when someone expresses thoughts of harming others, to encourage safer next steps. In October, we outlined plans to broaden how our models use safety-relevant context from potential warning signs to guide more cautious responses in later conversations.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "We’ve also implemented additional safeguards for conversations related to mass attacks. ChatGPT can provide high-level, factual information about past attacks, but limits details about how attacks unfolded, which weapons were used, and how the scale of harm compares across attacks. For teens, ChatGPT also limits practical information about weapons and security systems that could help someone carry out violence, even when there’s no sign of violent intent. Teens can still turn to ChatGPT for help preventing violence, de-escalating a situation, finding support, or reaching out to a trusted adult.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "How we’ll keep improving No single technology can reliably predict who will harm someone or prevent every act of violence. Earlier support, clearer product boundaries, specialist review, and account enforcement each give us a different opportunity to help reduce risk. We’ll keep learning from those measures and from experts like Moonshot. As previously shared , we plan to publish our first Community Safety Report in early 2027. We’ll keep refining these safeguards as we learn what helps people change course and reach real-world support.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Author",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Keep reading",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Safety and Alignment Dec 3, 2026",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Research Nov 22, 2026",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Research Nov 18, 2026",
+      "zh": null
+    }
+  ],
+  "translationStatus": "pending",
+  "translatedBlocks": 0,
+  "totalBlocks": 29
+}

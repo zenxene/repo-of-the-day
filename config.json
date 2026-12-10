@@ -37,6 +37,24 @@
   },
   "blog": {
     "enabled": true,
+    "perVendor": 5,
+    "vendors": {
+      "claude": {
+        "enabled": true
+      },
+      "chatgpt": {
+        "enabled": true
+      },
+      "deepseek": {
+        "enabled": true
+      },
+      "deepmind": {
+        "enabled": true
+      },
+      "qwen": {
+        "enabled": true
+      }
+    },
     "sources": {
       "engineering": true,
       "research": true,

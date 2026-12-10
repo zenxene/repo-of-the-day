@@ -1,0 +1,29 @@
+{
+  "vendor": "qwen",
+  "slug": "qwen-image-2-1",
+  "title": "Qwen-Image-2.1: Compact, Efficient, and Unified Image Creation",
+  "titleZh": "Qwen-Image-2.1：小模强效，创改一体",
+  "summary": "We are excited to open-source Qwen-Image-2.1, an image model in the Qwen family that balances generation quality, inference efficiency, and cost. Qwen-Image-2.1 unifies text-to-image generation and image editing in a single model, with just 7B parameters in its visual generation component and native support for generating and editing transparent images. This update introduces four key improvements",
+  "summaryZh": "我们很高兴地开源 Qwen-Image-2.1，千问图像系列当前兼顾生成效果、推理效率与使用成本的开源图像模型。Qwen-Image-2.1 将文生图与图像编辑整合在同一模型中，视觉生成部分仅有 7B 参数，并原生支持透明图像的生成与编辑。 本次更新的主要特色包括四个方面： 小模强效，极致价比：轻量的模型结构与推理优化，在生成质量和计算成本之间取得平衡。",
+  "category": null,
+  "articleType": "research",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-09-20",
+  "url": "https://qwen.ai/blog?id=qwen-image-2.1",
+  "summaryOnly": true,
+  "fetchedAt": "2026-12-10T11:34:24.414Z",
+  "translator": "official-zh-rss",
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "We are excited to open-source Qwen-Image-2.1, an image model in the Qwen family that balances generation quality, inference efficiency, and cost. Qwen-Image-2.1 unifies text-to-image generation and image editing in a single model, with just 7B parameters in its visual generation component and native support for generating and editing transparent images. This update introduces four key improvements",
+      "zh": "我们很高兴地开源 Qwen-Image-2.1，千问图像系列当前兼顾生成效果、推理效率与使用成本的开源图像模型。Qwen-Image-2.1 将文生图与图像编辑整合在同一模型中，视觉生成部分仅有 7B 参数，并原生支持透明图像的生成与编辑。 本次更新的主要特色包括四个方面： 小模强效，极致价比：轻量的模型结构与推理优化，在生成质量和计算成本之间取得平衡。"
+    }
+  ],
+  "translationStatus": "summary",
+  "translatedBlocks": 1,
+  "totalBlocks": 1
+}

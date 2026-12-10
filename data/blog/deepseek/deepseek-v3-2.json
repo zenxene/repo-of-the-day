@@ -1,0 +1,124 @@
+{
+  "vendor": "deepseek",
+  "slug": "deepseek-v3-2",
+  "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
+  "titleZh": null,
+  "summary": "DeepSeek-V3.2 and V3.2-Speciale launch with world-leading reasoning, thinking in tool-use, and gold-medal performance in IMO, CMO, ICPC & IOI 2025.",
+  "summaryZh": null,
+  "category": "News",
+  "articleType": "news",
+  "sources": [
+    "news"
+  ],
+  "publishedOn": "2025-12-01",
+  "url": "https://www.deepseek.com/en/news/deepseek-v3-2/",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-10T11:34:57.016Z",
+  "translator": null,
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Launching DeepSeek-V3.2 & DeepSeek-V3.2-Speciale — Reasoning-first models built for agents!",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V3.2: Official successor to V3.2-Exp. Now live on App, Web & API.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V3.2-Speciale: Pushing the boundaries of reasoning capabilities. API-only for now.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Tech report: DeepSeek-V3.2 Tech Report - Hugging Face",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "World-Leading Reasoning",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "V3.2: Balanced inference vs. length. Your daily driver at GPT-5 level performance.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "V3.2-Speciale: Maxed-out reasoning capabilities. Rivals Gemini-3.0-Pro.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Gold-Medal Performance: V3.2-Speciale attains gold-level results in IMO, CMO, ICPC World Finals & IOI 2025.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Note: V3.2-Speciale dominates complex tasks but requires higher token usage. Currently API-only (no tool-use) to support community evaluation & research.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Thinking in Tool-Use",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Introduces a new massive agent training data synthesis method covering 1,800+ environments & 85k+ complex instructions.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V3.2 is our first model to integrate thinking directly into tool-use, and also supports tool-use in both thinking and non-thinking modes.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "API Update",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "V3.2: Same usage pattern as V3.2-Exp.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "V3.2-Speciale: Served via a temporary endpoint: base_url=\"https://api.deepseek.com/v3.2_speciale_expires_on_20251215\" . Same pricing as V3.2, no tool calls, available until Dec 15th, 2025, 15:59 (UTC Time).",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "V3.2 now supports Thinking in Tool-Use — details: Thinking Mode Guide - API Docs",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Open Source Release",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V3.2 - Hugging Face",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V3.2-Speciale - Hugging Face",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V3.2 Tech Report - Hugging Face",
+      "zh": null
+    }
+  ],
+  "translationStatus": "pending",
+  "translatedBlocks": 0,
+  "totalBlocks": 20
+}

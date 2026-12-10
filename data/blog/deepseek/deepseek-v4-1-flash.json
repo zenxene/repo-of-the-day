@@ -1,0 +1,109 @@
+{
+  "vendor": "deepseek",
+  "slug": "deepseek-v4-1-flash",
+  "title": "Introducing DeepSeek-V4.1-Flash: smarter, faster, more efficient.",
+  "titleZh": null,
+  "summary": "Introducing the smallest model in our new architecture family, with native visual understanding. Designed for greater capability, faster inference, and higher throughput.",
+  "summaryZh": null,
+  "category": "News",
+  "articleType": "news",
+  "sources": [
+    "news"
+  ],
+  "publishedOn": "2026-09-10",
+  "url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-10T11:34:56.759Z",
+  "translator": null,
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Cache-hit charges often account for a large share of agent costs. Compressing the cache cuts those costs significantly.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "V4.1-Flash is now live on the DeepSeek API with native multimodal support.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Set your model to deepseek-flash.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "V4-Flash & V4-Flash-Vision-Exp are retired. For compatibility, deepseek-v4-flash and deepseek-v4-flash-vision-exp temporarily route to V4.1-Flash.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Tests by multiple parties put V4.1-Flash ahead of V4-Pro on performance, cost, speed & total runtime. We’re phasing out V4-Pro.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Starting at 04:00 UTC on Sept 14, 2026, all deepseek-v4-pro requests will route to V4.1-Flash at V4.1-Flash rates. This will continue until V4.1-Pro launches.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Official partners WorkBuddy (including CodeBuddy) & OpenCode now fully support V4.1-Flash. Try it today!",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "More efficient architecture. Lower API prices.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "V4.1-Flash lets us serve more users at a lower cost. We’re passing the savings on to you.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Peak/off-peak pricing continues to balance demand.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Off-peak rates are 50% of peak rates. Schedule flexible workloads off-peak to save.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "New pricing takes effect at 04:00 UTC on Sept 10, 2026.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Supporting open source. Expanding deployment options.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "We’ll work closely with the open-source community on V4.1-Flash inference support and explore more deployment options.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Planning a large-scale deployment with 2,000 GPUs + a storage cluster? Let’s talk.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V4.1-Flash — Hugging Face",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V4.1-Flash Technical Report",
+      "zh": null
+    }
+  ],
+  "translationStatus": "pending",
+  "translatedBlocks": 0,
+  "totalBlocks": 17
+}

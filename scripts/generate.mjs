@@ -368,7 +368,7 @@ function page(title, body) {
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="feed.xml">
 <style>${CSS}</style></head><body><div class="wrap">
 <header><div class="brand">★ Repository <span>Of The Day</span></div>
-<nav><a href="index.html">今日精选</a><a href="blog/index.html">a/ Blog</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a></nav></header>
+<nav><a href="index.html">今日精选</a><a href="blog/index.html">Blog 双语对照</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a></nav></header>
 ${body}
 <footer>由 GitHub Actions 每日自动生成 · 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
 </div></body></html>`;
@@ -420,8 +420,8 @@ function historicalRowHtml(r, i) {
 <span class="d">${esc(r.description || '')}${r.velocity != null ? `（终身平均增速约 ${r.velocity} stars/天）` : ''}</span></div>`;
 }
 
-// Anthropic blog 双语对照（失败不拖垮主站）
-let blogArticles = [];
+// Blog 双语对照（多厂商，失败不拖垮主站）
+let blogArticles = { vendors: [], articles: [] };
 try { blogArticles = await runBlog(config); }
 catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
 
