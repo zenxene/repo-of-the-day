@@ -52,7 +52,6 @@ const fmtFull = (n) => (n == null ? '—' : Intl.NumberFormat('en').format(n));
 const isoDaysAgo = (d) => new Date(now - d * DAY).toISOString().slice(0, 10);
 const parseNum = (s) => { const n = parseInt(String(s ?? '').replace(/[^\d]/g, ''), 10); return Number.isFinite(n) ? n : null; };
 
-const LANG_COLORS = { JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5', Go: '#00ADD8', Rust: '#dea584', Java: '#b07219', 'C++': '#f34b7d', C: '#555555', 'C#': '#178600', Ruby: '#701516', PHP: '#4F5D95', Swift: '#F05138', Kotlin: '#A97BFF', Shell: '#89e051', HTML: '#e34c26', CSS: '#663399', Vue: '#41b883', Dart: '#00B4AB', Lua: '#000080', Zig: '#ec915c', Elixir: '#6e4a7e', Haskell: '#5e5086', Scala: '#c22d40', Jupyter: '#DA5B0B' };
 
 const excludeRepos = new Set((config.exclude.repos ?? []).map((s) => s.toLowerCase()));
 const excludeOwners = new Set((config.exclude.owners ?? []).map((s) => s.toLowerCase()));
@@ -322,18 +321,18 @@ if (existingToday?.todayTop?.length) {
 
 // ---------- HTML ----------
 const CSS = `
-:root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:#232a3a;--text:#e6eaf2;--muted:#94a0b4;--accent:#f5c542;--accent2:#58a6ff;--green:#3fb950;--radius:18px;--desc:#c9d2e0;--glow:#1c2a4a;--chip-bg:#1d2740;--chip-fg:#9db8e8;--warn-bg:#4a3410;--warn-fg:#f0883e}
-html[data-theme="light"]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f8;--line:#d8dee9;--text:#17202e;--muted:#5b6a7f;--accent:#b8860b;--accent2:#0969da;--green:#1a7f37;--desc:#33415c;--glow:#dbe7fb;--chip-bg:#e3ecfb;--chip-fg:#2456a6;--warn-bg:#fdf0d5;--warn-fg:#b25e09}
+:root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:#232a3a;--text:#e6eaf2;--muted:#94a0b4;--accent:#7d9fc4;--accent2:#7d9fc4;--radius:18px;--desc:#c9d2e0;--glow:#151b26;--chip-bg:#1a2029;--chip-fg:#a7b2c2;--warn-bg:#26262a;--warn-fg:#b8b8be}
+html[data-theme="light"]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f8;--line:#d8dee9;--text:#17202e;--muted:#5b6a7f;--accent:#3d6396;--accent2:#3d6396;--desc:#33415c;--glow:#e6ebf2;--chip-bg:#edf0f4;--chip-fg:#4a586c;--warn-bg:#eeeeee;--warn-fg:#5a5a5a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,var(--glow) 0,transparent 60%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand span{color:var(--accent)}
+.brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand span{color:var(--muted)}
 nav a{margin-left:18px;color:var(--muted);font-size:14px}
-.rss{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--accent)!important}
+.rss{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)!important}
 .theme-ctl{display:inline-flex;gap:4px;background:var(--panel);padding:3px;border-radius:999px;border:1px solid var(--line);margin-left:18px;vertical-align:middle}
 .theme-ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:4px 13px;border-radius:999px;cursor:pointer}
-.theme-ctl button[aria-pressed="true"]{background:var(--accent);color:#141414;font-weight:700}
+.theme-ctl button[aria-pressed="true"]{background:var(--text);color:var(--bg);font-weight:700}
 .date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:2px}
 .hero{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:34px}
 .hero h1{margin:10px 0 6px;font-size:clamp(26px,4.5vw,40px);line-height:1.2;word-break:break-word}
@@ -343,23 +342,23 @@ nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .desc{font-size:18px;color:var(--desc);margin:14px 0 20px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:15px}
 .stats b{color:var(--text);font-size:18px}
-.today-stars{color:var(--green);font-weight:800}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.today-stars{color:var(--accent);font-weight:800}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--muted)}
 .chips{margin:18px 0 4px}.chip{display:inline-block;background:var(--chip-bg);color:var(--chip-fg);border-radius:999px;padding:3px 12px;margin:0 6px 8px 0;font-size:13px}
 .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:720px){.top-grid{grid-template-columns:1fr}.hero{padding:24px}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .card h3{margin:8px 0 6px;font-size:20px;word-break:break-word}.card h3 a{color:var(--text)}
 .card .desc{font-size:15px;margin:8px 0 14px}
-.medal{font-size:13px;font-weight:800;letter-spacing:1px;color:var(--accent)}
+.medal{font-size:13px;font-weight:800;letter-spacing:1px;color:var(--muted)}
 h2{font-size:17px;margin:0 0 14px}
 section{margin-top:44px}
 .section-note{color:var(--muted);font-size:14px;margin:-6px 0 16px}
 .row{display:flex;gap:16px;align-items:baseline;padding:15px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap}
-.rank{color:var(--accent);font-weight:800;min-width:30px}
+.rank{color:var(--muted);font-weight:800;min-width:30px}
 .row .name{font-weight:700}.row .meta{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
 .row .d{flex-basis:100%;color:var(--muted);font-size:14px}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
-.badge{display:inline-block;background:var(--warn-bg);color:var(--accent);border-radius:6px;padding:2px 10px;font-size:13px;margin-bottom:10px}
+.badge{display:inline-block;background:var(--warn-bg);color:var(--warn-fg);border-radius:6px;padding:2px 10px;font-size:13px;margin-bottom:10px}
 .warn{display:inline-block;background:var(--warn-bg);color:var(--warn-fg);border-radius:6px;padding:1px 8px;font-size:12px;margin-left:8px;vertical-align:2px}
 `;
 
@@ -386,7 +385,7 @@ set(t==='light'?'light':'dark');})();</script></body></html>`;
 }
 
 function langHtml(r) {
-  return r.language ? `<span><i class="dot" style="background:${LANG_COLORS[r.language] ?? '#8b949e'}"></i>${esc(r.language)}</span>` : '';
+  return r.language ? `<span><i class="dot"></i>${esc(r.language)}</span>` : '';
 }
 
 function todayHeroHtml() {
@@ -427,7 +426,7 @@ function historicalRowHtml(r, i) {
   const anomaly = r.anomaly || (r.stars ?? 0) >= ANOMALY_STARS;
   return `<div class="row"><span class="rank">#${i}</span>
 <a class="name" href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomaly ? '<span class="warn">异常量级 · 需人工核验</span>' : ''}
-<span class="meta">★ ${fmt(r.stars)} · ⑂ ${fmt(r.forks)}${r.language ? ` · <i class="dot" style="background:${LANG_COLORS[r.language] ?? '#8b949e'}"></i>${esc(r.language)}` : ''} · 终身评分 ${r.score}</span>
+<span class="meta">★ ${fmt(r.stars)} · ⑂ ${fmt(r.forks)}${r.language ? ` · <i class="dot"></i>${esc(r.language)}` : ''} · 终身评分 ${r.score}</span>
 <span class="d">${esc(r.description || '')}${r.velocity != null ? `（终身平均增速约 ${r.velocity} stars/天）` : ''}</span></div>`;
 }
 
