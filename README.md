@@ -1,34 +1,33 @@
 # Repository Of The Day
 
-每日精选一个值得关注的 GitHub 项目：现代深色静态站 + RSS，全部由 GitHub Actions 每日生成并部署到 GitHub Pages，零服务器、零依赖（Node 20+ 内置 `fetch`/`fs`）。
+每日精选值得关注的 GitHub 项目：现代深色静态站 + RSS，全部由 GitHub Actions 每日生成并部署到 GitHub Pages，零服务器、零依赖（Node 20+ 内置 `fetch`/`fs`）。
 
-灵感来自 Trendshift 的仓库信息结构（描述、语言、stars、forks、license、增长、排名），但做成「每天只推一个」的精选站。
+页面分两个榜，口径不同、互不冒充：
 
-## 架构
+1. **今日精选 REPOSITORY OF THE DAY（前三）**——真实日增量，回答「今天什么正在涨」。
+2. **历史爆款榜**——终身评分，回答「历史上什么爆过、经得起时间验证」。
 
-```
-config.json            topics / 权重 / 排除名单（可调）
-scripts/generate.mjs   多路 Search API 查询 → 评分 → 选出当日精选 + 10 个候选
-data/history.json      历史入选记录（Actions 每日回提交，近 60 天不重复入选）
-dist/                  生成产物：index.html / archive.html / feed.xml / data.json / 404.html
-.github/workflows/daily.yml   cron 每日 01:00 UTC + 手动触发 + push main
-```
+## 为什么分两个榜
 
-流程：Actions 运行生成器 → 回提交 `history.json`（`[skip ci]` 防循环触发）→ `upload-pages-artifact` + `deploy-pages` 发布 `dist/`。
+v1 只有终身评分一个榜，结果把 `morluto/rea`（约 49.5 万 stars、终身平均增速约 2,060/天）选成了「今日精选」——但终身平均增速只说明它历史上爆过，不说明它今天在涨。Search API 不提供 star 历史曲线，靠它算不出真实日增量。v2 因此把两件事拆开：今日精选改用真实当日增量数据源，终身评分保留但降为历史爆款榜，并明确标注口径。
 
-## 候选来源（多路查询）
+## 今日精选：真实日增量（前三）
 
-1. 近 30 天新建、stars > 50 —— 爆发式新项目
-2. 近 90 天新建、近 7 天有 push、stars > 100 —— 持续增长
-3. `config.topics` 每个 topic：近 7 天有 push、stars > 100 —— 重点领域活跃项目
+数据源优先级：
 
-硬过滤：fork、archived、排除名单、近 60 天已入选。
+1. **GitHub Trending 日榜** `https://github.com/trending?since=daily`：页面自带每个仓库的「N stars today」，是真实当日增量。生成器正则解析仓库名、今日新增、描述、语言、总 stars/forks；解析条数不足 3 视为页面结构变化，降级到下一源。
+2. **自建快照差值**：每日把候选池前 50 + Trending 全部仓库的 stars/forks 快照合并存进 `data/history.json` 当日条目的 `snapshots` 字段（不新增文件，现有 workflow 只回提交 `history.json` 即可，零额外操作）。次日起用差值（按间隔天数归一）算日增量：Trending 正常时与之交叉验证（对照结果写入 `data.json` 的 `crossCheck`），Trending 失败时顶替为数据源，页面会标注来源。
+3. 两者都失败 → 页面显示明确标注的 fallback，不写 history、不编造数据。
 
-## 评分模型（满分 100，透明可调）
+排序与门槛：以今日新增 stars 为主排序；质量门槛为有描述、非排除名单（Trending 本身已排除 fork）；license 仅作同增量时的优先项并展示，不硬卡（靠前候选会额外查一次 API 补 license，失败不阻塞）。近 `historyExcludeDays`（默认 60）天进过前三的仓库排除，防同一项目连日霸榜；若排除后不足三个，自动放宽防重复以保证有前三。`history.json` 每日记录 `todayTop` 前三与 `todaySource`；`repo` 字段保留为今日第 1 名以兼容旧逻辑。
+
+## 历史爆款榜：终身评分（满分 100，透明可调）
+
+候选来源（Search API 多路查询）：近 30 天新建高星、近 90 天新建且近期活跃、`config.topics` 近期活跃项目。硬过滤：fork、archived、排除名单。
 
 | 维度 | 权重 | 公式 |
 |---|---|---|
-| 增长速度 velocity | 35 | `stars / 仓库年龄(天)`，log 缩放，2,000 stars/天封顶 |
+| 增长速度 velocity | 35 | `stars / 仓库年龄(天)` 即终身平均增速，log 缩放，2,000 stars/天封顶 |
 | Star 总量 | 20 | log 缩放，500,000 封顶 |
 | Fork 热度 | 10 | log 缩放，50,000 封顶 |
 | 近期活跃 | 15 | 最近 push 天数线性衰减，0 天满分、30 天归零 |
@@ -36,7 +35,30 @@ dist/                  生成产物：index.html / archive.html / feed.xml / dat
 | 描述完整 | 5 | 描述 ≥30 字符满分，有描述 3 分 |
 | 主题标签 | 10 | topics ≥5 个满分 |
 
-说明：contributors 数需要对每个仓库额外请求 API（限流成本高），默认跳过；如需加入，在 `scoreRepo` 中扩展即可。增长速度用「总 stars / 年龄」近似（Search API 不提供历史 star 曲线），对新仓库更敏感，这正是精选站想要的。
+### 异常量级如何处理（决定与理由）
+
+stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但**不删除、不额外降权**。理由：
+
+- 全球达到这个量级的仓库只有个位数，既有真实的（如内核、框架类项目），也有数据明显异常的（如 rea 的 49.5 万 stars / 11.9 万 forks）。生成器没有可靠依据自动区分真伪，硬删会误伤真项目，硬降权等于用拍脑袋的系数掩盖问题。
+- 现有 log 封顶（增速 2,000/天、总量 500k、fork 50k）已经限制了异常量级刷分的上限——它最多拿满这三项，不会无限碾压；它在历史榜靠前本身就是「历史上爆过」这一口径的如实结果。
+- 把判断权交回读者：页面和入选理由里明示异常标记，读者点进仓库自行核验，比算法悄悄替读者做决定更诚实。
+- 若确认某仓库数据造假，用 `config.exclude.repos` 人工排除即可，这是已有的、明确的处置通道。
+
+同理，终身平均增速天然偏向新仓库，这在历史榜口径下是特性而非 bug：它找的是「爆发过且仍活跃」的项目，页面文案已明示它不是今日热度。
+
+## 架构
+
+```
+config.json            topics / 权重 / 排除名单（可调）
+scripts/generate.mjs   Trending 日榜 + 快照差值 → 今日精选前三；
+                       多路 Search API → 终身评分 → 历史爆款榜
+data/history.json      每日条目：todayTop 前三、historicalBoard、
+                       snapshots 快照（Actions 每日回提交）
+dist/                  生成产物：index.html / archive.html / feed.xml / data.json / 404.html
+.github/workflows/daily.yml   cron 每日 01:00 UTC + 手动触发 + push main
+```
+
+流程：Actions 运行生成器 → 回提交 `history.json`（`[skip ci]` 防循环触发）→ `upload-pages-artifact` + `deploy-pages` 发布 `dist/`。快照已合并进 `history.json`，workflow 无需改动。
 
 ## 本地运行
 
@@ -46,7 +68,7 @@ GITHUB_TOKEN=ghp_xxx node scripts/generate.mjs   # 推荐，限流宽松
 npm run serve                    # http://localhost:8080 预览 dist/
 ```
 
-API 全部失败或无候选时，生成器使用**明确标注的 fallback 示例数据**（页面有徽标、`data.json` 中 `fallback: true`），且不写入 `history.json`，不会污染归档。同日重跑复用当天已选结果，不会一天内换人。
+同日重跑复用当天已选前三，不会一天内换人；旧格式（v1）当日条目会被自动升级为 v2 结构，原 winner+candidates 转为历史爆款榜。
 
 ## 部署到 GitHub Pages
 
@@ -59,24 +81,25 @@ API 全部失败或无候选时，生成器使用**明确标注的 fallback 示�
 
 ## RSS
 
-订阅地址：`https://<用户名>.github.io/<仓库名>/feed.xml`（RSS 2.0，包含全部历史条目，可导入 Feedly / Inoreader / NetNewsWire 等阅读器）。
+订阅地址：`https://<用户名>.github.io/<仓库名>/feed.xml`（RSS 2.0）。每日一条：标题含今日第 1 名及日增量，正文列前三及各自日增量，历史爆款榜首仅作附注一行。v1 旧条目保持原格式兼容。
 
 ## 自定义
 
 编辑 `config.json`：
 
-- `topics`：关注的 GitHub topic 列表
-- `weights`：七个维度的权重（总和即满分）
+- `topics`：关注的 GitHub topic 列表（历史榜候选）
+- `weights`：终身评分七个维度的权重（总和即满分）
 - `queries`：新建天数 / 最低 stars / 活跃天数
-- `historyExcludeDays`：入选后多少天内不重复（默认 60）
-- `exclude.repos` / `exclude.owners`：排除名单
-- `candidateCount`：候选榜单长度（默认 10）
+- `historyExcludeDays`：进过今日前三后多少天内不重复（默认 60）
+- `exclude.repos` / `exclude.owners`：排除名单（两榜都生效）
+- `candidateCount`：历史爆款榜除榜首外的长度（默认 10）
 
 改完 push 到 `main` 即自动重新生成部署。
 
 ## 已知限制
 
-- star 增速为近似值（无历史曲线），老牌大项目靠总量分、不用担心被新项目完全淹没，但增速维度天然偏向新仓库。
-- Search API 结果上限与排序由 GitHub 决定，候选池是「多路查询的并集」，不是全站扫描。
+- Trending 是 HTML 页面而非官方 API，GitHub 改版可能导致解析失败；已做条数校验 + 快照差值降级，但快照差值需要至少积累一天，且只覆盖候选池内的仓库。
+- Trending 日榜条数有限（实测 12 条），今日前三只能从中选；它反映的是全站热度，不按个人 topics 过滤。
+- 快照差值的「日增量」按两次运行间隔天数归一，运行时间漂移会带来小误差；与 Trending 数字口径（自然日）不完全一致，交叉验证只看量级是否吻合。
 - 未认证运行容易触发限流；Actions 中已自动注入 `GITHUB_TOKEN`。
 - 页面为单文件内嵌 CSS、无外部 CDN，owner 头像来自 GitHub 头像 CDN。
