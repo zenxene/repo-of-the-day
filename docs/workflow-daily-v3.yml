@@ -2,7 +2,7 @@ name: Repository Of The Day
 
 on:
   schedule:
-    - cron: "17 * * * *" # 每小时检查 Anthropic blog 新文章（今日精选同日复用，不换人）
+    - cron: "17 * * * *" # 每小时检查各厂商 Blog 新文章（今日精选同日复用，不换人）
     - cron: "0 1 * * *" # 每日 01:00 UTC（北京时间 09:00）生成今日精选
   workflow_dispatch:
   push:
@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: 生成今日精选、历史爆款榜与 a/ Blog 双语对照
+      - name: 生成今日精选、历史爆款榜与 Blog 双语对照（多厂商）
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}

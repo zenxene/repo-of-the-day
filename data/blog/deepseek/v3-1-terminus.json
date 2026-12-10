@@ -1,0 +1,64 @@
+{
+  "vendor": "deepseek",
+  "slug": "v3-1-terminus",
+  "title": "DeepSeek-V3.1 is now DeepSeek-V3.1-Terminus",
+  "titleZh": null,
+  "summary": "DeepSeek-V3.1-Terminus improves language consistency, reduces CN/EN mix-ups, and upgrades Code Agent & Search Agent performance.",
+  "summaryZh": null,
+  "category": "News",
+  "articleType": "news",
+  "sources": [
+    "news"
+  ],
+  "publishedOn": "2025-09-22",
+  "url": "https://www.deepseek.com/en/news/v3-1-terminus/",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-10T11:34:57.205Z",
+  "translator": null,
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "The latest update builds on V3.1's strengths while addressing key user feedback.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "What's improved?",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Language consistency: fewer CN/EN mix-ups & no more random chars.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Agent upgrades: stronger Code Agent & Search Agent performance.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "DeepSeek-V3.1-Terminus delivers more stable & reliable outputs across benchmarks compared to the previous version.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Available now on: App / Web / API",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Open-source weights here: DeepSeek-V3.1-Terminus - Hugging Face",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "Thanks to everyone for your feedback. It drives us to keep improving and refining the experience!",
+      "zh": null
+    }
+  ],
+  "translationStatus": "pending",
+  "translatedBlocks": 0,
+  "totalBlocks": 8
+}

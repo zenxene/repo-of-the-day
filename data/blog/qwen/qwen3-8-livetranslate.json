@@ -1,0 +1,29 @@
+{
+  "vendor": "qwen",
+  "slug": "qwen3-8-livetranslate",
+  "title": "Qwen3.8-LiveTranslate: Names the speaker. Carries the meaning.",
+  "titleZh": "Qwen3.8-LiveTranslate：知其人，传其义",
+  "summary": "Simultaneous interpretation is not only about translating fast — it must also hear clearly and translate accurately. Qwen3.8-LiveTranslate rebuilds real-time simultaneous interpretation with an Interleave architecture, improving faithfulness, fluency, and conciseness across the board, while average lagging (LAAL) drops from 2.8 seconds to 2.3 seconds. We want simultaneous interpretation to convey",
+  "summaryZh": "同传不只是翻译得快，更要听得清、译得准。Qwen3.8-LiveTranslate 以 Interleave 架构重构实时同传，忠实度、流畅度、简洁度全面提升，字均延迟（LAAL）从 2.8 秒降至 2.3 秒。我们希望同传不只传递语言、也能保留交流中人物与上下文信息，因此，在支持 60 种语言的基础上，Qwen3.8-LiveTranslate 新增三项能力让同传更广泛的应用于真实场景中：实时说话人分离，每句话归属清晰，音色复刻更稳定；原文译文同帧同出，双语同屏；长上下文消歧，联系前文读懂当下，人名术语翻译更精准。",
+  "category": null,
+  "articleType": "research",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-09-18",
+  "url": "https://qwen.ai/blog?id=qwen3.8-livetranslate",
+  "summaryOnly": true,
+  "fetchedAt": "2026-12-10T11:34:24.415Z",
+  "translator": "official-zh-rss",
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Simultaneous interpretation is not only about translating fast — it must also hear clearly and translate accurately. Qwen3.8-LiveTranslate rebuilds real-time simultaneous interpretation with an Interleave architecture, improving faithfulness, fluency, and conciseness across the board, while average lagging (LAAL) drops from 2.8 seconds to 2.3 seconds. We want simultaneous interpretation to convey",
+      "zh": "同传不只是翻译得快，更要听得清、译得准。Qwen3.8-LiveTranslate 以 Interleave 架构重构实时同传，忠实度、流畅度、简洁度全面提升，字均延迟（LAAL）从 2.8 秒降至 2.3 秒。我们希望同传不只传递语言、也能保留交流中人物与上下文信息，因此，在支持 60 种语言的基础上，Qwen3.8-LiveTranslate 新增三项能力让同传更广泛的应用于真实场景中：实时说话人分离，每句话归属清晰，音色复刻更稳定；原文译文同帧同出，双语同屏；长上下文消歧，联系前文读懂当下，人名术语翻译更精准。"
+    }
+  ],
+  "translationStatus": "summary",
+  "translatedBlocks": 1,
+  "totalBlocks": 1
+}

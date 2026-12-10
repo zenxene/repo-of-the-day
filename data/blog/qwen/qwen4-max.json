@@ -1,0 +1,29 @@
+{
+  "vendor": "qwen",
+  "slug": "qwen4-max",
+  "title": "Qwen4-Max: Your New Teammate Has Arrived",
+  "titleZh": "Qwen4-Max：新同事，已就位",
+  "summary": "Today, we are introducing Qwen4-Max, your new AI teammate for work, creativity, and discovery. Qwen4-Max is built on the new Qwen4 architecture, with a 2.4-trillion-parameter backbone, native vision capabilities, and a one-million-token context window. Qwen4-Max advances real-world productivity through greater proficiency with professional tools, stronger long-horizon task execution, and higher-qu",
+  "summaryZh": "我们正式发布 Qwen4-Max——与你并肩工作、创作和探索的全天候 AI 新同事。Qwen4-Max 基于 Qwen4 系列全新结构，拥有 2.4 万亿主干参数，具备原生视觉能力，支持百万 token 上下文窗口。 Qwen4-Max 以更强的专业工具运用、长程任务执行与成果交付能力，推动真实世界生产力的提升。从专业工作的深度到无限创意的广度，从 3D 建模与游戏开发到复杂精密的工业制造，从金融、法律、医疗到前沿科学探索——在与你的协作中，Qwen4-Max 能够理解工作全貌并持续推进项目，让每一个目标都拥有抵达现实的路径，实现人与",
+  "category": null,
+  "articleType": "research",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-11-16",
+  "url": "https://qwen.ai/blog?id=qwen4-max",
+  "summaryOnly": true,
+  "fetchedAt": "2026-12-10T11:34:24.413Z",
+  "translator": "official-zh-rss",
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Today, we are introducing Qwen4-Max, your new AI teammate for work, creativity, and discovery. Qwen4-Max is built on the new Qwen4 architecture, with a 2.4-trillion-parameter backbone, native vision capabilities, and a one-million-token context window. Qwen4-Max advances real-world productivity through greater proficiency with professional tools, stronger long-horizon task execution, and higher-qu",
+      "zh": "我们正式发布 Qwen4-Max——与你并肩工作、创作和探索的全天候 AI 新同事。Qwen4-Max 基于 Qwen4 系列全新结构，拥有 2.4 万亿主干参数，具备原生视觉能力，支持百万 token 上下文窗口。 Qwen4-Max 以更强的专业工具运用、长程任务执行与成果交付能力，推动真实世界生产力的提升。从专业工作的深度到无限创意的广度，从 3D 建模与游戏开发到复杂精密的工业制造，从金融、法律、医疗到前沿科学探索——在与你的协作中，Qwen4-Max 能够理解工作全貌并持续推进项目，让每一个目标都拥有抵达现实的路径，实现人与"
+    }
+  ],
+  "translationStatus": "summary",
+  "translatedBlocks": 1,
+  "totalBlocks": 1
+}

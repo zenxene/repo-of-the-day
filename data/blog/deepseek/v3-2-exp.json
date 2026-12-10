@@ -1,0 +1,94 @@
+{
+  "vendor": "deepseek",
+  "slug": "v3-2-exp",
+  "title": "Introducing DeepSeek-V3.2-Exp",
+  "titleZh": null,
+  "summary": "DeepSeek-V3.2-Exp debuts DeepSeek Sparse Attention (DSA) for faster, more efficient training & inference on long context, with API prices cut by 50%+.",
+  "summaryZh": null,
+  "category": "News",
+  "articleType": "news",
+  "sources": [
+    "news"
+  ],
+  "publishedOn": "2025-09-29",
+  "url": "https://www.deepseek.com/en/news/v3-2-exp/",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-10T11:34:57.088Z",
+  "translator": null,
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Built on V3.1-Terminus, it debuts DeepSeek Sparse Attention (DSA) for faster, more efficient training & inference on long context.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "👉 Now live on App, Web, and API",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "API prices cut by 50%+!",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Efficiency Gains",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DSA achieves fine-grained sparse attention with minimal impact on output quality — boosting long-context performance & reducing compute cost.",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Benchmarks show V3.2-Exp performs on par with V3.1-Terminus.",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "API Update",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "🎉 Lower costs, same access!",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "DeepSeek API prices drop 50%+, effective immediately.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "For comparison testing, V3.1-Terminus remains available via a temporary API until Oct 15th, 2025, 15:59 (UTC Time). Details: Comparison Testing Guide - API Docs",
+      "zh": null
+    },
+    {
+      "type": "h2",
+      "text": "Open Source Release",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V3.2-Exp - Hugging Face",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "DeepSeek-V3.2 Tech Report - GitHub",
+      "zh": null
+    },
+    {
+      "type": "li",
+      "text": "Key GPU kernels in TileLang & CUDA (use TileLang for rapid research prototyping!)",
+      "zh": null
+    }
+  ],
+  "translationStatus": "pending",
+  "translatedBlocks": 0,
+  "totalBlocks": 14
+}

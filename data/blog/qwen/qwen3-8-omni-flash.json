@@ -1,0 +1,29 @@
+{
+  "vendor": "qwen",
+  "slug": "qwen3-8-omni-flash",
+  "title": "Qwen3.8-Omni-Flash: Omni Senses. Agentic Delivery.",
+  "titleZh": "Qwen3.8-Omni-Flash：耳聪目明，办事得力",
+  "summary": "Today, we are launching Qwen3.8-Omni-Flash, our next-generation native omnimodal model. Its core objective is to strengthen agent capabilities in real-world productivity scenarios, advancing omnimodal models from “understanding omnimodal content” to “planning tasks, calling tools, and completing creative work.” Building on general agentic capabilities in coding, text-based knowledge work, and GUI",
+  "summaryZh": "今天，新一代原生全模态模型 Qwen3.8-Omni-Flash 正式上线。该模型的核心目标是提升其在真实生产力场景中的 Agent 能力，推动全模态模型从“理解全模态内容”进一步走向“规划任务、调用工具并完成创作”。在具备编程、文本知识工作和 GUI 操作等通用 Agentic 能力的基础上，Qwen3.8-Omni-Flash 进一步拓展了以音视频为核心的 Agentic 应用，在视频剪辑、音乐视频创作、影视制作与解说、音视频转图文摘要和音视频对话等需要综合处理文本、图像、音频与视频的工作流中取得了显著效果。",
+  "category": null,
+  "articleType": "research",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-09-18",
+  "url": "https://qwen.ai/blog?id=qwen3.8-omni-flash",
+  "summaryOnly": true,
+  "fetchedAt": "2026-12-10T11:34:24.417Z",
+  "translator": "official-zh-rss",
+  "translatedAt": null,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Today, we are launching Qwen3.8-Omni-Flash, our next-generation native omnimodal model. Its core objective is to strengthen agent capabilities in real-world productivity scenarios, advancing omnimodal models from “understanding omnimodal content” to “planning tasks, calling tools, and completing creative work.” Building on general agentic capabilities in coding, text-based knowledge work, and GUI",
+      "zh": "今天，新一代原生全模态模型 Qwen3.8-Omni-Flash 正式上线。该模型的核心目标是提升其在真实生产力场景中的 Agent 能力，推动全模态模型从“理解全模态内容”进一步走向“规划任务、调用工具并完成创作”。在具备编程、文本知识工作和 GUI 操作等通用 Agentic 能力的基础上，Qwen3.8-Omni-Flash 进一步拓展了以音视频为核心的 Agentic 应用，在视频剪辑、音乐视频创作、影视制作与解说、音视频转图文摘要和音视频对话等需要综合处理文本、图像、音频与视频的工作流中取得了显著效果。"
+    }
+  ],
+  "translationStatus": "summary",
+  "translatedBlocks": 1,
+  "totalBlocks": 1
+}

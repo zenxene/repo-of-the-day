@@ -1,22 +1,23 @@
-// Anthropic blog 双语对照 — 零依赖（Node 20+ 内置 fetch/fs）
+// Blog 双语对照（多厂商）— 零依赖（Node 20+ 内置 fetch/fs）
 //
-// 数据流：
-// 1. 抓 anthropic.com/engineering、/research（config 可开 /news）列表页，
-//    优先解析 Next.js RSC payload（self.__next_f.push 的 JSON 字符串）中
-//    {title, slug:{current}, articleType, publishedOn, category} 对象；
-//    解析不到时降级为正则提取站内文章链接（标题/日期可能缺失）。
-// 2. 抓文章页 <article>，提取段落级文本块（h2/h3/p/li/code），
-//    从第一段实质正文开始，过滤目录/相关文章/导航页脚。
-//    原文+元数据+译文缓存 data/blog/<slug>.json，只翻一次；
-//    原文变更时按段落文本哈希复用已有译文。
-// 3. 翻译走 OpenAI 兼容接口：env LLM_API_KEY / LLM_BASE_URL / LLM_MODEL。
-//    无 key 或翻译失败不崩溃：生成原文页并标注「待翻译」。
-// 4. 生成 dist/blog/index.html、dist/blog/<slug>.html（左右双栏对照）、
-//    dist/blog.xml（RSS）。被 generate.mjs 集成调用，也可独立运行：
-//    node scripts/blog.mjs
+// 厂商 Tab：Claude（默认）/ ChatGPT / DeepSeek / DeepMind / Qwen + 更多（待接入列表）。
+// 数据源（均为真实官方源，2026-12-10 实测）：
+// - Claude：anthropic.com 无官方 RSS，解析 Next.js RSC payload 列表 + 文章页正文。
+// - ChatGPT：OpenAI 官方 RSS https://openai.com/news/rss.xml（仅标题/摘要）+ 文章页正文。
+// - DeepSeek：deepseek.com/news 列表链接 + 英文版文章页正文（/en/news/<slug>/）。
+// - DeepMind：官方 RSS https://deepmind.google/blog/rss.xml（仅标题）+ 文章页正文。
+// - Qwen：官方 RSS https://qwen.ai/research/rss 有英文版与中文版（?language=zh-CN），
+//   但文章页为 JS 渲染、正文抓不到；只做标题+摘要双语对照并明确标注「摘要对照」，不编造正文。
+// - 更多：Meta AI / Kimi / xAI / Mistral / Cohere 仅列官方链接与待接入状态，无内容不假装有。
 //
-// 版权：译文为非官方学习用途翻译，页面显著标注原文链接与声明；
-// 原文版权归 Anthropic 所有。
+// 缓存：data/blog/<vendor>/<slug>.json（原文+元数据+译文，段落对齐、只翻一次、
+// 原文微调按段落哈希复用译文）。旧版 Claude 缓存 data/blog/<slug>.json 仍可读作迁移兜底。
+// 翻译：OpenAI 兼容接口 env LLM_API_KEY / LLM_BASE_URL / LLM_MODEL；无 key 不崩溃，标「待翻译」。
+// 页面：dist/blog/index.html（默认 Claude）+ dist/blog/<vendor>/index.html（左侧厂商 Tab）
+//       + dist/blog/<vendor>/<slug>.html（双栏对照）+ dist/blog/more/index.html
+//       + 旧 Claude 文章 URL dist/blog/<slug>.html 重定向页兼容。
+// RSS：dist/blog.xml 汇总全部厂商 + dist/blog/<vendor>/feed.xml 每厂商一条。
+// 版权：非官方学习用途翻译，页面显著标注原文链接；原文版权归各厂商所有。
 
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -27,6 +28,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (compatible; repository-of-the-day blog mirror)';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const unesc = (s) => String(s ?? '')
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&quot;/g, '"').replace(/&#39;|&apos;|&rsquo;/g, "'").replace(/&lsquo;/g, "'")
   .replace(/&ldquo;|&rdquo;/g, '"').replace(/&mdash;/g, '—').replace(/&ndash;/g, '–')
@@ -35,16 +37,61 @@ const unesc = (s) => String(s ?? '')
 const stripTags = (s) => unesc(String(s ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' '))
   .replace(/[ \t]+/g, ' ').replace(/\n\s+/g, '\n').trim();
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
+const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || 'article';
 
 async function fetchText(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html' } });
+  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/rss+xml,application/xml' } });
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
   return res.text();
 }
 
-// ---------- 列表解析 ----------
+// ---------- 厂商定义 ----------
+export const VENDORS = [
+  { id: 'claude', label: 'Claude', org: 'Anthropic', home: 'https://www.anthropic.com/engineering', note: 'engineering / research 文章，段落级中英对照。Anthropic 无官方 RSS，这里自动监控、翻译、沉淀。' },
+  { id: 'chatgpt', label: 'ChatGPT', org: 'OpenAI', home: 'https://openai.com/news', note: 'OpenAI 官方 RSS 监控 + 文章页正文抓取，段落级中英对照。' },
+  { id: 'deepseek', label: 'DeepSeek', org: 'DeepSeek', home: 'https://www.deepseek.com/news/', note: 'DeepSeek 官方动态（英文版原文），段落级中英对照。更新频率低，以模型发布为主。' },
+  { id: 'deepmind', label: 'DeepMind', org: 'Google DeepMind', home: 'https://deepmind.google/blog/', note: 'Google DeepMind 官方 RSS 监控 + 文章页正文抓取，段落级中英对照。' },
+  { id: 'qwen', label: 'Qwen', org: 'Alibaba Qwen', home: 'https://qwen.ai/research', note: 'Qwen 官方 RSS 有中英双版，但文章页为 JS 渲染、正文暂抓不到；这里做标题+摘要双语对照并标注，正文请看原文。' },
+];
+export const MORE_VENDORS = [
+  { label: 'Meta AI', org: 'Meta', home: 'https://ai.meta.com/blog/', status: '待接入：无官方 RSS，页面结构复杂，待评估抓取方式' },
+  { label: 'Kimi', org: 'Moonshot AI', home: 'https://www.moonshot.ai/', status: '待接入：暂未找到稳定的官方 blog 列表源' },
+  { label: 'xAI', org: 'xAI', home: 'https://x.ai/news', status: '待接入' },
+  { label: 'Mistral', org: 'Mistral AI', home: 'https://mistral.ai/news', status: '待接入' },
+  { label: 'Cohere', org: 'Cohere', home: 'https://cohere.com/blog', status: '待接入' },
+];
+const vendorById = (id) => VENDORS.find((v) => v.id === id);
+
+// ---------- 通用 RSS 解析 ----------
+function parseRss(xml) {
+  const items = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1];
+    const pick = (tag) => stripTags(it.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`))?.[1] ?? '');
+    const link = pick('link');
+    if (!link) continue;
+    const pub = pick('pubDate');
+    const d = pub ? new Date(pub) : null;
+    items.push({
+      title: pick('title'), url: link,
+      publishedOn: d && !isNaN(d) ? d.toISOString().slice(0, 10) : null,
+      summary: pick('description'), category: pick('category') || null,
+    });
+  }
+  return items;
+}
+const slugFromUrl = (url) => {
+  try {
+    const u = new URL(url);
+    const id = u.searchParams.get('id');
+    if (id) return slugify(id);
+    const parts = u.pathname.split('/').filter(Boolean);
+    return slugify(parts[parts.length - 1] ?? u.hostname);
+  } catch { return slugify(url); }
+};
+
+// ---------- Claude（Anthropic RSC）列表 ----------
 function parseRscArticles(html) {
-  // RSC payload 是 push([1, "<json-escaped text>"]) 的字符串块，逐块 JSON 解码后拼接
   const chunks = html.match(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g) ?? [];
   let text = '';
   for (const c of chunks) {
@@ -57,88 +104,125 @@ function parseRscArticles(html) {
   for (const m of text.matchAll(pat)) {
     let title = m[1];
     try { title = JSON.parse(`"${m[1]}"`); } catch { /* 保留原文 */ }
-    if (!bySlug.has(m[2])) {
-      bySlug.set(m[2], { title, slug: m[2], articleType: m[3], publishedOn: m[4], category: m[5] ?? null });
-    }
+    if (!bySlug.has(m[2])) bySlug.set(m[2], { title, slug: m[2], articleType: m[3], publishedOn: m[4], category: m[5] ?? null });
   }
   return [...bySlug.values()];
 }
-
-function parseLinkArticles(html) {
-  // 降级：正则提取站内文章链接（无标题/日期，用 slug 占位）
+function parseClaudeLinkArticles(html) {
   const out = new Map();
   for (const m of html.matchAll(/href="\/(research|news)\/([a-z0-9][a-z0-9-]*)"/g)) {
-    if (m[2].startsWith('team')) continue;
-    if (!out.has(m[2])) {
-      out.set(m[2], {
-        title: m[2].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-        slug: m[2], articleType: m[1], publishedOn: null, category: null, degraded: true,
-      });
-    }
+    if (m[2].startsWith('team') || out.has(m[2])) continue;
+    out.set(m[2], { title: m[2].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), slug: m[2], articleType: m[1], publishedOn: null, category: null, degraded: true });
   }
   return [...out.values()];
 }
-
-const SOURCE_DEFS = {
+const CLAUDE_SOURCES = {
   engineering: { path: '/engineering', keep: (a) => a.category === 'Engineering' },
   research: { path: '/research', keep: (a) => a.articleType === 'research' },
   news: { path: '/news', keep: (a) => a.articleType === 'news' },
 };
-
-async function fetchArticleList(blogCfg) {
-  const perSource = blogCfg.perSource ?? 5;
+async function fetchClaudeList(blogCfg, perVendor) {
   const merged = new Map();
-  for (const [source, def] of Object.entries(SOURCE_DEFS)) {
+  for (const [source, def] of Object.entries(CLAUDE_SOURCES)) {
     if (!blogCfg.sources?.[source]) continue;
     let articles = [];
     try {
       const html = await fetchText(`https://www.anthropic.com${def.path}`);
       articles = parseRscArticles(html).filter(def.keep);
-      if (!articles.length) {
-        articles = parseLinkArticles(html);
-        console.warn(`blog: ${source} RSC 解析为空，降级链接提取 ${articles.length} 条`);
-      }
-    } catch (e) {
-      console.warn(`blog: ${source} 列表抓取失败：${e.message}`);
-      continue;
-    }
+      if (!articles.length) { articles = parseClaudeLinkArticles(html); console.warn(`blog[claude]: ${source} RSC 解析为空，降级链接提取 ${articles.length} 条`); }
+    } catch (e) { console.warn(`blog[claude]: ${source} 列表抓取失败：${e.message}`); continue; }
     articles.sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? ''));
-    for (const a of articles.slice(0, perSource)) {
+    for (const a of articles.slice(0, blogCfg.perSource ?? 5)) {
       const prev = merged.get(a.slug);
       if (prev) { if (!prev.sources.includes(source)) prev.sources.push(source); }
-      else merged.set(a.slug, { ...a, sources: [source] });
+      else merged.set(a.slug, { ...a, sources: [source], url: `https://www.anthropic.com/${a.articleType === 'news' ? 'news' : 'research'}/${a.slug}` });
     }
-    console.log(`blog: ${source} 取最新 ${Math.min(perSource, articles.length)} 篇`);
   }
-  return [...merged.values()].sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? ''));
+  return [...merged.values()].sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? '')).slice(0, Math.max(perVendor, 10));
 }
 
-// ---------- 正文提取 ----------
+// ---------- 各厂商列表 ----------
+async function fetchVendorList(vendor, blogCfg, perVendor) {
+  if (vendor.id === 'claude') return fetchClaudeList(blogCfg, perVendor);
+  if (vendor.id === 'chatgpt') {
+    const items = parseRss(await fetchText('https://openai.com/news/rss.xml'));
+    return items.slice(0, perVendor).map((i) => ({ ...i, slug: slugFromUrl(i.url), articleType: 'news', sources: ['rss'] }));
+  }
+  if (vendor.id === 'deepmind') {
+    const items = parseRss(await fetchText('https://deepmind.google/blog/rss.xml'));
+    return items.slice(0, perVendor).map((i) => ({ ...i, slug: slugFromUrl(i.url), articleType: 'blog', sources: ['rss'] }));
+  }
+  if (vendor.id === 'deepseek') {
+    const html = await fetchText('https://www.deepseek.com/news/');
+    const slugs = [...new Set([...html.matchAll(/href="\/news\/([a-z0-9][a-z0-9-]*)\/"/g)].map((m) => m[1]))];
+    // 列表页顺序即新到旧（实测首条为最新发布）；标题/日期在文章页补齐
+    return slugs.slice(0, perVendor).map((slug) => ({
+      slug, title: slug.replace(/-/g, ' '), publishedOn: null, category: 'News',
+      articleType: 'news', sources: ['news'], url: `https://www.deepseek.com/en/news/${slug}/`,
+    }));
+  }
+  if (vendor.id === 'qwen') {
+    const [en, zh] = await Promise.all([
+      fetchText('https://qwen.ai/research/rss'),
+      fetchText('https://qwen.ai/research/rss?language=zh-CN').catch(() => ''),
+    ]);
+    const zhBySlug = new Map(parseRss(zh).map((i) => [slugFromUrl(i.url), i]));
+    return parseRss(en).slice(0, perVendor).map((i) => {
+      const slug = slugFromUrl(i.url);
+      const z = zhBySlug.get(slug);
+      return {
+        ...i, slug, articleType: 'research', sources: ['rss'], summaryOnly: true,
+        titleZh: z?.title ?? null, summaryZh: z?.summary ?? null,
+      };
+    });
+  }
+  return [];
+}
+
+// ---------- 正文提取（通用） ----------
 function extractBlocks(html) {
-  const article = html.match(/<article[\s\S]*?<\/article>/)?.[0]
-    ?? html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? html;
+  const clean = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  // 候选区块：所有 <article>/<main> 段 + 全文，取段落块最多者
+  // （部分站点有嵌套/空 article，非贪婪匹配只拿到一小截）
+  const segments = [...clean.matchAll(/<article[\s\S]*?<\/article>/g)].map((m) => m[0]);
+  const mainSeg = clean.match(/<main[\s\S]*?<\/main>/)?.[0];
+  if (mainSeg) segments.push(mainSeg);
+  segments.push(clean);
+  const countBlocks = (seg) => [...seg.matchAll(/<(h2|h3|p|li|pre)[^>]*>/g)].length;
+  // 优先用 article/main 区块（噪声少）；段落太少才退到更大区块
+  const article = segments.find((seg) => seg !== clean && countBlocks(seg) >= 8)
+    ?? segments.sort((a, b) => countBlocks(b) - countBlocks(a))[0];
   const raw = [];
   for (const m of article.matchAll(/<(h2|h3|p|li|pre)[^>]*>([\s\S]*?)<\/\1>/g)) {
     const type = m[1] === 'pre' ? 'code' : m[1];
     const text = stripTags(m[2]);
     if (text) raw.push({ type, text });
   }
-  // 从第一段实质正文（长 p）开始，丢弃目录/标签/相关文章等前置块
-  const start = raw.findIndex((b) => b.type === 'p' && b.text.length >= 80);
+  const start = raw.findIndex((b) => b.type === 'p' && b.text.length >= 80 && !b.text.includes('(opens in a new window)'));
   const blocks = [];
   for (const b of raw.slice(start < 0 ? 0 : start)) {
+    // 页脚截断：版权/语言选择/政策链接等出现即停
+    if (/^(©|Global \(English\)|Other Policies|Privacy Policy|Terms of (Use|Service))/.test(b.text)) break;
+    if (b.text.includes('All rights reserved') && b.text.length < 80) break;
+    if ((b.text.match(/\(opens in a new window\)/g) ?? []).length >= 3) continue;
     if (/^Related articles/i.test(b.text)) continue;
     if (b.type === 'li' && b.text.length < 12) continue;
-    if (blocks.length && blocks[blocks.length - 1].text === b.text) continue; // 连续重复
+    if (/^(share|subscribe|sign up|log in)\b/i.test(b.text) && b.text.length < 60) continue;
+    if (blocks.length && blocks[blocks.length - 1].text === b.text) continue;
     blocks.push(b);
   }
   return blocks;
 }
-
+const MONTHS = { january: '01', february: '02', march: '03', april: '04', may: '05', june: '06', july: '07', august: '08', september: '09', october: '10', november: '11', december: '12' };
 function extractMeta(html, fallback) {
   const title = stripTags(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '') || fallback.title;
-  const summary = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
-  const date = fallback.publishedOn ?? html.match(/\b(20\d\d-\d\d-\d\d)\b/)?.[1] ?? null;
+  const summary = fallback.summary || unesc(html.match(/<meta (?:name|property)="(?:description|og:description)" content="([^"]*)"/)?.[1] ?? '');
+  let date = fallback.publishedOn ?? null;
+  if (!date) {
+    const m = stripTags(html).match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d\d)\b/);
+    if (m) date = `${m[3]}-${MONTHS[m[1].toLowerCase()]}-${m[2].padStart(2, '0')}`;
+    else date = html.match(/\b(20\d\d-\d\d-\d\d)\b/)?.[1] ?? null;
+  }
   return { title, summary, publishedOn: date };
 }
 
@@ -148,15 +232,14 @@ async function translateBatch(texts, blogCfg) {
   if (!key) return null;
   const base = (process.env.LLM_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
   const model = process.env.LLM_MODEL || blogCfg.model || 'gpt-4o-mini';
-  const glossary = Object.entries(blogCfg.glossary ?? {})
-    .map(([en, zh]) => `${en} → ${zh}`).join('；');
+  const glossary = Object.entries(blogCfg.glossary ?? {}).map(([en, zh]) => `${en} → ${zh}`).join('；');
   const res = await fetch(`${base}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
     body: JSON.stringify({
       model, temperature: 0.2,
       messages: [
-        { role: 'system', content: `你是技术文章译者。将英文段落译为简体中文，保持技术准确性与原文语气。术语表（严格遵守）：${glossary}。代码、命令、产品名（Claude、Messages API 等）保留原文。只输出 JSON 数组，元素个数与输入段落数严格相等，每项为对应译文字符串，不要任何解释。` },
+        { role: 'system', content: `你是技术文章译者。将英文段落译为简体中文，保持技术准确性与原文语气。术语表（严格遵守）：${glossary}。代码、命令、产品名（Claude、ChatGPT、DeepSeek、Gemini、Qwen 等）保留原文。只输出 JSON 数组，元素个数与输入段落数严格相等，每项为对应译文字符串，不要任何解释。` },
         { role: 'user', content: JSON.stringify(texts) },
       ],
     }),
@@ -166,21 +249,14 @@ async function translateBatch(texts, blogCfg) {
   const content = data.choices?.[0]?.message?.content ?? '';
   const jsonText = content.match(/\[[\s\S]*\]/)?.[0];
   const arr = jsonText ? JSON.parse(jsonText) : null;
-  if (!Array.isArray(arr) || arr.length !== texts.length) {
-    throw new Error(`译文段落数不匹配：期望 ${texts.length}，得到 ${Array.isArray(arr) ? arr.length : '非数组'}`);
-  }
+  if (!Array.isArray(arr) || arr.length !== texts.length) throw new Error(`译文段落数不匹配：期望 ${texts.length}，得到 ${Array.isArray(arr) ? arr.length : '非数组'}`);
   return arr.map(String);
 }
-
 async function translateArticle(article, blogCfg) {
-  // 返回 true 表示有新译文写入
-  if (!process.env.LLM_API_KEY) return false;
+  if (!process.env.LLM_API_KEY || article.summaryOnly) return false;
   const batchSize = blogCfg.translateBatch ?? 8;
   const pending = [];
-  article.blocks.forEach((b, i) => {
-    if (b.type === 'code') { b.zh = b.text; return; } // 代码不译
-    if (!b.zh) pending.push(i);
-  });
+  article.blocks.forEach((b, i) => { if (b.type === 'code') { b.zh = b.text; return; } if (!b.zh) pending.push(i); });
   let changed = false;
   for (let s = 0; s < pending.length; s += batchSize) {
     const idx = pending.slice(s, s + batchSize);
@@ -189,26 +265,25 @@ async function translateArticle(article, blogCfg) {
       if (!zh) break;
       idx.forEach((bi, k) => { article.blocks[bi].zh = zh[k]; });
       changed = true;
-    } catch (e) {
-      console.warn(`blog: ${article.slug} 翻译批次失败（保留 pending）：${e.message}`);
-      break;
-    }
+    } catch (e) { console.warn(`blog[${article.vendor}]: ${article.slug} 翻译批次失败（保留 pending）：${e.message}`); break; }
   }
   if (!article.titleZh || !article.summaryZh) {
     try {
       const [t, s] = await translateBatch([article.title, article.summary || article.title], blogCfg);
       article.titleZh = t; if (article.summary) article.summaryZh = s;
       changed = true;
-    } catch (e) { console.warn(`blog: ${article.slug} 标题翻译失败：${e.message}`); }
+    } catch (e) { console.warn(`blog[${article.vendor}]: ${article.slug} 标题翻译失败：${e.message}`); }
   }
-  if (changed) {
-    article.translator = `machine:${process.env.LLM_MODEL || blogCfg.model || 'gpt-4o-mini'}`;
-    article.translatedAt = new Date().toISOString();
-  }
+  if (changed) { article.translator = `machine:${process.env.LLM_MODEL || blogCfg.model || 'gpt-4o-mini'}`; article.translatedAt = new Date().toISOString(); }
   return changed;
 }
-
 function refreshStatus(article) {
+  if (article.summaryOnly) {
+    article.translationStatus = article.summaryZh ? 'summary' : 'pending';
+    article.translatedBlocks = article.summaryZh ? 1 : 0;
+    article.totalBlocks = 1;
+    return;
+  }
   const translatable = article.blocks.filter((b) => b.type !== 'code');
   const done = translatable.filter((b) => b.zh).length;
   article.translationStatus = done === 0 ? 'pending' : done === translatable.length ? 'translated' : 'partial';
@@ -216,67 +291,76 @@ function refreshStatus(article) {
   article.totalBlocks = translatable.length;
 }
 
-// ---------- 缓存读写 ----------
-async function loadCached(slug) {
-  try { return JSON.parse(await readFile(join(ROOT, 'data/blog', `${slug}.json`), 'utf8')); }
-  catch { return null; }
+// ---------- 缓存读写（按厂商分目录，Claude 旧路径兜底） ----------
+const cachePath = (vendor, slug) => join(ROOT, 'data/blog', vendor, `${slug}.json`);
+async function loadCached(vendor, slug) {
+  try { return JSON.parse(await readFile(cachePath(vendor, slug), 'utf8')); } catch { /* 继续兜底 */ }
+  if (vendor === 'claude') {
+    try { return JSON.parse(await readFile(join(ROOT, 'data/blog', `${slug}.json`), 'utf8')); } catch { return null; }
+  }
+  return null;
 }
-async function loadAllCached() {
+async function loadVendorCached(vendor) {
   try {
-    const files = (await readdir(join(ROOT, 'data/blog'))).filter((f) => f.endsWith('.json'));
+    const files = (await readdir(join(ROOT, 'data/blog', vendor))).filter((f) => f.endsWith('.json'));
     const out = [];
     for (const f of files) {
-      try { out.push(JSON.parse(await readFile(join(ROOT, 'data/blog', f), 'utf8'))); } catch { /* 跳过坏文件 */ }
+      try { const a = JSON.parse(await readFile(join(ROOT, 'data/blog', vendor, f), 'utf8')); a.vendor = vendor; out.push(a); } catch { /* 跳过坏文件 */ }
     }
     return out.sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? ''));
   } catch { return []; }
 }
 
-async function syncArticle(meta, blogCfg) {
-  const url = `https://www.anthropic.com/${meta.articleType === 'news' ? 'news' : 'research'}/${meta.slug}`;
-  const cached = await loadCached(meta.slug);
+async function syncArticle(vendor, meta, blogCfg) {
+  const cached = await loadCached(vendor.id, meta.slug);
   let article;
   try {
-    const html = await fetchText(url);
-    const m = extractMeta(html, meta);
-    const blocks = extractBlocks(html);
-    if (blocks.length < 3) throw new Error(`正文段落过少（${blocks.length}），疑似页面结构变化`);
-    // 按段落文本哈希复用已有译文（原文微调不重翻整篇）
-    const zhByHash = new Map((cached?.blocks ?? []).filter((b) => b.zh).map((b) => [hash(b.text), b.zh]));
-    for (const b of blocks) b.zh = zhByHash.get(hash(b.text)) ?? null;
+    let blocks, m;
+    if (meta.summaryOnly) {
+      // Qwen：正文 JS 渲染抓不到，只做官方中英摘要对照，不编造正文
+      blocks = [{ type: 'p', text: meta.summary, zh: meta.summaryZh ?? null }];
+      m = { title: meta.title, summary: meta.summary, publishedOn: meta.publishedOn };
+    } else {
+      const html = await fetchText(meta.url);
+      m = extractMeta(html, meta);
+      blocks = extractBlocks(html);
+      if (blocks.length < 3) throw new Error(`正文段落过少（${blocks.length}），疑似页面结构变化`);
+      const zhByHash = new Map((cached?.blocks ?? []).filter((b) => b.zh).map((b) => [hash(b.text), b.zh]));
+      for (const b of blocks) b.zh = zhByHash.get(hash(b.text)) ?? null;
+    }
     article = {
-      slug: meta.slug, title: m.title, titleZh: cached?.titleZh ?? null,
-      summary: m.summary, summaryZh: cached?.summaryZh ?? null,
-      category: meta.category, articleType: meta.articleType, sources: meta.sources,
-      publishedOn: m.publishedOn, url, fetchedAt: cached?.fetchedAt ?? new Date().toISOString(),
-      translator: cached?.translator ?? null, translatedAt: cached?.translatedAt ?? null,
-      blocks,
+      vendor: vendor.id, slug: meta.slug, title: m.title,
+      titleZh: meta.titleZh ?? cached?.titleZh ?? null,
+      summary: m.summary, summaryZh: meta.summaryZh ?? cached?.summaryZh ?? null,
+      category: meta.category ?? null, articleType: meta.articleType ?? null, sources: meta.sources ?? [],
+      publishedOn: m.publishedOn, url: meta.url, summaryOnly: !!meta.summaryOnly,
+      fetchedAt: cached?.fetchedAt ?? new Date().toISOString(),
+      translator: cached?.translator ?? (meta.summaryOnly && meta.summaryZh ? 'official-zh-rss' : null),
+      translatedAt: cached?.translatedAt ?? null, blocks,
     };
   } catch (e) {
-    if (!cached) { console.warn(`blog: ${meta.slug} 抓取失败且无缓存，跳过：${e.message}`); return null; }
-    console.warn(`blog: ${meta.slug} 抓取失败，沿用缓存：${e.message}`);
-    article = cached;
+    if (!cached) { console.warn(`blog[${vendor.id}]: ${meta.slug} 抓取失败且无缓存，跳过：${e.message}`); return null; }
+    console.warn(`blog[${vendor.id}]: ${meta.slug} 抓取失败，沿用缓存：${e.message}`);
+    article = { ...cached, vendor: vendor.id };
   }
   await translateArticle(article, blogCfg);
   refreshStatus(article);
-  // 每小时检查时若内容与译文都没变，不写文件：否则 fetchedAt 变化会让
-  // workflow 每小时回提交一次空变更，污染仓库历史。
   const stripFetchedAt = (a) => JSON.stringify({ ...a, fetchedAt: null });
-  if (!cached || stripFetchedAt(article) !== stripFetchedAt(cached)) {
+  if (!cached || stripFetchedAt(article) !== stripFetchedAt({ ...cached, vendor: vendor.id })) {
     article.fetchedAt = new Date().toISOString();
-    await mkdir(join(ROOT, 'data/blog'), { recursive: true });
-    await writeFile(join(ROOT, 'data/blog', `${article.slug}.json`), JSON.stringify(article, null, 2) + '\n');
+    await mkdir(join(ROOT, 'data/blog', vendor.id), { recursive: true });
+    await writeFile(cachePath(vendor.id, article.slug), JSON.stringify(article, null, 2) + '\n');
   }
-  console.log(`blog: ${article.slug}《${article.title}》${article.publishedOn ?? '日期未知'} 段落 ${article.blocks.length} 译文 ${article.translatedBlocks}/${article.totalBlocks}（${article.translationStatus}）`);
+  console.log(`blog[${vendor.id}]: ${article.slug}《${article.title}》${article.publishedOn ?? '日期未知'} 段落 ${article.blocks.length} 译文 ${article.translatedBlocks}/${article.totalBlocks}（${article.translationStatus}）`);
   return article;
 }
 
-// ---------- 页面生成（与主站深色风格一致） ----------
+// ---------- 页面生成 ----------
 const CSS = `
 :root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:#232a3a;--text:#e6eaf2;--muted:#94a0b4;--accent:#f5c542;--accent2:#58a6ff;--green:#3fb950;--radius:18px}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1c2a4a 0,transparent 60%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 64px}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:20px}.brand span{color:var(--accent)}
 nav a{margin-left:18px;color:var(--muted);font-size:14px}
@@ -285,6 +369,14 @@ nav a{margin-left:18px;color:var(--muted);font-size:14px}
 h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:8px 0}
 .meta{color:var(--muted);font-size:14px}
 .notice{background:#1d2740;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#c9d2e0;font-size:14px;margin:20px 0}
+.tabs{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600}
+.tab:hover{text-decoration:none;border-color:var(--accent2);color:var(--text)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#141414}
+.layout{display:grid;grid-template-columns:190px 1fr;gap:26px;margin-top:26px;align-items:start}
+.side{position:sticky;top:20px;display:flex;flex-direction:column;gap:6px}
+.side .tab{border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.side .cnt{font-size:12px;opacity:.75;font-weight:400}
 .row{display:block;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;color:var(--text)}
 .row:hover{text-decoration:none;border-color:var(--accent2)}
 .row .t{font-weight:700;font-size:18px}.row .tz{color:var(--accent);font-weight:700}
@@ -300,39 +392,60 @@ h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:8px 0}
 .cell pre{white-space:pre-wrap;background:var(--panel2);border-radius:10px;padding:12px;font-size:13px;overflow-x:auto}
 .pending{color:var(--muted);font-style:italic}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
-@media(max-width:820px){.cols{grid-template-columns:1fr}.cell.en{border-right:none;padding-bottom:2px;border-bottom:none}.cell.zh{padding-top:2px}.colhead.zh{display:none}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}.side .tab{white-space:nowrap;border-radius:999px}
+.cols{grid-template-columns:1fr}.cell.en{border-right:none;padding-bottom:2px;border-bottom:none}.cell.zh{padding-top:2px}.colhead.zh{display:none}}
 `;
 
-function shell(config, title, body, depth = 1) {
-  const up = '../'.repeat(depth);
+// prefix: 从当前页回到 blog/ 根的相对前缀（'' / '../'）；rootPrefix: 回到站点根
+function shell(config, title, body, prefix, rootPrefix) {
   return `<!DOCTYPE html>
 <html lang="${esc(config.site.language)}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · a/ Blog 双语对照</title>
-<link rel="alternate" type="application/rss+xml" title="Anthropic Blog 双语对照 RSS" href="${up}blog.xml">
+<title>${esc(title)} · Blog 双语对照</title>
+<link rel="alternate" type="application/rss+xml" title="Blog 双语对照 RSS（全部厂商）" href="${rootPrefix}blog.xml">
 <style>${CSS}</style></head><body><div class="wrap">
 <header><div class="brand">★ Repository <span>Of The Day</span></div>
-<nav><a href="${up}index.html">今日精选</a><a href="${up}blog/index.html">a/ Blog</a><a href="${up}archive.html">往期归档</a><a class="rss" href="${up}blog.xml">Blog RSS</a></nav></header>
+<nav><a href="${rootPrefix}index.html">今日精选</a><a href="${prefix}index.html">Blog 双语对照</a><a href="${rootPrefix}archive.html">往期归档</a><a class="rss" href="${rootPrefix}blog.xml">Blog RSS</a></nav></header>
 ${body}
-<footer>译文为非官方学习用途翻译，原文版权归 Anthropic 所有 · 由 GitHub Actions 自动抓取翻译 · 生成于 ${new Date().toISOString()}</footer>
+<footer>译文为非官方学习用途翻译，原文版权归各厂商所有 · 由 GitHub Actions 自动抓取翻译 · 生成于 ${new Date().toISOString()}</footer>
 </div></body></html>`;
+}
+
+function vendorTabs(activeId, prefix, counts = {}) {
+  const tab = (id, label) => `<a class="tab${id === activeId ? ' active' : ''}" href="${prefix}${id}/index.html">${esc(label)}${counts[id] != null ? `<span class="cnt">${counts[id]}</span>` : ''}</a>`;
+  return VENDORS.map((v) => tab(v.id, v.label)).join('') + tab('more', '更多');
 }
 
 function statusBadge(a) {
   if (a.translationStatus === 'translated') return '<span class="badge ok">双语对照</span>';
+  if (a.translationStatus === 'summary') return '<span class="badge ok">摘要对照</span>';
   if (a.translationStatus === 'partial') return `<span class="badge">部分翻译 ${a.translatedBlocks}/${a.totalBlocks}</span>`;
   return '<span class="badge">待翻译</span>';
 }
 
-function blogIndexBody(articles) {
+function vendorListBody(vendor, articles, counts) {
   const rows = articles.map((a) => `<a class="row" href="${esc(a.slug)}.html">
 <div class="t">${esc(a.title)}${statusBadge(a)}</div>
 ${a.titleZh ? `<div class="tz">${esc(a.titleZh)}</div>` : ''}
-<div class="meta">${esc(a.publishedOn ?? '日期未知')} · ${esc(a.category ?? a.articleType)} · ${(a.sources ?? []).join(' / ')}</div>
+<div class="meta">${esc(a.publishedOn ?? '日期未知')}${a.category ? ` · ${esc(a.category)}` : ''}</div>
 <div class="d">${esc(a.summaryZh || a.summary || '')}</div></a>`).join('');
-  return `<p class="date">ANTHROPIC BLOG · 双语对照</p><h1>a/ Blog</h1>
-<p class="meta">Anthropic engineering / research 文章的段落级中英对照。Anthropic 无官方 RSS，这里自动监控、翻译、沉淀。译文非官方，原文见每篇链接。</p>
-<div style="margin-top:24px">${rows || '<p class="meta">暂无文章。</p>'}</div>`;
+  return `<p class="date">BLOG 双语对照</p>
+<h1>Blog 双语对照 <span class="tabs">${vendorTabs(vendor.id, '../')}</span></h1>
+<div class="layout"><aside class="side">${vendorTabs(vendor.id, '../', counts)}</aside>
+<main><p class="meta" style="margin-top:2px"><b style="color:var(--text)">${esc(vendor.label)}</b>（${esc(vendor.org)}）：${esc(vendor.note)} 译文非官方，原文见每篇链接。 <a href="feed.xml">${esc(vendor.label)} RSS</a> · <a href="${esc(vendor.home)}">官方 Blog ↗</a></p>
+<div style="margin-top:18px">${rows || '<p class="meta">暂无文章（抓取失败或待接入）。</p>'}</div></main></div>`;
+}
+
+function moreBody(counts) {
+  const rows = MORE_VENDORS.map((v) => `<div class="row">
+<div class="t">${esc(v.label)} <span class="badge">待接入</span></div>
+<div class="meta">${esc(v.org)} · <a href="${esc(v.home)}">${esc(v.home)}</a></div>
+<div class="d">${esc(v.status)}。接入前不展示任何抓取内容，避免假装有数据。</div></div>`).join('');
+  return `<p class="date">BLOG 双语对照</p>
+<h1>Blog 双语对照 <span class="tabs">${vendorTabs('more', '../')}</span></h1>
+<div class="layout"><aside class="side">${vendorTabs('more', '../', counts)}</aside>
+<main><p class="meta" style="margin-top:2px">更多厂商：以下为官方 Blog 入口，尚未接入自动抓取与翻译。</p>
+<div style="margin-top:18px">${rows}</div></main></div>`;
 }
 
 function blockCell(b, lang) {
@@ -344,33 +457,38 @@ function blockCell(b, lang) {
   if (b.type === 'li') return `<p>• ${esc(text)}</p>`;
   return `<p>${esc(text)}</p>`;
 }
-
-function blogArticleBody(a) {
+function articleBody(vendor, a, counts) {
   const pairs = a.blocks.map((b) => `<div class="pair">
 <div class="cell en">${blockCell(b, 'en')}</div>
 <div class="cell zh">${blockCell(b, 'zh')}</div></div>`).join('');
-  return `<p class="date">${esc(a.publishedOn ?? '')} · ${esc(a.category ?? a.articleType)}</p>
+  return `<p class="date">BLOG 双语对照 · ${esc(vendor.label.toUpperCase())} · ${esc(a.publishedOn ?? '')}${a.category ? ` · ${esc(a.category)}` : ''}</p>
+<div class="tabs" style="margin-bottom:8px">${vendorTabs(vendor.id, '../')}</div>
 <h1>${esc(a.title)}</h1>
 ${a.titleZh ? `<h1 style="color:var(--accent)">${esc(a.titleZh)}</h1>` : ''}
-<p class="meta">原文：<a href="${esc(a.url)}">${esc(a.url)}</a> · 翻译状态：${esc(a.translationStatus)}${a.translator ? ` · 译者：${esc(a.translator)}` : ''}</p>
-<div class="notice">非官方翻译，仅供学习对照；如有出入以 Anthropic 原文为准。原文版权归 Anthropic 所有。</div>
+<p class="meta">原文：<a href="${esc(a.url)}">${esc(a.url)}</a> · 翻译状态：${esc(a.translationStatus)}${a.translator ? ` · 译者：${esc(a.translator)}` : ''} · <a href="index.html">← ${esc(vendor.label)} 文章列表</a></p>
+<div class="notice">${a.summaryOnly
+    ? '本篇为摘要对照：该厂商文章页为 JS 渲染、正文暂无法抓取，这里只对照官方中英 RSS 的标题与摘要，全文请看原文。'
+    : `非官方翻译，仅供学习对照；如有出入以 ${esc(vendor.org)} 原文为准。原文版权归 ${esc(vendor.org)} 所有。`}</div>
 <div class="cols"><div class="colhead">ENGLISH</div><div class="colhead zh">简体中文</div>${pairs}</div>`;
 }
 
-function blogFeedXml(config, articles) {
+function feedXml(config, articles, title, linkPath) {
   const base = config.site.url || 'https://github.com/';
-  const items = articles.map((a) => `  <item>
-    <title>${esc(a.titleZh ? `${a.titleZh}（${a.title}）` : a.title)}</title>
-    <link>${esc(base)}blog/${esc(a.slug)}.html</link>
-    <guid isPermaLink="false">anthropic-blog-${esc(a.slug)}</guid>
+  const items = articles.slice(0, 50).map((a) => {
+    const v = vendorById(a.vendor);
+    return `  <item>
+    <title>${esc(`[${v?.label ?? a.vendor}] ${a.titleZh ? `${a.titleZh}（${a.title}）` : a.title}`)}</title>
+    <link>${esc(base)}blog/${esc(a.vendor)}/${esc(a.slug)}.html</link>
+    <guid isPermaLink="false">blog-${esc(a.vendor)}-${esc(a.slug)}</guid>
     <pubDate>${new Date((a.publishedOn ?? new Date().toISOString().slice(0, 10)) + 'T01:00:00Z').toUTCString()}</pubDate>
     <description>${esc((a.summaryZh || a.summary || '') + `\n原文：${a.url}（非官方双语对照）`)}</description>
-  </item>`).join('\n');
+  </item>`;
+  }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-  <title>Anthropic Blog 双语对照 · ${esc(config.site.title)}</title>
-  <link>${esc(base)}blog/</link>
-  <description>Anthropic engineering / research 文章中英对照（非官方翻译）</description>
+  <title>${esc(title)}</title>
+  <link>${esc(base)}${esc(linkPath)}</link>
+  <description>各厂商 Blog 文章中英对照（非官方翻译）</description>
   <language>${esc(config.site.language)}</language>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
@@ -378,42 +496,95 @@ ${items}
 `;
 }
 
-// ---------- 主入口（generate.mjs 集成 / 独立运行共用） ----------
-export async function runBlog(config) {
-  const blogCfg = config.blog ?? {};
-  if (blogCfg.enabled === false) return [];
-  let fresh = [];
-  try {
-    const list = await fetchArticleList(blogCfg);
-    for (const meta of list) {
-      const a = await syncArticle(meta, blogCfg);
-      if (a) fresh.push(a);
-    }
-  } catch (e) {
-    console.warn(`blog: 同步失败，沿用缓存生成页面：${e.message}`);
-  }
-  // 页面包含全部缓存文章（新文章自动加入，旧文章保留沉淀）
-  const articles = await loadAllCached();
-  await mkdir(join(ROOT, 'dist/blog'), { recursive: true });
-  await writeFile(join(ROOT, 'dist/blog/index.html'), shell(config, 'a/ Blog', blogIndexBody(articles)));
-  for (const a of articles) {
-    await writeFile(join(ROOT, 'dist/blog', `${a.slug}.html`), shell(config, a.title, blogArticleBody(a)));
-  }
-  await writeFile(join(ROOT, 'dist/blog.xml'), blogFeedXml(config, articles));
-  console.log(`blog: 生成 ${articles.length} 篇文章页 + 列表 + blog.xml（本次同步 ${fresh.length} 篇）`);
-  return articles;
+function redirectPage(target, label) {
+  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=${esc(target)}">
+<link rel="canonical" href="${esc(target)}"><title>${esc(label)} · Blog 双语对照</title></head>
+<body><p>页面已迁移：<a href="${esc(target)}">${esc(label)}</a></p>
+<script>location.replace(${JSON.stringify(target)})</script></body></html>`;
 }
 
-// 首页卡片（generate.mjs 调用，样式复用主站 CSS 类）
-export function blogHomeSection(articles, escFn) {
-  if (!articles?.length) return '';
-  const rows = articles.slice(0, 3).map((a) => `<div class="row">
-<a class="name" href="blog/${escFn(a.slug)}.html">${escFn(a.titleZh || a.title)}</a>${statusBadge(a)}
-<span class="meta">${escFn(a.publishedOn ?? '')} · ${escFn(a.category ?? a.articleType)}</span>
-<span class="d">${escFn(a.summaryZh || a.summary || '')}</span></div>`).join('');
-  return `<section><h2>a/ Blog 双语对照</h2>
-<p class="section-note">Anthropic engineering / research 最新文章，段落级中英对照（非官方翻译）。<a href="blog/index.html">全部文章 →</a> · <a href="blog.xml">Blog RSS</a></p>
-${rows}</section>`;
+// ---------- 主入口 ----------
+export async function runBlog(config) {
+  const blogCfg = config.blog ?? {};
+  if (blogCfg.enabled === false) return { vendors: [], articles: [] };
+  const perVendor = blogCfg.perVendor ?? 5;
+  const vendorCfg = blogCfg.vendors ?? {};
+  const byVendor = new Map();
+  for (const vendor of VENDORS) {
+    if (vendorCfg[vendor.id]?.enabled === false) { byVendor.set(vendor.id, await loadVendorCached(vendor.id)); continue; }
+    try {
+      const list = await fetchVendorList(vendor, blogCfg, vendorCfg[vendor.id]?.perVendor ?? perVendor);
+      console.log(`blog[${vendor.id}]: 列表 ${list.length} 篇`);
+      for (const meta of list) await syncArticle(vendor, meta, blogCfg);
+    } catch (e) {
+      console.warn(`blog[${vendor.id}]: 同步失败，沿用缓存生成页面：${e.message}`);
+    }
+    byVendor.set(vendor.id, await loadVendorCached(vendor.id));
+  }
+  const counts = Object.fromEntries(VENDORS.map((v) => [v.id, byVendor.get(v.id).length]));
+  const all = VENDORS.flatMap((v) => byVendor.get(v.id))
+    .sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? ''));
+
+  await mkdir(join(ROOT, 'dist/blog/more'), { recursive: true });
+  for (const vendor of VENDORS) {
+    const articles = byVendor.get(vendor.id);
+    await mkdir(join(ROOT, 'dist/blog', vendor.id), { recursive: true });
+    await writeFile(join(ROOT, 'dist/blog', vendor.id, 'index.html'),
+      shell(config, `${vendor.label} · Blog 双语对照`, vendorListBody(vendor, articles, counts), '../', '../../'));
+    for (const a of articles) {
+      await writeFile(join(ROOT, 'dist/blog', vendor.id, `${a.slug}.html`),
+        shell(config, a.title, articleBody(vendor, a, counts), '../', '../../'));
+    }
+    await writeFile(join(ROOT, 'dist/blog', vendor.id, 'feed.xml'),
+      feedXml(config, articles, `${vendor.label} Blog 双语对照 · ${config.site.title}`, `blog/${vendor.id}/`));
+  }
+  // 默认 Claude：blog/index.html 即 Claude 列表（Tab 高亮 Claude）
+  const claude = vendorById('claude');
+  await writeFile(join(ROOT, 'dist/blog/index.html'),
+    shell(config, 'Blog 双语对照', vendorListBody(claude, byVendor.get('claude'), counts)
+      .replaceAll('href="../', 'href="')
+      .replaceAll('<a class="row" href="', '<a class="row" href="claude/')
+      .replaceAll('href="feed.xml"', 'href="claude/feed.xml"'), '', '../'));
+  await writeFile(join(ROOT, 'dist/blog/more/index.html'),
+    shell(config, '更多厂商 · Blog 双语对照', moreBody(counts), '../', '../../'));
+  // 旧 Claude 文章 URL 兼容：blog/<slug>.html → blog/claude/<slug>.html
+  for (const a of byVendor.get('claude')) {
+    await writeFile(join(ROOT, 'dist/blog', `${a.slug}.html`), redirectPage(`claude/${a.slug}.html`, a.title));
+  }
+  await writeFile(join(ROOT, 'dist/blog.xml'),
+    feedXml(config, all, `Blog 双语对照（全部厂商） · ${config.site.title}`, 'blog/'));
+  console.log(`blog: 生成 ${VENDORS.length} 厂商列表 + ${all.length} 篇文章页 + 更多页 + blog.xml 总 feed + 每厂商 feed`);
+  return { vendors: VENDORS.map((v) => ({ ...v, articles: byVendor.get(v.id) })), articles: all };
+}
+
+// 首页卡片（generate.mjs 调用）：标题后 Tab 按钮，JS 切换各厂商最新 3 篇，默认 Claude
+export function blogHomeSection(blogData, escFn) {
+  const vendors = blogData?.vendors ?? [];
+  if (!vendors.length) return '';
+  const tabs = vendors.map((v, i) =>
+    `<button type="button" class="blog-tab${i === 0 ? ' active' : ''}" data-vendor="${escFn(v.id)}">${escFn(v.label)}</button>`).join('')
+    + '<a class="blog-tab" href="blog/more/index.html">更多</a>';
+  const panels = vendors.map((v, i) => {
+    const rows = v.articles.slice(0, 3).map((a) => `<div class="row">
+<a class="name" href="blog/${escFn(v.id)}/${escFn(a.slug)}.html">${escFn(a.titleZh || a.title)}</a>${statusBadge(a)}
+<span class="meta">${escFn(a.publishedOn ?? '')}</span>
+<span class="d">${escFn(a.summaryZh || a.summary || '')}</span></div>`).join('')
+      || '<p class="section-note">暂无文章。</p>';
+    return `<div class="blog-panel" data-vendor="${escFn(v.id)}"${i === 0 ? '' : ' hidden'}>${rows}
+<p class="section-note"><a href="blog/${escFn(v.id)}/index.html">${escFn(v.label)} 全部文章 →</a> · <a href="blog/${escFn(v.id)}/feed.xml">${escFn(v.label)} RSS</a></p></div>`;
+  }).join('');
+  return `<section><h2>Blog 双语对照 <span class="tabs">${tabs}</span></h2>
+<p class="section-note">Claude / ChatGPT / DeepSeek / DeepMind / Qwen 官方 Blog，段落级中英对照（非官方翻译；Qwen 为摘要对照）。<a href="blog/index.html">进入 Blog →</a> · <a href="blog.xml">Blog 总 RSS</a></p>
+${panels}
+<style>.blog-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.blog-tab:hover{border-color:var(--accent2);color:var(--text);text-decoration:none}
+.blog-tab.active{background:var(--accent);border-color:var(--accent);color:#141414}
+h2 .tabs{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin-left:8px}</style>
+<script>document.querySelectorAll('.blog-tab[data-vendor]').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.blog-tab[data-vendor]').forEach(function(x){x.classList.toggle('active',x===b)});
+document.querySelectorAll('.blog-panel').forEach(function(p){p.hidden=p.dataset.vendor!==b.dataset.vendor});});});</script>
+</section>`;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
