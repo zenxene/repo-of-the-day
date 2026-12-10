@@ -13,7 +13,7 @@
   "publishedOn": "2026-04-24",
   "url": "https://www.deepseek.com/en/news/v4-preview/",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:56.886Z",
+  "fetchedAt": "2026-12-10T14:06:20.040Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -23,14 +23,18 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "DeepSeek-V4-Pro: 1.6T total / 49B active params. Performance rivaling the world's top closed-source models.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "DeepSeek-V4-Flash: 284B total / 13B active params. Your fast, efficient, and economical choice.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "DeepSeek-V4-Pro: 1.6T total / 49B active params. Performance rivaling the world's top closed-source models.",
+          "zh": null
+        },
+        {
+          "text": "DeepSeek-V4-Flash: 284B total / 13B active params. Your fast, efficient, and economical choice.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -38,14 +42,25 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "DeepSeek-V4 Open Weights - Hugging Face",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "DeepSeek-V4 Open Weights - Hugging Face",
+          "zh": null
+        },
+        {
+          "text": "DeepSeek-V4 Technical Report - arXiv",
+          "zh": null
+        }
+      ]
     },
     {
-      "type": "li",
-      "text": "DeepSeek-V4 Technical Report - arXiv",
-      "zh": null
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v4-preview/v4-spec-en.png",
+      "alt": "DeepSeek V4 Specifications",
+      "caption": "DeepSeek V4 Specifications",
+      "captionZh": null
     },
     {
       "type": "h2",
@@ -53,19 +68,29 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Enhanced Agentic Capabilities: Open-source SOTA in Agentic Coding benchmarks.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Enhanced Agentic Capabilities: Open-source SOTA in Agentic Coding benchmarks.",
+          "zh": null
+        },
+        {
+          "text": "Rich World Knowledge: Leads all current open models, trailing only Gemini-3.1-Pro.",
+          "zh": null
+        },
+        {
+          "text": "World-Class Reasoning: Beats all current open models in Math/STEM/Coding, rivaling top closed-source models.",
+          "zh": null
+        }
+      ]
     },
     {
-      "type": "li",
-      "text": "Rich World Knowledge: Leads all current open models, trailing only Gemini-3.1-Pro.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "World-Class Reasoning: Beats all current open models in Math/STEM/Coding, rivaling top closed-source models.",
-      "zh": null
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v4-preview/v4-benchmark.png",
+      "alt": "DeepSeek V4 Pro Benchmark",
+      "caption": "DeepSeek V4 Pro Benchmark",
+      "captionZh": null
     },
     {
       "type": "h2",
@@ -73,19 +98,29 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Reasoning capabilities closely approach V4-Pro.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Reasoning capabilities closely approach V4-Pro.",
+          "zh": null
+        },
+        {
+          "text": "Performs on par with V4-Pro on simple Agent tasks.",
+          "zh": null
+        },
+        {
+          "text": "Smaller parameter size, faster response times, and highly cost-effective API pricing.",
+          "zh": null
+        }
+      ]
     },
     {
-      "type": "li",
-      "text": "Performs on par with V4-Pro on simple Agent tasks.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Smaller parameter size, faster response times, and highly cost-effective API pricing.",
-      "zh": null
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v4-preview/v4-benchmark-2.png",
+      "alt": "DeepSeek V4 Flash Benchmark",
+      "caption": "DeepSeek V4 Flash Benchmark",
+      "captionZh": null
     },
     {
       "type": "h2",
@@ -93,19 +128,29 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Novel Attention: Token-wise compression + DSA (DeepSeek Sparse Attention).",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Novel Attention: Token-wise compression + DSA (DeepSeek Sparse Attention).",
+          "zh": null
+        },
+        {
+          "text": "Peak Efficiency: World-leading long context with drastically reduced compute & memory costs.",
+          "zh": null
+        },
+        {
+          "text": "1M Standard: 1M context is now the default across all official DeepSeek services.",
+          "zh": null
+        }
+      ]
     },
     {
-      "type": "li",
-      "text": "Peak Efficiency: World-leading long context with drastically reduced compute & memory costs.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "1M Standard: 1M context is now the default across all official DeepSeek services.",
-      "zh": null
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v4-preview/v4-efficiency.png",
+      "alt": "DeepSeek V4 Efficiency",
+      "caption": "DeepSeek V4 Efficiency",
+      "captionZh": null
     },
     {
       "type": "h2",
@@ -113,14 +158,18 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "DeepSeek-V4 is seamlessly integrated with leading AI agents like Claude Code, OpenClaw & OpenCode.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Already driving our in-house agentic coding at DeepSeek.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "DeepSeek-V4 is seamlessly integrated with leading AI agents like Claude Code, OpenClaw & OpenCode.",
+          "zh": null
+        },
+        {
+          "text": "Already driving our in-house agentic coding at DeepSeek.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -128,42 +177,63 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v4-preview/v4-ppt-en.png",
+      "alt": "V4 Pro PPT Sample",
+      "caption": "V4 Pro PPT Sample",
+      "captionZh": null
+    },
+    {
       "type": "h2",
       "text": "API is Available Today!",
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Keep base_url, just update model to deepseek-v4-pro or deepseek-v4-flash .",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Keep base_url, just update model to deepseek-v4-pro or deepseek-v4-flash .",
+          "zh": null
+        },
+        {
+          "text": "Supports OpenAI ChatCompletions & Anthropic APIs.",
+          "zh": null
+        },
+        {
+          "text": "Both models support 1M context & dual modes (Thinking / Non-Thinking): Thinking Mode Guide - API Docs",
+          "zh": null
+        }
+      ]
     },
     {
-      "type": "li",
-      "text": "Supports OpenAI ChatCompletions & Anthropic APIs.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Both models support 1M context & dual modes (Thinking / Non-Thinking): Thinking Mode Guide - API Docs",
-      "zh": null
-    },
-    {
-      "type": "p",
+      "type": "quote",
       "text": "Note: deepseek-chat & deepseek-reasoner will be fully retired and inaccessible after Jul 24th, 2026, 15:59 (UTC Time). Currently routing to deepseek-v4-flash non-thinking/thinking.",
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Amid recent attention, a quick reminder: please rely only on our official accounts for DeepSeek news. Statements from other channels do not reflect our views.",
-      "zh": null
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v4-preview/v4-price-en.png",
+      "alt": "V4 API Pricing",
+      "caption": "V4 API Pricing",
+      "captionZh": null
     },
     {
-      "type": "li",
-      "text": "Thank you for your continued trust. We remain committed to longtermism, advancing steadily toward our ultimate goal of AGI.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Amid recent attention, a quick reminder: please rely only on our official accounts for DeepSeek news. Statements from other channels do not reflect our views.",
+          "zh": null
+        },
+        {
+          "text": "Thank you for your continued trust. We remain committed to longtermism, advancing steadily toward our ultimate goal of AGI.",
+          "zh": null
+        }
+      ]
     }
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 29
+  "totalBlocks": 35
 }

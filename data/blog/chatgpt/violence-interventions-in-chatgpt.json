@@ -13,13 +13,13 @@
   "publishedOn": "2026-12-09",
   "url": "https://openai.com/index/violence-interventions-in-chatgpt",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:55.003Z",
+  "fetchedAt": "2026-12-10T14:06:18.409Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
     {
       "type": "p",
-      "text": "Share New product interventions when risk escalates New product interventions when risk escalates Restricting account access What we’re seeing so far Our partnership with Moonshot A layered approach to violence prevention How we’ll keep improving New product interventions when risk escalates Restricting account access What we’re seeing so far Our partnership with Moonshot A layered approach to violence prevention How we’ll keep improving People use ChatGPT to find information, think through problems, and get things done. We’re continuing to build safeguards that better account for the context of these wide-ranging conversations and help us respond more effectively when they raise concerns about harm. Today, we’re sharing details about new interventions in ChatGPT that help interrupt potentially harmful interactions earlier, including in-chat warnings, ending concerning conversations and, in some cases, temporarily pausing account access.",
+      "text": "People use ChatGPT to find information, think through problems, and get things done. We’re continuing to build safeguards that better account for the context of these wide-ranging conversations and help us respond more effectively when they raise concerns about harm. Today, we’re sharing details about new interventions in ChatGPT that help interrupt potentially harmful interactions earlier, including in-chat warnings, ending concerning conversations and, in some cases, temporarily pausing account access.",
       "zh": null
     },
     {
@@ -30,6 +30,11 @@
     {
       "type": "p",
       "text": "We developed these interventions in partnership with Moonshot ⁠ (opens in a new window) , an organization focused on online safety and violence prevention, drawing on internal expertise in violence threat assessment and input from outside specialists.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "—Vidhya Ramalingam, Co-Founder and Co-CEO, Moonshot",
       "zh": null
     },
     {
@@ -53,6 +58,13 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/7uJggI6a3PM6AQYCvjywjm/d248407faee5e6d49f235d4f862fb0ca/violence-interventions-conversation-and-account-pause.webp?w=3840&q=90&fm=webp",
+      "alt": "ChatGPT’s “Let’s stop here” message ending a conversation involving a risk of violence, beside a notice explaining a 24-hour account pause and support resources.",
+      "caption": "",
+      "captionZh": null
+    },
+    {
       "type": "h2",
       "text": "Restricting account access",
       "zh": null
@@ -68,6 +80,13 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/23SYlH4bE1LHyTLfmbEyzk/d674d9bd047c17de731f62d3a5d42734/violence-interventions-teen-and-parent-notifications.png?w=3840&q=90&fm=webp",
+      "alt": "Side-by-side examples of 24-hour ChatGPT suspension emails sent to a teen account holder and their linked parent or guardian.",
+      "caption": "",
+      "captionZh": null
+    },
+    {
       "type": "h2",
       "text": "What we’re seeing so far",
       "zh": null
@@ -78,14 +97,18 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "The new protections could help us intervene sooner. Looking back at accounts that qualified for review by our safety experts, we estimate that about 60% would have received a warning, had a conversation ended, or had access to ChatGPT temporarily paused before that review.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "The new protections can also help reduce requests for help with violence. During the rollout, we compared two groups of accounts: one with the new protections enabled and one without. On average, accounts with the protections enabled sent 43% fewer messages indicating a potential risk of harm to others.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "The new protections could help us intervene sooner. Looking back at accounts that qualified for review by our safety experts, we estimate that about 60% would have received a warning, had a conversation ended, or had access to ChatGPT temporarily paused before that review.",
+          "zh": null
+        },
+        {
+          "text": "The new protections can also help reduce requests for help with violence. During the rollout, we compared two groups of accounts: one with the new protections enabled and one without. On average, accounts with the protections enabled sent 43% fewer messages indicating a potential risk of harm to others.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -113,6 +136,11 @@
       "zh": null
     },
     {
+      "type": "p",
+      "text": "—Ross Frenett, Co-Founder and Co-CEO, Moonshot",
+      "zh": null
+    },
+    {
       "type": "h2",
       "text": "A layered approach to violence prevention",
       "zh": null
@@ -133,9 +161,31 @@
       "zh": null
     },
     {
-      "type": "p",
-      "text": "How we’ll keep improving No single technology can reliably predict who will harm someone or prevent every act of violence. Earlier support, clearer product boundaries, specialist review, and account enforcement each give us a different opportunity to help reduce risk. We’ll keep learning from those measures and from experts like Moonshot. As previously shared , we plan to publish our first Community Safety Report in early 2027. We’ll keep refining these safeguards as we learn what helps people change course and reach real-world support.",
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/49dgy7iOTcyqb0s9TRgNfv/b09a3a855c7a031675ebb45ab44ac4f8/violence-interventions-layered-safeguards-desktop-light.svg?w=3840&q=90",
+      "alt": "Four connected layers of violence prevention: model policies guide responses, safety context helps ChatGPT respond cautiously, product safeguards interrupt concerning chats, and people connect users with support and trained reviewers.",
+      "caption": "",
+      "captionZh": null
+    },
+    {
+      "type": "h2",
+      "text": "How we’ll keep improving",
       "zh": null
+    },
+    {
+      "type": "p",
+      "text": "No single technology can reliably predict who will harm someone or prevent every act of violence. Earlier support, clearer product boundaries, specialist review, and account enforcement each give us a different opportunity to help reduce risk. We’ll keep learning from those measures and from experts like Moonshot. As previously shared , we plan to publish our first Community Safety Report in early 2027. We’ll keep refining these safeguards as we learn what helps people change course and reach real-world support.",
+      "zh": null
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "ChatGPT",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "h2",
@@ -148,14 +198,35 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/23s2pSZ60PKgbkG92NT6XU/960a38d10c0056d6925a5fad62e63a50/how-we-measure-alignment-cover.png?w=3840&q=90&fm=webp",
+      "alt": "How we measure alignment — Cover",
+      "caption": "How we measure alignment — Cover",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "Safety and Alignment Dec 3, 2026",
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/59nry7GNOkiMyCfrmaFJw6/3dc84144a23b0d65fa06805ae13e6a53/perplexity-and-intelligence-cover.png?w=3840&q=90&fm=webp",
+      "alt": "Perplexity and Intelligence — Cover",
+      "caption": "Perplexity and Intelligence — Cover",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "Research Nov 22, 2026",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://cdn.openai.com/mdx-assets/ec712845-fc63-4359-a7d8-e2088e063904/research-acceleration-card.41531bc2.png",
+      "alt": "A softly textured blue and turquoise gradient.",
+      "caption": "A softly textured blue and turquoise gradient.",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -165,5 +236,5 @@
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 29
+  "totalBlocks": 36
 }

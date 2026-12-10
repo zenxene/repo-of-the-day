@@ -13,7 +13,7 @@
   "publishedOn": "2026-05-25",
   "url": "https://www.anthropic.com/research/how-we-contain-claude",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:53.615Z",
+  "fetchedAt": "2026-12-10T14:07:56.913Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -21,6 +21,13 @@
       "type": "p",
       "text": "Twelve months ago, we'd have rejected out of hand the idea of granting Claude access sufficient to take down an internal Anthropic service. Today that level of access is routine, and Anthropic developers are more productive for it. The risk of these deployments has two components: how likely a failure is, and how much damage one could do. Progress on safeguards and model training has steadily driven down the first; the second—the theoretical blast radius—only grows as capabilities and access expand. Yet as agents become capable of doing work that once required a person or even a team, the cost of not deploying grows large enough that the risk-reward calculation tips heavily toward adoption, as long as products can be made safe. The engineering question becomes how to cap the blast radius.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/5ebc85c6325c7f59bd6c08950ff9beb1863f1345.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "When bounds can be placed on the relative damage of an autonomous agent—such as through control over its environment—high-utility capabilities can motivate deployment. Claude Mythos Preview is an example of a model whose blast radius was deemed too high to ship in April 2026. However, we expect broader release of models with similar levels of capability to become appropriate as defenders harden critical systems and safeguards mature—even though some risk will always remain. Model capability is an important factor in the total risk of an agent’s deployment.",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -108,6 +115,13 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://assets.claude.com/5fae1ecca4cd8aaefb9ac949348e96967f9a5100.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Three components to defend: the model, the environment in which it runs, and the external content the agent can reach.",
+      "captionZh": null
+    },
+    {
       "type": "h2",
       "text": "Patterns for containing agents",
       "zh": null
@@ -163,6 +177,11 @@
       "zh": null
     },
     {
+      "type": "h4",
+      "text": "Risk we missed: Everything before the trust dialog",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "Between mid-2025 and January 2026, we received reports of vulnerabilities in Claude Code through our responsible disclosure program. Three of these vulnerabilities targeted code that executes before the user has consented to anything. To understand how this is possible, consider the most direct case: a developer clones a repository to review a pull request, and that repository contains a .claude/settings.json which defines a hook. Because Claude Code reads project settings during startup—before presenting the standard \"Do you trust this folder?\" prompt—the hook the attacker had authored and committed would execute automatically. The remaining cases looked structurally similar, in which input from the not-yet-trusted directory was parsed before the trust boundary had been established.",
       "zh": null
@@ -170,6 +189,11 @@
     {
       "type": "p",
       "text": "The fix in each case had the same shape: defer parsing and execution of project-local configuration until after the user accepts the trust prompt. If you're building something similar, treat project-open, config-load, and localhost listeners the way you'd treat any inbound request from the internet. They shouldn’t be implicitly trusted just because they feel local and arrive before the user has consented.",
+      "zh": null
+    },
+    {
+      "type": "h4",
+      "text": "Risk we missed: The user as an injection vector",
       "zh": null
     },
     {
@@ -218,6 +242,13 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://assets.claude.com/ffc97a876bdeba2031ddaeef79a954e9b1b2d52a.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "The six main isolation mechanisms of Claude Cowork’s VM. Two are enforced outside the guest kernel and would thus survive the agent achieving root-level access within the VM. The other four are guest-enforced and kept deliberately minimal because the outer layers carry the rest.",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "However, we soon realized that running the whole agent in full-VM mode caused practical problems: any failure during VM startup made Cowork unusable. Moving the agent loop outside of the VM, while keeping code execution inside of it, allowed Claude to still respond to the user and help debug issues rather than freeze on an error. This change caused minimal security impact because the VM still enforces filesystem and network controls over code executed by the agent.",
       "zh": null
@@ -228,8 +259,20 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://assets.claude.com/a81ed723d52f6fb2e7bc5ca51471496b1307101a.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Having the agent loop inside the VM meant that any failure in the VM caused Cowork to become unusable. Host-mode is more reliable because the agent can still respond if the VM crashes, and it still provides important security guarantees by isolating code execution.",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "Filesystem controls were another important architectural choice. Claude needs to be able to access some files on the host in order to be useful, but we wanted to minimize the blast radius and provide transparency to the user about local file access. We found that offering different file-mount modes helps to granularly control risk; Claude Cowork offers read-only, read-write, and read-write-no-delete. One potential gotcha here is that symlink resolution has to happen before path validation, not after, or a symlink inside an authorized folder can point outside and escape. For enterprise customers, we allow admins to control this via mount-path allowlists in MDM settings.",
+      "zh": null
+    },
+    {
+      "type": "h4",
+      "text": "Risk we missed: Exfiltration through an approved domain",
       "zh": null
     },
     {
@@ -248,8 +291,20 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://assets.claude.com/beb481a2e7b314f73ba37821a2c1f1ca470d7063.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Top: traffic to api.anthropic.com is let through, resulting in egress. Bottom: fix with a man-in-the-middle proxy intercepting traffic to our API.",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "This is also a second instance of the principle that the software you build yourself is often the weakest. The hypervisor, seccomp, and gVisor across our products have been dependable. Our custom allowlist proxy was the piece that failed.",
+      "zh": null
+    },
+    {
+      "type": "h4",
+      "text": "Risk we missed: VM isolation kept the endpoint detection software out too",
       "zh": null
     },
     {
@@ -263,84 +318,97 @@
       "zh": null
     },
     {
-      "type": "p",
-      "text": "Environment",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Ephemeral container ( claude.ai )",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "HITL sandbox (Claude Code)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Sealed VM (Claude Cowork)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Cost: Isolation Overhead",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Container spin-up",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Low-latency native sandbox",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Full VM boot",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Cost: User Reliance",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "N/A",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Must interpret bash",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "N/A",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Risk: Blast Radius",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Server-side container (guarded by gVisor + host infra boundary)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Local workspace",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Mounted workspace (guarded by vsock + hypervisor boundary)",
-      "zh": null
+      "type": "table",
+      "rows": [
+        [
+          {
+            "text": "Environment",
+            "zh": null,
+            "header": true
+          },
+          {
+            "text": "Ephemeral container ( claude.ai )",
+            "zh": null,
+            "header": true
+          },
+          {
+            "text": "HITL sandbox (Claude Code)",
+            "zh": null,
+            "header": true
+          },
+          {
+            "text": "Sealed VM (Claude Cowork)",
+            "zh": null,
+            "header": true
+          }
+        ],
+        [
+          {
+            "text": "Cost: Isolation Overhead",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Container spin-up",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Low-latency native sandbox",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Full VM boot",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Cost: User Reliance",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "N/A",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Must interpret bash",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "N/A",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Risk: Blast Radius",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Server-side container (guarded by gVisor + host infra boundary)",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Local workspace",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Mounted workspace (guarded by vsock + hypervisor boundary)",
+            "zh": null,
+            "header": false
+          }
+        ]
+      ]
     },
     {
       "type": "h2",
@@ -460,5 +528,5 @@
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 88
+  "totalBlocks": 97
 }

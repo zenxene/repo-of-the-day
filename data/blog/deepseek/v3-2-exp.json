@@ -13,7 +13,7 @@
   "publishedOn": "2025-09-29",
   "url": "https://www.deepseek.com/en/news/v3-2-exp/",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:57.088Z",
+  "fetchedAt": "2026-12-10T14:06:20.187Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -38,14 +38,32 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "DSA achieves fine-grained sparse attention with minimal impact on output quality — boosting long-context performance & reducing compute cost.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "DSA achieves fine-grained sparse attention with minimal impact on output quality — boosting long-context performance & reducing compute cost.",
+          "zh": null
+        },
+        {
+          "text": "Benchmarks show V3.2-Exp performs on par with V3.1-Terminus.",
+          "zh": null
+        }
+      ]
     },
     {
-      "type": "li",
-      "text": "Benchmarks show V3.2-Exp performs on par with V3.1-Terminus.",
-      "zh": null
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v3-2-exp/v3_2_cost_compare_en.png",
+      "alt": "V3.2 Cost Comparison",
+      "caption": "V3.2 Cost Comparison",
+      "captionZh": null
+    },
+    {
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v3-2-exp/v3_2_benchmark.webp",
+      "alt": "V3.2 Benchmark",
+      "caption": "V3.2 Benchmark",
+      "captionZh": null
     },
     {
       "type": "h2",
@@ -68,27 +86,37 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v3-2-exp/v3_2_price_en.jpeg",
+      "alt": "V3.2 Pricing",
+      "caption": "V3.2 Pricing",
+      "captionZh": null
+    },
+    {
       "type": "h2",
       "text": "Open Source Release",
       "zh": null
     },
     {
-      "type": "li",
-      "text": "DeepSeek-V3.2-Exp - Hugging Face",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "DeepSeek-V3.2 Tech Report - GitHub",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Key GPU kernels in TileLang & CUDA (use TileLang for rapid research prototyping!)",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "DeepSeek-V3.2-Exp - Hugging Face",
+          "zh": null
+        },
+        {
+          "text": "DeepSeek-V3.2 Tech Report - GitHub",
+          "zh": null
+        },
+        {
+          "text": "Key GPU kernels in TileLang & CUDA (use TileLang for rapid research prototyping!)",
+          "zh": null
+        }
+      ]
     }
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 14
+  "totalBlocks": 17
 }

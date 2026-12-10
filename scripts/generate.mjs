@@ -322,26 +322,30 @@ if (existingToday?.todayTop?.length) {
 
 // ---------- HTML ----------
 const CSS = `
-:root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:#232a3a;--text:#e6eaf2;--muted:#94a0b4;--accent:#f5c542;--accent2:#58a6ff;--green:#3fb950;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1c2a4a 0,transparent 60%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+:root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:#232a3a;--text:#e6eaf2;--muted:#94a0b4;--accent:#f5c542;--accent2:#58a6ff;--green:#3fb950;--radius:18px;--desc:#c9d2e0;--glow:#1c2a4a;--chip-bg:#1d2740;--chip-fg:#9db8e8;--warn-bg:#4a3410;--warn-fg:#f0883e}
+html[data-theme="light"]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f8;--line:#d8dee9;--text:#17202e;--muted:#5b6a7f;--accent:#b8860b;--accent2:#0969da;--green:#1a7f37;--desc:#33415c;--glow:#dbe7fb;--chip-bg:#e3ecfb;--chip-fg:#2456a6;--warn-bg:#fdf0d5;--warn-fg:#b25e09}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,var(--glow) 0,transparent 60%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand span{color:var(--accent)}
 nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .rss{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--accent)!important}
+.theme-ctl{display:inline-flex;gap:4px;background:var(--panel);padding:3px;border-radius:999px;border:1px solid var(--line);margin-left:18px;vertical-align:middle}
+.theme-ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:4px 13px;border-radius:999px;cursor:pointer}
+.theme-ctl button[aria-pressed="true"]{background:var(--accent);color:#141414;font-weight:700}
 .date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:2px}
 .hero{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:34px}
 .hero h1{margin:10px 0 6px;font-size:clamp(26px,4.5vw,40px);line-height:1.2;word-break:break-word}
 .hero h1 a{color:var(--text)}
 .owner{display:flex;align-items:center;gap:10px;color:var(--muted)}
 .owner img{width:34px;height:34px;border-radius:50%}
-.desc{font-size:18px;color:#c9d2e0;margin:14px 0 20px}
+.desc{font-size:18px;color:var(--desc);margin:14px 0 20px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:15px}
 .stats b{color:var(--text);font-size:18px}
 .today-stars{color:var(--green);font-weight:800}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.chips{margin:18px 0 4px}.chip{display:inline-block;background:#1d2740;color:#9db8e8;border-radius:999px;padding:3px 12px;margin:0 6px 8px 0;font-size:13px}
+.chips{margin:18px 0 4px}.chip{display:inline-block;background:var(--chip-bg);color:var(--chip-fg);border-radius:999px;padding:3px 12px;margin:0 6px 8px 0;font-size:13px}
 .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:720px){.top-grid{grid-template-columns:1fr}.hero{padding:24px}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .card h3{margin:8px 0 6px;font-size:20px;word-break:break-word}.card h3 a{color:var(--text)}
@@ -355,8 +359,8 @@ section{margin-top:44px}
 .row .name{font-weight:700}.row .meta{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
 .row .d{flex-basis:100%;color:var(--muted);font-size:14px}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
-.badge{display:inline-block;background:#4a3410;color:var(--accent);border-radius:6px;padding:2px 10px;font-size:13px;margin-bottom:10px}
-.warn{display:inline-block;background:#4a1f10;color:#f0883e;border-radius:6px;padding:1px 8px;font-size:12px;margin-left:8px;vertical-align:2px}
+.badge{display:inline-block;background:var(--warn-bg);color:var(--accent);border-radius:6px;padding:2px 10px;font-size:13px;margin-bottom:10px}
+.warn{display:inline-block;background:var(--warn-bg);color:var(--warn-fg);border-radius:6px;padding:1px 8px;font-size:12px;margin-left:8px;vertical-align:2px}
 `;
 
 function page(title, body) {
@@ -368,10 +372,17 @@ function page(title, body) {
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="feed.xml">
 <style>${CSS}</style></head><body><div class="wrap">
 <header><div class="brand">★ Repository <span>Of The Day</span></div>
-<nav><a href="index.html">今日精选</a><a href="blog/index.html">Blog 双语对照</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a></nav></header>
+<nav><a href="index.html">今日精选</a><a href="blog/index.html">Blog 双语对照</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
 ${body}
 <footer>由 GitHub Actions 每日自动生成 · 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
-</div></body></html>`;
+</div><script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
+document.getElementById('th-dark').setAttribute('aria-pressed',t==='dark');
+document.getElementById('th-light').setAttribute('aria-pressed',t==='light');
+try{localStorage.setItem('rotd-theme',t)}catch(e){}}
+document.getElementById('th-dark').onclick=function(){set('dark')};
+document.getElementById('th-light').onclick=function(){set('light')};
+var t='dark';try{t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme')||'dark'}catch(e){}
+set(t==='light'?'light':'dark');})();</script></body></html>`;
 }
 
 function langHtml(r) {
