@@ -248,7 +248,7 @@ async function syncArticle(meta, blogCfg) {
       slug: meta.slug, title: m.title, titleZh: cached?.titleZh ?? null,
       summary: m.summary, summaryZh: cached?.summaryZh ?? null,
       category: meta.category, articleType: meta.articleType, sources: meta.sources,
-      publishedOn: m.publishedOn, url, fetchedAt: new Date().toISOString(),
+      publishedOn: m.publishedOn, url, fetchedAt: cached?.fetchedAt ?? new Date().toISOString(),
       translator: cached?.translator ?? null, translatedAt: cached?.translatedAt ?? null,
       blocks,
     };
@@ -259,8 +259,14 @@ async function syncArticle(meta, blogCfg) {
   }
   await translateArticle(article, blogCfg);
   refreshStatus(article);
-  await mkdir(join(ROOT, 'data/blog'), { recursive: true });
-  await writeFile(join(ROOT, 'data/blog', `${article.slug}.json`), JSON.stringify(article, null, 2) + '\n');
+  // 每小时检查时若内容与译文都没变，不写文件：否则 fetchedAt 变化会让
+  // workflow 每小时回提交一次空变更，污染仓库历史。
+  const stripFetchedAt = (a) => JSON.stringify({ ...a, fetchedAt: null });
+  if (!cached || stripFetchedAt(article) !== stripFetchedAt(cached)) {
+    article.fetchedAt = new Date().toISOString();
+    await mkdir(join(ROOT, 'data/blog'), { recursive: true });
+    await writeFile(join(ROOT, 'data/blog', `${article.slug}.json`), JSON.stringify(article, null, 2) + '\n');
+  }
   console.log(`blog: ${article.slug}《${article.title}》${article.publishedOn ?? '日期未知'} 段落 ${article.blocks.length} 译文 ${article.translatedBlocks}/${article.totalBlocks}（${article.translationStatus}）`);
   return article;
 }
