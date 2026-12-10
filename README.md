@@ -2,10 +2,11 @@
 
 每日精选值得关注的 GitHub 项目：现代深色静态站 + RSS，全部由 GitHub Actions 每日生成并部署到 GitHub Pages，零服务器、零依赖（Node 20+ 内置 `fetch`/`fs`）。
 
-页面分两个榜，口径不同、互不冒充：
+页面分两个榜 + 一个 blog 分组，口径不同、互不冒充：
 
 1. **今日精选 REPOSITORY OF THE DAY（前三）**——真实日增量，回答「今天什么正在涨」。
 2. **历史爆款榜**——终身评分，回答「历史上什么爆过、经得起时间验证」。
+3. **a/ Blog 双语对照**——Anthropic engineering / research 文章段落级中英对照，回答「a/ 又发了什么精华」。
 
 ## 为什么分两个榜
 
@@ -46,15 +47,41 @@ stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但*
 
 同理，终身平均增速天然偏向新仓库，这在历史榜口径下是特性而非 bug：它找的是「爆发过且仍活跃」的项目，页面文案已明示它不是今日热度。
 
+## a/ Blog 双语对照（Anthropic）
+
+Anthropic 的 engineering / research blog 密度很高，但没有官方 RSS。本站自动监控、抓取、翻译、沉淀：
+
+- **抓取**（`scripts/blog.mjs`，零依赖）：列表页优先解析 Next.js RSC payload（`self.__next_f.push`）中的 `{title, slug, articleType, publishedOn, category}`，失败降级为正则提取站内链接；正文抓文章页 `<article>`，提取段落级块（h2/h3/p/li/code），过滤目录/相关文章/导航。每源取最新 `config.blog.perSource` 篇（默认 5），`config.blog.sources` 可开关 engineering / research / news。
+- **缓存**：原文+元数据+译文存 `data/blog/<slug>.json`，段落对齐、只翻一次；原文微调时按段落文本哈希复用已有译文。旧文章保留沉淀，不随列表滚动消失。
+- **翻译**：OpenAI 兼容接口，按段落批量翻译，带 `config.blog.glossary` 术语表。环境变量：`LLM_API_KEY`（必填才翻译）、`LLM_BASE_URL`（默认 `https://api.openai.com/v1`，可指向任何 OpenAI 兼容服务）、`LLM_MODEL`（默认 `config.blog.model`，出厂 `gpt-4o-mini` 级别）。**无 key 不崩溃**：生成原文页并标注「待翻译」；翻译失败保留 pending，下次运行重试。译文标注译者字段（`machine:<model>` / 种子译文 `machine-seed`）。
+- **页面**：`blog/index.html` 列表 + `blog/<slug>.html` 左右双栏段落对照（移动端上下），首页有入口卡片；RSS 单独一条 `blog.xml`，与今日精选 `feed.xml` 分开订阅。
+- **版权**：译文为非官方学习用途翻译，每篇显著标注原文链接与声明，原文版权归 Anthropic 所有。
+
+本地单独跑：`node scripts/blog.mjs`（或 `npm run blog`）；`node scripts/generate.mjs` 会集成调用，blog 失败不拖垮主站。
+
+### 启用自动翻译与每小时监控（需手动两步）
+
+workflow 文件由仓库维护者手动管理（GitHub App 无 workflows 写权限）。新版全文在 `docs/workflow-daily-v3.yml`，粘贴替换 `.github/workflows/daily.yml`。与旧版差异：
+
+1. cron 增加每小时 `17 * * * *`（查 blog 新文章；今日精选同日复用，不会一天内换人），保留每日 01:00 UTC。
+2. 生成步注入 `LLM_API_KEY`（Secrets）与 `LLM_BASE_URL` / `LLM_MODEL`（Variables，可留空用默认）。
+3. 回提交从只 `data/history.json` 扩为 `data/history.json data/blog`（译文缓存沉淀回仓库）。
+
+Secrets 配置：仓库 **Settings → Secrets and variables → Actions** → New repository secret 建 `LLM_API_KEY`；可选在 Variables 建 `LLM_BASE_URL` / `LLM_MODEL`。不配 key 也能上线，只是 blog 文章显示「待翻译」原文页。
+
 ## 架构
 
 ```
 config.json            topics / 权重 / 排除名单（可调）
 scripts/generate.mjs   Trending 日榜 + 快照差值 → 今日精选前三；
-                       多路 Search API → 终身评分 → 历史爆款榜
+                       多路 Search API → 终身评分 → 历史爆款榜；集成调用 blog
+scripts/blog.mjs       Anthropic blog 抓取/翻译/双语页生成（可独立运行）
+data/blog/<slug>.json  blog 原文+译文缓存（Actions 回提交）
+docs/workflow-daily-v3.yml  新版 workflow 全文（手动粘贴替换）
 data/history.json      每日条目：todayTop 前三、historicalBoard、
                        snapshots 快照（Actions 每日回提交）
-dist/                  生成产物：index.html / archive.html / feed.xml / data.json / 404.html
+dist/                  生成产物：index.html / archive.html / feed.xml / blog.xml /
+                       blog/index.html / blog/<slug>.html / data.json / 404.html
 .github/workflows/daily.yml   cron 每日 01:00 UTC + 手动触发 + push main
 ```
 
@@ -93,6 +120,8 @@ npm run serve                    # http://localhost:8080 预览 dist/
 - `historyExcludeDays`：进过今日前三后多少天内不重复（默认 60）
 - `exclude.repos` / `exclude.owners`：排除名单（两榜都生效）
 - `candidateCount`：历史爆款榜除榜首外的长度（默认 10）
+- `blog.sources` / `blog.perSource`：Anthropic blog 来源开关与每源篇数
+- `blog.glossary`：翻译术语表；`blog.model`：默认翻译模型；`blog.translateBatch`：每批段落数
 
 改完 push 到 `main` 即自动重新生成部署。
 
@@ -103,3 +132,5 @@ npm run serve                    # http://localhost:8080 预览 dist/
 - 快照差值的「日增量」按两次运行间隔天数归一，运行时间漂移会带来小误差；与 Trending 数字口径（自然日）不完全一致，交叉验证只看量级是否吻合。
 - 未认证运行容易触发限流；Actions 中已自动注入 `GITHUB_TOKEN`。
 - 页面为单文件内嵌 CSS、无外部 CDN，owner 头像来自 GitHub 头像 CDN。
+- Anthropic 站点无官方 RSS/API，blog 抓取依赖其 Next.js RSC payload 结构；改版可能导致解析降级（链接提取）或正文段落过少被跳过，已做校验与缓存沿用，但不能保证永不失效。
+- blog 译文为机器翻译（种子篇除外标注），术语表只能约束常见词，长文细微语气可能丢失；以原文为准。
