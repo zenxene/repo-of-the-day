@@ -13,7 +13,7 @@
   "publishedOn": "2026-12-09",
   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T14:06:19.025Z",
+  "fetchedAt": "2026-12-10T14:48:41.151Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -390,6 +390,18 @@
     },
     {
       "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/5YuOEpdcZsSMB19mz9CbbX/4d9d107d71531bd23f469936de58adab/honoring-human-rights-defenders-card.png?w=3840&q=90&fm=webp",
+      "alt": "Honoring human rights defenders — Card",
+      "caption": "Honoring human rights defenders — Card",
+      "captionZh": null
+    },
+    {
+      "type": "p",
+      "text": "Global Affairs Dec 10, 2026",
+      "zh": null
+    },
+    {
+      "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/6IxY662lnaZansOYahraPR/944ebce591f1e329775a9007130d67bb/millennium-expands-openai-access-cover.png?w=3840&q=90&fm=webp",
       "alt": "Millennium expands access to OpenAI models and expertise — Cover",
       "caption": "Millennium expands access to OpenAI models and expertise — Cover",
@@ -410,18 +422,6 @@
     {
       "type": "p",
       "text": "Global Affairs Dec 4, 2026",
-      "zh": null
-    },
-    {
-      "type": "image",
-      "src": "https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&q=90&fm=webp",
-      "alt": "OpenAI and Salesforce partnership — Art card",
-      "caption": "OpenAI and Salesforce partnership — Art card",
-      "captionZh": null
-    },
-    {
-      "type": "p",
-      "text": "Company Dec 2, 2026",
       "zh": null
     }
   ],

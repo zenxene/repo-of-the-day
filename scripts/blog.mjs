@@ -13,7 +13,7 @@
 // 缓存：data/blog/<vendor>/<slug>.json（原文+元数据+译文，段落对齐、只翻一次、
 // 原文微调按段落哈希复用译文）。旧版 Claude 缓存 data/blog/<slug>.json 仍可读作迁移兜底。
 // 翻译：OpenAI 兼容接口 env LLM_API_KEY / LLM_BASE_URL / LLM_MODEL；无 key 不崩溃，标「待翻译」。
-// 页面：dist/blog/index.html（默认 Claude）+ dist/blog/<vendor>/index.html（左侧厂商 Tab）
+// 页面：dist/blog/index.html（默认 Claude）+ dist/blog/<vendor>/index.html（顶部厂商 Tab，全宽列表）
 //       + dist/blog/<vendor>/<slug>.html（与首页同设计语言，单栏流式排版，中/双语/EN 切换）+ dist/blog/more/index.html
 //       + 旧 Claude 文章 URL dist/blog/<slug>.html 重定向页兼容。
 // RSS：dist/blog.xml 汇总全部厂商 + dist/blog/<vendor>/feed.xml 每厂商一条。
@@ -528,15 +528,10 @@ h2{font-size:17px;margin:0 0 14px}
 .lede b{color:var(--accent)}
 .note{color:var(--muted);font-size:14px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0}
 .tabs{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle}
-h1 .tabs{margin-left:8px}
 .tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;
 padding:5px 14px;font-size:14px;font-weight:600}
 .tab:hover{border-color:var(--accent2);color:var(--text);text-decoration:none}
 .tab.active{background:var(--accent);border-color:var(--accent);color:#141414}
-.layout{display:grid;grid-template-columns:190px 1fr;gap:26px;margin-top:22px;align-items:start}
-.side{position:sticky;top:24px;display:flex;flex-direction:column;gap:6px}
-.side .tab{border-radius:14px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
-.side .cnt{font-size:12px;opacity:.75;font-weight:400}
 .row{display:flex;gap:16px;align-items:baseline;padding:15px 18px;background:var(--panel);
 border:1px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap;color:var(--text)}
 a.row:hover{border-color:var(--accent2);text-decoration:none}
@@ -572,8 +567,7 @@ html[data-lang="zh"] .lang-en{display:none}
 html[data-lang="en"] .lang-zh{display:none}
 html[data-lang="bilingual"] h1.lang-en,html[data-lang="bilingual"] .lede.lang-en,html[data-lang="bilingual"] .note.lang-en,html[data-lang="bilingual"] .meta.lang-en{display:none}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
-@media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}
-.side .tab{white-space:nowrap;border-radius:999px}nav.main a{margin-left:12px}}
+@media(max-width:820px){nav.main a{margin-left:12px}}
 `;
 
 // 主题/语言：默认与首页一致（深色、中文）；偏好 localStorage 跨页记忆（与首页共用 rotd-theme）。
@@ -625,8 +619,8 @@ ${SCRIPT}
 </body></html>`;
 }
 
-function vendorTabs(activeId, prefix, counts = {}) {
-  const tab = (id, label) => `<a class="tab${id === activeId ? ' active' : ''}" href="${prefix}${id}/index.html">${esc(label)}${counts[id] != null ? `<span class="cnt">${counts[id]}</span>` : ''}</a>`;
+function vendorTabs(activeId, prefix) {
+  const tab = (id, label) => `<a class="tab${id === activeId ? ' active' : ''}" href="${prefix}${id}/index.html">${esc(label)}</a>`;
   return VENDORS.map((v) => tab(v.id, v.label)).join('') + tab('more', '更多');
 }
 
@@ -637,29 +631,27 @@ function statusBadge(a) {
   return '<span class="badge">待翻译</span>';
 }
 
-function vendorListBody(vendor, articles, counts) {
+function vendorListBody(vendor, articles) {
   const rows = articles.map((a) => `<a class="row" href="${esc(a.slug)}.html">
 <span class="name lang-zh">${esc(a.titleZh || a.title)}</span><span class="name lang-en">${esc(a.title)}</span>${statusBadge(a)}
 <span class="meta">${esc(a.publishedOn ?? '日期未知')}${a.category ? ` · ${esc(a.category)}` : ''}</span>
 ${(a.summaryZh || a.summary) ? `<span class="d lang-zh">${esc(a.summaryZh || a.summary)}</span>` : ''}
 ${a.summary ? `<span class="d lang-en">${esc(a.summary)}</span>` : ''}</a>`).join('');
   return `<p class="date">BLOG 双语对照</p>
-<h1>Blog 双语对照 <span class="tabs">${vendorTabs(vendor.id, '../')}</span></h1>
-<div class="layout"><aside class="side">${vendorTabs(vendor.id, '../', counts)}</aside>
-<div><p class="meta" style="margin-top:2px"><b style="color:var(--text)">${esc(vendor.label)}</b>（${esc(vendor.org)}）：${esc(vendor.note)} 译文非官方，原文见每篇链接。 <a href="feed.xml">${esc(vendor.label)} RSS</a> · <a href="${esc(vendor.home)}">官方 Blog ↗</a></p>
-<div style="margin-top:18px">${rows || '<p class="meta">暂无文章（抓取失败或待接入）。</p>'}</div></div></div>`;
+<div class="tabs" style="margin:10px 0 18px">${vendorTabs(vendor.id, '../')}</div>
+<p class="meta"><b style="color:var(--text)">${esc(vendor.label)}</b>（${esc(vendor.org)}）：${esc(vendor.note)} 译文非官方，原文见每篇链接。 <a href="feed.xml">${esc(vendor.label)} RSS</a> · <a href="${esc(vendor.home)}">官方 Blog ↗</a></p>
+<div style="margin-top:18px">${rows || '<p class="meta">暂无文章（抓取失败或待接入）。</p>'}</div>`;
 }
 
-function moreBody(counts) {
+function moreBody() {
   const rows = MORE_VENDORS.map((v) => `<div class="row">
 <span class="name">${esc(v.label)}</span><span class="badge">待接入</span>
 <span class="meta">${esc(v.org)} · <a href="${esc(v.home)}">${esc(v.home)}</a></span>
 <span class="d">${esc(v.status)}。接入前不展示任何抓取内容，避免假装有数据。</span></div>`).join('');
   return `<p class="date">BLOG 双语对照</p>
-<h1>Blog 双语对照 <span class="tabs">${vendorTabs('more', '../')}</span></h1>
-<div class="layout"><aside class="side">${vendorTabs('more', '../', counts)}</aside>
-<div><p class="meta" style="margin-top:2px">更多厂商：以下为官方 Blog 入口，尚未接入自动抓取与翻译。</p>
-<div style="margin-top:18px">${rows}</div></div></div>`;
+<div class="tabs" style="margin:10px 0 18px">${vendorTabs('more', '../')}</div>
+<p class="meta">更多厂商：以下为官方 Blog 入口，尚未接入自动抓取与翻译。</p>
+<div style="margin-top:18px">${rows}</div>`;
 }
 
 // 流式双语渲染：中文在前、英文小一号弱色紧随其后；单语模式靠 CSS 显隐。
@@ -694,7 +686,7 @@ function blockHtml(b, hasZh) {
   return pair('p', b.zh, b.text, hasZh);
 }
 
-function articleBody(vendor, a, counts) {
+function articleBody(vendor, a) {
   const hasZh = a.translationStatus !== 'pending' && translatableUnits(a.blocks).some((u) => u.zh);
   const blocks = a.blocks.map((b) => blockHtml(b, hasZh)).join('\n');
   const disclaimerZh = a.summaryOnly
@@ -769,7 +761,6 @@ export async function runBlog(config) {
     }
     byVendor.set(vendor.id, await loadVendorCached(vendor.id));
   }
-  const counts = Object.fromEntries(VENDORS.map((v) => [v.id, byVendor.get(v.id).length]));
   const all = VENDORS.flatMap((v) => byVendor.get(v.id))
     .sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? ''));
 
@@ -778,11 +769,11 @@ export async function runBlog(config) {
     const articles = byVendor.get(vendor.id);
     await mkdir(join(ROOT, 'dist/blog', vendor.id), { recursive: true });
     await writeFile(join(ROOT, 'dist/blog', vendor.id, 'index.html'),
-      shell(config, `${vendor.label} · Blog 双语对照`, vendorListBody(vendor, articles, counts), '../', '../../'));
+      shell(config, `${vendor.label} · Blog 双语对照`, vendorListBody(vendor, articles), '../', '../../'));
     for (const a of articles) {
       const pending = a.translationStatus === 'pending' || !translatableUnits(a.blocks).some((u) => u.zh);
       await writeFile(join(ROOT, 'dist/blog', vendor.id, `${a.slug}.html`),
-        shell(config, a.titleZh || a.title, articleBody(vendor, a, counts), '../', '../../',
+        shell(config, a.titleZh || a.title, articleBody(vendor, a), '../', '../../',
           pending ? { defaultLang: 'en', forceLang: true } : {}));
     }
     await writeFile(join(ROOT, 'dist/blog', vendor.id, 'feed.xml'),
@@ -791,12 +782,12 @@ export async function runBlog(config) {
   // 默认 Claude：blog/index.html 即 Claude 列表（Tab 高亮 Claude）
   const claude = vendorById('claude');
   await writeFile(join(ROOT, 'dist/blog/index.html'),
-    shell(config, 'Blog 双语对照', vendorListBody(claude, byVendor.get('claude'), counts)
+    shell(config, 'Blog 双语对照', vendorListBody(claude, byVendor.get('claude'))
       .replaceAll('href="../', 'href="')
       .replaceAll('<a class="row" href="', '<a class="row" href="claude/')
       .replaceAll('href="feed.xml"', 'href="claude/feed.xml"'), '', '../'));
   await writeFile(join(ROOT, 'dist/blog/more/index.html'),
-    shell(config, '更多厂商 · Blog 双语对照', moreBody(counts), '../', '../../'));
+    shell(config, '更多厂商 · Blog 双语对照', moreBody(), '../', '../../'));
   // 旧 Claude 文章 URL 兼容：blog/<slug>.html → blog/claude/<slug>.html
   for (const a of byVendor.get('claude')) {
     await writeFile(join(ROOT, 'dist/blog', `${a.slug}.html`), redirectPage(`claude/${a.slug}.html`, a.title));

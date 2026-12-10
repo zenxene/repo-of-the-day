@@ -49,7 +49,7 @@ stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但*
 
 ## Blog 双语对照（多厂商）
 
-标题后是厂商 Tab：**Claude（默认）→ ChatGPT → DeepSeek → DeepMind → Qwen → 更多**。首页卡片区可点 Tab 切换各厂商最新 3 篇；点进 Blog 后左侧是厂商 Tab 栏（移动端顶部横滑），中间是该厂商文章列表，每厂商一个静态页 `blog/<vendor>/index.html` 可直达，文章单栏双语页 `blog/<vendor>/<slug>.html`（与首页同一设计语言：深色默认、同一 token/字体/导航，可切换浅色且偏好全站记忆；吸收双语模板的中文/双语/EN 三档切换。正文流式排版、无段落方框：双语模式中文段落后跟英文小一号弱色段落；原文的表格（含 Anthropic 的 ARIA div 表格）、列表、引用、代码、图片按原结构还原渲染）。旧 Claude 文章 URL `blog/<slug>.html` 保留重定向页兼容。
+顶部是厂商 Tab：**Claude（默认）→ ChatGPT → DeepSeek → DeepMind → Qwen → 更多**。首页卡片区可点 Tab 切换各厂商最新 3 篇；点进 Blog 后顶部厂商 Tab 切换，下方全宽是该厂商文章列表，每厂商一个静态页 `blog/<vendor>/index.html` 可直达，文章单栏双语页 `blog/<vendor>/<slug>.html`（与首页同一设计语言：深色默认、同一 token/字体/导航，可切换浅色且偏好全站记忆；吸收双语模板的中文/双语/EN 三档切换。正文流式排版、无段落方框：双语模式中文段落后跟英文小一号弱色段落；原文的表格（含 Anthropic 的 ARIA div 表格）、列表、引用、代码、图片按原结构还原渲染）。旧 Claude 文章 URL `blog/<slug>.html` 保留重定向页兼容。
 
 选这五家的理由：Claude 的 engineering/research 密度最高（默认）；ChatGPT 与 DeepMind 有官方 RSS、正文可抓；DeepSeek 官方动态有英文版原文；Qwen 官方 RSS 有中英双版。Meta AI / Kimi / xAI / Mistral / Cohere 放在「更多」页，只列官方入口与待接入状态，不假装有内容。
 
