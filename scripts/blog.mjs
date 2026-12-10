@@ -567,6 +567,17 @@ html[data-lang="en"] .lang-zh{display:none}
 html[data-lang="bilingual"] h1.lang-en,html[data-lang="bilingual"] .lede.lang-en,html[data-lang="bilingual"] .note.lang-en,html[data-lang="bilingual"] .meta.lang-en{display:none}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:820px){nav.main a{margin-left:12px}}
+/* 克制过渡：仅颜色类属性，120-250ms ease-out，无位移/缩放/弹跳 */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:rotd-vt-out .18s ease-out both}
+::view-transition-new(root){animation:rotd-vt-in .18s ease-out both}
+@keyframes rotd-vt-out{to{opacity:0}}
+@keyframes rotd-vt-in{from{opacity:0}}
+*,*::before,*::after{transition:background-color .22s ease-out,color .22s ease-out,border-color .22s ease-out}
+a.row,.tab,nav.main a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-color .14s ease-out}
+main#content{transition:opacity .15s ease-out}
+main#content.fading{opacity:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 `;
 
 // 主题/语言：默认与首页一致（深色、中文）；偏好 localStorage 跨页记忆（与首页共用 rotd-theme）。
@@ -577,14 +588,24 @@ const SCRIPT = `<script>
   function press(id,on){var el=document.getElementById(id);if(el)el.setAttribute('aria-pressed',on?'true':'false')}
   function setTheme(t){root.setAttribute('data-theme',t);press('th-dark',t==='dark');press('th-light',t==='light');
     try{localStorage.setItem('rotd-theme',t)}catch(e){}}
-  function setLang(l,save){root.setAttribute('data-lang',l);
+  function applyLang(l,save){root.setAttribute('data-lang',l);
     press('lang-zh',l==='zh');press('lang-bilingual',l==='bilingual');press('lang-en',l==='en');
     if(save!==false){try{localStorage.setItem('rotd-lang',l)}catch(e){}}}
+  // 语言切换：内容先淡出 90ms 再换语言淡入，无位移；reduced-motion 或初始化时直接切换
+  var langFading=false;
+  function setLang(l,save,animate){
+    var m=document.getElementById('content');
+    if(!animate||!m||langFading||l===root.getAttribute('data-lang')
+      ||window.matchMedia('(prefers-reduced-motion: reduce)').matches){applyLang(l,save);return}
+    langFading=true;m.classList.add('fading');
+    setTimeout(function(){applyLang(l,save);
+      requestAnimationFrame(function(){m.classList.remove('fading');langFading=false})},100);
+  }
   document.getElementById('th-dark').onclick=function(){setTheme('dark')};
   document.getElementById('th-light').onclick=function(){setTheme('light')};
-  document.getElementById('lang-zh').onclick=function(){setLang('zh')};
-  document.getElementById('lang-bilingual').onclick=function(){setLang('bilingual')};
-  document.getElementById('lang-en').onclick=function(){setLang('en')};
+  document.getElementById('lang-zh').onclick=function(){setLang('zh',true,true)};
+  document.getElementById('lang-bilingual').onclick=function(){setLang('bilingual',true,true)};
+  document.getElementById('lang-en').onclick=function(){setLang('en',true,true)};
   var t='dark',l=root.getAttribute('data-default-lang')||'zh';
   try{t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme')||'dark'}catch(e){}
   if(root.getAttribute('data-force-lang')!=='1'){
@@ -604,6 +625,10 @@ function shell(config, title, body, prefix, rootPrefix, opts = {}) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <link rel="alternate" type="application/rss+xml" title="Blog 双语对照 RSS（全部厂商）" href="${rootPrefix}blog.xml">
+<script>try{var r=document.documentElement,t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');
+if(t)r.setAttribute('data-theme',t==='light'?'light':'dark');
+if(r.getAttribute('data-force-lang')!=='1'){var l=localStorage.getItem('rotd-lang')||localStorage.getItem('deliverable-lang');
+if(l)r.setAttribute('data-lang',l)}}catch(e){}</script>
 <style>${CSS}</style></head><body><div class="wrap">
 <header class="site"><a class="brand" href="${rootPrefix}index.html">Repository <span>Of The Day</span></a>
 <nav class="main"><a href="${rootPrefix}index.html">今日精选</a><a href="${prefix}index.html">Blog 双语对照</a><a href="${rootPrefix}archive.html">往期归档</a><a class="rss" href="${rootPrefix}blog.xml">Blog RSS</a></nav></header>
@@ -611,7 +636,9 @@ function shell(config, title, body, prefix, rootPrefix, opts = {}) {
 <span class="ctl" role="group" aria-label="语言切换"><button id="lang-zh" aria-pressed="${defaultLang === 'zh'}">中文</button><button id="lang-bilingual" aria-pressed="false">双语</button><button id="lang-en" aria-pressed="${defaultLang === 'en'}">EN</button></span>
 <span class="ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span>
 </div>
+<main id="content">
 ${body}
+</main>
 <footer>译文为非官方学习用途翻译，原文版权归各厂商所有 · 由 GitHub Actions 自动抓取翻译 · 生成于 ${new Date().toISOString()}</footer>
 </div>
 ${SCRIPT}
@@ -819,10 +846,21 @@ ${panels}
 <style>.blog-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer;font-family:inherit}
 .blog-tab:hover{background:var(--panel2);color:var(--text);text-decoration:none}
 .blog-tab.active{background:var(--active-bg);border-color:transparent;color:var(--text);font-weight:600}
+.blog-tab{transition:background-color .16s ease-out,color .16s ease-out,border-color .16s ease-out}
+.blog-panel{transition:opacity .15s ease-out}.blog-panel.fading{opacity:0}
 h2 .tabs{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin-left:8px}</style>
-<script>document.querySelectorAll('.blog-tab[data-vendor]').forEach(function(b){b.addEventListener('click',function(){
-document.querySelectorAll('.blog-tab[data-vendor]').forEach(function(x){x.classList.toggle('active',x===b)});
-document.querySelectorAll('.blog-panel').forEach(function(p){p.hidden=p.dataset.vendor!==b.dataset.vendor});});});</script>
+<script>(function(){var tabs=document.querySelectorAll('.blog-tab[data-vendor]'),panels=document.querySelectorAll('.blog-panel'),busy=false;
+function show(b,fadeIn){tabs.forEach(function(x){x.classList.toggle('active',x===b)});
+panels.forEach(function(p){var on=p.dataset.vendor===b.dataset.vendor;
+if(on&&fadeIn)p.classList.add('fading');else p.classList.remove('fading');p.hidden=!on});
+if(fadeIn)requestAnimationFrame(function(){requestAnimationFrame(function(){
+panels.forEach(function(p){p.classList.remove('fading')})})})}
+tabs.forEach(function(b){b.addEventListener('click',function(){
+if(busy||b.classList.contains('active'))return;
+var cur=null;panels.forEach(function(p){if(!p.hidden)cur=p});
+if(!cur||window.matchMedia('(prefers-reduced-motion: reduce)').matches){show(b,false);return}
+busy=true;cur.classList.add('fading');
+setTimeout(function(){show(b,true);busy=false},100);});});})();</script>
 </section>`;
 }
 

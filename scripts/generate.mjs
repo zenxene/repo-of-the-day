@@ -360,6 +360,15 @@ section{margin-top:44px}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 .badge{color:var(--muted);font-size:12px;margin-left:8px;white-space:nowrap}.hero .badge{display:block;margin:0 0 10px}
 .warn{color:var(--muted);font-size:12px;margin-left:8px}
+/* 克制过渡：仅颜色类属性，120-250ms ease-out，无位移/缩放/弹跳 */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:rotd-vt-out .18s ease-out both}
+::view-transition-new(root){animation:rotd-vt-in .18s ease-out both}
+@keyframes rotd-vt-out{to{opacity:0}}
+@keyframes rotd-vt-in{from{opacity:0}}
+*,*::before,*::after{transition:background-color .22s ease-out,color .22s ease-out,border-color .22s ease-out}
+nav a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-color .14s ease-out}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 `;
 
 function page(title, body) {
@@ -369,6 +378,7 @@ function page(title, body) {
 <title>${esc(title)} · ${esc(config.site.title)}</title>
 <meta name="description" content="${esc(config.site.subtitle)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="feed.xml">
+<script>try{var t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');if(t)document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
 <style>${CSS}</style></head><body><div class="wrap">
 <header><div class="brand">Repository <span>Of The Day</span></div>
 <nav><a href="index.html">今日精选</a><a href="blog/index.html">Blog 双语对照</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
