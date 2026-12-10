@@ -498,11 +498,11 @@ async function syncArticle(vendor, meta, blogCfg) {
 // 跟英文小一号弱色段落自然流动。表格/列表/引用/代码/图片按原文结构渲染。
 const CSS = `
 :root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:#232a3a;--text:#e6eaf2;--muted:#94a0b4;
---accent:#f5c542;--accent2:#58a6ff;--green:#3fb950;--radius:18px;--desc:#c9d2e0;--glow:#1c2a4a;
---chip-bg:#1d2740;--chip-fg:#9db8e8;--warn-bg:#4a3410;--warn-fg:#f5c542;--ok-bg:#123524;--ok-fg:#3fb950}
+--accent:#7d9fc4;--accent2:#7d9fc4;--radius:18px;--desc:#c9d2e0;--glow:#151b26;
+--chip-bg:#1a2029;--chip-fg:#a7b2c2;--warn-bg:#26262a;--warn-fg:#b8b8be;--ok-bg:#1a2029;--ok-fg:#a7b2c2}
 html[data-theme="light"]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f8;--line:#d8dee9;--text:#17202e;--muted:#5b6a7f;
---accent:#b8860b;--accent2:#0969da;--green:#1a7f37;--desc:#33415c;--glow:#dbe7fb;
---chip-bg:#e3ecfb;--chip-fg:#2456a6;--warn-bg:#fdf0d5;--warn-fg:#8a6d1f;--ok-bg:#dafbe1;--ok-fg:#1a7f37}
+--accent:#3d6396;--accent2:#3d6396;--desc:#33415c;--glow:#e6ebf2;
+--chip-bg:#edf0f4;--chip-fg:#4a586c;--warn-bg:#eeeeee;--warn-fg:#5a5a5a;--ok-bg:#edf0f4;--ok-fg:#4a586c}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(900px 500px at 80% -10%,var(--glow) 0,transparent 60%),var(--bg);
 color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
@@ -510,28 +510,28 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:20px;letter-spacing:.2px;color:var(--text)}
-.brand:hover{text-decoration:none}.brand span{color:var(--accent)}
+.brand:hover{text-decoration:none}.brand span{color:var(--muted)}
 nav.main{display:flex;align-items:center;flex-wrap:wrap}
 nav.main a{margin-left:18px;color:var(--muted);font-size:14px}
-.rss{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--accent)!important}
+.rss{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)!important}
 .controls{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .ctl{display:inline-flex;gap:4px;background:var(--panel);padding:3px;border-radius:999px;border:1px solid var(--line)}
 .ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;
 padding:4px 13px;border-radius:999px;cursor:pointer}
-.ctl button[aria-pressed="true"]{background:var(--accent);color:#141414;font-weight:700}
+.ctl button[aria-pressed="true"]{background:var(--text);color:var(--bg);font-weight:700}
 .date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:2px}
 h1{font-size:clamp(26px,4.5vw,38px);line-height:1.25;margin:10px 0 6px;word-break:break-word}
 h1 .en-sub{display:block;font-size:18px;font-weight:400;color:var(--muted);margin-top:8px}
 h2{font-size:17px;margin:0 0 14px}
 .meta{color:var(--muted);font-size:14px}
 .lede{color:var(--desc);font-size:17px;margin:16px 0}
-.lede b{color:var(--accent)}
-.note{color:var(--muted);font-size:14px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0}
+.lede b{color:var(--text)}
+.note{color:var(--muted);font-size:14px;border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:18px 0}
 .tabs{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle}
 .tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;
 padding:5px 14px;font-size:14px;font-weight:600}
 .tab:hover{border-color:var(--accent2);color:var(--text);text-decoration:none}
-.tab.active{background:var(--accent);border-color:var(--accent);color:#141414}
+.tab.active{background:var(--text);border-color:var(--text);color:var(--bg)}
 .row{display:flex;gap:16px;align-items:baseline;padding:15px 18px;background:var(--panel);
 border:1px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap;color:var(--text)}
 a.row:hover{border-color:var(--accent2);text-decoration:none}
@@ -819,7 +819,7 @@ export function blogHomeSection(blogData, escFn) {
 ${panels}
 <style>.blog-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .blog-tab:hover{border-color:var(--accent2);color:var(--text);text-decoration:none}
-.blog-tab.active{background:var(--accent);border-color:var(--accent);color:#141414}
+.blog-tab.active{background:var(--text);border-color:var(--text);color:var(--bg)}
 h2 .tabs{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin-left:8px}</style>
 <script>document.querySelectorAll('.blog-tab[data-vendor]').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.blog-tab[data-vendor]').forEach(function(x){x.classList.toggle('active',x===b)});
