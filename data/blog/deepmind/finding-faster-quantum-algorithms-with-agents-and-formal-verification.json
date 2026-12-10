@@ -2,9 +2,9 @@
   "vendor": "deepmind",
   "slug": "finding-faster-quantum-algorithms-with-agents-and-formal-verification",
   "title": "Finding faster quantum algorithms with agents and formal verification",
-  "titleZh": null,
+  "titleZh": "用 agent 与形式化验证寻找更快的量子算法",
   "summary": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.",
-  "summaryZh": null,
+  "summaryZh": "使用 agent 团队与形式化验证，改进面向聚变与化学的量子算法。",
   "category": null,
   "articleType": "blog",
   "sources": [

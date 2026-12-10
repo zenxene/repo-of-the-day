@@ -2,9 +2,9 @@
   "vendor": "deepseek",
   "slug": "deepseek-v4-1-flash",
   "title": "Introducing DeepSeek-V4.1-Flash: smarter, faster, more efficient.",
-  "titleZh": null,
+  "titleZh": "DeepSeek-V4.1-Flash 发布：更聪明、更快、更高效",
   "summary": "Introducing the smallest model in our new architecture family, with native visual understanding. Designed for greater capability, faster inference, and higher throughput.",
-  "summaryZh": null,
+  "summaryZh": "新架构家族中最小的模型，具备原生视觉理解，能力更强、推理（inference）更快、吞吐更高。",
   "category": "News",
   "articleType": "news",
   "sources": [

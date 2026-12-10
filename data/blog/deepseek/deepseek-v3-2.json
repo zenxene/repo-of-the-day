@@ -2,9 +2,9 @@
   "vendor": "deepseek",
   "slug": "deepseek-v3-2",
   "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
-  "titleZh": null,
+  "titleZh": "DeepSeek-V3.2：推进开放大语言模型的前沿",
   "summary": "DeepSeek-V3.2 and V3.2-Speciale launch with world-leading reasoning, thinking in tool-use, and gold-medal performance in IMO, CMO, ICPC & IOI 2025.",
-  "summaryZh": null,
+  "summaryZh": "DeepSeek-V3.2 与 V3.2-Speciale 发布，推理达世界领先水平，支持工具调用中的思考，并在 IMO、CMO、ICPC 与 IOI 2025 取得金牌级表现。",
   "category": "News",
   "articleType": "news",
   "sources": [

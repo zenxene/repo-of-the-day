@@ -2,9 +2,9 @@
   "vendor": "deepmind",
   "slug": "cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
   "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
-  "titleZh": null,
+  "titleZh": "CellGemma：预测细胞反应，加速癌症研究",
   "summary": "CellGemma predicts how human cells respond to candidate treatments to help researchers prioritize cancer therapy strategies.",
-  "summaryZh": null,
+  "summaryZh": "CellGemma 预测人类细胞对候选治疗的反应，帮助研究者排定癌症治疗策略的优先级。",
   "category": null,
   "articleType": "blog",
   "sources": [

@@ -214,9 +214,28 @@ function extractBlocks(html) {
   return blocks;
 }
 const MONTHS = { january: '01', february: '02', march: '03', april: '04', may: '05', june: '06', july: '07', august: '08', september: '09', october: '10', november: '11', december: '12' };
+// 站点级模板摘要（非文章摘要）：anthropic.com 部分文章的 meta description 是公司介绍，
+// 直接采用会让列表/文章页摘要与正文无关（如 harness-design 一文）。识别后置空，
+// 由 syncArticle 从正文首段派生。
+const BOILERPLATE_SUMMARIES = [
+  /^Anthropic is an AI safety and research company/i,
+];
+const isBoilerplateSummary = (s) => BOILERPLATE_SUMMARIES.some((re) => re.test(String(s ?? '').trim()));
+function deriveSummary(blocks) {
+  const first = blocks.find((b) => b.type === 'p' && b.text.length >= 80);
+  if (!first) return '';
+  const sentences = first.text.match(/[^.!?]+[.!?]+["')\]]*\s*/g) ?? [first.text];
+  let out = '';
+  for (const s of sentences) {
+    if (out && (out.length >= 180 || out.length + s.length > 300)) break;
+    out += s;
+  }
+  return out.trim();
+}
 function extractMeta(html, fallback) {
   const title = stripTags(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '') || fallback.title;
-  const summary = fallback.summary || unesc(html.match(/<meta (?:name|property)="(?:description|og:description)" content="([^"]*)"/)?.[1] ?? '');
+  const metaSummary = unesc(html.match(/<meta (?:name|property)="(?:description|og:description)" content="([^"]*)"/)?.[1] ?? '');
+  const summary = [fallback.summary, metaSummary].find((s) => s && !isBoilerplateSummary(s)) ?? '';
   let date = fallback.publishedOn ?? null;
   if (!date) {
     const m = stripTags(html).match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d\d)\b/);
@@ -325,13 +344,15 @@ async function syncArticle(vendor, meta, blogCfg) {
       m = extractMeta(html, meta);
       blocks = extractBlocks(html);
       if (blocks.length < 3) throw new Error(`正文段落过少（${blocks.length}），疑似页面结构变化`);
+      if (!m.summary) m.summary = deriveSummary(blocks);
       const zhByHash = new Map((cached?.blocks ?? []).filter((b) => b.zh).map((b) => [hash(b.text), b.zh]));
       for (const b of blocks) b.zh = zhByHash.get(hash(b.text)) ?? null;
     }
     article = {
       vendor: vendor.id, slug: meta.slug, title: m.title,
       titleZh: meta.titleZh ?? cached?.titleZh ?? null,
-      summary: m.summary, summaryZh: meta.summaryZh ?? cached?.summaryZh ?? null,
+      // 摘要原文变了就丢弃旧译文待重译，避免中英摘要对不上（如模板摘要被派生摘要替换时）
+      summary: m.summary, summaryZh: meta.summaryZh ?? (cached?.summary === m.summary ? cached?.summaryZh ?? null : null),
       category: meta.category ?? null, articleType: meta.articleType ?? null, sources: meta.sources ?? [],
       publishedOn: m.publishedOn, url: meta.url, summaryOnly: !!meta.summaryOnly,
       fetchedAt: cached?.fetchedAt ?? new Date().toISOString(),

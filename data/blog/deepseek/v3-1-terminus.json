@@ -2,9 +2,9 @@
   "vendor": "deepseek",
   "slug": "v3-1-terminus",
   "title": "DeepSeek-V3.1 is now DeepSeek-V3.1-Terminus",
-  "titleZh": null,
+  "titleZh": "DeepSeek-V3.1 现升级为 DeepSeek-V3.1-Terminus",
   "summary": "DeepSeek-V3.1-Terminus improves language consistency, reduces CN/EN mix-ups, and upgrades Code Agent & Search Agent performance.",
-  "summaryZh": null,
+  "summaryZh": "DeepSeek-V3.1-Terminus 改善语言一致性，减少中英混杂，并提升 Code Agent 与 Search Agent 的表现。",
   "category": "News",
   "articleType": "news",
   "sources": [
