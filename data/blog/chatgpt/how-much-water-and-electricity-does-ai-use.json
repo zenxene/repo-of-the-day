@@ -13,7 +13,7 @@
   "publishedOn": "2026-12-09",
   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T14:48:41.151Z",
+  "fetchedAt": "2026-12-10T16:10:02.861Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -390,6 +390,18 @@
     },
     {
       "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/2VW1IH7kwX0CIEuM8E9die/23274f2e87bca3f79525f8ca98adbb03/investing-in-san-francisco-cover.png?w=3840&q=90&fm=webp",
+      "alt": "Investing in San Francisco — Cover",
+      "caption": "Investing in San Francisco — Cover",
+      "captionZh": null
+    },
+    {
+      "type": "p",
+      "text": "Global Affairs Dec 10, 2026",
+      "zh": null
+    },
+    {
+      "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/5YuOEpdcZsSMB19mz9CbbX/4d9d107d71531bd23f469936de58adab/honoring-human-rights-defenders-card.png?w=3840&q=90&fm=webp",
       "alt": "Honoring human rights defenders — Card",
       "caption": "Honoring human rights defenders — Card",
@@ -410,18 +422,6 @@
     {
       "type": "p",
       "text": "Company Dec 8, 2026",
-      "zh": null
-    },
-    {
-      "type": "image",
-      "src": "https://images.ctfassets.net/kftzwdyauwt9/4lvvJAqzi7TIRxJYoJa3i9/d6f9d5997e10a4c1e48bce90e34072e6/expanding-ai-access-california-government-cover.png?w=3840&q=90&fm=webp",
-      "alt": "Expanding access to AI across California’s state and local governments — Cover",
-      "caption": "Expanding access to AI across California’s state and local governments — Cover",
-      "captionZh": null
-    },
-    {
-      "type": "p",
-      "text": "Global Affairs Dec 4, 2026",
       "zh": null
     }
   ],
