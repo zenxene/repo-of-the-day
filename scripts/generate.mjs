@@ -321,45 +321,45 @@ if (existingToday?.todayTop?.length) {
 
 // ---------- HTML ----------
 const CSS = `
-:root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:#232a3a;--text:#e6eaf2;--muted:#94a0b4;--accent:#7d9fc4;--accent2:#7d9fc4;--radius:18px;--desc:#c9d2e0;--glow:#151b26;--chip-bg:#1a2029;--chip-fg:#a7b2c2;--warn-bg:#26262a;--warn-fg:#b8b8be}
-html[data-theme="light"]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f8;--line:#d8dee9;--text:#17202e;--muted:#5b6a7f;--accent:#3d6396;--accent2:#3d6396;--desc:#33415c;--glow:#e6ebf2;--chip-bg:#edf0f4;--chip-fg:#4a586c;--warn-bg:#eeeeee;--warn-fg:#5a5a5a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,var(--glow) 0,transparent 60%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+:root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:rgba(255,255,255,.06);--text:#e6eaf2;--muted:#94a0b4;--accent:#7d9fc4;--accent2:#7d9fc4;--radius:12px;--desc:#c9d2e0;--active-bg:#262c38}
+html[data-theme="light"]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f8;--line:rgba(0,0,0,.06);--text:#17202e;--muted:#5b6a7f;--accent:#3d6396;--accent2:#3d6396;--desc:#33415c;--active-bg:#dde3ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand span{color:var(--muted)}
+.brand{font-weight:600;font-size:20px;letter-spacing:.2px}.brand span{color:var(--muted)}
 nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .rss{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)!important}
 .theme-ctl{display:inline-flex;gap:4px;background:var(--panel);padding:3px;border-radius:999px;border:1px solid var(--line);margin-left:18px;vertical-align:middle}
 .theme-ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:4px 13px;border-radius:999px;cursor:pointer}
-.theme-ctl button[aria-pressed="true"]{background:var(--text);color:var(--bg);font-weight:700}
-.date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:2px}
-.hero{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:34px}
-.hero h1{margin:10px 0 6px;font-size:clamp(26px,4.5vw,40px);line-height:1.2;word-break:break-word}
+.theme-ctl button[aria-pressed="true"]{background:var(--active-bg);color:var(--text);font-weight:600}
+.date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:.5px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.hero h1{margin:10px 0 6px;font-size:clamp(24px,4vw,34px);font-weight:600;line-height:1.2;word-break:break-word}
 .hero h1 a{color:var(--text)}
 .owner{display:flex;align-items:center;gap:10px;color:var(--muted)}
-.owner img{width:34px;height:34px;border-radius:50%}
+.owner img{width:28px;height:28px;border-radius:50%}
 .desc{font-size:18px;color:var(--desc);margin:14px 0 20px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:15px}
-.stats b{color:var(--text);font-size:18px}
-.today-stars{color:var(--accent);font-weight:800}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--muted)}
-.chips{margin:18px 0 4px}.chip{display:inline-block;background:var(--chip-bg);color:var(--chip-fg);border-radius:999px;padding:3px 12px;margin:0 6px 8px 0;font-size:13px}
+.stats b{color:var(--text);font-size:16px;font-weight:600}
+.today-stars{color:var(--accent);font-weight:600}
+
+.chips{margin:18px 0 4px}.chip{display:inline-block;color:var(--muted);margin:0 14px 6px 0;font-size:13px}
 .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:720px){.top-grid{grid-template-columns:1fr}.hero{padding:24px}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.card h3{margin:8px 0 6px;font-size:20px;word-break:break-word}.card h3 a{color:var(--text)}
+.card h3{margin:8px 0 6px;font-size:19px;font-weight:600;word-break:break-word}.card h3 a{color:var(--text)}
 .card .desc{font-size:15px;margin:8px 0 14px}
-.medal{font-size:13px;font-weight:800;letter-spacing:1px;color:var(--muted)}
-h2{font-size:17px;margin:0 0 14px}
+.medal{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
+h2{font-size:17px;font-weight:600;margin:0 0 14px}
 section{margin-top:44px}
 .section-note{color:var(--muted);font-size:14px;margin:-6px 0 16px}
 .row{display:flex;gap:16px;align-items:baseline;padding:15px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap}
-.rank{color:var(--muted);font-weight:800;min-width:30px}
-.row .name{font-weight:700}.row .meta{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.rank{color:var(--muted);font-weight:600;min-width:30px}
+.row .name{font-weight:600}.row .meta{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
 .row .d{flex-basis:100%;color:var(--muted);font-size:14px}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
-.badge{display:inline-block;background:var(--warn-bg);color:var(--warn-fg);border-radius:6px;padding:2px 10px;font-size:13px;margin-bottom:10px}
-.warn{display:inline-block;background:var(--warn-bg);color:var(--warn-fg);border-radius:6px;padding:1px 8px;font-size:12px;margin-left:8px;vertical-align:2px}
+.badge{color:var(--muted);font-size:12px;margin-left:8px;white-space:nowrap}.hero .badge{display:block;margin:0 0 10px}
+.warn{color:var(--muted);font-size:12px;margin-left:8px}
 `;
 
 function page(title, body) {
@@ -370,7 +370,7 @@ function page(title, body) {
 <meta name="description" content="${esc(config.site.subtitle)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="feed.xml">
 <style>${CSS}</style></head><body><div class="wrap">
-<header><div class="brand">★ Repository <span>Of The Day</span></div>
+<header><div class="brand">Repository <span>Of The Day</span></div>
 <nav><a href="index.html">今日精选</a><a href="blog/index.html">Blog 双语对照</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
 ${body}
 <footer>由 GitHub Actions 每日自动生成 · 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
@@ -385,7 +385,7 @@ set(t==='light'?'light':'dark');})();</script></body></html>`;
 }
 
 function langHtml(r) {
-  return r.language ? `<span><i class="dot"></i>${esc(r.language)}</span>` : '';
+  return r.language ? `<span>${esc(r.language)}</span>` : '';
 }
 
 function todayHeroHtml() {
@@ -403,7 +403,7 @@ function todayHeroHtml() {
 <div class="owner" style="margin-top:10px">${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="${esc(r.owner)}">` : ''}<span>${esc(r.owner)}</span></div>
 <h3><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a></h3>
 <p class="desc">${esc(r.description || '（该仓库未填写描述）')}</p>
-<div class="stats"><span>★ <b>${fmt(r.stars)}</b> 总 stars</span><span>⑂ <b>${fmt(r.forks)}</b> forks</span>${langHtml(r)}${r.license ? `<span>⚖ ${esc(r.license)}</span>` : ''}</div>
+<div class="stats"><span>总 stars <b>${fmt(r.stars)}</b></span><span>forks <b>${fmt(r.forks)}</b></span>${langHtml(r)}${r.license ? `<span>${esc(r.license)}</span>` : ''}</div>
 </article>`;
   return `
 <p class="date">${today} · 今日精选 REPOSITORY OF THE DAY · 前三</p>
@@ -413,8 +413,8 @@ function todayHeroHtml() {
 <h1><a href="${esc(first.htmlUrl)}">${esc(first.fullName)}</a></h1>
 <p class="desc">${esc(first.description || '（该仓库未填写描述）')}</p>
 <div class="stats">
-<span>★ <b>${fmt(first.stars)}</b> 总 stars</span><span>⑂ <b>${fmt(first.forks)}</b> forks</span>
-${langHtml(first)}${first.license ? `<span>⚖ ${esc(first.license)}</span>` : ''}
+<span>总 stars <b>${fmt(first.stars)}</b></span><span>forks <b>${fmt(first.forks)}</b></span>
+${langHtml(first)}${first.license ? `<span>${esc(first.license)}</span>` : ''}
 </div>
 <p style="margin-top:18px"><a href="${esc(first.htmlUrl)}">在 GitHub 查看 →</a></p>
 </article>
@@ -426,7 +426,7 @@ function historicalRowHtml(r, i) {
   const anomaly = r.anomaly || (r.stars ?? 0) >= ANOMALY_STARS;
   return `<div class="row"><span class="rank">#${i}</span>
 <a class="name" href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomaly ? '<span class="warn">异常量级 · 需人工核验</span>' : ''}
-<span class="meta">★ ${fmt(r.stars)} · ⑂ ${fmt(r.forks)}${r.language ? ` · <i class="dot"></i>${esc(r.language)}` : ''} · 终身评分 ${r.score}</span>
+<span class="meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''} · 终身评分 ${r.score}</span>
 <span class="d">${esc(r.description || '')}${r.velocity != null ? `（终身平均增速约 ${r.velocity} stars/天）` : ''}</span></div>`;
 }
 
@@ -449,7 +449,7 @@ const archiveBody = `<p class="date">ARCHIVE</p><h1 style="margin:0 0 22px">往�
       return `<div class="row"><span class="rank">${esc(h.date)}</span><span class="d" style="flex-basis:auto">${lines}</span></div>`;
     }
     return `<div class="row"><span class="rank">${esc(h.date)}</span><a class="name" href="${esc(h.repo.htmlUrl)}">${esc(h.repo.fullName)}</a>
-<span class="meta">★ ${fmt(h.repo.stars)} · 终身评分 ${h.repo.score}</span><span class="d">${esc(h.repo.description || '')}</span></div>`;
+<span class="meta">stars ${fmt(h.repo.stars)} · 终身评分 ${h.repo.score}</span><span class="d">${esc(h.repo.description || '')}</span></div>`;
   }).join('') || '<p style="color:var(--muted)">暂无归档。</p>');
 
 // ---------- RSS 2.0：每日一条 = 今日精选前三汇总 ----------
