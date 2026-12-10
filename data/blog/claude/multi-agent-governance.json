@@ -2,9 +2,9 @@
   "vendor": "claude",
   "slug": "multi-agent-governance",
   "title": "The political economy of multi-agent governance",
-  "titleZh": null,
+  "titleZh": "多 agent 治理的政治经济学",
   "summary": "Groups of AI agents can fail together even when each one acts sensibly. We look at five classic failures of collective action, four of them observed in our own systems, and test potential mitigations drawn from the history of “multi-human systems.”",
-  "summaryZh": null,
+  "summaryZh": "AI agent 群体即使各自行动看似合理，也可能一起失败。我们考察五种经典的集体行动失败，其中四种已在我们自己的系统中观察到，并测试借鉴自「多人类系统」历史的缓解办法。",
   "category": "Societal Impacts",
   "articleType": "research",
   "sources": [

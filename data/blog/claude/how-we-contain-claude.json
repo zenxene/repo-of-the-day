@@ -2,9 +2,9 @@
   "vendor": "claude",
   "slug": "how-we-contain-claude",
   "title": "How we contain Claude across products",
-  "titleZh": null,
+  "titleZh": "我们如何在各产品中约束 Claude",
   "summary": "As agents grow more capable, so does their potential blast radius. Here's what we learned building containment for claude.ai, Claude Code, and Cowork.",
-  "summaryZh": null,
+  "summaryZh": "agent 越能干，潜在波及范围（blast radius）就越大。这是我们为 claude.ai、Claude Code 与 Cowork 构建约束机制时学到的经验。",
   "category": "Engineering",
   "articleType": "research",
   "sources": [

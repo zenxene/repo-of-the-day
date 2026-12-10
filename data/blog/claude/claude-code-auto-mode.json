@@ -2,9 +2,9 @@
   "vendor": "claude",
   "slug": "claude-code-auto-mode",
   "title": "How we built Claude Code auto mode :  a safer way to skip permissions",
-  "titleZh": null,
+  "titleZh": "我们如何构建 Claude Code auto mode：一种更安全的跳过权限方式",
   "summary": "Claude Code users approve 93% of permission prompts. See how auto mode uses classifiers to cut approval fatigue while keeping developers safe.",
-  "summaryZh": null,
+  "summaryZh": "Claude Code 用户会批准 93% 的权限提示。auto mode 用分类器减少批准疲劳，同时保障开发者安全。",
   "category": "Engineering",
   "articleType": "research",
   "sources": [

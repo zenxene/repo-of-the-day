@@ -2,9 +2,9 @@
   "vendor": "claude",
   "slug": "harness-design-long-running-apps",
   "title": "Harness design for long-running application development",
-  "titleZh": null,
-  "summary": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
-  "summaryZh": null,
+  "titleZh": "为长时运行的应用开发设计 harness（运行框架）",
+  "summary": "Over the past several months I’ve been working on two interconnected problems: getting Claude to produce high-quality frontend designs, and getting it to build complete applications without human intervention.",
+  "summaryZh": "过去几个月，我一直在处理两个相互关联的问题：让 Claude 产出高质量的前端设计，以及让它在无人干预下构建完整的应用。",
   "category": "Engineering",
   "articleType": "research",
   "sources": [

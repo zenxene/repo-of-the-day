@@ -2,9 +2,9 @@
   "vendor": "claude",
   "slug": "managed-agents",
   "title": "Scaling Managed Agents :  Decoupling the brain from the hands",
-  "titleZh": null,
+  "titleZh": "规模化 Managed Agents：将大脑与双手解耦",
   "summary": "Harnesses encode assumptions that go stale as models improve. See how Managed Agents is built around interfaces that stay stable as harnesses change.",
-  "summaryZh": null,
+  "summaryZh": "harness（运行框架）编码的假设会随模型进步而过时。Managed Agents 围绕在 harness 变化时仍保持稳定的接口来构建。",
   "category": "Engineering",
   "articleType": "research",
   "sources": [

@@ -2,9 +2,9 @@
   "vendor": "deepseek",
   "slug": "v3-2-exp",
   "title": "Introducing DeepSeek-V3.2-Exp",
-  "titleZh": null,
+  "titleZh": "DeepSeek-V3.2-Exp 发布",
   "summary": "DeepSeek-V3.2-Exp debuts DeepSeek Sparse Attention (DSA) for faster, more efficient training & inference on long context, with API prices cut by 50%+.",
-  "summaryZh": null,
+  "summaryZh": "DeepSeek-V3.2-Exp 首发 DeepSeek Sparse Attention（DSA），长上下文训练与推理（inference）更高效，API 价格下调 50% 以上。",
   "category": "News",
   "articleType": "news",
   "sources": [

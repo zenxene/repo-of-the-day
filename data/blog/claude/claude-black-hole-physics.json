@@ -2,9 +2,9 @@
   "vendor": "claude",
   "slug": "claude-black-hole-physics",
   "title": "Claude solves two open problems in the physics of black holes",
-  "titleZh": null,
+  "titleZh": "Claude 解决了黑洞物理的两个开放问题",
   "summary": "Claude Fable 5.2 has solved two open problems in theoretical physics. Both concern black holes and the search for a theory of quantum gravity.",
-  "summaryZh": null,
+  "summaryZh": "Claude Fable 5.2 解决了理论物理的两个开放问题，两者都关乎黑洞与量子引力理论的探寻。",
   "category": "Science",
   "articleType": "research",
   "sources": [

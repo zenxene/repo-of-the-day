@@ -2,9 +2,9 @@
   "vendor": "deepmind",
   "slug": "interpreting-mass-spectra-with-google-antigravity",
   "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
-  "titleZh": null,
+  "titleZh": "从谱图到结构：用 Google Antigravity 的 Mass Spec Skills 识别分子",
   "summary": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.",
-  "summaryZh": null,
+  "summaryZh": "Mass Spec Skills 让使用 Google Antigravity 的科学家能够解析串联质谱。",
   "category": null,
   "articleType": "blog",
   "sources": [
