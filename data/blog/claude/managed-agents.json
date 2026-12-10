@@ -13,13 +13,13 @@
   "publishedOn": "2026-04-08",
   "url": "https://www.anthropic.com/research/managed-agents",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:53.771Z",
+  "fetchedAt": "2026-12-10T14:06:16.351Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
     {
       "type": "p",
-      "text": "Get started with Claude Managed Agents by following our docs . \nA running topic on the Engineering Blog is how to build effective agents and design harnesses for long-running work . A common thread across this work is that harnesses encode assumptions about what Claude can’t do on its own. However, those assumptions need to be frequently questioned because they can go stale as models improve.",
+      "text": "Get started with Claude Managed Agents by following our docs . A running topic on the Engineering Blog is how to build effective agents and design harnesses for long-running work . A common thread across this work is that harnesses encode assumptions about what Claude can’t do on its own. However, those assumptions need to be frequently questioned because they can go stale as models improve.",
       "zh": null
     },
     {
@@ -41,6 +41,13 @@
       "type": "p",
       "text": "Managed Agents follow the same pattern. We virtualized the components of an agent: a session (the append-only log of everything that happened), a harness (the loop that calls Claude and routes Claude’s tool calls to the relevant infrastructure), and a sandbox (an execution environment where Claude can run code and edit files). This allows the implementation of each to be swapped without disturbing the others. We're opinionated about the shape of these interfaces, not about what runs behind them.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/903b624ada206b10753a24c6a1367e74a869165d.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "",
+      "captionZh": null
     },
     {
       "type": "h2",
@@ -88,6 +95,13 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://assets.claude.com/7e932a72d45541a6a8a7585181f10efbf018d5c8.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "The security boundary. In the coupled design, any untrusted code that Claude generated was run in the same container as credentials—so a prompt injection only had to convince Claude to read its own environment. Once an attacker has those tokens, they can spawn fresh, unrestricted sessions and delegate work to them. Narrow scoping is an obvious mitigation, but this encodes an assumption about what Claude can't do with a limited token—and Claude is getting increasingly smart. The structural fix was to make sure the tokens are never reachable from the sandbox where Claude’s generated code runs.",
       "zh": null
@@ -111,6 +125,13 @@
       "type": "p",
       "text": "But irreversible decisions to selectively retain or discard context can lead to failures. It is difficult to know which tokens the future turns will need. If messages are transformed by a compaction step, the harness removes compacted messages from Claude’s context window, and these are recoverable only if they are stored. Prior work has explored ways to address this by storing context as an object that lives outside the context window. For example, context can be an object in a REPL that the LLM programmatically accesses by writing code to filter or slice it.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/62203b5b91fee236b0e2752e96ff564044bcbc2a.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -151,6 +172,13 @@
       "type": "p",
       "text": "Decoupling the brain from the hands makes each hand a tool, execute(name, input) → string : a name and input go in, and a string is returned. That interface supports any custom tool, any MCP server, and our own tools. The harness doesn’t know whether the sandbox is a container, a phone, or a Pokémon emulator. And because no hand is coupled to any brain, brains can pass hands to one another.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/1dff25b906f1c276cfb27c2a36638b1128dc4d2a.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "",
+      "captionZh": null
     },
     {
       "type": "h2",

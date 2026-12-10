@@ -13,10 +13,20 @@
   "publishedOn": "2026-12-09",
   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:55.567Z",
+  "fetchedAt": "2026-12-10T14:06:19.025Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
+    {
+      "type": "p",
+      "text": "Since we launched ChatGPT four years ago, people have wondered how much water and power it takes for AI to answer a question.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "So which is it? And why are the numbers so far apart?",
+      "zh": null
+    },
     {
       "type": "p",
       "text": "The short answer is that different studies measure different things. Some only look at direct use—the water and electricity it takes to run and cool a data center—while others also include indirect use—like the water power plants consume to generate the electricity. And every study uses different assumptions, different locations, and different energy sources.",
@@ -58,19 +68,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Median: 0.33 watt-hours, about as much as a TV uses in 15 seconds.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Average: 2.9 watt-hours, a little over two minutes of TV.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "90th percentile: 2.7 watt-hours, about two minutes of TV.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Median: 0.33 watt-hours, about as much as a TV uses in 15 seconds.",
+          "zh": null
+        },
+        {
+          "text": "Average: 2.9 watt-hours, a little over two minutes of TV.",
+          "zh": null
+        },
+        {
+          "text": "90th percentile: 2.7 watt-hours, about two minutes of TV.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -78,19 +91,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Median: 0.002 milliliters, a drop about the size of a sesame seed.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Average: 0.97 milliliters, about a fifth of a teaspoon.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "90th percentile: 1.0 milliliter, also about a fifth of a teaspoon.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Median: 0.002 milliliters, a drop about the size of a sesame seed.",
+          "zh": null
+        },
+        {
+          "text": "Average: 0.97 milliliters, about a fifth of a teaspoon.",
+          "zh": null
+        },
+        {
+          "text": "90th percentile: 1.0 milliliter, also about a fifth of a teaspoon.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -98,19 +114,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Median: 0.91 milliliters, about a fifth of a teaspoon.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Average: 11 milliliters, a little over two teaspoons.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "90th percentile: 11 milliliters, a little over two teaspoons.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Median: 0.91 milliliters, about a fifth of a teaspoon.",
+          "zh": null
+        },
+        {
+          "text": "Average: 11 milliliters, a little over two teaspoons.",
+          "zh": null
+        },
+        {
+          "text": "90th percentile: 11 milliliters, a little over two teaspoons.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -118,19 +137,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Median: 0.15 grams of CO₂ equivalent, about what a gas-powered car emits driving two feet.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Average: 1.5 grams, about 20 feet of driving.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "90th percentile: 1.5 grams, about 20 feet of driving.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Median: 0.15 grams of CO₂ equivalent, about what a gas-powered car emits driving two feet.",
+          "zh": null
+        },
+        {
+          "text": "Average: 1.5 grams, about 20 feet of driving.",
+          "zh": null
+        },
+        {
+          "text": "90th percentile: 1.5 grams, about 20 feet of driving.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -163,19 +185,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "A half-liter bottle of water: about 250,000 median queries, or 500 at the 90th percentile.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "A shower (about 60 liters): 30 million median queries, or 60,000 at the 90th percentile.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "A day of water use at home for the average American (about 310 liters): 155 million median queries, or 310,000 at the 90th percentile. 3",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "A half-liter bottle of water: about 250,000 median queries, or 500 at the 90th percentile.",
+          "zh": null
+        },
+        {
+          "text": "A shower (about 60 liters): 30 million median queries, or 60,000 at the 90th percentile.",
+          "zh": null
+        },
+        {
+          "text": "A day of water use at home for the average American (about 310 liters): 155 million median queries, or 310,000 at the 90th percentile. 3",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "h3",
@@ -183,19 +208,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Running a microwave for one minute: 51 median queries, or about 6 average ones.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Brewing a pot of coffee: 364 median queries, or about 40 average ones.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Drying a load of laundry in an electric dryer: 9,700 median queries, or about 1,100 average ones. 4",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Running a microwave for one minute: 51 median queries, or about 6 average ones.",
+          "zh": null
+        },
+        {
+          "text": "Brewing a pot of coffee: 364 median queries, or about 40 average ones.",
+          "zh": null
+        },
+        {
+          "text": "Drying a load of laundry in an electric dryer: 9,700 median queries, or about 1,100 average ones. 4",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "h3",
@@ -228,34 +256,34 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "It’s a sample. Our data covers just over a quarter of our inference capacity. The data centers we studied match the rest of our fleet on the measures we checked, but there may be differences elsewhere.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Grid water and emissions are U.S.-only. We didn’t have comparable grid data elsewhere.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Emissions reflect the local grid, not clean-energy purchases. For Google sites, counting the renewable energy our providers buy lowers emissions by 89%.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "It’s a snapshot. These are figures from a single month, and models, chips, and usage all change.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "It’s incomplete. The headline numbers don’t include training (for one recent flagship model, pretraining works out to about 2.43 watt-hours per query so far, a figure that falls as the model serves more queries), API traffic, building data centers, or manufacturing chips.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "It measures queries, not communities. This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid. Because we’ve rented capacity rather than built our own, we don’t have that data.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "It’s a sample. Our data covers just over a quarter of our inference capacity. The data centers we studied match the rest of our fleet on the measures we checked, but there may be differences elsewhere.",
+          "zh": null
+        },
+        {
+          "text": "Grid water and emissions are U.S.-only. We didn’t have comparable grid data elsewhere.",
+          "zh": null
+        },
+        {
+          "text": "Emissions reflect the local grid, not clean-energy purchases. For Google sites, counting the renewable energy our providers buy lowers emissions by 89%.",
+          "zh": null
+        },
+        {
+          "text": "It’s a snapshot. These are figures from a single month, and models, chips, and usage all change.",
+          "zh": null
+        },
+        {
+          "text": "It’s incomplete. The headline numbers don’t include training (for one recent flagship model, pretraining works out to about 2.43 watt-hours per query so far, a figure that falls as the model serves more queries), API traffic, building data centers, or manufacturing chips.",
+          "zh": null
+        },
+        {
+          "text": "It measures queries, not communities. This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid. Because we’ve rented capacity rather than built our own, we don’t have that data.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "h2",
@@ -303,34 +331,57 @@
       "zh": null
     },
     {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "2026",
+          "zh": null
+        },
+        {
+          "text": "ChatGPT",
+          "zh": null
+        },
+        {
+          "text": "Codex",
+          "zh": null
+        }
+      ]
+    },
+    {
       "type": "h2",
       "text": "Footnotes",
       "zh": null
     },
     {
-      "type": "li",
-      "text": "1 Traffic data was anonymous inference request metadata such as token counts, plan type, and site serving the request.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "2 Indirect water and emissions are analyzed for U.S. sites only. Energy and direct water use are for a sample of global sites.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "3 Sources: Average shower ( EPA 2017 ⁠ (opens in a new window) ), daily water use at home ( USGS, Estimated Use of Water in the United States in 2015 ⁠ (opens in a new window) , Circular 1441, 2018, p. 22 and Table 6: 82 U.S. gallons per person per day).",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "5 Source: Average daily driving ( FHWA, Summary of Travel Trends: 2022 National Household Travel Survey ⁠ (opens in a new window) , January 2024, Table 2-9, p. 16: 21.84 vehicle-miles per driver per day).",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "6 U.S. Energy Information Administration, Table CE5.1b, “Detailed household site electricity end-use consumption, part 2: totals, 2020” ⁠ (opens in a new window) , 2020 Residential Energy Consumption Survey (revised March 2024), p. 5, “All homes” row. The reported most-used, second, and third TVs consumed 25.2 + 9.1 + 3.7 = 38.0 billion kWh in 2020, or 103.8 million kWh per day (366 days).",
-      "zh": null
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "text": "1 Traffic data was anonymous inference request metadata such as token counts, plan type, and site serving the request.",
+          "zh": null
+        },
+        {
+          "text": "2 Indirect water and emissions are analyzed for U.S. sites only. Energy and direct water use are for a sample of global sites.",
+          "zh": null
+        },
+        {
+          "text": "3 Sources: Average shower ( EPA 2017 ⁠ (opens in a new window) ), daily water use at home ( USGS, Estimated Use of Water in the United States in 2015 ⁠ (opens in a new window) , Circular 1441, 2018, p. 22 and Table 6: 82 U.S. gallons per person per day).",
+          "zh": null
+        },
+        {
+          "text": "4 Sources: 1,000 W microwave, Wirecutter’s Pick for Best Budget Microwave ⁠ (opens in a new window) , brewing coffee Silicon Valley Power ⁠ (opens in a new window) , electric dryer calculated from EIA RECS Survey data ⁠ (opens in a new window) .",
+          "zh": null
+        },
+        {
+          "text": "5 Source: Average daily driving ( FHWA, Summary of Travel Trends: 2022 National Household Travel Survey ⁠ (opens in a new window) , January 2024, Table 2-9, p. 16: 21.84 vehicle-miles per driver per day).",
+          "zh": null
+        },
+        {
+          "text": "6 U.S. Energy Information Administration, Table CE5.1b, “Detailed household site electricity end-use consumption, part 2: totals, 2020” ⁠ (opens in a new window) , 2020 Residential Energy Consumption Survey (revised March 2024), p. 5, “All homes” row. The reported most-used, second, and third TVs consumed 25.2 + 9.1 + 3.7 = 38.0 billion kWh in 2020, or 103.8 million kWh per day (366 days).",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "h2",
@@ -338,14 +389,35 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/6IxY662lnaZansOYahraPR/944ebce591f1e329775a9007130d67bb/millennium-expands-openai-access-cover.png?w=3840&q=90&fm=webp",
+      "alt": "Millennium expands access to OpenAI models and expertise — Cover",
+      "caption": "Millennium expands access to OpenAI models and expertise — Cover",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "Company Dec 8, 2026",
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/4lvvJAqzi7TIRxJYoJa3i9/d6f9d5997e10a4c1e48bce90e34072e6/expanding-ai-access-california-government-cover.png?w=3840&q=90&fm=webp",
+      "alt": "Expanding access to AI across California’s state and local governments — Cover",
+      "caption": "Expanding access to AI across California’s state and local governments — Cover",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "Global Affairs Dec 4, 2026",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&q=90&fm=webp",
+      "alt": "OpenAI and Salesforce partnership — Art card",
+      "caption": "OpenAI and Salesforce partnership — Art card",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -355,5 +427,5 @@
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 67
+  "totalBlocks": 76
 }

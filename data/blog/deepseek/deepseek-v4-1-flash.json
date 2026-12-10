@@ -13,7 +13,7 @@
   "publishedOn": "2026-09-10",
   "url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:56.759Z",
+  "fetchedAt": "2026-12-10T14:06:19.970Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -21,6 +21,13 @@
       "type": "p",
       "text": "Cache-hit charges often account for a large share of agent costs. Compressing the cache cuts those costs significantly.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/deepseek-v4-1-flash/kv-cache.png",
+      "alt": "DeepSeek KV cache size across model generations",
+      "caption": "DeepSeek KV cache size across model generations",
+      "captionZh": null
     },
     {
       "type": "h2",
@@ -33,19 +40,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "V4-Flash & V4-Flash-Vision-Exp are retired. For compatibility, deepseek-v4-flash and deepseek-v4-flash-vision-exp temporarily route to V4.1-Flash.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Tests by multiple parties put V4.1-Flash ahead of V4-Pro on performance, cost, speed & total runtime. We’re phasing out V4-Pro.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Starting at 04:00 UTC on Sept 14, 2026, all deepseek-v4-pro requests will route to V4.1-Flash at V4.1-Flash rates. This will continue until V4.1-Pro launches.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "V4-Flash & V4-Flash-Vision-Exp are retired. For compatibility, deepseek-v4-flash and deepseek-v4-flash-vision-exp temporarily route to V4.1-Flash.",
+          "zh": null
+        },
+        {
+          "text": "Tests by multiple parties put V4.1-Flash ahead of V4-Pro on performance, cost, speed & total runtime. We’re phasing out V4-Pro.",
+          "zh": null
+        },
+        {
+          "text": "Starting at 04:00 UTC on Sept 14, 2026, all deepseek-v4-pro requests will route to V4.1-Flash at V4.1-Flash rates. This will continue until V4.1-Pro launches.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -63,19 +73,29 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Peak/off-peak pricing continues to balance demand.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Peak/off-peak pricing continues to balance demand.",
+          "zh": null
+        },
+        {
+          "text": "Off-peak rates are 50% of peak rates. Schedule flexible workloads off-peak to save.",
+          "zh": null
+        },
+        {
+          "text": "New pricing takes effect at 04:00 UTC on Sept 10, 2026.",
+          "zh": null
+        }
+      ]
     },
     {
-      "type": "li",
-      "text": "Off-peak rates are 50% of peak rates. Schedule flexible workloads off-peak to save.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "New pricing takes effect at 04:00 UTC on Sept 10, 2026.",
-      "zh": null
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/deepseek-v4-1-flash/pricing-en.jpg",
+      "alt": "DeepSeek-V4.1-Flash API pricing",
+      "caption": "DeepSeek-V4.1-Flash API pricing",
+      "captionZh": null
     },
     {
       "type": "h2",
@@ -93,17 +113,21 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "DeepSeek-V4.1-Flash — Hugging Face",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "DeepSeek-V4.1-Flash Technical Report",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "DeepSeek-V4.1-Flash — Hugging Face",
+          "zh": null
+        },
+        {
+          "text": "DeepSeek-V4.1-Flash Technical Report",
+          "zh": null
+        }
+      ]
     }
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 17
+  "totalBlocks": 19
 }

@@ -13,13 +13,13 @@
   "publishedOn": "2026-12-09",
   "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:55.252Z",
+  "fetchedAt": "2026-12-10T14:06:18.730Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
     {
       "type": "p",
-      "text": "Share Inside Mazda’s design process Inside Mazda’s design process Optimizing designs with teams of agents Accelerating optimization with surrogates Turning workflows into training tasks Looking ahead Inside Mazda’s design process Optimizing designs with teams of agents Accelerating optimization with surrogates Turning workflows into training tasks Looking ahead We recently shared advances in model capabilities that are accelerating the use of AI in physical engineering. We’re now working with partners to apply these capabilities to real-world problems. Today, we’re sharing what we’ve learned from our collaboration with Mazda.",
+      "text": "We recently shared advances in model capabilities that are accelerating the use of AI in physical engineering. We’re now working with partners to apply these capabilities to real-world problems. Today, we’re sharing what we’ve learned from our collaboration with Mazda.",
       "zh": null
     },
     {
@@ -64,6 +64,11 @@
     },
     {
       "type": "p",
+      "text": "—Akihiro Nakata, Principal Engineer, Mazda",
+      "zh": null
+    },
+    {
+      "type": "p",
       "text": "Mazda then used STAR-CCM+ to run higher-fidelity simulations of how air flowed around the entire car over time. The improvement at the nose held up, but, unexpectedly, total drag on the vehicle increased. Mazda’s engineers’ analysis explained why: the airflow off the nose retained more energy and was redirected around the sides of the car and eventually curled around the rear of the vehicle, disrupting the wake behind the car. This led to added drag at the rear, which outweighed the gains at the front. This finding prompted us to explore whole-vehicle optimization using AI agents working as a team.",
       "zh": null
     },
@@ -88,6 +93,13 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/4Wec3v9DYaFOTV5L22dR3z/2fb339a114e5c0052d009a32e00d029c/mazda-04-agent-team-workflow-textured-2026-12-01.png?w=3840&q=90&fm=webp",
+      "alt": "Diagram of agent teams exploring vehicle designs, simulating airflow, and sharing results through a common memory board.",
+      "caption": "",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "We applied this approach to optimizing the aerodynamics of a 2017 Mazda CX-5 by assembling four teams of four agents, each powered by an internal OpenAI model and all working toward reducing total vehicle drag. Each team developed its own design, with a lead agent coordinating three agents exploring different regions of the car.",
       "zh": null
@@ -98,19 +110,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Explore new designs. Modify geometry, explore alternative shapes, and build on promising designs from their own or other teams.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Evaluate performance. Run simulations to estimate overall vehicle drag, check design constraints, and compare results against previous designs.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Share findings. Communicate designs, results, and observations through a shared message board, enabling teams to build on one another’s discoveries.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Explore new designs. Modify geometry, explore alternative shapes, and build on promising designs from their own or other teams.",
+          "zh": null
+        },
+        {
+          "text": "Evaluate performance. Run simulations to estimate overall vehicle drag, check design constraints, and compare results against previous designs.",
+          "zh": null
+        },
+        {
+          "text": "Share findings. Communicate designs, results, and observations through a shared message board, enabling teams to build on one another’s discoveries.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -143,14 +158,18 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Zero-shot prediction: Given a test car’s shape, Astra predicted pressure and wall shear stress (friction from airflow) across its surface, without access to the dataset’s training examples.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Build a predictive model: Given simulation data from a set of training cars, Astra built a surrogate, a model that approximates simulation results, to predict pressure and wall shear stress on the test cars.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Zero-shot prediction: Given a test car’s shape, Astra predicted pressure and wall shear stress (friction from airflow) across its surface, without access to the dataset’s training examples.",
+          "zh": null
+        },
+        {
+          "text": "Build a predictive model: Given simulation data from a set of training cars, Astra built a surrogate, a model that approximates simulation results, to predict pressure and wall shear stress on the test cars.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -208,6 +227,25 @@
       "zh": null
     },
     {
+      "type": "p",
+      "text": "—Tsuyoshi Nishihara, Technical Leader, Mazda",
+      "zh": null
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "ChatGPT",
+          "zh": null
+        },
+        {
+          "text": "2026",
+          "zh": null
+        }
+      ]
+    },
+    {
       "type": "h2",
       "text": "Footnotes",
       "zh": null
@@ -238,14 +276,35 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/5L9fx2EPZox7oZvKOseHie/d626d2d0e39f24416c98afb52ec85f92/forward-deployed-engineering-means-cover-art.png?w=3840&q=90&fm=webp",
+      "alt": "What FDE means at OpenAI — Cover art",
+      "caption": "What FDE means at OpenAI — Cover art",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "AI Adoption Oct 22, 2026",
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/mSi6hls2IXr3ax2lH8vTj/5a364b116ec5584ec7415feb4c1a7033/index-how-ai-native-companies-turn-workflows-into-operating-capability--cover-v001.png?w=3840&q=90&fm=webp",
+      "alt": "How AI-native companies turn workflows into operating capability — card image",
+      "caption": "How AI-native companies turn workflows into operating capability — card image",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "AI Adoption Sep 1, 2026",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/i8FWARGpSxYbF9iCeAgfQ/5f0480157bd0a08505801483eb7a1e4b/cover-v2.png?w=3840&q=90&fm=webp",
+      "alt": "Introducing the Admin plugin for ChatGPT Work and Codex — art card v2",
+      "caption": "Introducing the Admin plugin for ChatGPT Work and Codex — art card v2",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -255,5 +314,5 @@
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 47
+  "totalBlocks": 54
 }

@@ -13,13 +13,13 @@
   "publishedOn": "2026-12-01",
   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:58.947Z",
+  "fetchedAt": "2026-12-10T14:06:23.400Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
     {
       "type": "p",
-      "text": "Share Copied To help researchers spend less time combing through documents and more time advancing scientific discovery, we are introducing new Scientific Literature customizations in Antigravity , our agentic science workbench.",
+      "text": "To help researchers spend less time combing through documents and more time advancing scientific discovery, we are introducing new Scientific Literature customizations in Antigravity , our agentic science workbench.",
       "zh": null
     },
     {
@@ -38,14 +38,18 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Dataset Curator: Extracts and combines both quantitative and qualitative data across PDFs, figures, and supplementary materials. It condenses weeks of manual spreadsheet curation into hours, while linking extracted data points directly to their sources in the papers for easy provenance tracking.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Citation Checker: Audits scientific papers by verifying bibliography entries against authoritative databases and checking whether the cited work's text logically supports each in-text claim. It helps authors, reviewers, and readers catch potentially hallucinated references and ungrounded attributions.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Dataset Curator: Extracts and combines both quantitative and qualitative data across PDFs, figures, and supplementary materials. It condenses weeks of manual spreadsheet curation into hours, while linking extracted data points directly to their sources in the papers for easy provenance tracking.",
+          "zh": null
+        },
+        {
+          "text": "Citation Checker: Audits scientific papers by verifying bibliography entries against authoritative databases and checking whether the cited work's text logically supports each in-text claim. It helps authors, reviewers, and readers catch potentially hallucinated references and ungrounded attributions.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -55,6 +59,11 @@
     {
       "type": "h2",
       "text": "Dataset Curator: Turning unstructured papers into verifiable datasets",
+      "zh": null
+    },
+    {
+      "type": "h4",
+      "text": "Valuable data is trapped across text, figures, and supplements",
       "zh": null
     },
     {
@@ -68,39 +77,62 @@
       "zh": null
     },
     {
+      "type": "h4",
+      "text": "The workflow: Parallel extraction with provenance verification",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "To illustrate how this works in practice, imagine researchers analyzing carbon sequestration patterns across forest plantations using published field studies.",
       "zh": null
     },
     {
-      "type": "p",
-      "text": "(What the agent does): First, the scientist and agent jointly design and refine the target JSON schema, agreeing on the exact measurements, units, experimental conditions, and ontology mappings to capture. The orchestrator fetches full texts and supplements, either open access online or user uploaded. Parallel subagents are then dispatched across batches of papers. Each subagent extracts both the normalized value and its exact verbatim string, page, and table/figure or spreadsheet cell coordinates for provenance verification.",
+      "type": "image",
+      "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/lybUNq6fKRwskTfb/Antigravity__prompt_figure_01__light.svg",
+      "alt": "An interface text box displaying a search prompt about finding forestry literature on aboveground carbon, featuring a \"Carbon\" filter tag and a microphone icon.",
+      "caption": "(What the agent does): First, the scientist and agent jointly design and refine the target JSON schema, agreeing on the exact measurements, units, experimental conditions, and ontology mappings to capture. The orchestrator fetches full texts and supplements, either open access online or user uploaded. Parallel subagents are then dispatched across batches of papers. Each subagent extracts both the normalized value and its exact verbatim string, page, and table/figure or spreadsheet cell coordinates for provenance verification.",
+      "captionZh": null
+    },
+    {
+      "type": "h4",
+      "text": "Automatic verification in the Curated Dataset Viewer",
       "zh": null
     },
     {
       "type": "p",
-      "text": "Automatic verification in the Curated Dataset Viewer The Curated Dataset Viewer brings this collaboration into one interactive workspace: scientists can inspect the curated dataset as rows stream in, track the live stage of curation, and review further details about the papers used-before refining via chat or exporting to CSV or Excel (.xlsx).\nProvenance verification is central to agent-scientist collaboration when validating the quality of extracted data. Built-in verification deterministically checks that every curated item matches its assigned source text or figure. The viewer helps users validate the quality of extracted data by clicking any cell to jump straight to its highlighted bounding box in the source paper, allowing for precise confirmation and understanding of the context surrounding the data.",
+      "text": "The Curated Dataset Viewer brings this collaboration into one interactive workspace: scientists can inspect the curated dataset as rows stream in, track the live stage of curation, and review further details about the papers used-before refining via chat or exporting to CSV or Excel (.xlsx). Provenance verification is central to agent-scientist collaboration when validating the quality of extracted data. Built-in verification deterministically checks that every curated item matches its assigned source text or figure. The viewer helps users validate the quality of extracted data by clicking any cell to jump straight to its highlighted bounding box in the source paper, allowing for precise confirmation and understanding of the context surrounding the data.",
+      "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://lh3.googleusercontent.com/wYzM5bncpu889G1LPuXv9syJWst6EgUUVzRzBnsn0KZh-nc6xY4o3MvOsAC9xacoVWpjHLCxyORCElVXjbDVbVi0uq8uZmdgM9PuWUydxCspphvSsA=w1440",
+      "alt": "An AI agent interface extracting forestry data from research PDFs into a structured data table, with a highlighted source document showing provenance verification.",
+      "caption": "Clicking any extracted cell in the Curated Dataset Viewer opens the exact page with a bounding box surrounding the data in the source paper.",
+      "captionZh": null
+    },
+    {
+      "type": "h4",
+      "text": "Performance metrics",
       "zh": null
     },
     {
       "type": "p",
-      "text": "Clicking any extracted cell in the Curated Dataset Viewer opens the exact page with a bounding box surrounding the data in the source paper.",
+      "text": "To rigorously evaluate agentic systems in reproducing expert-curated datasets without LLM auto-raters, we benchmarked models and agent harnesses across 12 manually curated benchmarks (1,036 papers) from the natural, physical, and social sciences. Each benchmark programmatically scores precision, recall, and F1 on quantitative and categorical ground-truth fields—such as enzyme kinetic constants, crystal dimensions, exoplanet masses, and economic elasticities.",
       "zh": null
     },
     {
-      "type": "p",
-      "text": "Performance metrics To rigorously evaluate agentic systems in reproducing expert-curated datasets without LLM auto-raters, we benchmarked models and agent harnesses across 12 manually curated benchmarks (1,036 papers) from the natural, physical, and social sciences. Each benchmark programmatically scores precision, recall, and F1 on quantitative and categorical ground-truth fields—such as enzyme kinetic constants, crystal dimensions, exoplanet masses, and economic elasticities.",
-      "zh": null
+      "type": "image",
+      "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/xiHZNBzXHFCH7Q7m/AGY_literature_figure-02_light.svg",
+      "alt": "AGY_literature_figure-02_light",
+      "caption": "Multi-paper batch curation accuracy (mean F1) across 12 expert-curated scientific benchmarks (1,036 papers) spanning the natural, physical, and social sciences (see whitepaper for details).",
+      "captionZh": null
     },
     {
-      "type": "p",
-      "text": "Multi-paper batch curation accuracy (mean F1) across 12 expert-curated scientific benchmarks (1,036 papers) spanning the natural, physical, and social sciences (see whitepaper for details).",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Gemini 4 Carbon on Google Antigravity achieves high overall accuracy (0.65 F1) at an average cost of ~$1.05 per paper with Neon performing nearly as well for a fraction of the cost (0.63 F1, ~$0.38 per paper). API costs reflect standard public list prices as of Dec 1, 2026 (including prompt caching and thinking tokens, excluding harness pricing for Google Antigravity, Claude Code or OpenAI Codex-see whitepaper for details).",
-      "zh": null
+      "type": "image",
+      "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/ZwHI-10usOCxBr82/AGY_literature_figure-03_light.svg",
+      "alt": "Step plot titled \"Batch cost\" comparing accuracy (F1, with skill) against API cost per paper (USD, log scale) for various AI models like Gemini, GPT, and Claude.",
+      "caption": "Gemini 4 Carbon on Google Antigravity achieves high overall accuracy (0.65 F1) at an average cost of ~$1.05 per paper with Neon performing nearly as well for a fraction of the cost (0.63 F1, ~$0.38 per paper). API costs reflect standard public list prices as of Dec 1, 2026 (including prompt caching and thinking tokens, excluding harness pricing for Google Antigravity, Claude Code or OpenAI Codex-see whitepaper for details).",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -114,77 +146,27 @@
     },
     {
       "type": "p",
-      "text": "“In 2021, we published RefPlantNLR, a database of 481 experimentally validated plant immune receptors that took a year to compile by hand. With Dataset Curator, I added 410 receptors in less than a week, fitting the work around travel and meetings: 254 from five years of new papers and 156 from patent filings. That’s an 85% expansion, bringing the total to 891 and extending coverage to previously unrepresented plant orders. It gives us a much richer resource for understanding and engineering plant immunity.”",
+      "text": "Sophien Kamoun Professor, The Sainsbury Laboratory",
       "zh": null
     },
     {
       "type": "p",
-      "text": "Sophien Kamoun",
+      "text": "Sarah Brown Ph.D., Postdoctoral Associate, Edible Atlas at Duke University",
       "zh": null
     },
     {
       "type": "p",
-      "text": "Professor, The Sainsbury Laboratory",
+      "text": "Sean Mayes Professor, University of Nottingham",
       "zh": null
     },
     {
       "type": "p",
-      "text": "“We’ve been using Dataset Curator to expand our existing FoodSeq reference database (3,688 records / 3,618 species) with foods documented to be eaten by humans across peer-reviewed literature and institutional sources. Soon it was scanning a thousand papers without issue—extracting 18,574 records across 354 sources and adding 7,663 new species, bringing our combined database to 22,262 verified records across 11,281 unique biological species. I loved the Curated Dataset Viewer tool! It made it extremely easy to verify entries in the database and check the provenance of each entry.”",
+      "text": "Nick Dulvy Professor, Simon Fraser University",
       "zh": null
     },
     {
       "type": "p",
-      "text": "Sarah Brown",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Ph.D., Postdoctoral Associate, Edible Atlas at Duke University",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "“I could simply describe what I wanted, such as the paper, the figure and the fields, and get back a structured dataset. For a crop like bambara groundnut, where the data is scattered across papers and old project reports, that is exactly the kind of help we need.”",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Sean Mayes",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Professor, University of Nottingham",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "“We are currently building SharkipediaBenchmark, an automated dual-reader scientific literature extraction benchmark evaluating frontier models on extracting structured shark and ray life-history parameters (age, growth, maturity, and reproduction) from ~250 peer-reviewed PDFs. In our pilot evaluations on 26 development papers (with a view to eventually ingesting the full corpus of 10K papers once we get the extraction process working reliably), Gemini 4 Argon achieved 0.944 recall on primary trait records.”",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Nick Dulvy",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Professor, Simon Fraser University",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "“Curating robust and open infectious disease datasets is the backbone for understanding biological processes and opens the possibility for designing therapeutic interventions. Antigravity provably supercharges this work.”",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Bernardo Gutierrez",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Postdoctoral Associate, University of Oxford",
+      "text": "Bernardo Gutierrez Postdoctoral Associate, University of Oxford",
       "zh": null
     },
     {
@@ -198,6 +180,11 @@
       "zh": null
     },
     {
+      "type": "h4",
+      "text": "Catching citation errors and ungrounded claims",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "Scientific credibility relies on accurate citations. Yet as publication volume grows and generative AI enters writing workflows, authors, peer reviewers, and readers face two increasing risks: bibliographic hallucinations (non-existent or mismatched references) and ungrounded claim attributions (citing a real paper that does not logically support the stated claim). Manually cross-checking dozens of references and hunting for supporting passages across cited PDFs can take many hours.",
       "zh": null
@@ -208,9 +195,28 @@
       "zh": null
     },
     {
+      "type": "h4",
+      "text": "The workflow: Two-tier auditing for existence and entailment",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "Suppose an author or reviewer wants to audit a paper manuscript containing 60 references and over 100 in-text claims during the submission or publication stages.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/tytvYtW5rluRdBPk/Antigravity__prompt_figure_03__light.svg",
+      "alt": "An input field displaying the text \"Check claims and references in paper_submission.pdf\" with a \"Carbon\" dropdown menu.",
+      "caption": "An input field displaying the text \"Check claims and references in paper_submission.pdf\" with a \"Carbon\" dropdown menu.",
+      "captionZh": null
+    },
+    {
+      "type": "image",
+      "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/VKus1uGk2ntI7RE-/Antigravity__prompt_figure_03__dark.svg",
+      "alt": "A dark-themed user interface prompt box displaying the text \"Check claims and references in paper_submission.pdf\" with a \"Carbon\" dropdown menu and microphone icon.",
+      "caption": "A dark-themed user interface prompt box displaying the text \"Check claims and references in paper_submission.pdf\" with a \"Carbon\" dropdown menu and microphone icon.",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -218,13 +224,22 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Reference Existence Check: Compares each bibliographical reference against the closest matching results in CrossRef, OpenAlex, and standard Web Search to flag potential inconsistencies which may need to be fixed.",
-      "zh": null
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "text": "Reference Existence Check: Compares each bibliographical reference against the closest matching results in CrossRef, OpenAlex, and standard Web Search to flag potential inconsistencies which may need to be fixed.",
+          "zh": null
+        },
+        {
+          "text": "Claim Entailment Check: Fetches available open-access full texts for matched references and tests whether the cited paper supports the claims that are attributed to it.",
+          "zh": null
+        }
+      ]
     },
     {
-      "type": "li",
-      "text": "Claim Entailment Check: Fetches available open-access full texts for matched references and tests whether the cited paper supports the claims that are attributed to it.",
+      "type": "h4",
+      "text": "Interactive auditing in the Citation Check Viewer",
       "zh": null
     },
     {
@@ -233,9 +248,11 @@
       "zh": null
     },
     {
-      "type": "p",
-      "text": "The Citation Check Viewer highlights claims and references on the manuscript PDF and surfaces verbatim evidence to support the classification.",
-      "zh": null
+      "type": "image",
+      "src": "https://deepmind.google/static/images/fallback/video_poster_fallback_light.57b61d57842a.jpg",
+      "alt": "",
+      "caption": "The Citation Check Viewer highlights claims and references on the manuscript PDF and surfaces verbatim evidence to support the classification.",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -253,6 +270,11 @@
       "zh": null
     },
     {
+      "type": "h4",
+      "text": "Performance metrics",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "To evaluate reference existence checks, we sampled 17 papers (8 problematic flagged by GPTZero and 9 published ICLR 2026 controls) containing 969 total references (74 problematic + 895 valid). Using Gemini 4 Argon, our Citation Checker achieves 90.2% (± 0.7%) precision and 70.1% (± 1.8%) recall .",
       "zh": null
@@ -263,14 +285,18 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Attributed Claim Identification: Distilling the verbatim claims into verifiable attributed claims with context. Gemini 4 Carbon performance on this task was 74.1% precision and 90.8% recall, and 89.1% groundedness in the citing paper.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Attributed Claim Verification: Determining whether each stated attributed claim is relevant or logically supported by the matched source material. Gemini 4 Carbon performance on this task was 95.1% precision and 76.2% recall, with 86.0% accuracy, reaching saturation with respect to inter-rater agreement.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Attributed Claim Identification: Distilling the verbatim claims into verifiable attributed claims with context. Gemini 4 Carbon performance on this task was 74.1% precision and 90.8% recall, and 89.1% groundedness in the citing paper.",
+          "zh": null
+        },
+        {
+          "text": "Attributed Claim Verification: Determining whether each stated attributed claim is relevant or logically supported by the matched source material. Gemini 4 Carbon performance on this task was 95.1% precision and 76.2% recall, with 86.0% accuracy, reaching saturation with respect to inter-rater agreement.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -279,62 +305,22 @@
     },
     {
       "type": "p",
-      "text": "“I put Citation Checker to the test as an author, thesis examiner, and course instructor—and it caught both ungrounded claims and subtle reference errors easy to miss by hand. On my own manuscript draft, checking full-text PDFs pinpointed 2 of 14 references with weak claims. Auditing a 49-reference MSc thesis I had graded manually flagged an unpublished submission and four inconsistencies that escaped my evaluation. It even scaled effortlessly to verifying citations across 33 student projects.”",
+      "text": "Cumhur Erkut Dr. Sc. (Tech), Associate Professor, Aalborg University Copenhagen",
       "zh": null
     },
     {
       "type": "p",
-      "text": "Cumhur Erkut",
+      "text": "Melih Barsbey Postdoctoral Research Associate, Imperial College London",
       "zh": null
     },
     {
       "type": "p",
-      "text": "Dr. Sc. (Tech), Associate Professor, Aalborg University Copenhagen",
+      "text": "Çağatay Yıldız Postdoctoral Researcher, University of Tübingen",
       "zh": null
     },
     {
       "type": "p",
-      "text": "“Antigravity’s Citation Checker is a major step up from opaque terminal-based agents at assisting with verifying references. It enables me to systematically catch inconsistencies and habitual co-citations where only one of the cited papers supports a claim. I especially like the Citations Viewer, which lets me inspect claims in a PDF directly alongside the relevant passage in the cited source.”",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Melih Barsbey",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Postdoctoral Research Associate, Imperial College London",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "“It’s a super useful tool that helps me describe my work more clearly, distinguish my contributions from previous work, and identify ambiguities or unintentional oversights, such as overlooking relevant literature. Overall, it has helped me improve the clarity and quality of my work, and I would certainly continue using it.”",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Çağatay Yıldız",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Postdoctoral Researcher, University of Tübingen",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "“My PhD work in cancer involves evaluating 39 clinical trials in WHO ICTRP and ClinicalTrials.gov to support prospective in silico neoantigen discovery for small cell lung cancer in East Africa. Citation Checker helped me analyze and accurately verify 69 references and 129 scientific claims in my paper in minutes, an undertaking that would otherwise take days manually. I have no doubt this will allow me to commit more time to the actual science, resulting in higher-quality results.”",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Eva Akurut",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "PhD Student, African Center of Excellence in Bioinformatics and Data-Intensive Sciences, Makerere University",
+      "text": "Eva Akurut PhD Student, African Center of Excellence in Bioinformatics and Data-Intensive Sciences, Makerere University",
       "zh": null
     },
     {
@@ -415,5 +401,5 @@
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 79
+  "totalBlocks": 71
 }

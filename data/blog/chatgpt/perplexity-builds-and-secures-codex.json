@@ -13,7 +13,7 @@
   "publishedOn": "2026-12-08",
   "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:56.421Z",
+  "fetchedAt": "2026-12-10T14:06:19.643Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -24,12 +24,17 @@
     },
     {
       "type": "p",
-      "text": "Share Completing long-horizon tasks with GPT-6 Completing long-horizon tasks with GPT-6 Handing more of the software development lifecycle to Codex Strengthening platform security with Cyber and Daybreak Completing long-horizon tasks with GPT-6 Handing more of the software development lifecycle to Codex Strengthening platform security with Cyber and Daybreak Perplexity ⁠ (opens in a new window) is a work agent that aims to help users “get to done,” says Nate Kupp, Perplexity’s VP of Engineering for Enterprise and Infrastructure. To support that mission, he’s helping build Perplexity’s agentic platform for knowledge work: Computer.",
+      "text": "Perplexity ⁠ (opens in a new window) is a work agent that aims to help users “get to done,” says Nate Kupp, Perplexity’s VP of Engineering for Enterprise and Infrastructure. To support that mission, he’s helping build Perplexity’s agentic platform for knowledge work: Computer.",
       "zh": null
     },
     {
       "type": "p",
       "text": "Computer coordinates models, including GPT‑6 Astra ⁠ and GPT‑6 Sol ⁠ , to help users complete tasks from writing software to creating documents. Perplexity’s team uses Codex and GPT‑6 models to build its software, while Daybreak helps find security issues across systems.",
+      "zh": null
+    },
+    {
+      "type": "quote",
+      "text": "“We’ve been very excited about the performance of GPT-6 Sol and GPT-6 Astra, especially on coding and software tasks.”",
       "zh": null
     },
     {
@@ -83,6 +88,11 @@
       "zh": null
     },
     {
+      "type": "quote",
+      "text": "“Cyber and Daybreak have been a huge value to our security team.”",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "Daybreak helps the security team “connect the dots across many systems,” says Nate. An individual system may not appear to have a security issue on its own, but looking at several systems together can reveal something the team needs to address.",
       "zh": null
@@ -98,24 +108,50 @@
       "zh": null
     },
     {
-      "type": "p",
-      "text": "(opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more.",
+      "type": "h2",
+      "text": "Get OpenAI for Business updates",
       "zh": null
     },
     {
       "type": "p",
-      "text": "By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy ⁠ .",
+      "text": "Product updates, practical guides, upcoming events, and more.",
       "zh": null
     },
     {
-      "type": "p",
-      "text": "Keep reading View all Sierra completes 3 months of work in 2 days with Codex Startup Dec 4, 2026",
+      "type": "h2",
+      "text": "Keep reading",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&q=90&fm=webp",
+      "alt": "Sierra | Translucent grid | Story card",
+      "caption": "Sierra | Translucent grid | Story card",
+      "captionZh": null
+    },
+    {
+      "type": "p",
+      "text": "Startup Dec 4, 2026",
+      "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&q=90&fm=webp",
+      "alt": "Momentic — Quiet repeat",
+      "caption": "Momentic — Quiet repeat",
+      "captionZh": null
     },
     {
       "type": "p",
       "text": "Startup Dec 2, 2026",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&q=90&fm=webp",
+      "alt": "Netomi — Texture B art card",
+      "caption": "Netomi — Texture B art card",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -125,5 +161,5 @@
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 21
+  "totalBlocks": 27
 }

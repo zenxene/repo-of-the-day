@@ -13,7 +13,7 @@
   "publishedOn": "2025-09-22",
   "url": "https://www.deepseek.com/en/news/v3-1-terminus/",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:57.205Z",
+  "fetchedAt": "2026-12-10T14:06:20.270Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -28,19 +28,30 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Language consistency: fewer CN/EN mix-ups & no more random chars.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Agent upgrades: stronger Code Agent & Search Agent performance.",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Language consistency: fewer CN/EN mix-ups & no more random chars.",
+          "zh": null
+        },
+        {
+          "text": "Agent upgrades: stronger Code Agent & Search Agent performance.",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
       "text": "DeepSeek-V3.1-Terminus delivers more stable & reliable outputs across benchmarks compared to the previous version.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://www.deepseek.com/images/blog/v3-1-terminus/deepseek_v3.1_terminus_benchmark_en.png",
+      "alt": "DeepSeek V3.1 Terminus Benchmark",
+      "caption": "DeepSeek V3.1 Terminus Benchmark",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -60,5 +71,5 @@
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 8
+  "totalBlocks": 9
 }

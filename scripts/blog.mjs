@@ -14,7 +14,7 @@
 // 原文微调按段落哈希复用译文）。旧版 Claude 缓存 data/blog/<slug>.json 仍可读作迁移兜底。
 // 翻译：OpenAI 兼容接口 env LLM_API_KEY / LLM_BASE_URL / LLM_MODEL；无 key 不崩溃，标「待翻译」。
 // 页面：dist/blog/index.html（默认 Claude）+ dist/blog/<vendor>/index.html（左侧厂商 Tab）
-//       + dist/blog/<vendor>/<slug>.html（单栏阅读，顶栏中/EN 切换，禁止左右双栏）+ dist/blog/more/index.html
+//       + dist/blog/<vendor>/<slug>.html（与首页同设计语言，单栏流式排版，中/双语/EN 切换）+ dist/blog/more/index.html
 //       + 旧 Claude 文章 URL dist/blog/<slug>.html 重定向页兼容。
 // RSS：dist/blog.xml 汇总全部厂商 + dist/blog/<vendor>/feed.xml 每厂商一条。
 // 版权：非官方学习用途翻译，页面显著标注原文链接；原文版权归各厂商所有。
@@ -180,38 +180,153 @@ async function fetchVendorList(vendor, blogCfg, perVendor) {
 }
 
 // ---------- 正文提取（通用） ----------
-function extractBlocks(html) {
-  const clean = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
-  // 候选区块：所有 <article>/<main> 段 + 全文，取段落块最多者
-  // （部分站点有嵌套/空 article，非贪婪匹配只拿到一小截）
-  const segments = [...clean.matchAll(/<article[\s\S]*?<\/article>/g)].map((m) => m[0]);
-  const mainSeg = clean.match(/<main[\s\S]*?<\/main>/)?.[0];
-  if (mainSeg) segments.push(mainSeg);
-  segments.push(clean);
-  const countBlocks = (seg) => [...seg.matchAll(/<(h2|h3|p|li|pre)[^>]*>/g)].length;
-  // 优先用 article/main 区块（噪声少）；段落太少才退到更大区块
-  const article = segments.find((seg) => seg !== clean && countBlocks(seg) >= 8)
-    ?? segments.sort((a, b) => countBlocks(b) - countBlocks(a))[0];
-  const raw = [];
-  for (const m of article.matchAll(/<(h2|h3|p|li|pre)[^>]*>([\s\S]*?)<\/\1>/g)) {
-    const type = m[1] === 'pre' ? 'code' : m[1];
-    const text = stripTags(m[2]);
-    if (text) raw.push({ type, text });
+// 结构化正文提取：保留原文的块级结构（段落/标题/列表/表格/引用/代码/图片），
+// 不把表格单元格、列表项拆成散段。缓存 block 结构：
+// {type:'p'|'h2'|'h3'|'h4'|'quote', text, zh} / {type:'list', ordered, items:[{text,zh}]}
+// {type:'table', rows:[[{text,zh,header}]]} / {type:'code', text} / {type:'image', src, alt, caption, captionZh}
+const VOID_TAGS = new Set(['br','img','hr','input','meta','link','source','wbr','col']);
+function parseHtml(html) {
+  const root = { tag: '#root', attrs: {}, children: [] };
+  const stack = [root];
+  const re = /<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|<\/?[a-zA-Z][^>]*>|[^<]+/g;
+  for (const m of html.matchAll(re)) {
+    const tok = m[0];
+    if (tok.startsWith('<!--') || /^<!DOCTYPE/i.test(tok)) continue;
+    if (!tok.startsWith('<')) { stack[stack.length - 1].children.push({ tag: '#text', text: tok }); continue; }
+    const close = tok.match(/^<\/\s*([a-zA-Z0-9-]+)/);
+    if (close) {
+      const tag = close[1].toLowerCase();
+      for (let i = stack.length - 1; i > 0; i--) if (stack[i].tag === tag || stack[i].closeTag === tag) { stack.length = i; break; }
+      continue;
+    }
+    const open = tok.match(/^<\s*([a-zA-Z0-9-]+)([\s\S]*?)(\/?)>$/);
+    if (!open) continue;
+    const tag = open[1].toLowerCase();
+    if (['script', 'style', 'noscript', 'svg', 'iframe', 'form', 'button', 'select', 'textarea'].includes(tag)) {
+      // 跳过其内容：压入哨兵，闭合时弹出（内容节点挂在哨兵下，后续遍历忽略）
+      const node = { tag: '#skip', attrs: {}, children: [], closeTag: tag };
+      stack[stack.length - 1].children.push(node);
+      if (!open[3]) stack.push(node);
+      continue;
+    }
+    const attrs = {};
+    for (const a of open[2].matchAll(/([a-zA-Z-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
+      attrs[a[1].toLowerCase()] = unesc(a[2] ?? a[3] ?? a[4] ?? '');
+    }
+    const node = { tag, attrs, children: [] };
+    stack[stack.length - 1].children.push(node);
+    if (!open[3] && !VOID_TAGS.has(tag)) stack.push(node);
   }
+  return root;
+}
+function nodeText(node) {
+  if (node.tag === '#text') return node.text;
+  if (node.tag === '#skip') return '';
+  if (node.tag === 'br') return '\n';
+  return node.children.map(nodeText).join(' ');
+}
+const cleanText = (node) => unesc(nodeText(node)).replace(/[ \t ]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+const inlineText = (node) => cleanText(node).replace(/\n+/g, ' ');
+function findAll(node, tags, out = []) {
+  if (tags.includes(node.tag)) out.push(node);
+  for (const c of node.children ?? []) findAll(c, tags, out);
+  return out;
+}
+function blocksFromNode(root, baseUrl) {
+  const blocks = [];
+  const abs = (u) => { try { return new URL(u, baseUrl).href; } catch { return u; } };
+  const walk = (node) => {
+    for (const child of node.children ?? []) {
+      const t = child.tag;
+      if (t === '#text' || t === '#skip' || t === 'nav' || t === 'footer' || t === 'header') continue;
+      if (/^h[2-4]$/.test(t)) {
+        const text = inlineText(child);
+        if (text) blocks.push({ type: t, text, zh: null });
+      } else if (t === 'p') {
+        // p 内若含 img 且文字很少，按图片处理
+        const img = findAll(child, ['img'])[0];
+        const text = inlineText(child);
+        if (img?.attrs.src && text.length < 20) {
+          blocks.push({ type: 'image', src: abs(img.attrs.src), alt: img.attrs.alt ?? '', caption: text || img.attrs.alt || '', captionZh: null });
+        } else if (text) blocks.push({ type: 'p', text, zh: null });
+      } else if (t === 'ul' || t === 'ol') {
+        const items = child.children.filter((c) => c.tag === 'li')
+          .map((li) => ({ text: inlineText(li), zh: null })).filter((i) => i.text);
+        if (items.length) blocks.push({ type: 'list', ordered: t === 'ol', items });
+      } else if (t === 'table' || child.attrs.role === 'table' || child.attrs['data-type'] === 'table') {
+        // 真 <table> 与 ARIA 表格（Anthropic 用 div role=table/row/cell/columnheader）统一还原
+        const rowNodes = t === 'table' ? findAll(child, ['tr'])
+          : findAll(child, ['div']).filter((d) => d.attrs.role === 'row');
+        const rows = rowNodes.map((tr) =>
+          (t === 'table'
+            ? tr.children.filter((c) => c.tag === 'td' || c.tag === 'th')
+              .map((c) => ({ text: inlineText(c), zh: null, header: c.tag === 'th' }))
+            : findAll(tr, ['div']).filter((d) => d.attrs.role === 'cell' || d.attrs.role === 'columnheader')
+              .map((c) => ({ text: inlineText(c), zh: null, header: c.attrs.role === 'columnheader' }))))
+          .filter((r) => r.length);
+        if (rows.length) blocks.push({ type: 'table', rows });
+      } else if (t === 'blockquote') {
+        const text = inlineText(child);
+        if (text) blocks.push({ type: 'quote', text, zh: null });
+      } else if (t === 'pre') {
+        const text = cleanText(child);
+        if (text) blocks.push({ type: 'code', text });
+      } else if (t === 'figure') {
+        const img = findAll(child, ['img'])[0];
+        const cap = findAll(child, ['figcaption'])[0];
+        const caption = cap ? inlineText(cap) : '';
+        if (img?.attrs.src) blocks.push({ type: 'image', src: abs(img.attrs.src), alt: img.attrs.alt ?? '', caption, captionZh: null });
+        else if (caption) blocks.push({ type: 'p', text: caption, zh: null });
+      } else if (t === 'img') {
+        if (child.attrs.src) blocks.push({ type: 'image', src: abs(child.attrs.src), alt: child.attrs.alt ?? '', caption: child.attrs.alt ?? '', captionZh: null });
+      } else {
+        walk(child);
+      }
+    }
+  };
+  walk(root);
+  return blocks;
+}
+function extractBlocks(html, baseUrl = '') {
+  const doc = parseHtml(html);
+  const candidates = [...findAll(doc, ['article']), ...findAll(doc, ['main'])];
+  let best = null, bestScore = -1;
+  for (const c of candidates) {
+    const blocks = blocksFromNode(c, baseUrl);
+    const score = blocks.reduce((n, b) => n + (b.type === 'p' ? b.text.length : 40), 0);
+    if (score > bestScore) { bestScore = score; best = blocks; }
+  }
+  let raw = best;
+  if (!raw || raw.filter((b) => b.type === 'p').length < 3) raw = blocksFromNode(doc, baseUrl);
   const start = raw.findIndex((b) => b.type === 'p' && b.text.length >= 80 && !b.text.includes('(opens in a new window)'));
   const blocks = [];
   for (const b of raw.slice(start < 0 ? 0 : start)) {
-    // 页脚截断：版权/语言选择/政策链接等出现即停
-    if (/^(©|Global \(English\)|Other Policies|Privacy Policy|Terms of (Use|Service))/.test(b.text)) break;
-    if (b.text.includes('All rights reserved') && b.text.length < 80) break;
-    if ((b.text.match(/\(opens in a new window\)/g) ?? []).length >= 3) continue;
-    if (/^Related articles/i.test(b.text)) continue;
-    if (b.type === 'li' && b.text.length < 12) continue;
-    if (/^(share|subscribe|sign up|log in)\b/i.test(b.text) && b.text.length < 60) continue;
-    if (blocks.length && blocks[blocks.length - 1].text === b.text) continue;
+    const text = b.text ?? '';
+    if (text && /^(©|Global \(English\)|Other Policies|Privacy Policy|Terms of (Use|Service))/.test(text)) break;
+    if (text.includes('All rights reserved') && text.length < 80) break;
+    if ((text.match(/\(opens in a new window\)/g) ?? []).length >= 3) continue;
+    if (/^Related articles/i.test(text)) continue;
+    if (/^(share|subscribe|sign up|log in)\b/i.test(text) && text.length < 60) continue;
+    if (b.type === 'list') {
+      b.items = b.items.filter((i) => i.text.length >= 3);
+      if (!b.items.length) continue;
+    }
+    const key = JSON.stringify(b);
+    if (blocks.length && JSON.stringify(blocks[blocks.length - 1]) === key) continue;
     blocks.push(b);
   }
   return blocks;
+}
+// 可翻译单元：段落/标题/引用 text、列表项、表格单元格、图注。code 与图片本身不译。
+function translatableUnits(blocks) {
+  const units = [];
+  for (const b of blocks) {
+    if (['p', 'h2', 'h3', 'h4', 'quote'].includes(b.type)) units.push(b);
+    else if (b.type === 'list') units.push(...b.items);
+    else if (b.type === 'table') for (const row of b.rows) units.push(...row);
+    else if (b.type === 'image' && b.caption) units.push({ get text() { return b.caption; }, get zh() { return b.captionZh; }, set zh(v) { b.captionZh = v; } });
+  }
+  return units.filter((u) => u.text);
 }
 const MONTHS = { january: '01', february: '02', march: '03', april: '04', may: '05', june: '06', july: '07', august: '08', september: '09', october: '10', november: '11', december: '12' };
 // 站点级模板摘要（非文章摘要）：anthropic.com 部分文章的 meta description 是公司介绍，
@@ -274,15 +389,15 @@ async function translateBatch(texts, blogCfg) {
 async function translateArticle(article, blogCfg) {
   if (!process.env.LLM_API_KEY || article.summaryOnly) return false;
   const batchSize = blogCfg.translateBatch ?? 8;
-  const pending = [];
-  article.blocks.forEach((b, i) => { if (b.type === 'code') { b.zh = b.text; return; } if (!b.zh) pending.push(i); });
+  const units = translatableUnits(article.blocks);
+  const pending = units.map((u, i) => (u.zh ? -1 : i)).filter((i) => i >= 0);
   let changed = false;
   for (let s = 0; s < pending.length; s += batchSize) {
     const idx = pending.slice(s, s + batchSize);
     try {
-      const zh = await translateBatch(idx.map((i) => article.blocks[i].text), blogCfg);
+      const zh = await translateBatch(idx.map((i) => units[i].text), blogCfg);
       if (!zh) break;
-      idx.forEach((bi, k) => { article.blocks[bi].zh = zh[k]; });
+      idx.forEach((bi, k) => { units[bi].zh = zh[k]; });
       changed = true;
     } catch (e) { console.warn(`blog[${article.vendor}]: ${article.slug} 翻译批次失败（保留 pending）：${e.message}`); break; }
   }
@@ -303,7 +418,7 @@ function refreshStatus(article) {
     article.totalBlocks = 1;
     return;
   }
-  const translatable = article.blocks.filter((b) => b.type !== 'code');
+  const translatable = translatableUnits(article.blocks);
   const done = translatable.filter((b) => b.zh).length;
   article.translationStatus = done === 0 ? 'pending' : done === translatable.length ? 'translated' : 'partial';
   article.translatedBlocks = done;
@@ -342,11 +457,11 @@ async function syncArticle(vendor, meta, blogCfg) {
     } else {
       const html = await fetchText(meta.url);
       m = extractMeta(html, meta);
-      blocks = extractBlocks(html);
+      blocks = extractBlocks(html, meta.url);
       if (blocks.length < 3) throw new Error(`正文段落过少（${blocks.length}），疑似页面结构变化`);
       if (!m.summary) m.summary = deriveSummary(blocks);
-      const zhByHash = new Map((cached?.blocks ?? []).filter((b) => b.zh).map((b) => [hash(b.text), b.zh]));
-      for (const b of blocks) b.zh = zhByHash.get(hash(b.text)) ?? null;
+      const zhByHash = new Map(translatableUnits(cached?.blocks ?? []).filter((u) => u.zh).map((u) => [hash(u.text), u.zh]));
+      for (const u of translatableUnits(blocks)) u.zh = zhByHash.get(hash(u.text)) ?? null;
     }
     article = {
       vendor: vendor.id, slug: meta.slug, title: m.title,
@@ -377,150 +492,135 @@ async function syncArticle(vendor, meta, blogCfg) {
 }
 
 // ---------- 页面生成 ----------
-// 视觉按用户模板 deliverable-template.html：token 唯一颜色真源、暖纸色、明暗主题、
-// data-lang zh|en + .zh/.en 显隐切换、顶栏 sticky 毛玻璃、版心 1000px、15.5px/1.75。
-// 双语禁止表格及左右双栏：文章单栏阅读，段落 .zh/.en 双份渲染，顶栏切换语言。
+// 视觉与首页同一设计语言（generate.mjs 的 token/字体/导航/圆角，深色为默认），
+// 只从用户双语模板吸收：中文/双语/EN 三档切换、明暗主题切换与偏好记忆。
+// 正文流式排版：段落就是段落，无卡片方框、无虚线分隔；双语模式中文段落后
+// 跟英文小一号弱色段落自然流动。表格/列表/引用/代码/图片按原文结构渲染。
 const CSS = `
-:root{--bg:#f7f7f5;--bg-soft:#ffffff;--bg-sunken:#efefec;--fg:#1c1c1a;--fg-soft:#55554f;
---fg-faint:#8a8a82;--line:#dedcd5;--line-strong:#c4c1b7;--accent:#8c3b2e;--accent-soft:#f3e6e2;
---accent2:#2f5d50;--accent2-soft:#e3efea;--warn:#8a6d1f;--warn-soft:#f6efdc;
---shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);--radius:10px;--maxw:980px}
-html[data-theme="dark"]{--bg:#141412;--bg-soft:#1c1c1a;--bg-sunken:#232320;--fg:#ecebe6;--fg-soft:#b6b4ac;
---fg-faint:#86847c;--line:#33322d;--line-strong:#45443d;--accent:#e08b76;--accent-soft:#3a2621;
---accent2:#7fc4ac;--accent2-soft:#1f332c;--warn:#d9b455;--warn-soft:#332b16;
---shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);
-font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
-a:hover{border-bottom-color:var(--accent)}
-code{background:var(--bg-sunken);padding:.1em .38em;border-radius:4px;font-size:.9em;
-font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top-inner{max-width:var(--maxw);margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:700;letter-spacing:.02em;font-size:14.5px;color:var(--fg);border-bottom:0;display:flex;align-items:baseline;gap:8px}
-.brand small{font-weight:400;color:var(--fg-faint);font-size:12px}
-.top nav{display:flex;gap:14px;font-size:13px}
-.top nav a{color:var(--fg-soft)}
-.spacer{flex:1}
-.ctl{display:flex;gap:4px;background:var(--bg-sunken);padding:3px;border-radius:8px;border:1px solid var(--line)}
-.ctl button{border:0;background:transparent;color:var(--fg-soft);font:inherit;font-size:12px;
-padding:4px 10px;border-radius:6px;cursor:pointer;transition:all .15s ease}
-.ctl button[aria-pressed="true"]{background:var(--bg-soft);color:var(--fg);box-shadow:var(--shadow);font-weight:600}
-main{max-width:var(--maxw);margin:0 auto;padding:30px 20px 80px}
-h1{font-size:26px;line-height:1.35;margin:.2em 0 .2em;letter-spacing:-.01em}
-h1 .en-sub{display:block;font-size:17px;font-weight:400;color:var(--fg-soft);margin-top:6px;font-style:italic}
-.sub{color:var(--fg-faint);font-size:13px;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:12px}
-h2{font-size:20px;margin:2.2em 0 .7em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
-h3{font-size:16.5px;margin:1.6em 0 .5em}
-p{margin:.7em 0}
-ul{margin:.4em 0;padding-left:1.4em}
-pre{white-space:pre-wrap;background:var(--bg-sunken);border:1px solid var(--line);border-radius:var(--radius);
-padding:12px 16px;font-size:13px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.lede{background:var(--bg-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
-border-radius:var(--radius);padding:14px 18px;margin:0 0 14px;font-size:14.5px;box-shadow:var(--shadow)}
+:root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:#232a3a;--text:#e6eaf2;--muted:#94a0b4;
+--accent:#f5c542;--accent2:#58a6ff;--green:#3fb950;--radius:18px;--desc:#c9d2e0;--glow:#1c2a4a;
+--chip-bg:#1d2740;--chip-fg:#9db8e8;--warn-bg:#4a3410;--warn-fg:#f5c542;--ok-bg:#123524;--ok-fg:#3fb950}
+html[data-theme="light"]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f8;--line:#d8dee9;--text:#17202e;--muted:#5b6a7f;
+--accent:#b8860b;--accent2:#0969da;--green:#1a7f37;--desc:#33415c;--glow:#dbe7fb;
+--chip-bg:#e3ecfb;--chip-fg:#2456a6;--warn-bg:#fdf0d5;--warn-fg:#8a6d1f;--ok-bg:#dafbe1;--ok-fg:#1a7f37}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,var(--glow) 0,transparent 60%),var(--bg);
+color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;letter-spacing:.2px;color:var(--text)}
+.brand:hover{text-decoration:none}.brand span{color:var(--accent)}
+nav.main{display:flex;align-items:center;flex-wrap:wrap}
+nav.main a{margin-left:18px;color:var(--muted);font-size:14px}
+.rss{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--accent)!important}
+.controls{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.ctl{display:inline-flex;gap:4px;background:var(--panel);padding:3px;border-radius:999px;border:1px solid var(--line)}
+.ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;
+padding:4px 13px;border-radius:999px;cursor:pointer}
+.ctl button[aria-pressed="true"]{background:var(--accent);color:#141414;font-weight:700}
+.date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:2px}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.25;margin:10px 0 6px;word-break:break-word}
+h1 .en-sub{display:block;font-size:18px;font-weight:400;color:var(--muted);margin-top:8px}
+h2{font-size:17px;margin:0 0 14px}
+.meta{color:var(--muted);font-size:14px}
+.lede{color:var(--desc);font-size:17px;margin:16px 0}
 .lede b{color:var(--accent)}
-.card{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);
-padding:16px 20px;margin:14px 0;box-shadow:var(--shadow)}
-.note{border-left:3px solid var(--accent2);background:var(--accent2-soft);border-radius:0 var(--radius) var(--radius) 0;
-padding:11px 15px;margin:12px 0;font-size:14px}
-.warn{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 var(--radius) var(--radius) 0;
-padding:11px 15px;margin:12px 0;font-size:14px}
-.date{color:var(--fg-faint);font-size:13px;letter-spacing:.08em;margin:0 0 6px}
-.meta{color:var(--fg-faint);font-size:13px}
+.note{color:var(--muted);font-size:14px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0}
 .tabs{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle}
-.tab{border:1px solid var(--line);background:var(--bg-soft);color:var(--fg-soft);border-radius:999px;
-padding:4px 13px;font-size:13.5px;font-weight:600}
-.tab:hover{border-bottom-color:var(--line);border-color:var(--accent);color:var(--fg)}
-.tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg-soft)}
+h1 .tabs{margin-left:8px}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;
+padding:5px 14px;font-size:14px;font-weight:600}
+.tab:hover{border-color:var(--accent2);color:var(--text);text-decoration:none}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#141414}
 .layout{display:grid;grid-template-columns:190px 1fr;gap:26px;margin-top:22px;align-items:start}
-.side{position:sticky;top:76px;display:flex;flex-direction:column;gap:6px}
-.side .tab{border-radius:var(--radius);padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
+.side{position:sticky;top:24px;display:flex;flex-direction:column;gap:6px}
+.side .tab{border-radius:14px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
 .side .cnt{font-size:12px;opacity:.75;font-weight:400}
-.row{display:block;padding:16px 20px;background:var(--bg-soft);border:1px solid var(--line);
-border-radius:var(--radius);margin-bottom:12px;color:var(--fg);box-shadow:var(--shadow)}
-.row:hover{border-bottom-color:var(--line);border-color:var(--line-strong)}
-.row .t{font-weight:700;font-size:17px;line-height:1.45}
-.row .d{color:var(--fg-soft);font-size:14px;margin-top:6px}
-.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:20px;border:1px solid transparent;
-background:var(--warn-soft);color:var(--warn);font-weight:600;margin-left:8px;vertical-align:2px;white-space:nowrap}
-.badge.ok{background:var(--accent2-soft);color:var(--accent2)}
-.en{display:none}
-html[data-lang="en"] .zh{display:none}
-html[data-lang="en"] .en{display:block}
-html[data-lang="bilingual"] .en{display:block}
-html[data-lang="bilingual"] h1.en,html[data-lang="bilingual"] .sub.en,
-html[data-lang="bilingual"] .lede.en,html[data-lang="bilingual"] .note.en{display:none}
-.bilingual-pair{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);
-padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
-.bilingual-pair p,.bilingual-pair ul{margin:0}
-.bilingual-pair .zh{font-size:15.5px;line-height:1.8;color:var(--fg)}
-html[data-lang="bilingual"] .bilingual-pair .en{font-size:14px;line-height:1.65;color:var(--fg-soft);
-margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
-.row .t.en{font-size:14.5px;color:var(--fg-soft);font-weight:400}
-footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;color:var(--fg-faint);font-size:12.5px}
+.row{display:flex;gap:16px;align-items:baseline;padding:15px 18px;background:var(--panel);
+border:1px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap;color:var(--text)}
+a.row:hover{border-color:var(--accent2);text-decoration:none}
+.row .name{font-weight:700}
+.row .meta{margin-left:auto;white-space:nowrap}
+.row .d{flex-basis:100%;color:var(--muted);font-size:14px}
+.badge{display:inline-block;background:var(--warn-bg);color:var(--warn-fg);border-radius:6px;
+padding:1px 8px;font-size:12px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok-fg)}
+article.body{max-width:820px;margin-top:26px;font-size:17px;line-height:1.8}
+article.body p{margin:0 0 1.1em}
+article.body h2{font-size:24px;margin:1.8em 0 .6em}
+article.body h3{font-size:20px;margin:1.6em 0 .5em}
+article.body h4{font-size:17px;margin:1.4em 0 .4em}
+article.body ul,article.body ol{margin:0 0 1.1em;padding-left:1.5em}
+article.body li{margin:.35em 0}
+article.body blockquote{margin:0 0 1.1em;padding:2px 0 2px 18px;border-left:3px solid var(--line);color:var(--desc)}
+article.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+padding:16px 18px;font-size:14px;line-height:1.6;overflow-x:auto;
+font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 1.1em}
+article.body figure{margin:0 0 1.2em}
+article.body figure img{max-width:100%;border-radius:14px;border:1px solid var(--line)}
+article.body figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.table-wrap{overflow-x:auto;margin:0 0 1.2em;border:1px solid var(--line);border-radius:14px}
+article.body table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+article.body th,article.body td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+article.body thead th{background:var(--panel2);font-weight:700}
+article.body tbody tr:last-child td{border-bottom:0}
+.lang-en.secondary{color:var(--muted);font-size:.88em}
+p.lang-en.secondary{margin-top:-.55em}
+li .lang-en.secondary,td .lang-en.secondary,th .lang-en.secondary,figcaption .lang-en.secondary{display:block}
+html[data-lang="zh"] .lang-en{display:none}
+html[data-lang="en"] .lang-zh{display:none}
+html[data-lang="bilingual"] h1.lang-en,html[data-lang="bilingual"] .lede.lang-en,html[data-lang="bilingual"] .note.lang-en,html[data-lang="bilingual"] .meta.lang-en{display:none}
+footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}
-.side .tab{white-space:nowrap;border-radius:999px}.top nav{display:none}}
+.side .tab{white-space:nowrap;border-radius:999px}nav.main a{margin-left:12px}}
 `;
 
-// 主题/语言切换脚本（模板同款）：localStorage 跨页记忆，默认跟随系统深浅；
-// 页面可经 data-default-lang 指定默认语言（pending 文章默认 EN，且不覆盖已存偏好）。
+// 主题/语言：默认与首页一致（深色、中文）；偏好 localStorage 跨页记忆（与首页共用 rotd-theme）。
+// pending 文章默认 EN 且不覆盖已存语言偏好。
 const SCRIPT = `<script>
 (function(){
   var root=document.documentElement;
-  function setTheme(t){root.setAttribute('data-theme',t);
-    document.getElementById('th-light').setAttribute('aria-pressed',t==='light');
-    document.getElementById('th-dark').setAttribute('aria-pressed',t==='dark');
-    try{localStorage.setItem('deliverable-theme',t)}catch(e){}}
-  function setLang(l){root.setAttribute('data-lang',l);
-    document.getElementById('lang-zh').setAttribute('aria-pressed',l==='zh');
-    document.getElementById('lang-bilingual').setAttribute('aria-pressed',l==='bilingual');
-    document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
-    try{localStorage.setItem('deliverable-lang',l)}catch(e){}}
-  document.getElementById('th-light').onclick=function(){setTheme('light')};
+  function press(id,on){var el=document.getElementById(id);if(el)el.setAttribute('aria-pressed',on?'true':'false')}
+  function setTheme(t){root.setAttribute('data-theme',t);press('th-dark',t==='dark');press('th-light',t==='light');
+    try{localStorage.setItem('rotd-theme',t)}catch(e){}}
+  function setLang(l,save){root.setAttribute('data-lang',l);
+    press('lang-zh',l==='zh');press('lang-bilingual',l==='bilingual');press('lang-en',l==='en');
+    if(save!==false){try{localStorage.setItem('rotd-lang',l)}catch(e){}}}
   document.getElementById('th-dark').onclick=function(){setTheme('dark')};
+  document.getElementById('th-light').onclick=function(){setTheme('light')};
   document.getElementById('lang-zh').onclick=function(){setLang('zh')};
   document.getElementById('lang-bilingual').onclick=function(){setLang('bilingual')};
   document.getElementById('lang-en').onclick=function(){setLang('en')};
-  var t='light',l=root.getAttribute('data-default-lang')||'zh';
-  try{t=localStorage.getItem('deliverable-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+  var t='dark',l=root.getAttribute('data-default-lang')||'zh';
+  try{t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme')||'dark'}catch(e){}
   if(root.getAttribute('data-force-lang')!=='1'){
-    try{l=localStorage.getItem('deliverable-lang')||l}catch(e){}
-  }
-  setTheme(t);
-  // 强制默认语言时不写 localStorage，保留用户在其他页面的偏好
-  if(root.getAttribute('data-force-lang')==='1'){
-    root.setAttribute('data-lang',l);
-    document.getElementById('lang-zh').setAttribute('aria-pressed',l==='zh');
-    document.getElementById('lang-bilingual').setAttribute('aria-pressed',l==='bilingual');
-    document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
-  }else{setLang(l)}
+    try{l=localStorage.getItem('rotd-lang')||localStorage.getItem('deliverable-lang')||l}catch(e){}
+    setLang(l,false);
+  }else{setLang(l,false)}
+  setTheme(t==='light'?'light':'dark');
 })();
 </script>`;
 
-// prefix: 从当前页回到 blog/ 根的相对前缀（'' / '../'）；rootPrefix: 回到站点根
-// opts.defaultLang / opts.forceLang：文章页 pending 时默认 EN
+// prefix: 回到 blog/ 根；rootPrefix: 回到站点根。opts.defaultLang/forceLang：pending 文章默认 EN。
 function shell(config, title, body, prefix, rootPrefix, opts = {}) {
   const defaultLang = opts.defaultLang ?? 'zh';
+  const fullTitle = title.includes('Blog 双语对照') ? title : `${title} · Blog 双语对照`;
   return `<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-lang="${defaultLang}" data-default-lang="${defaultLang}"${opts.forceLang ? ' data-force-lang="1"' : ''}><head><meta charset="utf-8">
+<html lang="zh-CN" data-theme="dark" data-lang="${defaultLang}" data-default-lang="${defaultLang}"${opts.forceLang ? ' data-force-lang="1"' : ''}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · Blog 双语对照</title>
+<title>${esc(fullTitle)}</title>
 <link rel="alternate" type="application/rss+xml" title="Blog 双语对照 RSS（全部厂商）" href="${rootPrefix}blog.xml">
-<style>${CSS}</style></head><body>
-<header class="top"><div class="top-inner">
-<a class="brand" href="${rootPrefix}index.html">Repository Of The Day<small>Blog 双语对照</small></a>
-<nav><a href="${rootPrefix}index.html">今日精选</a><a href="${prefix}index.html">Blog 双语对照</a><a href="${rootPrefix}archive.html">往期归档</a><a href="${rootPrefix}blog.xml">Blog RSS</a></nav>
-<div class="spacer"></div>
-<div class="ctl" role="group" aria-label="语言切换"><button id="lang-zh" aria-pressed="${defaultLang === 'zh'}">中文</button><button id="lang-bilingual" aria-pressed="false">双语</button><button id="lang-en" aria-pressed="${defaultLang === 'en'}">EN</button></div>
-<div class="ctl" role="group" aria-label="主题切换"><button id="th-light" aria-pressed="true">浅色</button><button id="th-dark" aria-pressed="false">深色</button></div>
-</div></header>
-<main>
+<style>${CSS}</style></head><body><div class="wrap">
+<header class="site"><a class="brand" href="${rootPrefix}index.html">★ Repository <span>Of The Day</span></a>
+<nav class="main"><a href="${rootPrefix}index.html">今日精选</a><a href="${prefix}index.html">Blog 双语对照</a><a href="${rootPrefix}archive.html">往期归档</a><a class="rss" href="${rootPrefix}blog.xml">Blog RSS</a></nav></header>
+<div class="controls">
+<span class="ctl" role="group" aria-label="语言切换"><button id="lang-zh" aria-pressed="${defaultLang === 'zh'}">中文</button><button id="lang-bilingual" aria-pressed="false">双语</button><button id="lang-en" aria-pressed="${defaultLang === 'en'}">EN</button></span>
+<span class="ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span>
+</div>
 ${body}
 <footer>译文为非官方学习用途翻译，原文版权归各厂商所有 · 由 GitHub Actions 自动抓取翻译 · 生成于 ${new Date().toISOString()}</footer>
-</main>
+</div>
 ${SCRIPT}
 </body></html>`;
 }
@@ -539,23 +639,22 @@ function statusBadge(a) {
 
 function vendorListBody(vendor, articles, counts) {
   const rows = articles.map((a) => `<a class="row" href="${esc(a.slug)}.html">
-<div class="t zh">${esc(a.titleZh || a.title)}${statusBadge(a)}</div>
-<div class="t en">${esc(a.title)}${statusBadge(a)}</div>
-<div class="meta">${esc(a.publishedOn ?? '日期未知')}${a.category ? ` · ${esc(a.category)}` : ''}</div>
-${(a.summaryZh || a.summary) ? `<div class="d zh">${esc(a.summaryZh || a.summary)}</div>` : ''}
-${a.summary ? `<div class="d en">${esc(a.summary)}</div>` : ''}</a>`).join('');
+<span class="name lang-zh">${esc(a.titleZh || a.title)}</span><span class="name lang-en">${esc(a.title)}</span>${statusBadge(a)}
+<span class="meta">${esc(a.publishedOn ?? '日期未知')}${a.category ? ` · ${esc(a.category)}` : ''}</span>
+${(a.summaryZh || a.summary) ? `<span class="d lang-zh">${esc(a.summaryZh || a.summary)}</span>` : ''}
+${a.summary ? `<span class="d lang-en">${esc(a.summary)}</span>` : ''}</a>`).join('');
   return `<p class="date">BLOG 双语对照</p>
 <h1>Blog 双语对照 <span class="tabs">${vendorTabs(vendor.id, '../')}</span></h1>
 <div class="layout"><aside class="side">${vendorTabs(vendor.id, '../', counts)}</aside>
-<div><p class="meta" style="margin-top:2px"><b style="color:var(--fg)">${esc(vendor.label)}</b>（${esc(vendor.org)}）：${esc(vendor.note)} 译文非官方，原文见每篇链接。 <a href="feed.xml">${esc(vendor.label)} RSS</a> · <a href="${esc(vendor.home)}">官方 Blog ↗</a></p>
+<div><p class="meta" style="margin-top:2px"><b style="color:var(--text)">${esc(vendor.label)}</b>（${esc(vendor.org)}）：${esc(vendor.note)} 译文非官方，原文见每篇链接。 <a href="feed.xml">${esc(vendor.label)} RSS</a> · <a href="${esc(vendor.home)}">官方 Blog ↗</a></p>
 <div style="margin-top:18px">${rows || '<p class="meta">暂无文章（抓取失败或待接入）。</p>'}</div></div></div>`;
 }
 
 function moreBody(counts) {
   const rows = MORE_VENDORS.map((v) => `<div class="row">
-<div class="t">${esc(v.label)} <span class="badge">待接入</span></div>
-<div class="meta">${esc(v.org)} · <a href="${esc(v.home)}">${esc(v.home)}</a></div>
-<div class="d">${esc(v.status)}。接入前不展示任何抓取内容，避免假装有数据。</div></div>`).join('');
+<span class="name">${esc(v.label)}</span><span class="badge">待接入</span>
+<span class="meta">${esc(v.org)} · <a href="${esc(v.home)}">${esc(v.home)}</a></span>
+<span class="d">${esc(v.status)}。接入前不展示任何抓取内容，避免假装有数据。</span></div>`).join('');
   return `<p class="date">BLOG 双语对照</p>
 <h1>Blog 双语对照 <span class="tabs">${vendorTabs('more', '../')}</span></h1>
 <div class="layout"><aside class="side">${vendorTabs('more', '../', counts)}</aside>
@@ -563,26 +662,40 @@ function moreBody(counts) {
 <div style="margin-top:18px">${rows}</div></div></div>`;
 }
 
-// 单段双份渲染：.zh 中文 / .en 英文，顶栏切换显隐（禁止左右双栏、禁止表格对照）。
-// pending（无译文）：只渲染英文段，中文视图由文首提示条说明，不逐段占位。
-// partial（部分段缺译）：中文视图缺译段回退原文，保证阅读完整。
+// 流式双语渲染：中文在前、英文小一号弱色紧随其后；单语模式靠 CSS 显隐。
+// pending（无译文）只渲染英文，中文视图由文首提示说明；partial 缺译处中文回退原文。
+function pair(tag, zh, en, hasZh, attrs = '') {
+  if (!hasZh) return `<${tag} class="lang-en" ${attrs}>${esc(en)}</${tag}>`;
+  return `<${tag} class="lang-zh" ${attrs}>${esc(zh || en)}</${tag}><${tag} class="lang-en secondary" ${attrs}>${esc(en)}</${tag}>`;
+}
+function unitPair(u, hasZh) {
+  if (!hasZh) return `<span class="lang-en">${esc(u.text)}</span>`;
+  return `<span class="lang-zh">${esc(u.zh || u.text)}</span><span class="lang-en secondary">${esc(u.text)}</span>`;
+}
 function blockHtml(b, hasZh) {
   if (b.type === 'code') return `<pre>${esc(b.text)}</pre>`;
-  const wrap = (cls, text) => {
-    if (b.type === 'h2') return `<h2 class="${cls}">${esc(text)}</h2>`;
-    if (b.type === 'h3') return `<h3 class="${cls}">${esc(text)}</h3>`;
-    if (b.type === 'li') return `<ul class="${cls}"><li>${esc(text)}</li></ul>`;
-    return `<p class="${cls}">${esc(text)}</p>`;
-  };
-  if (b.type === 'h2' || b.type === 'h3') {
-    return hasZh ? wrap('zh', b.zh || b.text) + wrap('en', b.text) : wrap('en', b.text);
+  if (b.type === 'list') {
+    const tag = b.ordered ? 'ol' : 'ul';
+    return `<${tag}>${b.items.map((i) => `<li>${unitPair(i, hasZh)}</li>`).join('')}</${tag}>`;
   }
-  if (!hasZh) return `<div class="bilingual-pair">${wrap('en', b.text)}</div>`;
-  return `<div class="bilingual-pair">${wrap('zh', b.zh || b.text)}${wrap('en', b.text)}</div>`;
+  if (b.type === 'table') {
+    const [head, ...rest] = b.rows;
+    const hasHead = head?.some((c) => c.header);
+    const rowHtml = (row) => `<tr>${row.map((c) => `<${c.header ? 'th' : 'td'}>${unitPair(c, hasZh)}</${c.header ? 'th' : 'td'}>`).join('')}</tr>`;
+    return `<div class="table-wrap"><table>${hasHead ? `<thead>${rowHtml(head)}</thead>` : ''}<tbody>${(hasHead ? rest : b.rows).map(rowHtml).join('')}</tbody></table></div>`;
+  }
+  if (b.type === 'image') {
+    const cap = b.caption ? `<figcaption>${unitPair({ text: b.caption, zh: b.captionZh }, hasZh)}</figcaption>` : '';
+    return `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || b.caption || '')}" loading="lazy">${cap}</figure>`;
+  }
+  if (b.type === 'li') return `<ul><li>${unitPair(b, hasZh)}</li></ul>`;
+  if (b.type === 'quote') return pair('blockquote', b.zh, b.text, hasZh);
+  if (/^h[2-4]$/.test(b.type)) return pair(b.type, b.zh, b.text, hasZh);
+  return pair('p', b.zh, b.text, hasZh);
 }
 
 function articleBody(vendor, a, counts) {
-  const hasZh = a.translationStatus !== 'pending' && a.blocks.some((b) => b.zh);
+  const hasZh = a.translationStatus !== 'pending' && translatableUnits(a.blocks).some((u) => u.zh);
   const blocks = a.blocks.map((b) => blockHtml(b, hasZh)).join('\n');
   const disclaimerZh = a.summaryOnly
     ? '本篇为摘要对照：该厂商文章页为 JS 渲染、正文暂无法抓取，这里只对照官方中英 RSS 的标题与摘要，全文请看原文。'
@@ -592,16 +705,16 @@ function articleBody(vendor, a, counts) {
     : `Unofficial translation for study purposes; the original by ${esc(vendor.org)} prevails in case of any discrepancy.`;
   return `<p class="date">BLOG 双语对照 · ${esc(vendor.label.toUpperCase())} · ${esc(a.publishedOn ?? '')}${a.category ? ` · ${esc(a.category)}` : ''}</p>
 <div class="tabs" style="margin-bottom:14px">${vendorTabs(vendor.id, '../')}</div>
-<h1 class="zh">${esc(a.titleZh || a.title)}${a.titleZh ? `<span class="en-sub">${esc(a.title)}</span>` : ''}</h1>
-<h1 class="en">${esc(a.title)}</h1>
-<div class="sub zh">原文：<a href="${esc(a.url)}">${esc(a.url)}</a> · 翻译状态：${esc(a.translationStatus)}${a.translator ? ` · 译者：${esc(a.translator)}` : ''} · <a href="index.html">← ${esc(vendor.label)} 文章列表</a></div>
-<div class="sub en">Original: <a href="${esc(a.url)}">${esc(a.url)}</a> · Translation: ${esc(a.translationStatus)} · <a href="index.html">← ${esc(vendor.label)} articles</a></div>
-${(a.summaryZh || a.summary) ? `<div class="lede zh"><b>摘要</b>：${esc(a.summaryZh || a.summary)}</div>` : ''}
-${a.summary ? `<div class="lede en"><b>Summary</b>: ${esc(a.summary)}</div>` : ''}
-<div class="note zh">${disclaimerZh}</div>
-<div class="note en">${disclaimerEn}</div>
-${hasZh ? '' : '<div class="warn zh"><b>待翻译</b>：本篇译文尚未生成，中文视图暂无正文；请切换到 EN 阅读原文，翻译完成后此处自动更新。</div>'}
-<article>
+<h1 class="lang-zh">${esc(a.titleZh || a.title)}${a.titleZh ? `<span class="en-sub lang-en">${esc(a.title)}</span>` : ''}</h1>
+<h1 class="lang-en">${esc(a.title)}</h1>
+<p class="meta lang-zh">原文：<a href="${esc(a.url)}">${esc(a.url)}</a> · 翻译状态：${esc(a.translationStatus)}${a.translator ? ` · 译者：${esc(a.translator)}` : ''} · <a href="index.html">← ${esc(vendor.label)} 文章列表</a></p>
+<p class="meta lang-en">Original: <a href="${esc(a.url)}">${esc(a.url)}</a> · Translation: ${esc(a.translationStatus)} · <a href="index.html">← ${esc(vendor.label)} articles</a></p>
+${(a.summaryZh || a.summary) ? `<p class="lede lang-zh"><b>摘要</b>：${esc(a.summaryZh || a.summary)}</p>` : ''}
+${a.summary ? `<p class="lede lang-en"><b>Summary</b>: ${esc(a.summary)}</p>` : ''}
+<p class="note lang-zh">${disclaimerZh}</p>
+<p class="note lang-en">${disclaimerEn}</p>
+${hasZh ? '' : '<p class="note lang-zh"><b>待翻译</b>：本篇译文尚未生成，中文视图暂无正文；请切换到 EN 阅读原文，翻译完成后此处自动更新。</p>'}
+<article class="body">
 ${blocks}
 </article>`;
 }
@@ -667,7 +780,7 @@ export async function runBlog(config) {
     await writeFile(join(ROOT, 'dist/blog', vendor.id, 'index.html'),
       shell(config, `${vendor.label} · Blog 双语对照`, vendorListBody(vendor, articles, counts), '../', '../../'));
     for (const a of articles) {
-      const pending = a.translationStatus === 'pending' || !a.blocks.some((b) => b.zh);
+      const pending = a.translationStatus === 'pending' || !translatableUnits(a.blocks).some((u) => u.zh);
       await writeFile(join(ROOT, 'dist/blog', vendor.id, `${a.slug}.html`),
         shell(config, a.titleZh || a.title, articleBody(vendor, a, counts), '../', '../../',
           pending ? { defaultLang: 'en', forceLang: true } : {}));

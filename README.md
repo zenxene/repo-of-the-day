@@ -49,7 +49,7 @@ stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但*
 
 ## Blog 双语对照（多厂商）
 
-标题后是厂商 Tab：**Claude（默认）→ ChatGPT → DeepSeek → DeepMind → Qwen → 更多**。首页卡片区可点 Tab 切换各厂商最新 3 篇；点进 Blog 后左侧是厂商 Tab 栏（移动端顶部横滑），中间是该厂商文章列表，每厂商一个静态页 `blog/<vendor>/index.html` 可直达，文章单栏双语页 `blog/<vendor>/<slug>.html`（按交付模板：暖纸色 token、明暗主题、顶栏中文/双语/EN 三档切换，禁止左右双栏与表格对照；双语模式段落卡内中文在上、英文在下）。旧 Claude 文章 URL `blog/<slug>.html` 保留重定向页兼容。
+标题后是厂商 Tab：**Claude（默认）→ ChatGPT → DeepSeek → DeepMind → Qwen → 更多**。首页卡片区可点 Tab 切换各厂商最新 3 篇；点进 Blog 后左侧是厂商 Tab 栏（移动端顶部横滑），中间是该厂商文章列表，每厂商一个静态页 `blog/<vendor>/index.html` 可直达，文章单栏双语页 `blog/<vendor>/<slug>.html`（与首页同一设计语言：深色默认、同一 token/字体/导航，可切换浅色且偏好全站记忆；吸收双语模板的中文/双语/EN 三档切换。正文流式排版、无段落方框：双语模式中文段落后跟英文小一号弱色段落；原文的表格（含 Anthropic 的 ARIA div 表格）、列表、引用、代码、图片按原结构还原渲染）。旧 Claude 文章 URL `blog/<slug>.html` 保留重定向页兼容。
 
 选这五家的理由：Claude 的 engineering/research 密度最高（默认）；ChatGPT 与 DeepMind 有官方 RSS、正文可抓；DeepSeek 官方动态有英文版原文；Qwen 官方 RSS 有中英双版。Meta AI / Kimi / xAI / Mistral / Cohere 放在「更多」页，只列官方入口与待接入状态，不假装有内容。
 
@@ -64,7 +64,7 @@ stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但*
 | Qwen | 官方 RSS `qwen.ai/research/rss` + 中文版 `?language=zh-CN` | 文章页 JS 渲染、正文抓不到 | **摘要对照**（官方中英标题+摘要，明确标注，不编造正文） |
 
 - **缓存**：原文+元数据+译文存 `data/blog/<vendor>/<slug>.json`，段落对齐、只翻一次；原文微调时按段落文本哈希复用已有译文。旧文章保留沉淀。旧版 Claude 缓存 `data/blog/<slug>.json` 仍可读作迁移兜底。
-- **翻译**：OpenAI 兼容接口，按段落批量翻译，带 `config.blog.glossary` 术语表。环境变量：`LLM_API_KEY`（必填才翻译）、`LLM_BASE_URL`（默认 `https://api.openai.com/v1`）、`LLM_MODEL`（默认 `config.blog.model`）。**无 key 不崩溃**：生成原文页并标注「待翻译」。Qwen 摘要译文来自官方中文 RSS，不走机器翻译。
+- **翻译**：OpenAI 兼容接口，按可翻译单元（段落/标题/列表项/表格单元格/图注；代码与图片不译）批量翻译，译文按单元文本哈希缓存复用，带 `config.blog.glossary` 术语表。环境变量：`LLM_API_KEY`（必填才翻译）、`LLM_BASE_URL`（默认 `https://api.openai.com/v1`）、`LLM_MODEL`（默认 `config.blog.model`）。**无 key 不崩溃**：生成原文页并标注「待翻译」。Qwen 摘要译文来自官方中文 RSS，不走机器翻译。
 - **RSS**：`blog.xml` 汇总全部厂商（标题带厂商前缀），另每厂商一条 `blog/<vendor>/feed.xml` 可单独订阅；与今日精选 `feed.xml` 分开。
 - **版权**：译文为非官方学习用途翻译，每篇显著标注原文链接与声明，原文版权归各厂商所有。
 

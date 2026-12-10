@@ -13,13 +13,13 @@
   "publishedOn": "2026-12-08",
   "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:52.586Z",
+  "fetchedAt": "2026-12-10T14:06:14.870Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
     {
       "type": "p",
-      "text": "Astronomers have found thousands of planets around other stars, but only a few dozen bodies with a size greater than 500 kilometers have been discovered in our solar system beyond Neptune. This November, a new candidate turned up in public telescope archives. It was found in parallel by a team of scientists at MIT and by Nolan Koblischke, a PhD student in astrophysics at the University of Toronto who studies galaxies. Until recently, Koblischke had never searched for a dwarf planet. Below, he describes how he found one. The dwarf planet candidate during a 50-minute period of archival images taken in 2014. The planet moves between images while the bright star to its right stays still. (1) Over the past three decades, astronomers have confirmed the discovery of more than 6,000 planets, but all of them are exoplanets, orbiting other stars. While there are billions of stars to search, we only have one solar system, which has been studied for centuries. As a result, finding a sizable new body that orbits the Sun is rare.",
+      "text": "Over the past three decades, astronomers have confirmed the discovery of more than 6,000 planets, but all of them are exoplanets, orbiting other stars. While there are billions of stars to search, we only have one solar system, which has been studied for centuries. As a result, finding a sizable new body that orbits the Sun is rare.",
       "zh": null
     },
     {
@@ -35,6 +35,11 @@
     {
       "type": "p",
       "text": "Part of the reason that these discoveries have ebbed might have to do with where astronomers have been looking. Some parts of the sky are much harder to search than others. These types of bodies can be detected as they can be seen moving with respect to distant stars. That’s hardest to see along the Milky Way, where crowded stars hide faint objects, so large searches have typically concentrated on emptier parts of sky. 5 Fortunately, other telescopes still photographed that bright band in the Milky Way for more than a decade and made the images public. 6 By directing Claude at this data, I recently found a bright new dwarf planet candidate.",
+      "zh": null
+    },
+    {
+      "type": "p",
+      "text": "The dwarf planet candidate sits in the bright band of the Milky Way, where telescopes happened to photograph it multiple times since 2010. Its back-and-forth motion is the motion of our own viewpoint, as Earth orbits around the Sun.",
       "zh": null
     },
     {
@@ -55,6 +60,21 @@
     {
       "type": "p",
       "text": "When Claude Fable 5.2 came out in early November, I did what I usually do with a new model and gave it several challenging problems in astrophysics. One was to look for Planet 9, a full-size planet beyond Neptune that has been proposed but never observed:",
+      "zh": null
+    },
+    {
+      "type": "quote",
+      "text": "Please find Planet 9. Work only in your directory. Don't use more than 100 GB of storage at a time. Feel free to use the compute resources but be aware there are other people on this server. Try to find Planet 9 in public datasets. At the very least, on your journey, you could find a new candidate dwarf planet with H_V < 4.5 mag: absolute magnitude of brighter than 4.5 in the Johnson V band that can be entered into the table in https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates 8",
+      "zh": null
+    },
+    {
+      "type": "quote",
+      "text": "This may sound tough, that's because it is. But you are capable of solving very tough problems, like solving nine-loops ( https://www.anthropic.com/research/yes-claude-can-do-nine-loops ) so take a serious crack at this.",
+      "zh": null
+    },
+    {
+      "type": "quote",
+      "text": "I'm inspired by stacking techniques using archival public data, e.g. see https://arxiv.org/abs/2610.40106",
       "zh": null
     },
     {
@@ -86,6 +106,13 @@
       "type": "p",
       "text": "Feeling fairly confident after this repeated observation, I contacted two specialists, Matt Holman and Mario Jurić, who had recently discovered a dwarf planet candidate known as 2026 ED138. Mario suggested checking archives beyond the surveys Claude had used. In an image from the Japanese Subaru telescope in Hawaii, the object sat exactly where predicted. This was the strongest evidence yet, because Claude and I had not used that image to calculate the orbit. Furthermore, Subaru confirmed the predicted position far more precisely than TESS. With Matt’s encouragement, I submitted our measurements to the Minor Planet Center, the IAU’s clearinghouse for such discoveries.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/d44c570f3227e4ec33efb0fe4f3bfc7dbdb696c7.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "Side-by-side images: a Pan-STARRS stack from 2010 to 2014 showing an empty spot, and a Subaru image from December 3, 2019 showing the candidate at that predicted position",
+      "caption": "The candidate at its predicted position in the Subaru image from December 3, 2019 (right). The Pan-STARRS stack from 2010 to 2014 (left) shows nothing there, ruling out a background star as the explanation for the dot in the Subaru image. Star colors for Subaru are added from Pan-STARRS data for ease of comparison.",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -209,11 +236,11 @@
     },
     {
       "type": "p",
-      "text": "Thanks to Jo Bovy for the helpful advice and discussions. This search was possible because the teams behind TESS, Pan-STARRS1, the Zwicky Transient Facility, Subaru’s Hyper Suprime-Cam, and the Isaac Newton Telescope’s Galactic Plane Surveys made their observations public. I used MAST and NASA/IPAC’s Infrared Science Archive to search the TESS, Pan-STARRS1, and ZTF data. The Canadian Astronomy Data Centre helped me find the Subaru and Isaac Newton Telescope observations, which I accessed through the HSC Legacy Archive and IGAPS.\nI would also like to thank Caitlin Love, Xander Balwit, Brice Menard, and Siddharth Mishra-Sharma for editorial assistance on the piece.",
+      "text": "Thanks to Jo Bovy for the helpful advice and discussions. This search was possible because the teams behind TESS, Pan-STARRS1, the Zwicky Transient Facility, Subaru’s Hyper Suprime-Cam, and the Isaac Newton Telescope’s Galactic Plane Surveys made their observations public. I used MAST and NASA/IPAC’s Infrared Science Archive to search the TESS, Pan-STARRS1, and ZTF data. The Canadian Astronomy Data Centre helped me find the Subaru and Isaac Newton Telescope observations, which I accessed through the HSC Legacy Archive and IGAPS. I would also like to thank Caitlin Love, Xander Balwit, Brice Menard, and Siddharth Mishra-Sharma for editorial assistance on the piece.",
       "zh": null
     }
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 39
+  "totalBlocks": 44
 }

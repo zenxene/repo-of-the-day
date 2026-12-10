@@ -13,7 +13,7 @@
   "publishedOn": "2026-03-24",
   "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
   "summaryOnly": false,
-  "fetchedAt": "2026-12-10T11:34:54.079Z",
+  "fetchedAt": "2026-12-10T14:07:57.625Z",
   "translator": null,
   "translatedAt": null,
   "blocks": [
@@ -88,24 +88,26 @@
       "zh": null
     },
     {
-      "type": "li",
-      "text": "Design quality: Does the design feel like a coherent whole rather than a collection of parts? Strong work here means the colors, typography, layout, imagery, and other details combine to create a distinct mood and identity.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Originality: Is there evidence of custom decisions, or is this template layouts, library defaults, and AI-generated patterns? A human designer should recognize deliberate creative choices. Unmodified stock components—or telltale signs of AI generation like purple gradients over white cards—fail here.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Craft: Technical execution: typography hierarchy, spacing consistency, color harmony, contrast ratios. This is a competence check rather than a creativity check. Most reasonable implementations do fine here by default; failing means broken fundamentals.",
-      "zh": null
-    },
-    {
-      "type": "li",
-      "text": "Functionality: Usability independent of aesthetics. Can users understand what the interface does, find primary actions, and complete tasks without guessing?",
-      "zh": null
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Design quality: Does the design feel like a coherent whole rather than a collection of parts? Strong work here means the colors, typography, layout, imagery, and other details combine to create a distinct mood and identity.",
+          "zh": null
+        },
+        {
+          "text": "Originality: Is there evidence of custom decisions, or is this template layouts, library defaults, and AI-generated patterns? A human designer should recognize deliberate creative choices. Unmodified stock components—or telltale signs of AI generation like purple gradients over white cards—fail here.",
+          "zh": null
+        },
+        {
+          "text": "Craft: Technical execution: typography hierarchy, spacing consistency, color harmony, contrast ratios. This is a competence check rather than a creativity check. Most reasonable implementations do fine here by default; failing means broken fundamentals.",
+          "zh": null
+        },
+        {
+          "text": "Functionality: Usability independent of aesthetics. Can users understand what the interface does, find primary actions, and complete tasks without guessing?",
+          "zh": null
+        }
+      ]
     },
     {
       "type": "p",
@@ -208,54 +210,70 @@
       "zh": null
     },
     {
+      "type": "quote",
+      "text": "Create a 2D retro game maker with features including a level editor, sprite editor, entity behaviors, and a playable test mode.",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "The table below shows the harness type, length it ran for, and the total cost.",
       "zh": null
     },
     {
-      "type": "p",
-      "text": "Harness",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Duration",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Cost",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Solo",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "20 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$9",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Full harness",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "6 hr",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$200",
-      "zh": null
+      "type": "table",
+      "rows": [
+        [
+          {
+            "text": "Harness",
+            "zh": null,
+            "header": true
+          },
+          {
+            "text": "Duration",
+            "zh": null,
+            "header": true
+          },
+          {
+            "text": "Cost",
+            "zh": null,
+            "header": true
+          }
+        ],
+        [
+          {
+            "text": "Solo",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "20 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$9",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Full harness",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "6 hr",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$200",
+            "zh": null,
+            "header": false
+          }
+        ]
+      ]
     },
     {
       "type": "p",
@@ -271,6 +289,27 @@
       "type": "p",
       "text": "As I clicked through, however, issues started to emerge. The layout wasted space, with fixed-height panels leaving most of the viewport empty. The workflow was rigid. Trying to populate a level prompted me to create sprites and entities first, but nothing in the UI guided me toward that sequence. More to the point, the actual game was broken. My entities appeared on screen but nothing responded to input. Digging into the code revealed that the wiring between entity definitions and the game runtime was broken, with no surface indication of where.",
       "zh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/b9c44b2792676cbfe2a4880c04b3a66f129560bc.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Initial screen when opening the app created by the solo harness.",
+      "captionZh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/24472c85629a6c82a092f25def4a659042be1f7c.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Creating a sprite in the sprite editor made by the solo harness",
+      "captionZh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/79217dbfce3f31172eb7fd4deee5449023c9b2ac.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Trying unsuccessfully to play the level I created",
+      "captionZh": null
     },
     {
       "type": "p",
@@ -293,6 +332,41 @@
       "zh": null
     },
     {
+      "type": "image",
+      "src": "https://assets.claude.com/a8bef95425966495629095a5cb38bde4a8b13558.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Initial screen: Creating a new game, in the app built with the full harness",
+      "captionZh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/c05aa3ef8daaf0ef3d0dba66d6480ab753e9cbaa.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "The sprite editor felt cleaner and easier to use",
+      "captionZh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/287b35f4683ecb77ac6a8d66bf2b3ed5956d1db9.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Using the built in AI feature to generate the level",
+      "captionZh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/8596eab2b4a06124df41ad6b2f7ff4ff9d9f105f.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Using the built in AI feature to generate the level",
+      "captionZh": null
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/d32b1f83cdd48297ee1790ef1fe190607263845e.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "",
+      "caption": "Playing the game I generated",
+      "captionZh": null
+    },
+    {
       "type": "p",
       "text": "The biggest difference was in play mode. I was actually able to move my entity and play the game. The physics had some rough edges—my character jumped onto a platform but ended up overlapping with it, which felt intuitively wrong—but the core thing worked, which the solo run did not manage. After moving around a bit, I did hit some limitations with the AI’s game level construction. There was a large wall that I wasn’t able to jump past, so I was stuck. This suggested there were some common sense improvements and edge cases that the harness could handle to further refine the app.",
       "zh": null
@@ -303,44 +377,57 @@
       "zh": null
     },
     {
-      "type": "p",
-      "text": "Contract criterion",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Evaluator finding",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Rectangle fill tool allows click-drag to fill a rectangular area with selected tile",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "FAIL — Tool only places tiles at drag start/end points instead of filling the region. fillRectangle function exists but isn't triggered properly on mouseUp.",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "User can select and delete placed entity spawn points",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "FAIL — Delete key handler at LevelEditor.tsx:892 requires both selection and selectedEntityId to be set, but clicking an entity only sets selectedEntityId . Condition should be selection || (selectedEntityId && activeLayer === 'entity') .",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "User can reorder animation frames via API",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "FAIL — PUT /frames/reorder route defined after /{frame_id} routes. FastAPI matches 'r eorder ' as a frame_id integer and returns 422: \"unable to parse string as an integer.\"",
-      "zh": null
+      "type": "table",
+      "rows": [
+        [
+          {
+            "text": "Contract criterion",
+            "zh": null,
+            "header": true
+          },
+          {
+            "text": "Evaluator finding",
+            "zh": null,
+            "header": true
+          }
+        ],
+        [
+          {
+            "text": "Rectangle fill tool allows click-drag to fill a rectangular area with selected tile",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "FAIL — Tool only places tiles at drag start/end points instead of filling the region. fillRectangle function exists but isn't triggered properly on mouseUp.",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "User can select and delete placed entity spawn points",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "FAIL — Delete key handler at LevelEditor.tsx:892 requires both selection and selectedEntityId to be set, but clicking an entity only sets selectedEntityId . Condition should be selection || (selectedEntityId && activeLayer === 'entity') .",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "User can reorder animation frames via API",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "FAIL — PUT /frames/reorder route defined after /{frame_id} routes. FastAPI matches 'r eorder ' as a frame_id integer and returns 422: \"unable to parse string as an integer.\"",
+            "zh": null,
+            "header": false
+          }
+        ]
+      ]
     },
     {
       "type": "p",
@@ -408,6 +495,11 @@
       "zh": null
     },
     {
+      "type": "quote",
+      "text": "Build a fully featured DAW in the browser using the Web Audio API.",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "The run was still lengthy and expensive, at about 4 hours and $124 in token costs.",
       "zh": null
@@ -418,139 +510,162 @@
       "zh": null
     },
     {
-      "type": "p",
-      "text": "Agent & Phase",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Duration",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Cost",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Planner",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "4.7 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$0.46",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Build (Round 1)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "2 hr 7 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$71.08",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "QA (Round 1)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "8.8 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$3.24",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Build (Round 2)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "1 hr 2 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$36.89",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "QA (Round 2)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "6.8 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$3.09",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Build (Round 3)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "10.9 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$5.88",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "QA (Round 3)",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "9.6 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$4.06",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "Total V2 Harness",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "3 hr 50 min",
-      "zh": null
-    },
-    {
-      "type": "p",
-      "text": "$124.70",
-      "zh": null
+      "type": "table",
+      "rows": [
+        [
+          {
+            "text": "Agent & Phase",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Duration",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "Cost",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Planner",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "4.7 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$0.46",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Build (Round 1)",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "2 hr 7 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$71.08",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "QA (Round 1)",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "8.8 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$3.24",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Build (Round 2)",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "1 hr 2 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$36.89",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "QA (Round 2)",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "6.8 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$3.09",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Build (Round 3)",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "10.9 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$5.88",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "QA (Round 3)",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "9.6 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$4.06",
+            "zh": null,
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Total V2 Harness",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "3 hr 50 min",
+            "zh": null,
+            "header": false
+          },
+          {
+            "text": "$124.70",
+            "zh": null,
+            "header": false
+          }
+        ]
+      ]
     },
     {
       "type": "p",
@@ -563,8 +678,18 @@
       "zh": null
     },
     {
+      "type": "quote",
+      "text": "This is a strong app with excellent design fidelity, solid AI agent, and good backend. The main failure point is Feature Completeness — while the app looks impressive and the AI integration works well, several core DAW features are display-only without interactive depth: clips can't be dragged/moved on the timeline, there are no instrument UI panels (synth knobs, drum pads), and no visual effect editors (EQ curves, compressor meters). These aren't edge cases — they're the core interactions that make a DAW usable, and the spec explicitly calls for them.",
+      "zh": null
+    },
+    {
       "type": "p",
       "text": "In its second round feedback, it again caught several functionality gaps:",
+      "zh": null
+    },
+    {
+      "type": "quote",
+      "text": "Remaining gaps: - Audio recording is still stub-only (button toggles but no mic capture) - Clip resize by edge drag and clip split not implemented - Effect visualizations are numeric sliders, not graphical (no EQ curve)",
       "zh": null
     },
     {
@@ -618,8 +743,17 @@
       "zh": null
     },
     {
+      "type": "code",
+      "text": "RetroForge - 2D Retro Game Maker\nOverview\nRetroForge is a web-based creative studio for designing and building 2D retro-style video games. It combines the nostalgic charm of classic 8-bit and 16-bit game aesthetics with modern, intuitive editing tools—enabling anyone from hobbyist creators to indie developers to bring their game ideas to life without writing traditional code.\nThe platform provides four integrated creative modules: a tile-based Level Editor for designing game worlds, a pixel-art Sprite Editor for crafting visual assets, a visual Entity Behavior system for defining game logic, and an instant Playable Test Mode for real-time gameplay testing. By weaving AI assistance throughout (powered by Claude), RetroForge accelerates the creative process—helping users generate sprites, design levels, and configure behaviors through natural language interaction.\nRetroForge targets creators who love retro gaming aesthetics but want modern conveniences. Whether recreating the platformers, RPGs, or action games of their childhood, or inventing entirely new experiences within retro constraints, users can prototype rapidly, iterate visually, and share their creations with others.\nFeatures\n1. Project Dashboard & Management\nThe Project Dashboard is the home base for all creative work in RetroForge. Users need a clear, organized way to manage their game projects—creating new ones, returning to works-in-progress, and understanding what each project contains at a glance.\nUser Stories: As a user, I want to:\n- Create a new game project with a name and description, so that I can begin designing my game\n- See all my existing projects displayed as visual cards showing the project name, last modified date, and a thumbnail preview, so that I can quickly find and continue my work\n- Open any project to enter the full game editor workspace, so that I can work on my game\n- Delete projects I no longer need, with a confirmation dialog to prevent accidents, so that I can keep my workspace organized\n- Duplicate an existing project as a starting point for a new game, so that I can reuse my previous work\nProject Data Model: Each project contains:\nProject metadata (name, description, created/modified timestamps)\nCanvas settings (resolution: e.g., 256x224, 320x240, or 160x144)\nTile size configuration (8x8, 16x16, or 32x32 pixels)\nColor palette selection\nAll associated sprites, tilesets, levels, and entity definitions\n..."
+    },
+    {
+      "type": "h2",
+      "text": "Acknowledgments",
+      "zh": null
+    },
+    {
       "type": "p",
-      "text": "Copy RetroForge - 2D Retro Game Maker\nOverview\nRetroForge is a web-based creative studio for designing and building 2D retro-style video games. It combines the nostalgic charm of classic 8-bit and 16-bit game aesthetics with modern, intuitive editing tools—enabling anyone from hobbyist creators to indie developers to bring their game ideas to life without writing traditional code.\nThe platform provides four integrated creative modules: a tile-based Level Editor for designing game worlds, a pixel-art Sprite Editor for crafting visual assets, a visual Entity Behavior system for defining game logic, and an instant Playable Test Mode for real-time gameplay testing. By weaving AI assistance throughout (powered by Claude), RetroForge accelerates the creative process—helping users generate sprites, design levels, and configure behaviors through natural language interaction.\nRetroForge targets creators who love retro gaming aesthetics but want modern conveniences. Whether recreating the platformers, RPGs, or action games of their childhood, or inventing entirely new experiences within retro constraints, users can prototype rapidly, iterate visually, and share their creations with others.\nFeatures\n1. Project Dashboard & Management\nThe Project Dashboard is the home base for all creative work in RetroForge. Users need a clear, organized way to manage their game projects—creating new ones, returning to works-in-progress, and understanding what each project contains at a glance.\nUser Stories: As a user, I want to:\n- Create a new game project with a name and description, so that I can begin designing my game\n- See all my existing projects displayed as visual cards showing the project name, last modified date, and a thumbnail preview, so that I can quickly find and continue my work\n- Open any project to enter the full game editor workspace, so that I can work on my game\n- Delete projects I no longer need, with a confirmation dialog to prevent accidents, so that I can keep my workspace organized\n- Duplicate an existing project as a starting point for a new game, so that I can reuse my previous work\nProject Data Model: Each project contains:\nProject metadata (name, description, created/modified timestamps)\nCanvas settings (resolution: e.g., 256x224, 320x240, or 160x144)\nTile size configuration (8x8, 16x16, or 32x32 pixels)\nColor palette selection \nAll associated sprites, tilesets, levels, and entity definitions\n...\nAcknowledgments Special thanks to Mike Krieger, Michael Agaby, Justin Young, Jeremy Hadfield, David Hershey, Julius Tarng, Xiaoyi Zhang, Barry Zhang, Orowa Sidker, Michael Tingley, Ibrahim Madha, Martina Long, and Canyon Robbins for their contributions to this work.",
+      "text": "Special thanks to Mike Krieger, Michael Agaby, Justin Young, Jeremy Hadfield, David Hershey, Julius Tarng, Xiaoyi Zhang, Barry Zhang, Orowa Sidker, Michael Tingley, Ibrahim Madha, Martina Long, and Canyon Robbins for their contributions to this work.",
       "zh": null
     },
     {
@@ -630,5 +764,5 @@
   ],
   "translationStatus": "pending",
   "translatedBlocks": 0,
-  "totalBlocks": 122
+  "totalBlocks": 135
 }
