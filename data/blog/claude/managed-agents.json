@@ -14,33 +14,33 @@
   "url": "https://www.anthropic.com/research/managed-agents",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:16.351Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-11T14:17:39.107512Z",
   "blocks": [
     {
       "type": "p",
       "text": "Get started with Claude Managed Agents by following our docs . A running topic on the Engineering Blog is how to build effective agents and design harnesses for long-running work . A common thread across this work is that harnesses encode assumptions about what Claude can’t do on its own. However, those assumptions need to be frequently questioned because they can go stale as models improve.",
-      "zh": null
+      "zh": "按照我们的文档即可开始使用 Claude Managed Agents。Engineering Blog 的一个常设主题，是如何构建有效的 agent，以及如何为长时间运行的工作设计 harness（运行框架）。贯穿这些工作的一个共同线索是：harness 编码了关于 Claude 靠自身做不到什么的假设。然而，这些假设需要被频繁质疑，因为它们会随着模型进步而过时。"
     },
     {
       "type": "p",
       "text": "As just one example, in prior work we found that Claude Sonnet 4.5 would wrap up tasks prematurely as it sensed its context limit approaching—a behavior sometimes called “context anxiety.” We addressed this by adding context resets to the harness. But when we used the same harness on Claude Opus 4.5, we found that the behavior was gone. The resets had become dead weight.",
-      "zh": null
+      "zh": "仅举一例：在此前的工作中，我们发现 Claude Sonnet 4.5 在察觉到自身上下文上限临近时，会过早地收尾任务——这种行为有时被称为“上下文焦虑”（context anxiety）。我们通过在 harness 中加入上下文重置来应对。但当我们在 Claude Opus 4.5 上使用同一个 harness 时，发现这种行为已经消失了。那些重置成了累赘。"
     },
     {
       "type": "p",
       "text": "We expect harnesses to continue evolving. So we built Managed Agents: a hosted service in the Claude Platform that runs long-horizon agents on your behalf through a small set of interfaces meant to outlast any particular implementation—including the ones we run today.",
-      "zh": null
+      "zh": "我们预计 harness 还会继续演进。因此我们构建了 Managed Agents：Claude Platform 中的一项托管服务，通过一小组接口代表你运行长时程 agent，这些接口旨在比任何具体实现都更长久——包括我们今天运行的那些实现。"
     },
     {
       "type": "p",
       "text": "Building Managed Agents meant solving an old problem in computing: how to design a system for “ programs as yet unthought of .” Decades ago, operating systems solved this problem by virtualizing hardware into abstractions— process, file —general enough for programs that didn't exist yet. The abstractions outlasted the hardware. The read() command is agnostic as to whether it’s accessing a disk pack from the 1970s or a modern SSD. The abstractions on top stayed stable while the implementations underneath changed freely.",
-      "zh": null
+      "zh": "构建 Managed Agents 意味着要解决计算领域的一个老问题：如何为“尚未被想到的程序”设计系统。几十年前，操作系统通过把硬件虚拟化为抽象——process、file——解决了这个问题，这些抽象足够通用，能容纳尚不存在的程序。这些抽象比硬件活得更久。read() 命令并不关心它访问的是 1970 年代的磁盘组，还是现代 SSD。上层的抽象保持稳定，下层的实现则自由变化。"
     },
     {
       "type": "p",
       "text": "Managed Agents follow the same pattern. We virtualized the components of an agent: a session (the append-only log of everything that happened), a harness (the loop that calls Claude and routes Claude’s tool calls to the relevant infrastructure), and a sandbox (an execution environment where Claude can run code and edit files). This allows the implementation of each to be swapped without disturbing the others. We're opinionated about the shape of these interfaces, not about what runs behind them.",
-      "zh": null
+      "zh": "Managed Agents 遵循同样的模式。我们把 agent 的各个组件虚拟化了：session（记录一切所发生之事的仅追加日志）、harness（调用 Claude 并把 Claude 的工具调用路由到相关基础设施的循环），以及 sandbox（沙箱，Claude 可在其中运行代码、编辑文件的执行环境）。这样一来，每个组件的实现都可以被替换，而不扰动其他组件。我们对这些接口的形状有明确主张，但对它们背后运行什么不作主张。"
     },
     {
       "type": "image",
@@ -52,47 +52,47 @@
     {
       "type": "h2",
       "text": "Don’t adopt a pet",
-      "zh": null
+      "zh": "不要领养宠物"
     },
     {
       "type": "p",
       "text": "We started by placing all agent components into a single container, which meant the session, agent harness, and sandbox all shared an environment. There were benefits to this approach, including that file edits are direct syscalls, and there were no service boundaries to design.",
-      "zh": null
+      "zh": "我们最初把所有 agent 组件都放进单个容器，这意味着 session、agent harness 和沙箱共享同一个环境。这种做法有其好处，包括文件编辑就是直接的系统调用，也无需设计服务边界。"
     },
     {
       "type": "p",
       "text": "But by coupling everything into one container, we ran into an old infrastructure problem: we’d adopted a pet . In the pets-vs-cattle analogy, a pet is a named, hand-tended individual you can’t afford to lose, while cattle are interchangeable. In our case, the server became that pet; if a container failed, the session was lost. If a container was unresponsive, we had to nurse it back to health.",
-      "zh": null
+      "zh": "但把一切耦合进一个容器后，我们撞上了一个老旧的基础设施问题：我们领养了一只宠物。在宠物与牲畜（pets vs. cattle）的类比中，宠物是一个有名有姓、需要亲手照料、你承受不起失去的个体，而牲畜则是可互换的。在我们的情形里，服务器成了那只宠物；容器一旦失败，session 就丢失了。容器一旦无响应，我们就得把它护理回健康状态。"
     },
     {
       "type": "p",
       "text": "Nursing containers meant debugging unresponsive stuck sessions. Our only window in was the WebSocket event stream, but that couldn’t tell us where failures arose, which meant that a bug in the harness, a packet drop in the event stream, or a container going offline all presented the same. To figure out what went wrong, an engineer had to open a shell inside the container, but because that container often also held user data, that approach essentially meant we lacked the ability to debug.",
-      "zh": null
+      "zh": "护理容器意味着调试无响应、卡死的 session。我们唯一的观察窗口是 WebSocket 事件流，但它无法告诉我们故障出在哪里，也就是说，harness 中的 bug、事件流中的丢包、或容器下线，看起来都一模一样。为了弄清出了什么问题，工程师必须在容器内打开一个 shell，但由于该容器往往还存放着用户数据，这种做法本质上意味着我们缺乏调试能力。"
     },
     {
       "type": "p",
       "text": "A second issue was that the harness assumed that whatever Claude worked on lived in the container with it. When customers asked us to connect Claude to their virtual private cloud, they had to either peer their network with ours, or run our harness in their own environment. An assumption baked into the harness became a problem when we wanted to connect it to different infrastructure.",
-      "zh": null
+      "zh": "第二个问题是，harness 假设 Claude 工作的任何东西都和它一起住在容器里。当客户要求我们把 Claude 连接到他们的虚拟私有云时，他们要么必须把自己的网络与我们的网络对等连接，要么在自己的环境中运行我们的 harness。一个被烘焙进 harness 的假设，在我们想把它连接到不同基础设施时成了问题。"
     },
     {
       "type": "h2",
       "text": "Decouple the brain from the hands",
-      "zh": null
+      "zh": "将大脑与双手解耦"
     },
     {
       "type": "p",
       "text": "The solution we arrived at was to decouple what we thought of as the “brain” (Claude and its harness) from both the “hands” (sandboxes and tools that perform actions) and the “session” (the log of session events). Each became an interface that made few assumptions about the others, and each could fail or be replaced independently.",
-      "zh": null
+      "zh": "我们最终得出的解决方案，是把我们所说的“大脑”（Claude 及其 harness）与“双手”（执行动作的沙箱和工具）以及“session”（session 事件的日志）都解耦。每一个都成为一个对其他组件几乎不作假设的接口，每一个都可以独立失败或被替换。"
     },
     {
       "type": "p",
       "text": "The harness leaves the container. Decoupling the brain from the hands meant the harness no longer lived inside the container. It called the container the way it called any other tool: execute(name, input) → string . The container became cattle. If the container died, the harness caught the failure as a tool-call error and passed it back to Claude. If Claude decided to retry, a new container could be reinitialized with a standard recipe: provision({resources}) . We no longer had to nurse failed containers back to health.",
-      "zh": null
+      "zh": "harness 离开容器。将大脑与双手解耦，意味着 harness 不再住在容器内部。它像调用任何其他工具一样调用容器：execute(name, input) → string。容器成了牲畜。如果容器死掉，harness 会把失败捕获为一个工具调用错误，并传回给 Claude。如果 Claude 决定重试，就可以用标准配方重新初始化一个新容器：provision({resources})。我们再也不必把失败的容器护理回健康状态。"
     },
     {
       "type": "p",
       "text": "Recovering from harness failure. The harness also became cattle. Because the session log sits outside the harness, nothing in the harness needs to survive a crash. When one fails, a new one can be rebooted with wake(sessionId) , use getSession(id) to get back the event log, and resume from the last event. During the agent loop, the harness writes to the session with emitEvent(id, event) in order to keep a durable record of events.",
-      "zh": null
+      "zh": "从 harness 故障中恢复。harness 也成了牲畜。因为 session 日志位于 harness 之外，harness 中的任何东西都不需要在崩溃后存活。当一个 harness 失败时，可以用 wake(sessionId) 重新启动一个新的，用 getSession(id) 取回事件日志，并从最后一个事件处恢复。在 agent 循环期间，harness 用 emitEvent(id, event) 写入 session，以保持一份持久的事件记录。"
     },
     {
       "type": "image",
@@ -104,27 +104,27 @@
     {
       "type": "p",
       "text": "The security boundary. In the coupled design, any untrusted code that Claude generated was run in the same container as credentials—so a prompt injection only had to convince Claude to read its own environment. Once an attacker has those tokens, they can spawn fresh, unrestricted sessions and delegate work to them. Narrow scoping is an obvious mitigation, but this encodes an assumption about what Claude can't do with a limited token—and Claude is getting increasingly smart. The structural fix was to make sure the tokens are never reachable from the sandbox where Claude’s generated code runs.",
-      "zh": null
+      "zh": "安全边界。在耦合设计中，Claude 生成的任何不受信任代码，都与凭证运行在同一个容器里——因此一次提示词注入只需说服 Claude 读取它自己的环境即可。一旦攻击者拿到那些 token，他们就能生成全新的、无限制的 session，并把工作委派给它们。缩小作用域是一个显而易见的缓解措施，但这编码了一个关于 Claude 用受限 token 做不到什么的假设——而 Claude 正在变得越来越聪明。结构性的修复，是确保 token 永远无法从 Claude 生成代码所运行的沙箱中触及。"
     },
     {
       "type": "p",
       "text": "We used two patterns to ensure this. Auth can be bundled with a resource or held in a vault outside the sandbox. For Git, we use each repository’s access token to clone the repo during sandbox initialization and wire it into the local git remote. Git push and pull work from inside the sandbox without the agent ever handling the token itself. For custom tools, we support MCP and store OAuth tokens in a secure vault. Claude calls MCP tools via a dedicated proxy; this proxy takes in a token associated with the session. The proxy can then fetch the corresponding credentials from the vault and make the call to the external service. The harness is never made aware of any credentials.",
-      "zh": null
+      "zh": "我们用了两种模式来确保这一点。认证（Auth）可以与资源捆绑在一起，也可以保存在沙箱之外的保险库（vault）中。对于 Git，我们使用每个仓库的访问 token，在沙箱初始化期间克隆仓库，并将其接入本地 git 远程。git push 和 pull 在沙箱内部即可工作，而 agent 从不亲自处理 token 本身。对于自定义工具，我们支持 MCP，并把 OAuth token 存储在一个安全的保险库中。Claude 通过一个专用代理调用 MCP 工具；该代理接收一个与 session 关联的 token。随后代理可以从保险库中获取相应凭证，并向外部服务发起调用。harness 永远不会知晓任何凭证。"
     },
     {
       "type": "h2",
       "text": "The session is not Claude’s context window",
-      "zh": null
+      "zh": "session 不是 Claude 的上下文窗口"
     },
     {
       "type": "p",
       "text": "Long-horizon tasks often exceed the length of Claude’s context window, and the standard ways to address this all involve irreversible decisions about what to keep. We’ve explored these techniques in prior work on context engineering. For example, compaction lets Claude save a summary of its context window and the memory tool lets Claude write context to files, enabling learning across sessions. This can be paired with context trimming, which selectively removes tokens such as old tool results or thinking blocks.",
-      "zh": null
+      "zh": "长时程任务往往超出 Claude 上下文窗口的长度，而应对这一点的标准方法，都涉及关于保留什么的不可逆决策。我们在此前关于上下文工程的工作中探索过这些技术。例如，压缩（compaction）让 Claude 保存其上下文窗口的摘要，记忆工具（memory tool）让 Claude 把上下文写入文件，从而实现跨 session 的学习。这还可以与上下文修剪（context trimming）搭配，后者有选择地移除诸如旧的工具结果或思考块之类的 token。"
     },
     {
       "type": "p",
       "text": "But irreversible decisions to selectively retain or discard context can lead to failures. It is difficult to know which tokens the future turns will need. If messages are transformed by a compaction step, the harness removes compacted messages from Claude’s context window, and these are recoverable only if they are stored. Prior work has explored ways to address this by storing context as an object that lives outside the context window. For example, context can be an object in a REPL that the LLM programmatically accesses by writing code to filter or slice it.",
-      "zh": null
+      "zh": "但有选择地保留或丢弃上下文的不可逆决策可能导致失败。很难知道未来的轮次会需要哪些 token。如果消息被压缩步骤转换，harness 就会把已压缩的消息从 Claude 的上下文窗口中移除，而这些消息只有在被存储时才可恢复。此前的工作探索过通过把上下文存储为一个位于上下文窗口之外的对象来解决这一问题。例如，上下文可以是 REPL 中的一个对象，LLM 通过编写代码来过滤或切片它，从而以编程方式访问它。"
     },
     {
       "type": "image",
@@ -136,42 +136,42 @@
     {
       "type": "p",
       "text": "In Managed Agents, the session provides this same benefit, serving as a context object that lives outside Claude’s context window. But rather than be stored within the sandbox or REPL, context is durably stored in the session log. The interface, getEvents(), allows the brain to interrogate context by selecting positional slices of the event stream. The interface can be used flexibly, allowing the brain to pick up from wherever it last stopped reading, rewinding a few events before a specific moment to see the lead up, or rereading context before a specific action.",
-      "zh": null
+      "zh": "在 Managed Agents 中，session 提供了同样的好处，作为一个位于 Claude 上下文窗口之外的上下文对象。但上下文不是存储在沙箱或 REPL 内部，而是持久地存储在 session 日志中。getEvents() 接口允许大脑通过选取事件流的位置切片来查询上下文。该接口可以灵活使用，允许大脑从它上次停止读取的地方继续、在某个特定时刻之前回退几个事件以查看前因，或在某个特定动作之前重读上下文。"
     },
     {
       "type": "p",
       "text": "Any fetched events can also be transformed in the harness before being passed to Claude’s context window. These transformations can be whatever the harness encodes, including context organization to achieve a high prompt cache hit rate and context engineering. We separated the concerns of recoverable context storage in the session and arbitrary context management in the harness because we can’t predict what specific context engineering will be required in future models. The interfaces push that context management into the harness, and only guarantee that the session is durable and available for interrogation.",
-      "zh": null
+      "zh": "任何获取到的事件，也可以在 harness 中先被转换，再传给 Claude 的上下文窗口。这些转换可以是 harness 编码的任何东西，包括为实现高提示词缓存命中率而进行的上下文组织，以及上下文工程。我们把 session 中可恢复的上下文存储，与 harness 中任意的上下文管理这两个关切分开，因为我们无法预测未来模型将需要何种具体的上下文工程。接口把上下文管理推入 harness，只保证 session 是持久的、且可供查询。"
     },
     {
       "type": "h2",
       "text": "Many brains, many hands",
-      "zh": null
+      "zh": "许多大脑，许多双手"
     },
     {
       "type": "p",
       "text": "Many brains. Decoupling the brain from the hands solved one of our earliest customer complaints. When teams wanted Claude to work against resources in their own VPC, the only path was to peer their network with ours, because the container holding the harness assumed every resource sat next to it. Once the harness was no longer in the container, that assumption went away. The same change had a performance payoff. When we initially put the brain in a container, it meant that many brains required as many containers. For each brain, no inference could happen until that container was provisioned; every session paid the full container setup cost up front. Every session, even ones that would never touch the sandbox, had to clone the repo, boot the process, fetch pending events from our servers.",
-      "zh": null
+      "zh": "许多大脑。将大脑与双手解耦，解决了我们最早的客户抱怨之一。当团队想让 Claude 针对他们自己 VPC 中的资源工作时，唯一的路径是把他们的网络与我们的网络对等连接，因为容纳 harness 的容器假设每个资源都坐在它旁边。一旦 harness 不再位于容器中，那个假设就消失了。同样的改变还带来了性能收益。当我们最初把大脑放进容器时，这意味着许多大脑需要同样多的容器。对于每个大脑，在该容器被预置之前无法进行任何推理；每个 session 都要预先支付完整的容器设置成本。每个 session，甚至那些永远不会触碰沙箱的 session，都必须克隆仓库、启动进程、从我们的服务器获取待处理事件。"
     },
     {
       "type": "p",
       "text": "That dead time is expressed in time-to-first-token (TTFT), which measures how long a session waits between accepting work and producing its first response token. TTFT is the latency the user most acutely feels .",
-      "zh": null
+      "zh": "那段死时间体现在首 token 时间（time-to-first-token，TTFT）上，它衡量一个 session 在接受工作与产出其第一个响应 token 之间等待了多久。TTFT 是用户感受最敏锐的延迟。"
     },
     {
       "type": "p",
       "text": "Decoupling the brain from the hands means that containers are provisioned by the brain via a tool call (execute(name, input) → string) only if they are needed. So a session that didn't need a container right away didn't wait for one. Inference could start as soon as the orchestration layer pulled pending events from the session log. Using this architecture, our p50 TTFT dropped roughly 60% and p95 dropped over 90%. Scaling to many brains just meant starting many stateless harnesses, and connecting them to hands only if needed.",
-      "zh": null
+      "zh": "将大脑与双手解耦，意味着容器由大脑通过一次工具调用（execute(name, input) → string）预置，且仅在需要时才预置。因此，一个并不立即需要容器的 session 不必为它等待。编排层一旦从 session 日志中拉取待处理事件，推理就可以开始。使用这种架构，我们的 p50 TTFT 下降了约 60%，p95 下降了超过 90%。扩展到许多大脑，只意味着启动许多无状态的 harness，并仅在需要时把它们连接到双手。"
     },
     {
       "type": "p",
       "text": "Many hands. We also wanted the ability to connect each brain to many hands. In practice, this means Claude must reason about many execution environments and decide where to send work—a harder cognitive task than operating in a single shell. We started with the brain in a single container because earlier models weren't capable of this. As intelligence scaled, the single container became the limitation instead: when that container failed, we lost state for every hand that the brain was reaching into.",
-      "zh": null
+      "zh": "许多双手。我们还希望能够把每个大脑连接到许多双手。在实践中，这意味着 Claude 必须对许多执行环境进行推理，并决定把工作发送到哪里——这比在单个 shell 中操作是更难的认知任务。我们最初把大脑放在单个容器中，是因为早期的模型没有这种能力。随着智能的扩展，单个容器反而成了限制：当那个容器失败时，我们就失去了大脑所伸向的每一只手的状态。"
     },
     {
       "type": "p",
       "text": "Decoupling the brain from the hands makes each hand a tool, execute(name, input) → string : a name and input go in, and a string is returned. That interface supports any custom tool, any MCP server, and our own tools. The harness doesn’t know whether the sandbox is a container, a phone, or a Pokémon emulator. And because no hand is coupled to any brain, brains can pass hands to one another.",
-      "zh": null
+      "zh": "将大脑与双手解耦，使每一只手都成为一个工具，execute(name, input) → string：一个名称和输入进去，一个字符串返回。该接口支持任何自定义工具、任何 MCP 服务器，以及我们自己的工具。harness 不知道沙箱是一个容器、一部手机，还是一个 Pokémon 模拟器。而且因为没有任何一只手与任何一个大脑耦合，大脑可以把双手彼此传递。"
     },
     {
       "type": "image",
@@ -183,35 +183,35 @@
     {
       "type": "h2",
       "text": "Conclusion",
-      "zh": null
+      "zh": "结论"
     },
     {
       "type": "p",
       "text": "The challenge we faced is an old one: how to design a system for “programs as yet unthought of.” Operating systems have lasted decades by virtualizing the hardware into abstractions general enough for programs that didn't exist yet. With Managed Agents, we aimed to design a system that accommodates future harnesses, sandboxes, or other components around Claude.",
-      "zh": null
+      "zh": "我们面对的挑战是一个老挑战：如何为“尚未被想到的程序”设计系统。操作系统通过把硬件虚拟化为足够通用、能容纳尚不存在的程序的抽象，已经存续了几十年。借助 Managed Agents，我们旨在设计一个能容纳 Claude 周围未来 harness、沙箱或其他组件的系统。"
     },
     {
       "type": "p",
       "text": "Managed Agents is a meta-harness in the same spirit, unopinionated about the specific harness that Claude will need in the future. Rather, it is a system with general interfaces that allow many different harnesses. For example, Claude Code is an excellent harness that we use widely across tasks. We’ve also shown that task-specific agent harnesses excel in narrow domains. Managed Agents can accommodate any of these, matching Claude’s intelligence over time.",
-      "zh": null
+      "zh": "Managed Agents 是同一精神下的 meta-harness（元 harness），对 Claude 未来将需要的具体 harness 不作主张。相反，它是一个具有通用接口、允许许多不同 harness 的系统。例如，Claude Code 是一个出色的 harness，我们在各种任务中广泛使用它。我们也已经表明，任务专属的 agent harness 在狭窄领域表现出色。Managed Agents 可以容纳其中任何一个，随时间匹配 Claude 的智能。"
     },
     {
       "type": "p",
       "text": "Meta-harness design means being opinionated about the interfaces around Claude: we expect that Claude will need the ability to manipulate state (the session) and perform computation (the sandbox). We also expect that Claude will require the ability to scale to many brains and many hands. We designed the interfaces so that these can be run reliably and securely over long time horizons. But we make no assumptions about the number or location of brains or hands that Claude will need.",
-      "zh": null
+      "zh": "meta-harness 设计意味着对 Claude 周围的接口有明确主张：我们预计 Claude 将需要操纵状态（session）和执行计算（沙箱）的能力。我们也预计 Claude 将需要扩展到许多大脑和许多双手的能力。我们设计这些接口，使它们能在长时程上可靠、安全地运行。但我们对 Claude 将需要的大脑或双手的数量或位置不作任何假设。"
     },
     {
       "type": "h2",
       "text": "Acknowledgments",
-      "zh": null
+      "zh": "致谢"
     },
     {
       "type": "p",
       "text": "Written by Lance Martin, Gabe Cemaj, and Michael Cohen. Thanks to N.T.A. and Jeremy Fox for helpful conversations on these topics. Special thanks to the Agents API team and Jake Eaton for their contributions.",
-      "zh": null
+      "zh": "由 Lance Martin、Gabe Cemaj 和 Michael Cohen 撰写。感谢 N.T.A. 和 Jeremy Fox 就这些主题进行的有益讨论。特别感谢 Agents API 团队和 Jake Eaton 的贡献。"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 33,
   "totalBlocks": 33
 }

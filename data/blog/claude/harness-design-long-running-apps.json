@@ -14,78 +14,78 @@
   "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:07:57.625Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-11T14:18:08.195224Z",
   "blocks": [
     {
       "type": "p",
       "text": "Over the past several months I’ve been working on two interconnected problems: getting Claude to produce high-quality frontend designs, and getting it to build complete applications without human intervention. This work originated with earlier efforts on our frontend design skill and long-running coding agent harness , where my colleagues and I were able to improve Claude’s performance well above baseline through prompt engineering and harness design—but both eventually hit ceilings.",
-      "zh": null
+      "zh": "过去几个月，我一直在处理两个相互关联的问题：让 Claude 产出高质量的前端设计，以及让它在无人干预下构建完整的应用。这项工作源于我们此前在前端设计 skill 和长时运行编码 agent harness（运行框架）上的努力，当时我和同事通过提示词（prompt）工程与 harness 设计，把 Claude 的表现提升到了远高于基线的水平——但两者最终都撞到了天花板。"
     },
     {
       "type": "p",
       "text": "To break through, I sought out novel AI engineering approaches that held across two quite different domains, one defined by subjective taste, the other by verifiable correctness and usability. Taking inspiration from Generative Adversarial Networks (GANs), I designed a multi-agent structure with a generator and evaluator agent. Building an evaluator that graded outputs reliably—and with taste—meant first developing a set of criteria that could turn subjective judgments like “is this design good?” into concrete, gradable terms.",
-      "zh": null
+      "zh": "为了突破，我寻找了能在两个截然不同的领域中都成立的新型 AI 工程方法：一个由主观品味定义，另一个由可验证的正确性与可用性定义。受生成对抗网络（GAN）启发，我设计了一个包含生成器 agent 与评估器 agent 的多 agent 结构。要构建一个能可靠地——且有品味地——给输出打分的评估器，首先需要制定一套标准，把“这个设计好吗？”这类主观判断转化为具体、可评分的条款。"
     },
     {
       "type": "p",
       "text": "I then applied these techniques to long-running autonomous coding, carrying over two lessons from our earlier harness work: decomposing the build into tractable chunks, and using structured artifacts to hand off context between sessions. The final result was a three-agent architecture—planner, generator, and evaluator—that produced rich full-stack applications over multi-hour autonomous coding sessions.",
-      "zh": null
+      "zh": "随后，我把这些技术应用到长时运行的自主编码上，并带入了此前 harness 工作中的两条经验：把构建拆解成可处理的块，以及用结构化产物在会话之间交接上下文（context）。最终成果是一个三 agent 架构——规划器、生成器和评估器——它能在长达数小时的自主编码会话中产出功能丰富的全栈应用。"
     },
     {
       "type": "h2",
       "text": "Why naive implementations fall short",
-      "zh": null
+      "zh": "为什么朴素实现不够用"
     },
     {
       "type": "p",
       "text": "We've previously shown that harness design has a substantial impact on the effectiveness of long running agentic coding. In an earlier experiment , we used an initializer agent to decompose a product spec into a task list, and a coding agent that implemented the tasks one feature at a time before handing off artifacts to carry context across sessions. The broader developer community has converged on similar insights, with approaches like the \" Ralph Wiggum \" method using hooks or scripts to keep agents in continuous iteration cycles.",
-      "zh": null
+      "zh": "我们此前已经证明，harness 设计对长时运行的 agent 编码效果有重大影响。在更早的一次实验中，我们用一个初始化 agent 把产品规格拆解成任务清单，再由一个编码 agent 一次实现一个功能，并交接产物以便跨会话传递上下文。更广泛的开发者社区也汇聚到了类似的洞见上，例如“Ralph Wiggum”方法，用 hooks 或脚本让 agent 保持在持续迭代循环中。"
     },
     {
       "type": "p",
       "text": "But some problems remained persistent. For more complex tasks, the agent still tends to go off the rails over time. While decomposing this issue, we observed two common failure modes with agents executing these sorts of tasks.",
-      "zh": null
+      "zh": "但有些问题一直存在。对于更复杂的任务，agent 随时间推移仍容易跑偏。在拆解这个问题时，我们观察到 agent 执行这类任务时有两种常见的失败模式。"
     },
     {
       "type": "p",
       "text": "First is that models tend to lose coherence on lengthy tasks as the context window fills (see our post on context engineering ). Some models also exhibit \"context anxiety,\" in which they begin wrapping up work prematurely as they approach what they believe is their context limit. Context resets—clearing the context window entirely and starting a fresh agent, combined with a structured handoff that carries the previous agent's state and the next steps—addresses both these issues.",
-      "zh": null
+      "zh": "第一，随着上下文窗口被填满，模型在冗长任务上容易失去连贯性（见我们关于上下文工程的文章）。有些模型还会表现出“上下文焦虑”，在接近它们自认为的上下文上限时就开始过早收尾。上下文重置——完全清空上下文窗口、启动一个全新的 agent，并配合结构化交接来传递前一个 agent 的状态与下一步——能同时解决这两个问题。"
     },
     {
       "type": "p",
       "text": "This differs from compaction, where earlier parts of the conversation are summarized in place so the same agent can keep going on a shortened history. While compaction preserves continuity, it doesn't give the agent a clean slate, which means context anxiety can still persist. A reset provides a clean slate, at the cost of the handoff artifact having enough state for the next agent to pick up the work cleanly. In our earlier testing, we found Claude Sonnet 4.5 exhibited context anxiety strongly enough that compaction alone wasn't sufficient to enable strong long task performance, so context resets became essential to the harness design. This solves the core issue, but adds orchestration complexity, token overhead, and latency to each harness run.",
-      "zh": null
+      "zh": "这与压缩不同：压缩是在原地总结对话的较早部分，让同一个 agent 能在缩短的历史上继续工作。压缩保留了连续性，却不给 agent 一个干净的起点，这意味着上下文焦虑仍可能持续。重置提供了干净的起点，代价是交接产物必须包含足够的状态，好让下一个 agent 干净利落地接手工作。在我们此前的测试中，我们发现 Claude Sonnet 4.5 表现出的上下文焦虑强到仅靠压缩不足以实现强劲的长任务表现，因此上下文重置成了 harness 设计中必不可少的一环。这解决了核心问题，但也给每次 harness 运行增加了编排复杂度、token 开销和延迟。"
     },
     {
       "type": "p",
       "text": "A second issue, which we haven’t previously addressed, is self-evaluation. When asked to evaluate work they've produced, agents tend to respond by confidently praising the work—even when, to a human observer, the quality is obviously mediocre. This problem is particularly pronounced for subjective tasks like design, where there is no binary check equivalent to a verifiable software test. Whether a layout feels polished or generic is a judgment call, and agents reliably skew positive when grading their own work.",
-      "zh": null
+      "zh": "第二个问题是我们此前没有处理过的：自我评估。当被要求评估自己产出的工作时，agent 往往会自信地夸赞这份工作——即便在人类观察者看来，质量明显平庸。这个问题在设计这类主观任务上尤其突出，因为这类任务没有与可验证软件测试等价的二元检查。布局看起来精致还是千篇一律，是一个判断问题，而 agent 在给自己的工作打分时总是可靠地偏向正面。"
     },
     {
       "type": "p",
       "text": "However, even on tasks that do have verifiable outcomes, agents still sometimes exhibit poor judgment that impedes their performance while completing the task. Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue. The separation doesn't immediately eliminate that leniency on its own; the evaluator is still an LLM that is inclined to be generous towards LLM-generated outputs. But tuning a standalone evaluator to be skeptical turns out to be far more tractable than making a generator critical of its own work, and once that external feedback exists, the generator has something concrete to iterate against.",
-      "zh": null
+      "zh": "然而，即便在确实有可验证结果的任务上，agent 有时仍表现出糟糕的判断力，在完成任务的过程中妨碍自身表现。把做工作的 agent 与评判工作的 agent 分开，被证明是解决这个问题的有力杠杆。这种分离本身并不会立刻消除那种宽容；评估器仍然是一个倾向于对 LLM 生成输出宽容的 LLM。但把一个独立评估器调教得持怀疑态度，要比让生成器批判自己的工作容易处理得多，而且一旦有了这种外部反馈，生成器就有了可据以迭代的具体对象。"
     },
     {
       "type": "h2",
       "text": "Frontend design: making subjective quality gradable",
-      "zh": null
+      "zh": "前端设计：让主观质量可评分"
     },
     {
       "type": "p",
       "text": "I started by experimenting on frontend design, where the self-evaluation issue was most visible. Absent any intervention, Claude normally gravitates toward safe, predictable layouts that are technically functional but visually unremarkable.",
-      "zh": null
+      "zh": "我从前端设计开始实验，因为自我评估问题在那里最明显。没有任何干预时，Claude 通常会趋向安全、可预测的布局，技术上能用，但视觉上乏善可陈。"
     },
     {
       "type": "p",
       "text": "Two insights shaped the harness I built for frontend design. First, while aesthetics can’t be fully reduced to a score—and individual tastes will always vary—they can be improved with grading criteria that encode design principles and preferences. \"Is this design beautiful?\" is hard to answer consistently, but \"does this follow our principles for good design?\" gives Claude something concrete to grade against. Second, by separating frontend generation from frontend grading, we can create a feedback loop that drives the generator toward stronger outputs.",
-      "zh": null
+      "zh": "两条洞见塑造了我为前端设计构建的 harness。第一，虽然美学无法完全化约为一个分数——个人品味也永远各不相同——但可以用编码了设计原则与偏好的评分标准来改进它。“这个设计美吗？”很难一致地回答，但“这是否遵循了我们对好设计的原则？”给了 Claude 一个可据以评分的具体依据。第二，通过把前端生成与前端评分分开，我们可以创建一个反馈循环（feedback loop），驱动生成器产出更强的输出。"
     },
     {
       "type": "p",
       "text": "With this in mind, I wrote four grading criteria that I gave to both the generator and evaluator agents in their prompts:",
-      "zh": null
+      "zh": "基于这一点，我写了四条评分标准，并把它们放进生成器与评估器 agent 的提示词中："
     },
     {
       "type": "list",
@@ -93,131 +93,131 @@
       "items": [
         {
           "text": "Design quality: Does the design feel like a coherent whole rather than a collection of parts? Strong work here means the colors, typography, layout, imagery, and other details combine to create a distinct mood and identity.",
-          "zh": null
+          "zh": "设计质量：这个设计感觉像一个连贯的整体，而不是零件的堆砌吗？这里做得好，意味着色彩、字体排印、布局、意象和其他细节结合起来，营造出鲜明的氛围与身份认同。"
         },
         {
           "text": "Originality: Is there evidence of custom decisions, or is this template layouts, library defaults, and AI-generated patterns? A human designer should recognize deliberate creative choices. Unmodified stock components—or telltale signs of AI generation like purple gradients over white cards—fail here.",
-          "zh": null
+          "zh": "原创性：有定制决策的证据，还是模板布局、库的默认样式和 AI 生成的套路？人类设计师应该能辨认出有意的创意选择。未经修改的现成组件——或白卡片上紫色渐变这类 AI 生成的标志性痕迹——在这一项上不及格。"
         },
         {
           "text": "Craft: Technical execution: typography hierarchy, spacing consistency, color harmony, contrast ratios. This is a competence check rather than a creativity check. Most reasonable implementations do fine here by default; failing means broken fundamentals.",
-          "zh": null
+          "zh": "工艺：技术执行：字体层级、间距一致性、色彩和谐、对比度。这是对能力的检查，而不是对创造力的检查。大多数合理的实现默认就能在这里做得不错；不及格意味着基础功出了问题。"
         },
         {
           "text": "Functionality: Usability independent of aesthetics. Can users understand what the interface does, find primary actions, and complete tasks without guessing?",
-          "zh": null
+          "zh": "功能性：独立于美学的可用性。用户能理解界面是做什么的、找到主要操作，并在不用猜的情况下完成任务吗？"
         }
       ]
     },
     {
       "type": "p",
       "text": "I emphasized design quality and originality over craft and functionality. Claude already scored well on craft and functionality by default, as the required technical competence tended to come naturally to the model. But on design and originality, Claude often produced outputs that were bland at best. The criteria explicitly penalized highly generic “AI slop” patterns, and by weighting design and originality more heavily it pushed the model toward more aesthetic risk-taking.",
-      "zh": null
+      "zh": "我强调设计质量与原创性胜过工艺与功能性。Claude 默认在工艺与功能性上已经得分不错，因为所需的技能力往往对模型来说自然而然。但在设计与原创性上，Claude 产出的东西充其量平淡无奇。标准明确惩罚高度千篇一律的“AI slop”套路，而通过更重地加权设计与原创性，它把模型推向了更大胆的美学冒险。"
     },
     {
       "type": "p",
       "text": "I calibrated the evaluator using few-shot examples with detailed score breakdowns. This ensured the evaluator’s judgment aligned with my preferences, and reduced score drift across iterations.",
-      "zh": null
+      "zh": "我用带有详细分数拆解的 few-shot 示例来校准评估器。这确保了评估器的判断与我的偏好一致，并减少了跨迭代的分数漂移。"
     },
     {
       "type": "p",
       "text": "I built the loop on the Claude Agent SDK , which kept the orchestration straightforward. A generator agent first created an HTML/CSS/JS frontend based on a user prompt. I gave the evaluator the Playwright MCP, which let it interact with the live page directly before scoring each criterion and writing a detailed critique. In practice, the evaluator would navigate the page on its own, screenshotting and carefully studying the implementation before producing its assessment. That feedback flowed back to the generator as input for the next iteration. I ran 5 to 15 iterations per generation, with each iteration typically pushing the generator in a more distinctive direction as it responded to the evaluator's critique. Because the evaluator was actively navigating the page rather than scoring a static screenshot, each cycle took real wall-clock time. Full runs stretched up to four hours. I also instructed the generator to make a strategic decision after each evaluation: refine the current direction if scores were trending well, or pivot to an entirely different aesthetic if the approach wasn't working.",
-      "zh": null
+      "zh": "我在 Claude Agent SDK 上构建了这个循环，这让编排保持简洁。生成器 agent 先根据用户提示词创建一个 HTML/CSS/JS 前端。我给评估器配备了 Playwright MCP，让它能直接与实时页面交互，然后再为每条标准打分并写下详细批评。实际运行中，评估器会自行浏览页面、截图并仔细研究实现，然后才给出评估。那份反馈会回流给生成器，作为下一轮迭代的输入。每次生成我运行 5 到 15 轮迭代，每一轮通常都会随着生成器回应评估器的批评，把它推向更鲜明的方向。由于评估器是在主动浏览页面，而不是给静态截图打分，每个周期都要花真实的墙钟时间。完整运行最长可达四小时。我还指示生成器在每次评估后做一个战略决策：如果分数走势良好，就打磨当前方向；如果方法行不通，就转向一种完全不同的美学。"
     },
     {
       "type": "p",
       "text": "Across runs, the evaluator's assessments improved over iterations before plateauing, with headroom still remaining. Some generations refined incrementally. Others took sharp aesthetic turns between iterations.",
-      "zh": null
+      "zh": "在各次运行中，评估器的评价随迭代而改善，随后趋于平台期，且仍留有余地。有些生成是增量式打磨的。另一些则在迭代之间出现了急剧的美学转向。"
     },
     {
       "type": "p",
       "text": "The wording of the criteria steered the generator in ways I didn't fully anticipate. Including phrases like \"the best designs are museum quality\" pushed designs toward a particular visual convergence, suggesting that the prompting associated with the criteria directly shaped the character of the output.",
-      "zh": null
+      "zh": "标准的措辞以我未曾完全预料到的方式引导了生成器。加入“最好的设计是博物馆级的”这类措辞，会把设计推向某种特定的视觉趋同，这表明与标准相关的提示直接塑造了输出的性格。"
     },
     {
       "type": "p",
       "text": "While scores generally improved over iterations, the pattern was not always cleanly linear. Later implementations tended to be better as a whole, but I regularly saw cases where I preferred a middle iteration over the last one. Implementation complexity also tended to increase across rounds, with the generator reaching for more ambitious solutions in response to the evaluator’s feedback. Even on the first iteration, outputs were noticeably better than a baseline with no prompting at all, suggesting the criteria and associated language themselves steered the model away from generic defaults before any evaluator feedback led to further refinement.",
-      "zh": null
+      "zh": "虽然分数总体随迭代而改善，但模式并不总是干净利落的线性上升。后期的实现整体往往更好，但我经常看到自己更喜欢中间某一轮胜过最后一轮。实现复杂度也往往随轮次增加，生成器会为回应评估器的反馈而追求更雄心勃勃的方案。即便在第一轮，输出也明显优于完全没有提示的基线，这表明标准及其相关语言本身就在任何评估器反馈带来进一步打磨之前，先把模型从千篇一律的默认选择上引开了。"
     },
     {
       "type": "p",
       "text": "In one notable example, I prompted the model to create a website for a Dutch art museum. By the ninth iteration, it had produced a clean, dark-themed landing page for a fictional museum. The page was visually polished but largely in line with my expectations. Then, on the tenth cycle, it scrapped the approach entirely and reimagined the site as a spatial experience: a 3D room with a checkered floor rendered in CSS perspective, artwork hung on the walls in free-form positions, and doorway-based navigation between gallery rooms instead of scroll or click. It was the kind of creative leap that I hadn't seen before from a single-pass generation.",
-      "zh": null
+      "zh": "在一个值得注意的例子中，我让模型为一家荷兰艺术博物馆创建一个网站。到第九轮时，它产出了一个干净的深色主题落地页，服务于一家虚构的博物馆。这个页面视觉上精致，但大体符合我的预期。随后，在第十个周期，它彻底抛弃了原有方法，把网站重新想象成一种空间体验：一个用 CSS 透视渲染的棋盘格地板 3D 房间、艺术作品以自由形式的位置挂在墙上，以及通过门洞在展厅之间导航，而不是滚动或点击。这是我从未在单次生成中见过的那种创造性飞跃。"
     },
     {
       "type": "h2",
       "text": "Scaling to full-stack coding",
-      "zh": null
+      "zh": "扩展到全栈编码"
     },
     {
       "type": "p",
       "text": "With these findings in hand, I applied this GAN-inspired pattern to full-stack development. The generator-evaluator loop maps naturally onto the software development lifecycle, where code review and QA serve the same structural role as the design evaluator.",
-      "zh": null
+      "zh": "有了这些发现，我把这种受 GAN 启发的模式应用到全栈开发中。生成器–评估器循环自然地映射到软件开发生命周期上，在那里代码审查与 QA 扮演着与设计评估器相同的结构性角色。"
     },
     {
       "type": "h3",
       "text": "The architecture",
-      "zh": null
+      "zh": "架构"
     },
     {
       "type": "p",
       "text": "In our earlier long-running harness , we had solved for coherent multi-session coding with an initializer agent, a coding agent that worked one feature at a time, and context resets between sessions. Context resets were a key unlock: the harness used Sonnet 4.5, which exhibited the “context anxiety” tendency mentioned earlier. Creating a harness that worked well across context resets was key to keeping the model on task. Opus 4.5 largely removed that behavior on its own, so I was able to drop context resets from this harness entirely. The agents were run as one continuous session across the whole build, with the Claude Agent SDK 's automatic compaction handling context growth along the way.",
-      "zh": null
+      "zh": "在我们更早的长时运行 harness 中，我们用一个初始化 agent、一个一次处理一个功能的编码 agent，以及会话之间的上下文重置，解决了连贯的多会话编码问题。上下文重置是一个关键突破：该 harness 使用 Sonnet 4.5，它表现出前面提到的“上下文焦虑”倾向。创建一个能在上下文重置之间良好工作的 harness，是让模型保持在任务上的关键。Opus 4.5 基本上靠自身消除了那种行为，因此我得以从这个 harness 中完全去掉上下文重置。这些 agent 在整个构建过程中作为一个连续会话运行，由 Claude Agent SDK 的自动压缩处理沿途的上下文增长。"
     },
     {
       "type": "p",
       "text": "For this work I built on the foundation from the original harness with a three-agent system, with each agent addressing a specific gap I'd observed in prior runs. The system contained the following agent personas:",
-      "zh": null
+      "zh": "在这项工作中，我在原始 harness 的基础上构建了一个三 agent 系统，每个 agent 处理我在先前运行中观察到的一个具体缺口。该系统包含以下 agent 角色："
     },
     {
       "type": "p",
       "text": "Planner: Our previous long-running harness required the user to provide a detailed spec upfront. I wanted to automate that step, so I created a planner agent that took a simple 1-4 sentence prompt and expanded it into a full product spec. I prompted it to be ambitious about scope and to stay focused on product context and high level technical design rather than detailed technical implementation. This emphasis was due to the concern that if the planner tried to specify granular technical details upfront and got something wrong, the errors in the spec would cascade into the downstream implementation. It seemed smarter to constrain the agents on the deliverables to be produced and let them figure out the path as they worked. I also asked the planner to find opportunities to weave AI features into the product specs. (See example in the Appendix at the bottom.)",
-      "zh": null
+      "zh": "规划器：我们此前的长时运行 harness 要求用户预先提供详细规格。我想把那一步自动化，于是创建了一个规划器 agent，它接收一个简单的 1–4 句提示词，并把它扩展成完整的产品规格。我提示它在范围上要有雄心，并专注于产品上下文与高层技术设计，而不是详细的技术实现。之所以这样强调，是因为担心如果规划器试图预先规定细粒度的技术细节并弄错，规格中的错误会级联到下游实现中。约束 agent 要产出的交付物、让它们在工作过程中自己摸索路径，似乎更明智。我还要求规划器寻找机会，把 AI 功能编织进产品规格中。（示例见文末附录。）"
     },
     {
       "type": "p",
       "text": "Generator: The one-feature-at-a-time approach from the earlier harness worked well for scope management. I applied a similar model here, instructing the generator to work in sprints, picking up one feature at a time from the spec. Each sprint implemented the app with a React, Vite, FastAPI, and SQLite (later PostgreSQL) stack, and the generator was instructed to self-evaluate its work at the end of each sprint before handing off to QA. It also had git for version control.",
-      "zh": null
+      "zh": "生成器：更早 harness 中一次一个功能的方法在范围管理上效果很好。我在这里采用了类似的模型，指示生成器以 sprint 方式工作，从规格中一次拿起一个功能。每个 sprint 用 React、Vite、FastAPI 和 SQLite（后来是 PostgreSQL）技术栈实现应用，生成器被指示在每个 sprint 结束时先自我评估，再交接给 QA。它还有 git 做版本控制。"
     },
     {
       "type": "p",
       "text": "Evaluator: Applications from earlier harnesses often looked impressive but still had real bugs when you actually tried to use them. To catch these, the evaluator used the Playwright MCP to click through the running application the way a user would, testing UI features, API endpoints, and database states. It then graded each sprint against both the bugs it had found and a set of criteria modeled on the frontend experiment, adapted here to cover product depth, functionality, visual design, and code quality. Each criterion had a hard threshold, and if any one fell below it, the sprint failed and the generator got detailed feedback on what went wrong.",
-      "zh": null
+      "zh": "评估器：更早 harness 产出的应用往往看起来令人印象深刻，但当你真正去用时仍有真实的 bug。为了抓住这些问题，评估器使用 Playwright MCP，像用户那样点击运行中的应用，测试 UI 功能、API 端点和数据库状态。然后它根据发现的 bug 以及一套仿照前端实验制定的标准为每个 sprint 打分，这套标准在这里被改编为涵盖产品深度、功能性、视觉设计与代码质量。每条标准都有一个硬性门槛，如果任何一条低于门槛，该 sprint 就失败，生成器会收到关于出了什么问题的详细反馈。"
     },
     {
       "type": "p",
       "text": "Before each sprint, the generator and evaluator negotiated a sprint contract: agreeing on what \"done\" looked like for that chunk of work before any code was written. This existed because the product spec was intentionally high-level, and I wanted a step to bridge the gap between user stories and testable implementation. The generator proposed what it would build and how success would be verified, and the evaluator reviewed that proposal to make sure the generator was building the right thing. The two iterated until they agreed.",
-      "zh": null
+      "zh": "在每个 sprint 之前，生成器与评估器会协商一份 sprint 合同：在写任何代码之前，就那一块工作“完成”是什么样子达成一致。之所以要有这一步，是因为产品规格有意保持高层，而我想要一个步骤来弥合用户故事与可测试实现之间的鸿沟。生成器提出它将构建什么、以及如何验证成功，评估器则审查那份提案，确保生成器在构建正确的东西。两者迭代直至达成一致。"
     },
     {
       "type": "p",
       "text": "Communication was handled via files: one agent would write a file, another agent would read it and respond either within that file or with a new file that the previous agent would read in turn. The generator then built against the agreed-upon contract before handing the work off to QA. This kept the work faithful to the spec without over-specifying implementation too early.",
-      "zh": null
+      "zh": "沟通通过文件处理：一个 agent 写一个文件，另一个 agent 读取它，并在该文件内回复，或用一个新文件回复，前一个 agent 再转而读取。生成器随后按商定的合同构建，再把工作交接给 QA。这让工作忠实于规格，同时又不过早地过度规定实现。"
     },
     {
       "type": "h3",
       "text": "Running the harness",
-      "zh": null
+      "zh": "运行 harness"
     },
     {
       "type": "p",
       "text": "For the first version of this harness, I used Claude Opus 4.5, running user prompts against both the full harness and a single-agent system for comparison. I used Opus 4.5 since this was our best coding model when I began these experiments.",
-      "zh": null
+      "zh": "在这个 harness 的第一个版本中，我使用 Claude Opus 4.5，把用户提示词同时跑在完整 harness 与单 agent 系统上做对比。我使用 Opus 4.5，是因为在我开始这些实验时，它是我们最好的编码模型。"
     },
     {
       "type": "p",
       "text": "I wrote the following prompt to generate a retro video game maker:",
-      "zh": null
+      "zh": "我写了下面这个提示词来生成一个复古电子游戏制作工具："
     },
     {
       "type": "quote",
       "text": "Create a 2D retro game maker with features including a level editor, sprite editor, entity behaviors, and a playable test mode.",
-      "zh": null
+      "zh": "创建一个 2D 复古游戏制作工具，功能包括关卡编辑器、精灵编辑器、实体行为，以及可玩的测试模式。"
     },
     {
       "type": "p",
       "text": "The table below shows the harness type, length it ran for, and the total cost.",
-      "zh": null
+      "zh": "下表显示了 harness 类型、运行时长与总成本。"
     },
     {
       "type": "table",
@@ -225,51 +225,51 @@
         [
           {
             "text": "Harness",
-            "zh": null,
+            "zh": "harness（运行框架）",
             "header": true
           },
           {
             "text": "Duration",
-            "zh": null,
+            "zh": "时长",
             "header": true
           },
           {
             "text": "Cost",
-            "zh": null,
+            "zh": "成本",
             "header": true
           }
         ],
         [
           {
             "text": "Solo",
-            "zh": null,
+            "zh": "单 agent",
             "header": false
           },
           {
             "text": "20 min",
-            "zh": null,
+            "zh": "20 分钟",
             "header": false
           },
           {
             "text": "$9",
-            "zh": null,
+            "zh": "$9",
             "header": false
           }
         ],
         [
           {
             "text": "Full harness",
-            "zh": null,
+            "zh": "完整 harness",
             "header": false
           },
           {
             "text": "6 hr",
-            "zh": null,
+            "zh": "6 小时",
             "header": false
           },
           {
             "text": "$200",
-            "zh": null,
+            "zh": "$200",
             "header": false
           }
         ]
@@ -278,103 +278,103 @@
     {
       "type": "p",
       "text": "The harness was over 20x more expensive, but the difference in output quality was immediately apparent.",
-      "zh": null
+      "zh": "这个 harness 贵了 20 多倍，但输出质量的差异立刻显而易见。"
     },
     {
       "type": "p",
       "text": "I was expecting an interface where I could construct a level and its component parts (sprites, entities, tile layout) then hit play to actually play the level. I started by opening the solo run’s output, and the initial application seemed in line with those expectations.",
-      "zh": null
+      "zh": "我预期的是一个界面，我可以在其中构建一个关卡及其组成部分（精灵、实体、瓦片布局），然后点击播放，真正玩这个关卡。我先打开了单 agent 运行的输出，初始应用似乎符合那些预期。"
     },
     {
       "type": "p",
       "text": "As I clicked through, however, issues started to emerge. The layout wasted space, with fixed-height panels leaving most of the viewport empty. The workflow was rigid. Trying to populate a level prompted me to create sprites and entities first, but nothing in the UI guided me toward that sequence. More to the point, the actual game was broken. My entities appeared on screen but nothing responded to input. Digging into the code revealed that the wiring between entity definitions and the game runtime was broken, with no surface indication of where.",
-      "zh": null
+      "zh": "然而，当我点进去时，问题开始浮现。布局浪费空间，固定高度的面板让视口大部分空着。工作流程僵硬。试图填充一个关卡时，它提示我先创建精灵和实体，但 UI 中没有任何东西引导我按那个顺序走。更关键的是，游戏本身是坏的。我的实体出现在屏幕上，但对输入毫无反应。深入代码后发现，实体定义与游戏运行时之间的接线断了，表面上却没有任何迹象表明断在哪里。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/b9c44b2792676cbfe2a4880c04b3a66f129560bc.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Initial screen when opening the app created by the solo harness.",
-      "captionZh": null
+      "captionZh": "打开单 agent harness 创建的应用时的初始画面。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/24472c85629a6c82a092f25def4a659042be1f7c.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Creating a sprite in the sprite editor made by the solo harness",
-      "captionZh": null
+      "captionZh": "在单 agent harness 制作的精灵编辑器中创建一个精灵"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/79217dbfce3f31172eb7fd4deee5449023c9b2ac.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Trying unsuccessfully to play the level I created",
-      "captionZh": null
+      "captionZh": "试图玩我创建的关卡，但没有成功"
     },
     {
       "type": "p",
       "text": "After evaluating the solo run, I turned my attention to the harness run. This run started from the same one-sentence prompt, but the planner step expanded that prompt into a 16-feature spec spread across ten sprints. It went well beyond what the solo run attempted. In addition to the core editors and play mode, the spec called for a sprite animation system, behavior templates, sound effects and music, an AI-assisted sprite generator and level designer, and game export with shareable links. I gave the planner access to our frontend design skill , which it read and used to create a visual design language for the app as part of the spec. For each sprint, the generator and evaluator negotiated a contract defining the specific implementation details for the sprint, and the testable behaviors that would be tested to verify completion.",
-      "zh": null
+      "zh": "评估完单 agent 运行后，我把注意力转向 harness 运行。这次运行始于同一句提示词，但规划器步骤把该提示词扩展成了一份跨十个 sprint 的 16 功能规格。它远远超出了单 agent 运行尝试的范围。除了核心编辑器与播放模式，规格还要求精灵动画系统、行为模板、音效与音乐、AI 辅助的精灵生成器与关卡设计器，以及带可分享链接的游戏导出。我让规划器能访问我们的前端设计 skill，它读取并用它为应用创建了一套视觉设计语言，作为规格的一部分。对于每个 sprint，生成器与评估器都会协商一份合同，定义该 sprint 的具体实现细节，以及将用于验证完成情况的可测试行为。"
     },
     {
       "type": "p",
       "text": "The app immediately showed more polish and smoothness than the solo run. The canvas used the full viewport, the panels were sized sensibly, and the interface had a consistent visual identity that tracked the design direction from the spec. Some of the clunkiness I'd seen in the solo run did remain—the workflow still didn't make it clear that you should build sprites and entities before trying to populate a level, and I had to figure that out by poking around. This read as a gap in the base model’s product intuition rather than something the harness was designed to address, though it did suggest a place where targeted iteration inside the harness could help to further improve output quality.",
-      "zh": null
+      "zh": "这个应用立刻展现出比单 agent 运行更多的精致与流畅。画布用满了整个视口，面板尺寸合理，界面有一致的视觉身份，与规格中的设计方向相契合。我在单 agent 运行中看到的一些笨拙确实仍有残留——工作流程仍没有讲清你应该先构建精灵和实体、再试图填充关卡，我不得不靠四处摸索来弄明白。这更像是基础模型产品直觉上的一个缺口，而不是 harness 设计要解决的东西，不过它确实指出了 harness 内部有针对性的迭代可能进一步改善输出质量的一个地方。"
     },
     {
       "type": "p",
       "text": "Working through the editors, the new run's advantages over solo became more apparent. The sprite editor was richer and more fully featured, with cleaner tool palettes, a better color picker, and more usable zoom controls.",
-      "zh": null
+      "zh": "在编辑器中操作时，新运行相对于单 agent 的优势变得更明显。精灵编辑器更丰富、功能更完整，工具面板更干净，取色器更好，缩放控件更易用。"
     },
     {
       "type": "p",
       "text": "Because I'd asked the planner to weave AI features into its specs, the app also came with a built-in Claude integration that let me generate different parts of the game through prompting. This significantly sped up the workflow.",
-      "zh": null
+      "zh": "因为我要求规划器把 AI 功能编织进规格，这个应用还自带了一个 Claude 集成，让我能通过提示生成游戏的不同部分。这显著加快了工作流程。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/a8bef95425966495629095a5cb38bde4a8b13558.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Initial screen: Creating a new game, in the app built with the full harness",
-      "captionZh": null
+      "captionZh": "初始画面：在完整 harness 构建的应用中创建一个新游戏"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/c05aa3ef8daaf0ef3d0dba66d6480ab753e9cbaa.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "The sprite editor felt cleaner and easier to use",
-      "captionZh": null
+      "captionZh": "精灵编辑器感觉更干净、更易用"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/287b35f4683ecb77ac6a8d66bf2b3ed5956d1db9.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Using the built in AI feature to generate the level",
-      "captionZh": null
+      "captionZh": "使用内置 AI 功能生成关卡"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/8596eab2b4a06124df41ad6b2f7ff4ff9d9f105f.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Using the built in AI feature to generate the level",
-      "captionZh": null
+      "captionZh": "使用内置 AI 功能生成关卡"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/d32b1f83cdd48297ee1790ef1fe190607263845e.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Playing the game I generated",
-      "captionZh": null
+      "captionZh": "玩我生成的游戏"
     },
     {
       "type": "p",
       "text": "The biggest difference was in play mode. I was actually able to move my entity and play the game. The physics had some rough edges—my character jumped onto a platform but ended up overlapping with it, which felt intuitively wrong—but the core thing worked, which the solo run did not manage. After moving around a bit, I did hit some limitations with the AI’s game level construction. There was a large wall that I wasn’t able to jump past, so I was stuck. This suggested there were some common sense improvements and edge cases that the harness could handle to further refine the app.",
-      "zh": null
+      "zh": "最大的差异在播放模式。我真的能移动我的实体并玩这个游戏。物理有一些粗糙之处——我的角色跳上一个平台，却与平台重叠了，这感觉直觉上不对——但核心功能是能用的，而单 agent 运行没能做到。移动了一会儿后，我确实撞上了 AI 关卡构建的一些局限。有一堵大墙我跳不过去，于是被卡住了。这表明有一些常识性改进与边界情况，harness 可以处理，以进一步打磨这个应用。"
     },
     {
       "type": "p",
       "text": "Reading through the logs, it was clear that the evaluator kept the implementation in line with the spec. Each sprint, it walked through the sprint contract's test criteria and exercised the running application through Playwright, filing bugs against anything that diverged from expected behavior. The contracts were granular—Sprint 3 alone had 27 criteria covering the level editor—and the evaluator's findings were specific enough to act on without extra investigation. The table below shows several examples of issues our evaluator identified:",
-      "zh": null
+      "zh": "通读日志，很清楚评估器让实现与规格保持一致。每个 sprint，它都会走一遍 sprint 合同的测试标准，并通过 Playwright 操作运行中的应用，对任何偏离预期行为的地方提 bug。合同很细粒度——仅 Sprint 3 就有 27 条涵盖关卡编辑器的标准——评估器的发现具体到无需额外调查就能据以行动。下表显示了评估器发现的几个问题示例："
     },
     {
       "type": "table",
@@ -382,48 +382,48 @@
         [
           {
             "text": "Contract criterion",
-            "zh": null,
+            "zh": "合同标准",
             "header": true
           },
           {
             "text": "Evaluator finding",
-            "zh": null,
+            "zh": "评估器发现",
             "header": true
           }
         ],
         [
           {
             "text": "Rectangle fill tool allows click-drag to fill a rectangular area with selected tile",
-            "zh": null,
+            "zh": "矩形填充工具允许点击拖拽，用所选瓦片填充矩形区域",
             "header": false
           },
           {
             "text": "FAIL — Tool only places tiles at drag start/end points instead of filling the region. fillRectangle function exists but isn't triggered properly on mouseUp.",
-            "zh": null,
+            "zh": "FAIL — 工具只在拖拽起点/终点放置瓦片，而不是填充该区域。fillRectangle 函数存在，但没有在 mouseUp 时被正确触发。",
             "header": false
           }
         ],
         [
           {
             "text": "User can select and delete placed entity spawn points",
-            "zh": null,
+            "zh": "用户可以选择并删除已放置的实体生成点",
             "header": false
           },
           {
             "text": "FAIL — Delete key handler at LevelEditor.tsx:892 requires both selection and selectedEntityId to be set, but clicking an entity only sets selectedEntityId . Condition should be selection || (selectedEntityId && activeLayer === 'entity') .",
-            "zh": null,
+            "zh": "FAIL — LevelEditor.tsx:892 处的 Delete 键处理程序要求 selection 与 selectedEntityId 都被设置，但点击实体只设置 selectedEntityId。条件应该是 selection || (selectedEntityId && activeLayer === 'entity')。",
             "header": false
           }
         ],
         [
           {
             "text": "User can reorder animation frames via API",
-            "zh": null,
+            "zh": "用户可以通过 API 重新排序动画帧",
             "header": false
           },
           {
             "text": "FAIL — PUT /frames/reorder route defined after /{frame_id} routes. FastAPI matches 'r eorder ' as a frame_id integer and returns 422: \"unable to parse string as an integer.\"",
-            "zh": null,
+            "zh": "FAIL — PUT /frames/reorder 路由定义在 /{frame_id} 路由之后。FastAPI 把 'reorder' 匹配为 frame_id 整数，并返回 422：“unable to parse string as an integer.”",
             "header": false
           }
         ]
@@ -432,82 +432,82 @@
     {
       "type": "p",
       "text": "Getting the evaluator to perform at this level took work. Out of the box, Claude is a poor QA agent. In early runs, I watched it identify legitimate issues, then talk itself into deciding they weren't a big deal and approve the work anyway. It also tended to test superficially, rather than probing edge cases, so more subtle bugs often slipped through. The tuning loop was to read the evaluator's logs, find examples where its judgment diverged from mine, and update the QAs prompt to solve for those issues. It took several rounds of this development loop before the evaluator was grading in a way that I found reasonable. Even then, the harness output showed the limits of the model’s QAing capabilities: small layout issues, interactions that felt unintuitive in places, and undiscovered bugs in more deeply nested features that the evaluator hadn't exercised thoroughly. There was clearly more verification headroom to capture with further tuning. But compared to the solo run, where the central feature of the application simply didn't work, the lift was obvious.",
-      "zh": null
+      "zh": "让评估器达到这个水平花了功夫。开箱即用时，Claude 是一个糟糕的 QA agent。在早期运行中，我看着它发现合理的问题，然后说服自己那些问题没什么大不了，照样批准了工作。它还倾向于表面化测试，而不是探查边界情况，因此更微妙的 bug 经常溜过去。调教循环是：阅读评估器的日志，找到其判断与我的判断相偏离的例子，并更新 QA 的提示词来解决那些问题。经过几轮这样的开发循环，评估器的评分才达到我觉得合理的程度。即便如此，harness 的输出仍显示出模型 QA 能力的局限：小的布局问题、某些地方感觉不直观的交互，以及评估器没有彻底操作到的更深层嵌套功能中未被发现的 bug。显然，通过进一步调教，还有更多验证余地可挖。但与单 agent 运行相比——在那里，应用的核心功能干脆不能用——提升是显而易见的。"
     },
     {
       "type": "h3",
       "text": "Iterating on the harness",
-      "zh": null
+      "zh": "迭代 harness"
     },
     {
       "type": "p",
       "text": "The first set of harness results was encouraging, but it was also bulky, slow, and expensive. The logical next step was to find ways to simplify the harness without degrading its performance. This was partly common sense and partly a function of a more general principle: every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing, both because they may be incorrect, and because they can quickly go stale as models improve. Our blog post Building Effective Agents frames the underlying idea as \"find the simplest solution possible, and only increase complexity when needed,\" and it's a pattern that shows up consistently for anyone maintaining an agent harness.",
-      "zh": null
+      "zh": "第一批 harness 结果令人鼓舞，但它也笨重、缓慢且昂贵。合乎逻辑的下一步是寻找在不降低表现的情况下简化 harness 的方法。这部分是常识，部分源于一条更普遍的原则：harness 中的每个组件都编码了一个关于模型靠自身做不到什么的假设，而这些假设值得压力测试，既因为它们可能不正确，也因为随着模型改进，它们会迅速过时。我们的博文《Building Effective Agents》把背后的理念表述为“找到最简单的可行方案，只在需要时才增加复杂度”，而这对任何维护 agent harness 的人来说，都是一个反复出现的模式。"
     },
     {
       "type": "p",
       "text": "In my first attempt to simplify, I cut the harness back radically and tried a few creative new ideas, but I wasn't able to replicate the performance of the original. It also became difficult to tell which pieces of the harness design were actually load-bearing, and in what ways. Based on that experience, I moved to a more methodical approach, removing one component at a time and reviewing what impact it had on the final result.",
-      "zh": null
+      "zh": "在我第一次尝试简化时，我大幅削减了 harness，并尝试了几个有创意的新想法，但没能复现原始 harness 的表现。也变得难以分辨 harness 设计的哪些部分真正是承重的、以何种方式承重。基于那次经验，我转向了更系统的方法，一次移除一个组件，并审查它对最终结果的影响。"
     },
     {
       "type": "p",
       "text": "As I was going through these iteration cycles, we also released Opus 4.6, which provided further motivation to reduce harness complexity. There was good reason to expect 4.6 would need less scaffolding than 4.5 did. From our launch blog: \"[Opus 4.6] plans more carefully, sustains agentic tasks for longer, can operate more reliably in larger codebases, and has better code review and debugging skills to catch its own mistakes.\" It also improved substantially on long-context retrieval. These were all capabilities the harness had been built to supplement.",
-      "zh": null
+      "zh": "在我经历这些迭代周期的同时，我们也发布了 Opus 4.6，这为降低 harness 复杂度提供了进一步动力。有充分理由预期 4.6 需要的脚手架会比 4.5 少。引自我们的发布博文：“[Opus 4.6] 规划更仔细，能更长时间地维持 agent 任务，能在更大的代码库中更可靠地操作，并有更好的代码审查与调试技能来抓住自己的错误。”它在长上下文检索上也有实质改进。这些都是 harness 原本被构建来补充的能力。"
     },
     {
       "type": "h3",
       "text": "Removing the sprint construct",
-      "zh": null
+      "zh": "移除 sprint 构造"
     },
     {
       "type": "p",
       "text": "I started by removing the sprint construct entirely. The sprint structure had helped to decompose work into chunks for the model to work coherently. Given the improvements in Opus 4.6, there was good reason to believe that the model could natively handle the job without this sort of decomposition.",
-      "zh": null
+      "zh": "我从完全移除 sprint 构造开始。sprint 结构曾帮助把工作拆解成块，让模型连贯地处理。鉴于 Opus 4.6 的改进，有充分理由相信模型能原生处理这项工作，无需这种拆解。"
     },
     {
       "type": "p",
       "text": "I kept both the planner and evaluator, as each continued to add obvious value. Without the planner, the generator under-scoped: given the raw prompt, it would start building without first speccing its work, and end up creating a less feature-rich application than the planner did.",
-      "zh": null
+      "zh": "我保留了规划器与评估器，因为两者都继续带来明显的价值。没有规划器，生成器就会范围不足：给定原始提示词，它会不先为工作制定规格就开始构建，最终创建出一个功能不如规划器所规划的那么丰富的应用。"
     },
     {
       "type": "p",
       "text": "With the sprint construct removed, I moved the evaluator to a single pass at the end of the run rather than grading per sprint. Since the model was much more capable, it changed how load-bearing the evaluator was for certain runs, with its usefulness depending on where the task sat relative to what the model could do reliably on its own. On 4.5, that boundary was close: our builds were at the edge of what the generator could do well solo, and the evaluator caught meaningful issues across the build. On 4.6, the model's raw capability increased, so the boundary moved outward. Tasks that used to need the evaluator's check to be implemented coherently were now often within what the generator handled well on its own, and for tasks within that boundary, the evaluator became unnecessary overhead. But for the parts of the build that were still at the edge of the generator’s capabilities, the evaluator continued to give real lift.",
-      "zh": null
+      "zh": "移除 sprint 构造后，我把评估器移到运行结束时的一次性检查，而不是逐 sprint 评分。由于模型能力强得多，这改变了评估器对某些运行的承重程度，其有用性取决于任务相对于模型靠自身能可靠完成什么的位置。在 4.5 上，那条边界很近：我们的构建处在生成器单打独斗能做好的边缘，评估器在整个构建中抓住了有意义的问题。在 4.6 上，模型的原始能力增强了，因此边界向外移动。过去需要评估器检查才能连贯实现的功能任务，现在往往已在生成器靠自身就能处理好的范围内，而对于该边界内的任务，评估器就成了不必要的开销。但对于构建中仍处在生成器能力边缘的部分，评估器继续带来真实的提升。"
     },
     {
       "type": "p",
       "text": "The practical implication is that the evaluator is not a fixed yes-or-no decision. It is worth the cost when the task sits beyond what the current model does reliably solo.",
-      "zh": null
+      "zh": "实际含义是，评估器不是一个固定的“要或不要”的决定。当任务超出当前模型单打独斗能可靠完成的范围时，它才值得其成本。"
     },
     {
       "type": "p",
       "text": "Alongside the structural simplification, I also added prompting to improve how the harness built AI features into each app, specifically getting the generator to build a proper agent that could drive the app's own functionality through tools. That took real iteration, since the relevant knowledge is recent enough that Claude's training data covers it thinly. But with enough tuning, the generator was building agents correctly.",
-      "zh": null
+      "zh": "在结构简化的同时，我还增加了提示，以改进 harness 把 AI 功能构建进每个应用的方式，具体是让生成器构建一个真正的 agent，能通过工具（tool）驱动应用自身的功能。那花了真正的迭代功夫，因为相关知识足够新，以至于 Claude 的训练数据对它覆盖得很薄。但经过足够调教，生成器能正确地构建 agent 了。"
     },
     {
       "type": "h3",
       "text": "Results from the updated harness",
-      "zh": null
+      "zh": "更新后 harness 的结果"
     },
     {
       "type": "p",
       "text": "To put the updated harness to the test, I used the following prompt to generate a Digital Audio Workstation (DAW), a music production program for composing, recording, and mixing songs:",
-      "zh": null
+      "zh": "为了检验更新后的 harness，我用下面这个提示词生成了一个数字音频工作站（DAW），这是一种用于作曲、录音与混音的音乐制作程序："
     },
     {
       "type": "quote",
       "text": "Build a fully featured DAW in the browser using the Web Audio API.",
-      "zh": null
+      "zh": "使用 Web Audio API，在浏览器中构建一个功能完整的 DAW。"
     },
     {
       "type": "p",
       "text": "The run was still lengthy and expensive, at about 4 hours and $124 in token costs.",
-      "zh": null
+      "zh": "这次运行仍然漫长且昂贵，约 4 小时，token 成本 124 美元。"
     },
     {
       "type": "p",
       "text": "Most of the time went to the builder, which ran coherently for over two hours without the sprint decomposition that Opus 4.5 had needed.",
-      "zh": null
+      "zh": "大部分时间花在构建器上，它在没有 Opus 4.5 所需的 sprint 拆解的情况下，连贯运行了两个多小时。"
     },
     {
       "type": "table",
@@ -515,153 +515,153 @@
         [
           {
             "text": "Agent & Phase",
-            "zh": null,
+            "zh": "agent 与阶段",
             "header": false
           },
           {
             "text": "Duration",
-            "zh": null,
+            "zh": "时长",
             "header": false
           },
           {
             "text": "Cost",
-            "zh": null,
+            "zh": "成本",
             "header": false
           }
         ],
         [
           {
             "text": "Planner",
-            "zh": null,
+            "zh": "规划器",
             "header": false
           },
           {
             "text": "4.7 min",
-            "zh": null,
+            "zh": "4.7 分钟",
             "header": false
           },
           {
             "text": "$0.46",
-            "zh": null,
+            "zh": "$0.46",
             "header": false
           }
         ],
         [
           {
             "text": "Build (Round 1)",
-            "zh": null,
+            "zh": "构建（第 1 轮）",
             "header": false
           },
           {
             "text": "2 hr 7 min",
-            "zh": null,
+            "zh": "2 小时 7 分钟",
             "header": false
           },
           {
             "text": "$71.08",
-            "zh": null,
+            "zh": "$71.08",
             "header": false
           }
         ],
         [
           {
             "text": "QA (Round 1)",
-            "zh": null,
+            "zh": "QA（第 1 轮）",
             "header": false
           },
           {
             "text": "8.8 min",
-            "zh": null,
+            "zh": "8.8 分钟",
             "header": false
           },
           {
             "text": "$3.24",
-            "zh": null,
+            "zh": "$3.24",
             "header": false
           }
         ],
         [
           {
             "text": "Build (Round 2)",
-            "zh": null,
+            "zh": "构建（第 2 轮）",
             "header": false
           },
           {
             "text": "1 hr 2 min",
-            "zh": null,
+            "zh": "1 小时 2 分钟",
             "header": false
           },
           {
             "text": "$36.89",
-            "zh": null,
+            "zh": "$36.89",
             "header": false
           }
         ],
         [
           {
             "text": "QA (Round 2)",
-            "zh": null,
+            "zh": "QA（第 2 轮）",
             "header": false
           },
           {
             "text": "6.8 min",
-            "zh": null,
+            "zh": "6.8 分钟",
             "header": false
           },
           {
             "text": "$3.09",
-            "zh": null,
+            "zh": "$3.09",
             "header": false
           }
         ],
         [
           {
             "text": "Build (Round 3)",
-            "zh": null,
+            "zh": "构建（第 3 轮）",
             "header": false
           },
           {
             "text": "10.9 min",
-            "zh": null,
+            "zh": "10.9 分钟",
             "header": false
           },
           {
             "text": "$5.88",
-            "zh": null,
+            "zh": "$5.88",
             "header": false
           }
         ],
         [
           {
             "text": "QA (Round 3)",
-            "zh": null,
+            "zh": "QA（第 3 轮）",
             "header": false
           },
           {
             "text": "9.6 min",
-            "zh": null,
+            "zh": "9.6 分钟",
             "header": false
           },
           {
             "text": "$4.06",
-            "zh": null,
+            "zh": "$4.06",
             "header": false
           }
         ],
         [
           {
             "text": "Total V2 Harness",
-            "zh": null,
+            "zh": "V2 harness 总计",
             "header": false
           },
           {
             "text": "3 hr 50 min",
-            "zh": null,
+            "zh": "3 小时 50 分钟",
             "header": false
           },
           {
             "text": "$124.70",
-            "zh": null,
+            "zh": "$124.70",
             "header": false
           }
         ]
@@ -670,77 +670,77 @@
     {
       "type": "p",
       "text": "As with the previous harness, the planner expanded the one-line prompt into a full spec. From the logs, I could see the generator model did a good job planning the app and the agent design, wiring the agent up, and testing it before handing off to QA.",
-      "zh": null
+      "zh": "与此前的 harness 一样，规划器把一句话提示词扩展成了完整规格。从日志中，我能看到生成器模型很好地规划了应用与 agent 设计、把 agent 接好，并在交接给 QA 前测试了它。"
     },
     {
       "type": "p",
       "text": "That being said, the QA agent still caught real gaps. In its first-round feedback, it noted:",
-      "zh": null
+      "zh": "话虽如此，QA agent 仍抓住了真实的缺口。在第一轮反馈中，它指出："
     },
     {
       "type": "quote",
       "text": "This is a strong app with excellent design fidelity, solid AI agent, and good backend. The main failure point is Feature Completeness — while the app looks impressive and the AI integration works well, several core DAW features are display-only without interactive depth: clips can't be dragged/moved on the timeline, there are no instrument UI panels (synth knobs, drum pads), and no visual effect editors (EQ curves, compressor meters). These aren't edge cases — they're the core interactions that make a DAW usable, and the spec explicitly calls for them.",
-      "zh": null
+      "zh": "这是一个强劲的应用，设计保真度出色，AI agent 扎实，后端良好。主要的失败点是功能完整性——虽然应用看起来令人印象深刻，AI 集成也运作良好，但几个核心 DAW 功能只是展示性的，缺乏交互深度：片段不能在时间线上拖拽/移动，没有乐器 UI 面板（合成器旋钮、鼓垫），也没有视觉效果编辑器（EQ 曲线、压缩器电平表）。这些不是边界情况——它们是让 DAW 可用的核心交互，而规格明确要求了它们。"
     },
     {
       "type": "p",
       "text": "In its second round feedback, it again caught several functionality gaps:",
-      "zh": null
+      "zh": "在第二轮反馈中，它再次抓住了几个功能缺口："
     },
     {
       "type": "quote",
       "text": "Remaining gaps: - Audio recording is still stub-only (button toggles but no mic capture) - Clip resize by edge drag and clip split not implemented - Effect visualizations are numeric sliders, not graphical (no EQ curve)",
-      "zh": null
+      "zh": "剩余缺口：- 音频录制仍只是桩（按钮会切换，但没有麦克风捕获）- 通过拖拽边缘调整片段大小与片段分割未实现 - 效果可视化是数值滑块，而不是图形化的（没有 EQ 曲线）"
     },
     {
       "type": "p",
       "text": "The generator was still liable to miss details or stub features when left to its own devices, and the QA still added value in catching those last mile issues for the generator to fix.",
-      "zh": null
+      "zh": "生成器在靠自己发挥时仍容易漏掉细节或把功能做成桩，而 QA 在抓住那些最后一公里问题、让生成器去修复方面仍有价值。"
     },
     {
       "type": "p",
       "text": "Based on the prompt, I was expecting a program where I could create melodies, harmonies, and drum patterns, arrange them into a song, and get help from an integrated agent along the way. The video below shows the result.",
-      "zh": null
+      "zh": "根据提示词，我预期的是一个程序，我可以在其中创建旋律、和声与鼓点模式，把它们编排成一首歌，并在此过程中得到一个集成 agent 的帮助。下面的视频展示了结果。"
     },
     {
       "type": "p",
       "text": "The app is far from a professional music production program, and the agent's song composition skills could clearly use a lot of work. Additionally, Claude can’t actually hear, which made the QA feedback loop less effective with respect to musical taste.",
-      "zh": null
+      "zh": "这个应用离专业的音乐制作程序还很远，agent 的作曲技能显然还有很多工作要做。此外，Claude 实际上听不见，这让 QA 反馈循环在音乐品味方面效果较差。"
     },
     {
       "type": "p",
       "text": "But the final app had all the core pieces of a functional music production program: a working arrangement view, mixer, and transport running in the browser. Beyond that, I was able to put together a short song snippet entirely through prompting: the agent set the tempo and key, laid down a melody, built a drum track, adjusted mixer levels, and added reverb. The core primitives for song composition were present, and the agent could drive them autonomously, using tools to create a simple production from end to end. You might say it’s not pitch-perfect yet—but it’s getting there.",
-      "zh": null
+      "zh": "但最终的应用具备了功能性音乐制作程序的所有核心部件：一个能用的编排视图、混音器，以及在浏览器中运行的走带控制。除此之外，我完全通过提示拼出了一小段歌曲片段：agent 设置了速度与调性、铺下了旋律、构建了鼓轨、调整了混音器电平，并加入了混响。歌曲创作的核心原语已经就位，agent 能自主驱动它们，用工具从头到尾创建一首简单的作品。你可以说它还不是音高完美的——但它正在接近。"
     },
     {
       "type": "h2",
       "text": "What comes next",
-      "zh": null
+      "zh": "接下来是什么"
     },
     {
       "type": "p",
       "text": "As models continue to improve, we can roughly expect them to be capable of working for longer, and on more complex tasks. In some cases, that will mean the scaffold surrounding the model matters less over time, and developers can wait for the next model and see certain problems solve themselves. On the other hand, the better the models get, the more space there is to develop harnesses that can achieve complex tasks beyond what the model can do at baseline.",
-      "zh": null
+      "zh": "随着模型持续改进，我们大致可以预期它们能工作更长时间、处理更复杂的任务。在某些情况下，这意味着模型周围的脚手架随时间推移变得不那么重要，开发者可以等下一个模型，看看某些问题自行解决。另一方面，模型越好，就越有空间开发能实现超出模型基线能力的复杂任务的 harness。"
     },
     {
       "type": "p",
       "text": "With this in mind, there are a few lessons from this work worth carrying forward. It is always good practice to experiment with the model you're building against, read its traces on realistic problems, and tune its performance to achieve your desired outcomes. When working on more complex tasks, there is sometimes headroom from decomposing the task and applying specialized agents to each aspect of the problem. And when a new model lands, it is generally good practice to re-examine a harness, stripping away pieces that are no longer load-bearing to performance and adding new pieces to achieve greater capability that may not have been possible before.",
-      "zh": null
+      "zh": "基于这一点，这项工作中有几条经验值得带向未来。始终值得与你正在针对其构建的模型做实验、在现实问题上阅读它的轨迹，并调教其表现以实现你想要的结果。在处理更复杂的任务时，有时通过拆解任务、把专门化的 agent 应用到问题的各个方面，能获得余地。而当一个新模型落地时，重新审视 harness 通常是好做法：剥离那些对表现不再承重的部件，并加入可能在以前不可能实现的新部件，以获得更强的能力。"
     },
     {
       "type": "p",
       "text": "From this work, my conviction is that the space of interesting harness combinations doesn't shrink as models improve. Instead, it moves, and the interesting work for AI engineers is to keep finding the next novel combination.",
-      "zh": null
+      "zh": "从这项工作中，我的信念是：有趣的 harness 组合的空间不会随着模型改进而缩小。相反，它会移动，而 AI 工程师有趣的工作，是不断找到下一个新颖的组合。"
     },
     {
       "type": "h2",
       "text": "Appendix",
-      "zh": null
+      "zh": "附录"
     },
     {
       "type": "p",
       "text": "Example plan generated by planner agent.",
-      "zh": null
+      "zh": "规划器 agent 生成的示例计划。"
     },
     {
       "type": "code",
@@ -749,20 +749,20 @@
     {
       "type": "h2",
       "text": "Acknowledgments",
-      "zh": null
+      "zh": "致谢"
     },
     {
       "type": "p",
       "text": "Special thanks to Mike Krieger, Michael Agaby, Justin Young, Jeremy Hadfield, David Hershey, Julius Tarng, Xiaoyi Zhang, Barry Zhang, Orowa Sidker, Michael Tingley, Ibrahim Madha, Martina Long, and Canyon Robbins for their contributions to this work.",
-      "zh": null
+      "zh": "特别感谢 Mike Krieger、Michael Agaby、Justin Young、Jeremy Hadfield、David Hershey、Julius Tarng、Xiaoyi Zhang、Barry Zhang、Orowa Sidker、Michael Tingley、Ibrahim Madha、Martina Long 和 Canyon Robbins 对这项工作的贡献。"
     },
     {
       "type": "p",
       "text": "Thanks also to Jake Eaton, Alyssa Leonard, and Stef Sequeira for their help shaping the post.",
-      "zh": null
+      "zh": "也感谢 Jake Eaton、Alyssa Leonard 和 Stef Sequeira 帮助塑造这篇文章。"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 135,
   "totalBlocks": 135
 }
