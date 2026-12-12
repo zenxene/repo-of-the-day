@@ -47,6 +47,16 @@ stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但*
 
 同理，终身平均增速天然偏向新仓库，这在历史榜口径下是特性而非 bug：它找的是「爆发过且仍活跃」的项目，页面文案已明示它不是今日热度。
 
+## Skills 榜（独立 Tab）
+
+顶部导航 **Skills** 页（`skills/index.html`，RSS `skills.xml`）单独追踪正在流行的 agent skills，每日前十，首页另有前三小节。口径与历史爆款榜一致、候选池独立：
+
+- 候选查询：`topic:agent-skills` / `topic:claude-skills` + 关键词 `"agent skills"` / `"claude skills"`（名称/描述），近 `skills.activeDays`（默认 90）天活跃、有描述、stars ≥ `skills.minStars`（默认 10），且 topics 或名称/描述须与 skill 相关。
+- 排序：与历史爆款榜相同的终身评分（满分 100，权重见 `config.weights`），不是日增量排序；异常量级（stars ≥ 25 万）同样打标记。
+- 日增量：自建快照差值（`history.json` 条目 `skillsSnapshots`，候选池前 50），积累一天后在行内显示「今日 +N」，首日不编造。
+- 去重：近 `historyExcludeDays`（默认 60）天进过 Skills 前十的不重复入选（与主榜一致），候选不足时自动放宽，保证榜单每日轮换、持续发现新 skills。
+- 快照与榜单存 `history.json` 当日条目的 `skillsTop` / `skillsSource` / `skillsSnapshots` 新字段，不破坏现有结构，workflow 无需改动；Skills 查询失败不拖垮主榜与 Blog，页面明示数据暂不可用。
+
 ## Blog 双语对照（多厂商）
 
 顶部是厂商 Tab：**Claude（默认）→ ChatGPT → DeepSeek → DeepMind → Qwen → 更多**。首页卡片区可点 Tab 切换各厂商最新 3 篇；点进 Blog 后顶部厂商 Tab 切换，下方全宽是该厂商文章列表，每厂商一个静态页 `blog/<vendor>/index.html` 可直达，文章单栏双语页 `blog/<vendor>/<slug>.html`（与首页同一设计语言：深色默认、同一 token/字体/导航，可切换浅色且偏好全站记忆；吸收双语模板的中文/双语/EN 三档切换。正文流式排版、无段落方框：双语模式中文段落后跟英文小一号弱色段落；原文的表格（含 Anthropic 的 ARIA div 表格）、列表、引用、代码、图片按原结构还原渲染）。旧 Claude 文章 URL `blog/<slug>.html` 保留重定向页兼容。
@@ -91,7 +101,8 @@ data/blog/<vendor>/<slug>.json  各厂商原文+译文缓存（Actions 回提交
 docs/workflow-daily-v3.yml  新版 workflow 全文（手动粘贴替换）
 data/history.json      每日条目：todayTop 前三、historicalBoard、
                        snapshots 快照（Actions 每日回提交）
-dist/                  生成产物：index.html / archive.html / feed.xml / blog.xml /
+dist/                  生成产物：index.html / archive.html / feed.xml / skills/index.html /
+                       skills.xml / blog.xml /
                        blog/index.html（默认 Claude）/ blog/<vendor>/index.html /
                        blog/<vendor>/<slug>.html / blog/<vendor>/feed.xml /
                        blog/more/index.html / data.json / 404.html
@@ -133,6 +144,7 @@ npm run serve                    # http://localhost:8080 预览 dist/
 - `historyExcludeDays`：进过今日前三后多少天内不重复（默认 60）
 - `exclude.repos` / `exclude.owners`：排除名单（两榜都生效）
 - `candidateCount`：历史爆款榜除榜首外的长度（默认 10）
+- `skills.enabled` / `skills.topCount` / `skills.activeDays` / `skills.minStars`：Skills 榜开关与口径（默认开 / 前十 / 近 90 天活跃 / stars ≥ 10）
 - `blog.vendors.<id>.enabled` / `blog.perVendor`：厂商开关与每厂商篇数（默认 5；Claude 另有 `blog.sources` / `blog.perSource` 控制 engineering/research/news 每源篇数）
 - `blog.glossary`：翻译术语表；`blog.model`：默认翻译模型；`blog.translateBatch`：每批段落数
 
