@@ -631,7 +631,7 @@ if(r.getAttribute('data-force-lang')!=='1'){var l=localStorage.getItem('rotd-lan
 if(l)r.setAttribute('data-lang',l)}}catch(e){}</script>
 <style>${CSS}</style></head><body><div class="wrap">
 <header class="site"><a class="brand" href="${rootPrefix}index.html">Repository <span>Of The Day</span></a>
-<nav class="main"><a href="${rootPrefix}index.html">今日精选</a><a href="${prefix}index.html">Blog 双语对照</a><a href="${rootPrefix}archive.html">往期归档</a><a class="rss" href="${rootPrefix}blog.xml">Blog RSS</a></nav></header>
+<nav class="main"><a href="${rootPrefix}index.html">今日精选</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${prefix}index.html">Blog 双语对照</a><a href="${rootPrefix}archive.html">往期归档</a><a class="rss" href="${rootPrefix}blog.xml">Blog RSS</a></nav></header>
 <div class="controls">
 <span class="ctl" role="group" aria-label="语言切换"><button id="lang-zh" aria-pressed="${defaultLang === 'zh'}">中文</button><button id="lang-bilingual" aria-pressed="false">双语</button><button id="lang-en" aria-pressed="${defaultLang === 'en'}">EN</button></span>
 <span class="ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span>

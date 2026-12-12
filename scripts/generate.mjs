@@ -21,6 +21,13 @@
 //    异常量级（stars ≥ 250k，全球仅个位数仓库）不删除、不降权到消失，
 //    但打「异常量级·需人工核验」标记：log 封顶已限制其刷分上限，
 //    是否可信交给读者判断（理由见 README）。
+// C) Skills 榜（独立 Tab，每日前十）——与历史爆款榜同一终身评分排序，
+//    候选池单独查询 agent skills 相关仓库（topic:agent-skills /
+//    claude-skills + 关键词 "agent skills" / "claude skills"，
+//    近 config.skills.activeDays 天活跃）。日增量来自自建快照差值
+//    （entry.skillsSnapshots，次日起有数，首日只显示评分不编造增量）。
+//    近 historyExcludeDays 天进过 Skills 前十的排除（与主榜一致，
+//    候选不足时放宽），保证榜单轮换、持续发现新 skills。
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -64,8 +71,8 @@ function apiHeaders() {
   if (process.env.GITHUB_TOKEN) h.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   return h;
 }
-async function search(q) {
-  const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${config.queries.perQuery}`;
+async function search(q, perPage = config.queries.perQuery) {
+  const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${perPage}`;
   const res = await fetch(url, { headers: apiHeaders() });
   if (!res.ok) throw new Error(`GitHub API ${res.status} for query: ${q}`);
   return (await res.json()).items ?? [];
@@ -194,12 +201,78 @@ function snapshotDeltas(currentMap) {
   return out.sort((a, b) => b.todayStars - a.todayStars);
 }
 
+// ---------- Skills 榜：单独候选池 + 同一终身评分 ----------
+const SKILL_TOPICS = new Set(['agent-skills', 'claude-skills', 'ai-skills', 'agent-skill', 'claude-skill']);
+function isSkillRepo(r) {
+  if ((r.topics ?? []).some((t) => SKILL_TOPICS.has(t))) return true;
+  return /skill/i.test(`${r.name} ${r.description ?? ''}`);
+}
+async function fetchSkillsBoard() {
+  const cfg = config.skills ?? {};
+  if (cfg.enabled === false) return { top: [], snapshots: {}, source: 'disabled' };
+  const activeDays = cfg.activeDays ?? 90;
+  const since = isoDaysAgo(activeDays);
+  const queries = [
+    `topic:agent-skills pushed:>${since} fork:false archived:false`,
+    `topic:claude-skills pushed:>${since} fork:false archived:false`,
+    `"agent skills" in:name,description stars:>${cfg.minStars ?? 10} pushed:>${since} fork:false archived:false`,
+    `"claude skills" in:name,description stars:>${cfg.minStars ?? 10} pushed:>${since} fork:false archived:false`,
+  ];
+  const byName = new Map();
+  let failures = 0;
+  for (const q of queries) {
+    try {
+      for (const r of await search(q, cfg.perQuery ?? 30)) {
+        if (!byName.has(r.full_name)) byName.set(r.full_name, r);
+      }
+    } catch (e) { failures++; console.warn('Skills 查询失败：', e.message); }
+  }
+  const ranked = [...byName.values()]
+    .filter((r) => !r.fork && !r.archived && r.description
+      && (r.stargazers_count ?? 0) >= (cfg.minStars ?? 10)
+      && !isExcluded(r.full_name) && isSkillRepo(r))
+    .map((r) => snapshot(r, scoreRepo(r)))
+    .sort((a, b) => b.score - a.score);
+  console.log(`Skills 候选池：${byName.size} 个仓库，相关且达标 ${ranked.length} 个（${failures} 路查询失败）`);
+  if (!ranked.length) return { top: [], snapshots: {}, source: 'fallback' };
+
+  const snapshots = {};
+  for (const r of ranked.slice(0, 50)) snapshots[r.fullName] = { stars: r.stars, forks: r.forks };
+
+  // 日增量：与最近一次 skillsSnapshots 差值归一到天；首日无快照则为 null
+  const prev = [...history].filter((h) => h.date < today && h.skillsSnapshots)
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+  const deltaOf = (r) => {
+    const old = prev?.skillsSnapshots?.[r.fullName];
+    if (!old || r.stars == null || old.stars == null) return null;
+    const days = Math.max(1, Math.round((new Date(today) - new Date(prev.date)) / DAY));
+    const d = Math.round((r.stars - old.stars) / days);
+    return d > 0 ? d : null;
+  };
+
+  // 近 historyExcludeDays 天进过 Skills 前十的排除（与主榜一致）；不足时放宽
+  const topCount = cfg.topCount ?? 10;
+  const recent = new Set(
+    history.filter((h) => h.date < today && (now - new Date(h.date)) / DAY < config.historyExcludeDays)
+      .flatMap((h) => (h.skillsTop ?? []).map((r) => r.fullName.toLowerCase())),
+  );
+  let picked = ranked.filter((r) => !recent.has(r.fullName.toLowerCase()));
+  if (picked.length < topCount) picked = ranked;
+  const top = picked.slice(0, topCount).map((r) => ({ ...r, todayStars: deltaOf(r) }));
+  console.log(`Skills 前 ${top.length}：` + top.map((r) => `${r.fullName}（评分 ${r.score}）`).join(' / '));
+  return { top, snapshots, source: 'search-score' };
+}
+
 // ---------- 主流程 ----------
 let fallback = false;
 let todayTop = [];        // 今日精选前三
 let todaySource = null;   // 'trending' | 'snapshot' | 'fallback'
 let historicalBoard = []; // 历史爆款榜（终身评分）
 let crossCheck = null;    // 快照差值与 Trending 的对照说明
+let skillsTop = [];       // Skills 榜前十
+let skillsSource = null;  // 'search-score' | 'fallback' | 'disabled'
+let skillsSnapshots = {};
+let skillsComputed = false;
 
 const existingToday = history.find((h) => h.date === today);
 
@@ -208,6 +281,12 @@ if (existingToday?.todayTop?.length) {
   todayTop = existingToday.todayTop;
   todaySource = existingToday.todaySource ?? 'trending';
   historicalBoard = existingToday.historicalBoard ?? [existingToday.repo, ...(existingToday.candidates ?? [])].filter(Boolean);
+  if (existingToday.skillsTop?.length) {
+    skillsTop = existingToday.skillsTop;
+    skillsSource = existingToday.skillsSource ?? 'search-score';
+    skillsSnapshots = existingToday.skillsSnapshots ?? {};
+    skillsComputed = true;
+  }
   console.log(`复用今日已选前三：${todayTop.map((r) => r.fullName).join(', ')}`);
 } else {
   // 1) 历史爆款榜候选池（Search API 多路查询）
@@ -296,6 +375,13 @@ if (existingToday?.todayTop?.length) {
     if (picked.length > todayTop.length) { todayTop = picked; todaySource = 'snapshot'; }
   }
 
+  // Skills 榜（独立候选池；失败不拖垮主榜）
+  try {
+    const sk = await fetchSkillsBoard();
+    skillsTop = sk.top; skillsSource = sk.source; skillsSnapshots = sk.snapshots;
+  } catch (e) { skillsSource = 'fallback'; console.warn('Skills 榜生成失败：', e.message); }
+  skillsComputed = true;
+
   if (todayTop.length === 0) {
     fallback = true;
     todaySource = 'fallback';
@@ -309,6 +395,7 @@ if (existingToday?.todayTop?.length) {
       historicalBoard,
       candidates: historicalBoard.slice(1),
       snapshots,
+      skillsTop, skillsSource, skillsSnapshots,
     };
     if (existingToday) Object.assign(existingToday, entry);
     else history.push(entry);
@@ -317,6 +404,22 @@ if (existingToday?.todayTop?.length) {
     console.log(`今日精选前三（${todaySource}）：` + todayTop.map((r) => `${r.fullName} +${fmtFull(r.todayStars)}`).join(' / '));
     if (crossCheck) console.log(crossCheck);
   }
+}
+
+// 当日条目已存在但尚无 Skills 数据（功能上线首日）：补算并增量写回，不动主榜
+if (!skillsComputed && config.skills?.enabled !== false) {
+  try {
+    const sk = await fetchSkillsBoard();
+    skillsTop = sk.top; skillsSource = sk.source; skillsSnapshots = sk.snapshots;
+    if (skillsTop.length && existingToday) {
+      existingToday.skillsTop = skillsTop;
+      existingToday.skillsSource = skillsSource;
+      existingToday.skillsSnapshots = skillsSnapshots;
+      await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
+      console.log('Skills 数据已增量写入今日 history 条目');
+    }
+  } catch (e) { skillsSource = 'fallback'; console.warn('Skills 榜生成失败：', e.message); }
+  skillsComputed = true;
 }
 
 // ---------- HTML ----------
@@ -371,17 +474,17 @@ nav a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 `;
 
-function page(title, body) {
+function page(title, body, prefix = '') {
   return `<!DOCTYPE html>
 <html lang="${esc(config.site.language)}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · ${esc(config.site.title)}</title>
 <meta name="description" content="${esc(config.site.subtitle)}">
-<link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="${prefix}feed.xml">
 <script>try{var t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');if(t)document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
 <style>${CSS}</style></head><body><div class="wrap">
 <header><div class="brand">Repository <span>Of The Day</span></div>
-<nav><a href="index.html">今日精选</a><a href="blog/index.html">Blog 双语对照</a><a href="archive.html">往期归档</a><a class="rss" href="feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
+<nav><a href="${prefix}index.html">今日精选</a><a href="${prefix}skills/index.html">Skills</a><a href="${prefix}blog/index.html">Blog 双语对照</a><a href="${prefix}archive.html">往期归档</a><a class="rss" href="${prefix}feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
 ${body}
 <footer>由 GitHub Actions 每日自动生成 · 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
 </div><script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
@@ -436,8 +539,64 @@ function historicalRowHtml(r, i) {
   const anomaly = r.anomaly || (r.stars ?? 0) >= ANOMALY_STARS;
   return `<div class="row"><span class="rank">#${i}</span>
 <a class="name" href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomaly ? '<span class="warn">异常量级 · 需人工核验</span>' : ''}
-<span class="meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''} · 终身评分 ${r.score}</span>
+<span class="meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license && r.license !== 'NOASSERTION' ? ` · ${esc(r.license)}` : ''} · 终身评分 ${r.score}${r.todayStars ? ` · 今日 +${fmtFull(r.todayStars)}` : ''}</span>
 <span class="d">${esc(r.description || '')}${r.velocity != null ? `（终身平均增速约 ${r.velocity} stars/天）` : ''}</span></div>`;
+}
+
+function skillsRowHtml(r, i) {
+  const topics = (r.topics ?? []).slice(0, 5);
+  return historicalRowHtml(r, i).replace('</span></div>',
+    `${topics.length ? `<span class="chips" style="display:block;margin:6px 0 0">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>` : ''}</span></div>`);
+}
+
+const SKILLS_NOTE = `口径：候选池单独查询 agent skills 相关仓库（topic:agent-skills / claude-skills + 关键词 "agent skills" / "claude skills"，近 ${config.skills?.activeDays ?? 90} 天活跃、有描述、stars ≥ ${config.skills?.minStars ?? 10}），按与历史爆款榜相同的终身评分排序（满分 100）。日增量来自自建快照差值，积累一天后显示；近 ${config.historyExcludeDays} 天进过前十的不重复入选，榜单每日轮换。stars ≥ 25 万打异常量级标记，请人工核验。`;
+
+function skillsHomeSection() {
+  if (!skillsTop.length) return '';
+  return `
+<section><h2>Skills · 今日前三</h2>
+<p class="section-note">正在流行的 agent skills，每日前十见 <a href="skills/index.html">Skills 页</a>（RSS：<a href="skills.xml">skills.xml</a>）。</p>
+${skillsTop.slice(0, 3).map((r, i) => skillsRowHtml(r, i + 1)).join('')}
+</section>`;
+}
+
+function skillsPageBody() {
+  const head = `<p class="date">${today} · SKILLS</p><h1 style="margin:0 0 14px">Skills 榜</h1>
+<p class="section-note">${SKILLS_NOTE}</p>`;
+  if (!skillsTop.length) {
+    return head + '<p style="color:var(--muted)">今日 Skills 数据暂时不可用，未编造榜单。请稍后刷新。</p>';
+  }
+  return head + skillsTop.map((r, i) => skillsRowHtml(r, i + 1)).join('')
+    + `<p class="section-note" style="margin-top:14px">订阅：<a href="../skills.xml">Skills RSS</a>，每日一条前十汇总。</p>`;
+}
+
+function skillsFeedXml() {
+  const entries = [...history].filter((h) => h.skillsTop?.length).reverse();
+  if (skillsTop.length && !entries.some((h) => h.date === today)) {
+    entries.unshift({ date: today, skillsTop });
+  }
+  const items = entries.map((h) => {
+    const first = h.skillsTop[0];
+    const lines = h.skillsTop.map((r, i) =>
+      `#${i + 1} ${r.fullName}（终身评分 ${r.score} · stars ${fmt(r.stars)}${r.todayStars ? ` · 今日 +${fmtFull(r.todayStars)}` : ''}${r.language ? ' · ' + r.language : ''}${r.license && r.license !== 'NOASSERTION' ? ' · ' + r.license : ''}）${r.description || ''} ${r.htmlUrl}`);
+    return `  <item>
+    <title>${esc(h.date)} Skills 前十 · ${esc(first.fullName)} 等</title>
+    <link>${esc((config.site.url || '') + 'skills/')}</link>
+    <guid isPermaLink="false">rotd-${esc(h.date)}-skills</guid>
+    <pubDate>${new Date(h.date + 'T01:00:00Z').toUTCString()}</pubDate>
+    <description>${esc(lines.join('\n'))}</description>
+  </item>`;
+  }).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Skills · ${esc(config.site.title)}</title>
+  <link>${esc((config.site.url || 'https://github.com/') + 'skills/')}</link>
+  <description>每日流行的 agent skills 前十（终身评分口径）</description>
+  <language>${esc(config.site.language)}</language>
+  <lastBuildDate>${now.toUTCString()}</lastBuildDate>
+${items}
+</channel></rss>
+`;
 }
 
 // Blog 双语对照（多厂商，失败不拖垮主站）
@@ -445,7 +604,7 @@ let blogArticles = { vendors: [], articles: [] };
 try { blogArticles = await runBlog(config); }
 catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
 
-const indexBody = todayHeroHtml() + blogHomeSection(blogArticles, esc) + `
+const indexBody = todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + `
 <section><h2>历史爆款榜</h2>
 <p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p>
 ${historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p style="color:var(--muted)">今日无历史榜数据。</p>'}
@@ -504,12 +663,14 @@ ${items}
 }
 
 // ---------- 输出 ----------
-await mkdir(join(ROOT, 'dist'), { recursive: true });
+await mkdir(join(ROOT, 'dist/skills'), { recursive: true });
 await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '今日精选', indexBody));
 await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody));
+await writeFile(join(ROOT, 'dist/skills/index.html'), page('Skills 榜', skillsPageBody(), '../'));
+await writeFile(join(ROOT, 'dist/skills.xml'), skillsFeedXml());
 await writeFile(join(ROOT, 'dist/feed.xml'), feedXml());
 await writeFile(join(ROOT, 'dist/data.json'), JSON.stringify(
-  { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, crossCheck, historyCount: history.length }, null, 2) + '\n');
+  { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsSource, crossCheck, historyCount: history.length }, null, 2) + '\n');
 await writeFile(join(ROOT, 'dist/404.html'), page('404',
   '<p class="date">404</p><h1>页面不存在</h1><p><a href="index.html">回到今日精选 →</a></p>'));
-console.log(`dist 生成完成：index / archive / feed.xml / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，history=${history.length} 条）`);
+console.log(`dist 生成完成：index / archive / skills / skills.xml / feed.xml / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，history=${history.length} 条）`);

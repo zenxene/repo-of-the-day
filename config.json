@@ -35,6 +35,13 @@
     "topics": 10,
     "velocity": 35
   },
+  "skills": {
+    "enabled": true,
+    "topCount": 10,
+    "activeDays": 90,
+    "minStars": 10,
+    "perQuery": 30
+  },
   "blog": {
     "enabled": true,
     "perVendor": 5,
