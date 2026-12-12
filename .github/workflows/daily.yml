@@ -2,7 +2,7 @@ name: Repository Of The Day
 
 on:
   schedule:
-    - cron: "7 1 * * *" # 每日 01:00 UTC（北京时间 09:00）
+    - cron: "37 1 * * *" # 每日 01:00 UTC（北京时间 09:00）
   workflow_dispatch:
   push:
     branches: [main]
