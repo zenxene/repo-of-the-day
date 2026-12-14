@@ -2,6 +2,13 @@
 
 每日精选值得关注的 GitHub 项目：现代深色静态站 + RSS，全部由 GitHub Actions 每日生成并部署到 GitHub Pages，零服务器、零依赖（Node 20+ 内置 `fetch`/`fs`）。
 
+**站点（点击直达）：**
+
+- 首页：https://zenxene.github.io/repo-of-the-day/
+- Blog 双语对照：https://zenxene.github.io/repo-of-the-day/blog/
+- Skills：https://zenxene.github.io/repo-of-the-day/skills/
+- RSS：https://zenxene.github.io/repo-of-the-day/feed.xml · https://zenxene.github.io/repo-of-the-day/blog.xml · https://zenxene.github.io/repo-of-the-day/skills.xml
+
 页面分两个榜 + 一个 blog 分组，口径不同、互不冒充：
 
 1. **今日精选 REPOSITORY OF THE DAY（前三）**——真实日增量，回答「今天什么正在涨」。
