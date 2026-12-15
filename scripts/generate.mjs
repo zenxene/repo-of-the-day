@@ -501,6 +501,11 @@ function langHtml(r) {
   return r.language ? `<span>${esc(r.language)}</span>` : '';
 }
 
+function anomalyHtml(r) {
+  return (r.anomaly || (r.stars ?? 0) >= ANOMALY_STARS)
+    ? '<span class="warn">异常量级 · 需人工核验</span>' : '';
+}
+
 function todayHeroHtml() {
   if (fallback || !todayTop.length) {
     return `<p class="date">${today} · 今日精选 REPOSITORY OF THE DAY</p>
@@ -514,7 +519,7 @@ function todayHeroHtml() {
   const card = (r, i) => `<article class="card">
 <div class="medal">#${i + 1} · 今日 +${fmtFull(r.todayStars)} stars</div>
 <div class="owner" style="margin-top:10px">${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="${esc(r.owner)}">` : ''}<span>${esc(r.owner)}</span></div>
-<h3><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a></h3>
+<h3><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="desc">${esc(r.description || '（该仓库未填写描述）')}</p>
 <div class="stats"><span>总 stars <b>${fmt(r.stars)}</b></span><span>forks <b>${fmt(r.forks)}</b></span>${langHtml(r)}${r.license ? `<span>${esc(r.license)}</span>` : ''}</div>
 </article>`;
@@ -523,7 +528,7 @@ function todayHeroHtml() {
 <article class="hero">
 <div class="medal">#1 · 今日 <span class="today-stars">+${fmtFull(first.todayStars)} stars</span></div>
 <div class="owner" style="margin-top:12px">${first.avatarUrl ? `<img src="${esc(first.avatarUrl)}" alt="${esc(first.owner)}">` : ''}<span>${esc(first.owner)}</span></div>
-<h1><a href="${esc(first.htmlUrl)}">${esc(first.fullName)}</a></h1>
+<h1><a href="${esc(first.htmlUrl)}">${esc(first.fullName)}</a>${anomalyHtml(first)}</h1>
 <p class="desc">${esc(first.description || '（该仓库未填写描述）')}</p>
 <div class="stats">
 <span>总 stars <b>${fmt(first.stars)}</b></span><span>forks <b>${fmt(first.forks)}</b></span>
@@ -627,7 +632,7 @@ function feedXml() {
     if (h.todayTop?.length) {
       const first = h.todayTop[0];
       const lines = h.todayTop.map((r, i) =>
-        `#${i + 1} ${r.fullName}（今日 +${fmtFull(r.todayStars)} stars · 总 ★ ${fmt(r.stars)}${r.language ? ' · ' + r.language : ''}${r.license ? ' · ' + r.license : ''}）${r.description || ''} ${r.htmlUrl}`);
+        `#${i + 1} ${r.fullName}${(r.anomaly || (r.stars ?? 0) >= ANOMALY_STARS) ? '【异常量级 · 需人工核验】' : ''}（今日 +${fmtFull(r.todayStars)} stars · 总 ★ ${fmt(r.stars)}${r.language ? ' · ' + r.language : ''}${r.license ? ' · ' + r.license : ''}）${r.description || ''} ${r.htmlUrl}`);
       const hist = h.historicalBoard?.[0];
       const desc = lines.join('\n')
         + (hist ? `\n附注·历史爆款榜首：${hist.fullName}（终身评分 ${hist.score}，★ ${fmt(hist.stars)}）` : '');
