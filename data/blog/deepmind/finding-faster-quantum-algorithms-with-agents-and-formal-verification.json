@@ -14,106 +14,106 @@
   "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T11:34:59.655Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:49.187276Z",
   "blocks": [
     {
       "type": "p",
       "text": "Share Copied How using agent teams and formal verification can improve quantum algorithms for modelling fusion energy, chemistry and enzymes",
-      "zh": null
+      "zh": "分享 已复制 如何利用 agent 团队与形式化验证，改进用于建模聚变能源、化学与酶的量子算法"
     },
     {
       "type": "p",
       "text": "Quantum computers could soon solve problems beyond the reach of classical supercomputers. However, there is a catch: even when using the best quantum algorithms, some important applications still require more resources than early quantum hardware will be able to support.",
-      "zh": null
+      "zh": "量子计算机可能很快就能解决经典超级计算机力所不及的问题。然而有个前提：即便使用最好的量子算法，一些重要应用所需的资源仍超过早期量子硬件所能支持的水平。"
     },
     {
       "type": "p",
       "text": "In a new paper , we used teams of Gemini 4 agents to improve well-known quantum algorithms, creating highly efficient quantum circuits. These optimized circuits, which are instructions for how a quantum computer should carry out an algorithm, could one day help us run simulations that solve complex scientific challenges, from fusion energy to drug design. To help the community build on this work, we are open-sourcing our Lean library , problem specifications, and verified solutions on GitHub.",
-      "zh": null
+      "zh": "在一篇新论文中，我们使用 Gemini 4 agent 团队改进了知名的量子算法，创建了高效的量子电路。这些优化后的电路是量子计算机执行算法的指令，有朝一日可能帮助我们运行仿真，解决从聚变能源到药物设计的复杂科学挑战。为帮助社区在此工作基础上继续推进，我们在 GitHub 上开源了我们的 Lean 库、问题规格与经验证的解决方案。"
     },
     {
       "type": "p",
       "text": "Because we cannot test resource-intensive quantum circuits on classical computers or today's small quantum processors, we have to prove that they work mathematically. Our agent teams proved each result using Lean, a formal theorem prover.",
-      "zh": null
+      "zh": "由于我们无法在经典计算机或当今的小型量子处理器上测试资源密集型的量子电路，我们必须从数学上证明它们有效。我们的 agent 团队使用 Lean——一个形式化定理证明器——证明了每一个结果。"
     },
     {
       "type": "p",
       "text": "Improving quantum algorithms using agentic teams For each problem, we tasked separate, independent agent teams with finding algorithmic improvements. These ideas were then verified with Lean, before entering a shared notebook. Every four hours, agents from each team met at a virtual conference to trade, debate and compare ideas. As teams produced more effective ideas over time, the computational cost gradually fell until the experiment finished.",
-      "zh": null
+      "zh": "用 agentic 团队改进量子算法 对于每个问题，我们让相互独立的 agent 团队寻找算法改进。这些想法随后用 Lean 验证，再进入共享笔记本。每四小时，各团队的 agent 在虚拟会议上相聚，交换、辩论和比较想法。随着团队随时间产生更有效的想法，计算成本逐渐下降，直到实验结束。"
     },
     {
       "type": "p",
       "text": "We chose to focus on applications that could one day impact some of humanity’s greatest challenges, such as clean energy and drug design, but our method is not limited to these problem areas.",
-      "zh": null
+      "zh": "我们选择聚焦于有朝一日可能影响人类一些最重大挑战的应用，例如清洁能源与药物设计，但我们的方法并不限于这些问题领域。"
     },
     {
       "type": "li",
       "text": "We found a quantum circuit that helps calculate an important property of inertial confinement fusion, a fusion reaction method that uses lasers to compress hydrogen fuel until ignition. Our agent teams cut the required computing cost (a metric that combines required qubits and operations) by 11.8×, and lowered required memory from 5,650 to 4,338 error-corrected qubits .",
-      "zh": null
+      "zh": "我们找到了一种量子电路，可帮助计算惯性约束聚变的一个重要性质——惯性约束聚变是一种用激光压缩氢燃料直至点火的聚变反应方法。我们的 agent 团队将所需计算成本（一个结合所需量子比特与操作数的指标）降低了 11.8×，并将所需内存从 5,650 个纠错量子比特降至 4,338 个。"
     },
     {
       "type": "li",
       "text": "The agents also reduced costs for simulating molecules in drug metabolism and certain photochemical reactions, which are complex reactions that are difficult for classical computers to simulate. For a common light-sensitive molecule, the agent teams made quantum simulation 8× cheaper, simplifying how the algorithm tracks particle positions and electric forces. For Cytochrome P450, an enzyme that breaks down most human medicines and is important for drug design, they found a 2.5× improvement and lowered memory from 481 to 333 qubits, by replacing bulky memory lookups.",
-      "zh": null
+      "zh": "agent 还降低了模拟药物代谢中分子与某些光化学反应的成本——这些是经典计算机难以模拟的复杂反应。对于一种常见的光敏分子，agent 团队使量子仿真便宜了 8×，简化了算法追踪粒子位置与电力的方式。对于 Cytochrome P450——一种分解大多数人类药物、对药物设计至关重要的酶——他们通过替换笨重的内存查找，实现了 2.5× 的改进，并将内存从 481 个量子比特降至 333 个。"
     },
     {
       "type": "li",
       "text": "We also improved a fundamental quantum algorithm and a widely used arithmetic building block. We found a 2.57x speedup for a specific implementation of Grover's algorithm, a foundational quantum operation that searches through an unsorted list, and a 290x speedup for arcsin, a common routine that is used by many other quantum algorithms to load numbers into quantum states.",
-      "zh": null
+      "zh": "我们还改进了一个基础量子算法和一个广泛使用的算术构件。我们为 Grover 算法的一种特定实现找到了 2.57x 加速——Grover 算法是在无序列表中搜索的基础量子操作；并为 arcsin 找到了 290x 加速——arcsin 是许多其他量子算法用来将数字加载到量子态的常用例程。"
     },
     {
       "type": "p",
       "text": "Running these algorithms in scientific simulations would still demand more computational resources than the first error-corrected quantum computers are likely to provide, but these improvements are significant.",
-      "zh": null
+      "zh": "在科学仿真中运行这些算法，所需的计算资源仍将超过第一批纠错量子计算机可能提供的水平，但这些改进意义重大。"
     },
     {
       "type": "p",
       "text": "We are also excited by the way in which we found them. We built a new, open-source library , in Lean for quantum algorithms which could be used by teams of collaborating agents, so their ideas were backed by mathematical correctness guarantees. We could then set the research direction by specifying the problems for our agent teams and supervise their progress. Our knowledge of quantum algorithms, combined with the way we set up our agent teams, led to real scientific results.",
-      "zh": null
+      "zh": "我们找到这些改进的方式也令人兴奋。我们在 Lean 中构建了一个新的开源库，用于量子算法，可供协作的 agent 团队使用，从而使他们的想法有数学正确性保证作为后盾。然后，我们可以通过为 agent 团队指定问题来设定研究方向，并监督其进展。我们对量子算法的了解，结合组建 agent 团队的方式，带来了真实的科学成果。"
     },
     {
       "type": "p",
       "text": "The same approach could also accelerate other aspects of quantum computing research, and scientific discovery more broadly. Proof-checked AI search compresses work that once took years of manual design, empowering researchers to focus on choosing problems and interpreting results.",
-      "zh": null
+      "zh": "同样的方法还可以加速量子计算研究的其他方面，以及更广泛的科学发现。经证明检验的 AI 搜索压缩了曾经需要数年手动设计的工作，使研究人员能专注于选择问题和解释结果。"
     },
     {
       "type": "h2",
       "text": "Acknowledgements",
-      "zh": null
+      "zh": "致谢"
     },
     {
       "type": "p",
       "text": "This research was a collaboration between Google DeepMind and Google Quantum AI. The work reflects the contributions of the paper's authors: Sergey Shirobokov, Ben Jaderberg, Katerina Hristova, George Tsoukalas, Johannes Bausch, Eric Wieser, Francisco J. H. Heras, Nicholas C. Rubin, Guang Hao Low, Sébastien Racanière, Nenad Tomašev, Lei M. Zhang, James D. Watson, Tanuj Khattar, Aws Albarghouthi, Stavan Jain, Harun Khan, Leopoldo Sarra, Andrew W. Senior, Michael Broughton, Hussain Masoom, Sergio Boixo, Ryan Babbush, Swarat Chaudhuri, and Pushmeet Kohli.",
-      "zh": null
+      "zh": "这项研究是 Google DeepMind 与 Google Quantum AI 的合作。工作体现了论文作者的贡献：Sergey Shirobokov、Ben Jaderberg、Katerina Hristova、George Tsoukalas、Johannes Bausch、Eric Wieser、Francisco J. H. Heras、Nicholas C. Rubin、Guang Hao Low、Sébastien Racanière、Nenad Tomašev、Lei M. Zhang、James D. Watson、Tanuj Khattar、Aws Albarghouthi、Stavan Jain、Harun Khan、Leopoldo Sarra、Andrew W. Senior、Michael Broughton、Hussain Masoom、Sergio Boixo、Ryan Babbush、Swarat Chaudhuri 与 Pushmeet Kohli。"
     },
     {
       "type": "p",
       "text": "We also thank Kevin Ishimwe, Ibrahim Alkhashem, and Matthew Harrigan for feedback and discussions on the Lean library, Emilien Dupont and Sebastian Nowozin for manuscript feedback, and Brendan Tracey for advice on the fusion application. Finally, we thank Uchechi Okereke, Ali Douraghy, and Andy Song for legal and policy support, and Alex Wilkins, Evie Gray, Danielle Breen, Dimple Vijaykumar, Muinat Abdul, Jason Freidenfelds, Chris Kwaku-Abdullahi, and Rob Ashley for their help with visuals and communicating this work.",
-      "zh": null
+      "zh": "我们还感谢 Kevin Ishimwe、Ibrahim Alkhashem 与 Matthew Harrigan 对 Lean 库的反馈与讨论，Emilien Dupont 与 Sebastian Nowozin 对手稿的反馈，以及 Brendan Tracey 对聚变应用的建议。最后，感谢 Uchechi Okereke、Ali Douraghy 与 Andy Song 的法律与政策支持，以及 Alex Wilkins、Evie Gray、Danielle Breen、Dimple Vijaykumar、Muinat Abdul、Jason Freidenfelds、Chris Kwaku-Abdullahi 与 Rob Ashley 在视觉呈现和传播这项工作方面的帮助。"
     },
     {
       "type": "h2",
       "text": "Related posts",
-      "zh": null
+      "zh": "相关文章"
     },
     {
       "type": "h3",
       "text": "AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms",
-      "zh": null
+      "zh": "AlphaEvolve：由 Gemini 驱动、用于设计先进算法的 coding agent"
     },
     {
       "type": "h3",
       "text": "AI achieves silver-medal standard solving International Mathematical Olympiad problems",
-      "zh": null
+      "zh": "AI 在解决国际数学奥林匹克问题上达到银牌水平"
     },
     {
       "type": "h3",
       "text": "AlphaQubit tackles one of quantum computing’s biggest challenges",
-      "zh": null
+      "zh": "AlphaQubit 攻克量子计算的一大挑战"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 19,
   "totalBlocks": 19
 }
