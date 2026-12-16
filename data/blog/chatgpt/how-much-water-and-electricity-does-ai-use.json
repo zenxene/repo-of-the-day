@@ -14,58 +14,58 @@
   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T16:10:02.861Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:44Z",
   "blocks": [
     {
       "type": "p",
       "text": "Since we launched ChatGPT four years ago, people have wondered how much water and power it takes for AI to answer a question.",
-      "zh": null
+      "zh": "自从我们四年前推出 ChatGPT 以来，人们一直好奇 AI 回答一个问题要消耗多少水和电。"
     },
     {
       "type": "p",
       "text": "So which is it? And why are the numbers so far apart?",
-      "zh": null
+      "zh": "那么到底是多少？为什么这些数字相差如此之远？"
     },
     {
       "type": "p",
       "text": "The short answer is that different studies measure different things. Some only look at direct use—the water and electricity it takes to run and cool a data center—while others also include indirect use—like the water power plants consume to generate the electricity. And every study uses different assumptions, different locations, and different energy sources.",
-      "zh": null
+      "zh": "简短的回答是：不同的研究测量的东西不同。有些只看直接用量——运行和冷却数据中心所需的水和电——另一些还包括间接用量，比如发电厂发电时消耗的水。而且每项研究采用的假设、地点和能源来源都不同。"
     },
     {
       "type": "p",
       "text": "That’s why we wanted to put together our best estimate of how much water and electricity it actually took to answer a query in ChatGPT and Codex in July 2026, based on real requests and records from the data centers that handled them. 1 We believe this is the first industry study to report both the water consumed at data centers and the water consumed to generate the electricity used to answer AI queries.",
-      "zh": null
+      "zh": "因此，我们想基于真实请求以及处理这些请求的数据中心的记录，给出我们对 2026 年 7 月在 ChatGPT 和 Codex 中回答一次查询实际消耗多少水和电的最佳估算。1 我们相信，这是业界首个同时报告数据中心消耗的水和为回答 AI 查询所用电力的发电耗水的研究。"
     },
     {
       "type": "p",
       "text": "You can read the full technical report ⁠ (opens in a new window) here, and we’re sharing the highlights below:",
-      "zh": null
+      "zh": "你可以在这里阅读完整的技术报告（在新窗口打开），下面分享要点："
     },
     {
       "type": "h2",
       "text": "What we found",
-      "zh": null
+      "zh": "我们的发现"
     },
     {
       "type": "p",
       "text": "It may sound obvious, but the amount of water and power it takes to answer a ChatGPT or Codex query depends on the query. If you’re overhauling code, you’re going to use far more resources than if you’re asking ChatGPT for recipe advice.",
-      "zh": null
+      "zh": "这听起来理所当然，但回答一次 ChatGPT 或 Codex 查询所需的水和电取决于查询本身。如果你要大改代码，消耗的资源远比向 ChatGPT 要一份食谱建议多得多。"
     },
     {
       "type": "p",
       "text": "That’s why we’re reporting three numbers for each measure: the median, or typical query (half used less, half used more); the average; and the 90th percentile, which includes some of the biggest queries.",
-      "zh": null
+      "zh": "因此，我们为每个指标报告三个数字：中位数，即典型查询（一半用得更少，一半用得更多）；平均值；以及第 90 百分位，它包含一些最大的查询。"
     },
     {
       "type": "p",
       "text": "A query counts as one request and everything it takes to answer it (i.e., multiple steps, web searches, images, audio) plus the cooling and spare equipment needed to serve it. And because each median is separate rather than different pieces of the same query, they shouldn't be added together.",
-      "zh": null
+      "zh": "一次查询计为一个请求及其回答所需的全部工作（即多个步骤、网络搜索、图像、音频），加上为其服务所需的冷却和备用设备。而且由于每个中位数是各自独立的、而非同一次查询的不同部分，它们不应相加。"
     },
     {
       "type": "p",
       "text": "Electricity:",
-      "zh": null
+      "zh": "电力："
     },
     {
       "type": "list",
@@ -73,22 +73,22 @@
       "items": [
         {
           "text": "Median: 0.33 watt-hours, about as much as a TV uses in 15 seconds.",
-          "zh": null
+          "zh": "中位数：0.33 瓦时，大约相当于一台电视 15 秒的用电量。"
         },
         {
           "text": "Average: 2.9 watt-hours, a little over two minutes of TV.",
-          "zh": null
+          "zh": "平均值：2.9 瓦时，略多于两分钟电视的用电量。"
         },
         {
           "text": "90th percentile: 2.7 watt-hours, about two minutes of TV.",
-          "zh": null
+          "zh": "第 90 百分位：2.7 瓦时，约两分钟电视的用电量。"
         }
       ]
     },
     {
       "type": "p",
       "text": "Water consumed at the data center:",
-      "zh": null
+      "zh": "数据中心消耗的水："
     },
     {
       "type": "list",
@@ -96,22 +96,22 @@
       "items": [
         {
           "text": "Median: 0.002 milliliters, a drop about the size of a sesame seed.",
-          "zh": null
+          "zh": "中位数：0.002 毫升，一滴约芝麻大小的水。"
         },
         {
           "text": "Average: 0.97 milliliters, about a fifth of a teaspoon.",
-          "zh": null
+          "zh": "平均值：0.97 毫升，约五分之一茶匙。"
         },
         {
           "text": "90th percentile: 1.0 milliliter, also about a fifth of a teaspoon.",
-          "zh": null
+          "zh": "第 90 百分位：1.0 毫升，同样约五分之一茶匙。"
         }
       ]
     },
     {
       "type": "p",
       "text": "Water consumed to generate electricity (U.S. sites only): 2",
-      "zh": null
+      "zh": "发电消耗的水（仅美国站点）：2"
     },
     {
       "type": "list",
@@ -119,22 +119,22 @@
       "items": [
         {
           "text": "Median: 0.91 milliliters, about a fifth of a teaspoon.",
-          "zh": null
+          "zh": "中位数：0.91 毫升，约五分之一茶匙。"
         },
         {
           "text": "Average: 11 milliliters, a little over two teaspoons.",
-          "zh": null
+          "zh": "平均值：11 毫升，略多于两茶匙。"
         },
         {
           "text": "90th percentile: 11 milliliters, a little over two teaspoons.",
-          "zh": null
+          "zh": "第 90 百分位：11 毫升，略多于两茶匙。"
         }
       ]
     },
     {
       "type": "p",
       "text": "Emissions (U.S. sites only):",
-      "zh": null
+      "zh": "排放（仅美国站点）："
     },
     {
       "type": "list",
@@ -142,47 +142,47 @@
       "items": [
         {
           "text": "Median: 0.15 grams of CO₂ equivalent, about what a gas-powered car emits driving two feet.",
-          "zh": null
+          "zh": "中位数：0.15 克二氧化碳当量，约相当于一辆燃油车行驶两英尺的排放。"
         },
         {
           "text": "Average: 1.5 grams, about 20 feet of driving.",
-          "zh": null
+          "zh": "平均值：1.5 克，约行驶 20 英尺的排放。"
         },
         {
           "text": "90th percentile: 1.5 grams, about 20 feet of driving.",
-          "zh": null
+          "zh": "第 90 百分位：1.5 克，约行驶 20 英尺的排放。"
         }
       ]
     },
     {
       "type": "p",
       "text": "The median and average electricity numbers are far apart because a small share of long, demanding jobs, like asking Codex to select a leading drug candidate based on lab data, use a lot more power than the typical query. This brings the average up, in some cases even above the 90th percentile.",
-      "zh": null
+      "zh": "电力的中位数和平均值相差很远，因为一小部分耗时长、要求高的任务——比如让 Codex 根据实验室数据选出领先的药物候选物——用电量远超典型查询。这拉高了平均值，在某些情况下甚至超过第 90 百分位。"
     },
     {
       "type": "p",
       "text": "Water use varies even more, in part because the data centers in our study use different cooling systems. Some use closed-loop cooling, recirculating the same water with very little ongoing water consumption. Others cool through evaporation, which consumes water but can use less electricity. Our figures reflect that mix.",
-      "zh": null
+      "zh": "用水量的差异更大，部分原因是我们研究中的数据中心使用不同的冷却系统。有些使用闭环冷却，循环使用同一批水，持续耗水极少。另一些通过蒸发冷却，这会消耗水，但可能用电更少。我们的数字反映了这种混合。"
     },
     {
       "type": "h2",
       "text": "How it adds up",
-      "zh": null
+      "zh": "累积起来是多少"
     },
     {
       "type": "p",
       "text": "Watt-hours, milliliters, and grams of CO₂ can be hard to picture, especially when you’re talking about more than one query. So we tried to make things a little more familiar:",
-      "zh": null
+      "zh": "瓦时、毫升和克二氧化碳很难具象化，尤其当涉及不止一次查询时。所以我们试着让它更贴近日常："
     },
     {
       "type": "h3",
       "text": "Water at the data center",
-      "zh": null
+      "zh": "数据中心的水"
     },
     {
       "type": "p",
       "text": "These comparisons are by volume and don’t include water used to generate electricity.",
-      "zh": null
+      "zh": "这些对比按体积计算，不包括发电用水。"
     },
     {
       "type": "list",
@@ -190,22 +190,22 @@
       "items": [
         {
           "text": "A half-liter bottle of water: about 250,000 median queries, or 500 at the 90th percentile.",
-          "zh": null
+          "zh": "一瓶半升水：约 250,000 次中位数查询，或 500 次第 90 百分位查询。"
         },
         {
           "text": "A shower (about 60 liters): 30 million median queries, or 60,000 at the 90th percentile.",
-          "zh": null
+          "zh": "一次淋浴（约 60 升）：3,000 万次中位数查询，或 60,000 次第 90 百分位查询。"
         },
         {
           "text": "A day of water use at home for the average American (about 310 liters): 155 million median queries, or 310,000 at the 90th percentile. 3",
-          "zh": null
+          "zh": "普通美国人一天的家庭用水（约 310 升）：1.55 亿次中位数查询，或 310,000 次第 90 百分位查询。3"
         }
       ]
     },
     {
       "type": "h3",
       "text": "Electricity",
-      "zh": null
+      "zh": "电力"
     },
     {
       "type": "list",
@@ -213,47 +213,47 @@
       "items": [
         {
           "text": "Running a microwave for one minute: 51 median queries, or about 6 average ones.",
-          "zh": null
+          "zh": "微波炉运行一分钟：51 次中位数查询，或约 6 次平均查询。"
         },
         {
           "text": "Brewing a pot of coffee: 364 median queries, or about 40 average ones.",
-          "zh": null
+          "zh": "煮一壶咖啡：364 次中位数查询，或约 40 次平均查询。"
         },
         {
           "text": "Drying a load of laundry in an electric dryer: 9,700 median queries, or about 1,100 average ones. 4",
-          "zh": null
+          "zh": "用电动烘干机烘干一筒衣物：9,700 次中位数查询，或约 1,100 次平均查询。4"
         }
       ]
     },
     {
       "type": "h3",
       "text": "Emissions",
-      "zh": null
+      "zh": "排放"
     },
     {
       "type": "p",
       "text": "The average U.S. driver travels about 22 miles a day. That drive produces about as much CO₂e as generating the electricity for 58,000 median queries, or about 5,800 average ones. 5",
-      "zh": null
+      "zh": "美国司机平均每天行驶约 22 英里。这段行程产生的二氧化碳当量，约相当于为 58,000 次中位数查询或约 5,800 次平均查询发电所产生的排放。5"
     },
     {
       "type": "h3",
       "text": "At scale",
-      "zh": null
+      "zh": "规模化来看"
     },
     {
       "type": "p",
       "text": "A hypothetical one billion queries, with the same mix as our study, would use less than 3% of the electricity that TVs in U.S. homes use on an average day. 6",
-      "zh": null
+      "zh": "假设有十亿次查询，构成与我们的研究相同，其用电量将不到美国家庭电视平均一天用电量的 3%。6"
     },
     {
       "type": "h2",
       "text": "What we still don’t know",
-      "zh": null
+      "zh": "我们仍不知道的"
     },
     {
       "type": "p",
       "text": "This study offers our clearest look yet at the resources used by AI, but it doesn’t answer everything.",
-      "zh": null
+      "zh": "这项研究让我们迄今最清晰地看到 AI 使用的资源，但它并未回答一切。"
     },
     {
       "type": "list",
@@ -261,74 +261,74 @@
       "items": [
         {
           "text": "It’s a sample. Our data covers just over a quarter of our inference capacity. The data centers we studied match the rest of our fleet on the measures we checked, but there may be differences elsewhere.",
-          "zh": null
+          "zh": "这是一个样本。我们的数据只覆盖略多于四分之一的推理容量。我们研究的数据中心在我们核查的指标上与机群其余部分一致，但其他方面可能存在差异。"
         },
         {
           "text": "Grid water and emissions are U.S.-only. We didn’t have comparable grid data elsewhere.",
-          "zh": null
+          "zh": "电网用水和排放仅限美国。我们在其他地方没有可比的电网数据。"
         },
         {
           "text": "Emissions reflect the local grid, not clean-energy purchases. For Google sites, counting the renewable energy our providers buy lowers emissions by 89%.",
-          "zh": null
+          "zh": "排放反映的是当地电网，而非清洁能源采购。对于 Google 的站点，计入我们的供应商购买的可再生能源后，排放降低 89%。"
         },
         {
           "text": "It’s a snapshot. These are figures from a single month, and models, chips, and usage all change.",
-          "zh": null
+          "zh": "这是一个快照。这些是单个月份的数字，而模型、芯片和使用情况都在变化。"
         },
         {
           "text": "It’s incomplete. The headline numbers don’t include training (for one recent flagship model, pretraining works out to about 2.43 watt-hours per query so far, a figure that falls as the model serves more queries), API traffic, building data centers, or manufacturing chips.",
-          "zh": null
+          "zh": "它并不完整。主要数字不包括训练（对于某个近期的旗舰模型，迄今预训练摊到每次查询约 2.43 瓦时，这个数字会随着模型服务的查询增多而下降）、API 流量、建设数据中心或制造芯片。"
         },
         {
           "text": "It measures queries, not communities. This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid. Because we’ve rented capacity rather than built our own, we don’t have that data.",
-          "zh": null
+          "zh": "它测量的是查询，而非社区。这项研究没有显示我们的总体足迹，也没有显示某个具体数据中心如何影响一个社区的供水或电网。由于我们是租用容量而非自建，我们没有这些数据。"
         }
       ]
     },
     {
       "type": "h2",
       "text": "How we’re improving",
-      "zh": null
+      "zh": "我们如何改进"
     },
     {
       "type": "p",
       "text": "These numbers aren’t fixed: we’re getting more efficient all the time.",
-      "zh": null
+      "zh": "这些数字不是固定的：我们的效率一直在提高。"
     },
     {
       "type": "p",
       "text": "From March to July, average electricity per query fell 27% and average water at the data center fell 49%, even though the average query used more tokens. Most of that came from improvements to our software. Of course total use can still grow as more people use our products and ask more of them.",
-      "zh": null
+      "zh": "从 3 月到 7 月，每次查询的平均用电量下降了 27%，数据中心平均用水量下降了 49%，尽管平均查询使用的 token 更多了。这主要来自我们软件的改进。当然，随着更多人使用我们的产品并提出更多要求，总用量仍可能增长。"
     },
     {
       "type": "p",
       "text": "It also matters how we build. For every data center we design, our approach to water reflects local conditions, including closed-loop or low-water cooling where it makes sense.",
-      "zh": null
+      "zh": "我们如何建设也很重要。对于我们设计的每个数据中心，我们的用水方式都反映当地条件，包括在合适的地方采用闭环或低水量冷却。"
     },
     {
       "type": "p",
       "text": "Those choices involve tradeoffs—cooling without water can take more electricity, which consumes water somewhere else—which is part of why we measure both direct and indirect use. On energy, we pay for the grid upgrades and electrical service our projects need, and work with utilities to support reliable power without passing the costs on to local ratepayers.",
-      "zh": null
+      "zh": "这些选择涉及权衡——不用水冷却可能需要更多电，而电又在别处消耗水——这正是我们同时测量直接和间接用量的部分原因。在能源方面，我们为项目所需的电网升级和电力服务付费，并与公用事业公司合作支持可靠供电，而不把成本转嫁给当地缴费用户。"
     },
     {
       "type": "h2",
       "text": "Where we’re headed",
-      "zh": null
+      "zh": "我们走向何方"
     },
     {
       "type": "p",
       "text": "If you live near a data center, or one that’s being built, you probably have a different question: how much water and power will that one use? Under our National Community Compact ⁠ (opens in a new window) , every future data center we own and operate will have a custom water plan, and we’ll report the actual amount of water we use publicly.",
-      "zh": null
+      "zh": "如果你住在数据中心附近，或一个正在建设的数据中心附近，你可能有另一个问题：那一个将用多少水和电？根据我们的 National Community Compact（在新窗口打开），我们未来拥有和运营的每个数据中心都将有定制的用水计划，我们还将公开报告实际用水量。"
     },
     {
       "type": "p",
       "text": "At some data center campuses, the goal will be to replenish more water than they consume. In Milam County, Texas, for example, OpenAI and SB Energy are aiming to become water positive within the first five years of operations by supporting local water conservation and restoration. At Project Lighthouse in Port Washington, Wisconsin, Oracle and Vantage are trying to do the same.",
-      "zh": null
+      "zh": "在一些数据中心园区，目标将是补充的水多于消耗的水。例如在得克萨斯州 Milam County，OpenAI 和 SB Energy 旨在通过支持当地节水和修复，在运营的头五年内实现水正平衡。在威斯康星州 Port Washington 的 Project Lighthouse，Oracle 和 Vantage 也在尝试同样的事。"
     },
     {
       "type": "p",
       "text": "People are right to wonder what it takes to run AI. By measuring what we use and emit, we’ll be able to make better decisions and give users, communities, and policymakers the information they need to do the same.",
-      "zh": null
+      "zh": "人们好奇运行 AI 需要什么，这是合理的。通过测量我们使用和排放的东西，我们将能做出更好的决策，并为用户、社区和政策制定者提供他们做出同样决策所需的信息。"
     },
     {
       "type": "list",
@@ -336,22 +336,22 @@
       "items": [
         {
           "text": "2026",
-          "zh": null
+          "zh": "2026"
         },
         {
           "text": "ChatGPT",
-          "zh": null
+          "zh": "ChatGPT"
         },
         {
           "text": "Codex",
-          "zh": null
+          "zh": "Codex"
         }
       ]
     },
     {
       "type": "h2",
       "text": "Footnotes",
-      "zh": null
+      "zh": "脚注"
     },
     {
       "type": "list",
@@ -359,73 +359,73 @@
       "items": [
         {
           "text": "1 Traffic data was anonymous inference request metadata such as token counts, plan type, and site serving the request.",
-          "zh": null
+          "zh": "1 流量数据为匿名化的推理请求元数据，如 token 数、套餐类型和服务该请求的站点。"
         },
         {
           "text": "2 Indirect water and emissions are analyzed for U.S. sites only. Energy and direct water use are for a sample of global sites.",
-          "zh": null
+          "zh": "2 间接用水和排放仅分析美国站点。能源和直接用水为全球站点的样本。"
         },
         {
           "text": "3 Sources: Average shower ( EPA 2017 ⁠ (opens in a new window) ), daily water use at home ( USGS, Estimated Use of Water in the United States in 2015 ⁠ (opens in a new window) , Circular 1441, 2018, p. 22 and Table 6: 82 U.S. gallons per person per day).",
-          "zh": null
+          "zh": "3 来源：平均淋浴（EPA 2017，在新窗口打开）、家庭日用水量（USGS，《Estimated Use of Water in the United States in 2015》，在新窗口打开，Circular 1441，2018 年，第 22 页和表 6：每人每天 82 美制加仑）。"
         },
         {
           "text": "4 Sources: 1,000 W microwave, Wirecutter’s Pick for Best Budget Microwave ⁠ (opens in a new window) , brewing coffee Silicon Valley Power ⁠ (opens in a new window) , electric dryer calculated from EIA RECS Survey data ⁠ (opens in a new window) .",
-          "zh": null
+          "zh": "4 来源：1,000 W 微波炉、Wirecutter 的 Best Budget Microwave 之选（在新窗口打开）、煮咖啡 Silicon Valley Power（在新窗口打开）、电动烘干机根据 EIA RECS 调查数据计算（在新窗口打开）。"
         },
         {
           "text": "5 Source: Average daily driving ( FHWA, Summary of Travel Trends: 2022 National Household Travel Survey ⁠ (opens in a new window) , January 2024, Table 2-9, p. 16: 21.84 vehicle-miles per driver per day).",
-          "zh": null
+          "zh": "5 来源：平均日行驶里程（FHWA，《Summary of Travel Trends: 2022 National Household Travel Survey》，在新窗口打开，2024 年 1 月，表 2-9，第 16 页：每位司机每天 21.84 车辆英里）。"
         },
         {
           "text": "6 U.S. Energy Information Administration, Table CE5.1b, “Detailed household site electricity end-use consumption, part 2: totals, 2020” ⁠ (opens in a new window) , 2020 Residential Energy Consumption Survey (revised March 2024), p. 5, “All homes” row. The reported most-used, second, and third TVs consumed 25.2 + 9.1 + 3.7 = 38.0 billion kWh in 2020, or 103.8 million kWh per day (366 days).",
-          "zh": null
+          "zh": "6 美国能源信息署，表 CE5.1b，《Detailed household site electricity end-use consumption, part 2: totals, 2020》（在新窗口打开），2020 年住宅能源消费调查（2024 年 3 月修订），第 5 页，“All homes”行。报告的最常用、第二和第三台电视在 2020 年消耗了 25.2 + 9.1 + 3.7 = 380 亿千瓦时，即每天 1.038 亿千瓦时（366 天）。"
         }
       ]
     },
     {
       "type": "h2",
       "text": "Keep reading",
-      "zh": null
+      "zh": "继续阅读"
     },
     {
       "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/2VW1IH7kwX0CIEuM8E9die/23274f2e87bca3f79525f8ca98adbb03/investing-in-san-francisco-cover.png?w=3840&q=90&fm=webp",
       "alt": "Investing in San Francisco — Cover",
       "caption": "Investing in San Francisco — Cover",
-      "captionZh": null
+      "captionZh": "投资旧金山——封面"
     },
     {
       "type": "p",
       "text": "Global Affairs Dec 10, 2026",
-      "zh": null
+      "zh": "全球事务 Dec 10, 2026"
     },
     {
       "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/5YuOEpdcZsSMB19mz9CbbX/4d9d107d71531bd23f469936de58adab/honoring-human-rights-defenders-card.png?w=3840&q=90&fm=webp",
       "alt": "Honoring human rights defenders — Card",
       "caption": "Honoring human rights defenders — Card",
-      "captionZh": null
+      "captionZh": "向人权捍卫者致敬——卡片"
     },
     {
       "type": "p",
       "text": "Global Affairs Dec 10, 2026",
-      "zh": null
+      "zh": "全球事务 Dec 10, 2026"
     },
     {
       "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/6IxY662lnaZansOYahraPR/944ebce591f1e329775a9007130d67bb/millennium-expands-openai-access-cover.png?w=3840&q=90&fm=webp",
       "alt": "Millennium expands access to OpenAI models and expertise — Cover",
       "caption": "Millennium expands access to OpenAI models and expertise — Cover",
-      "captionZh": null
+      "captionZh": "Millennium 扩大对 OpenAI 模型和专业知识的访问——封面"
     },
     {
       "type": "p",
       "text": "Company Dec 8, 2026",
-      "zh": null
+      "zh": "公司 Dec 8, 2026"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 76,
   "totalBlocks": 76
 }

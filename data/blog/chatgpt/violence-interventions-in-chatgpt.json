@@ -14,48 +14,48 @@
   "url": "https://openai.com/index/violence-interventions-in-chatgpt",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:18.409Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:10:10Z",
   "blocks": [
     {
       "type": "p",
       "text": "People use ChatGPT to find information, think through problems, and get things done. We’re continuing to build safeguards that better account for the context of these wide-ranging conversations and help us respond more effectively when they raise concerns about harm. Today, we’re sharing details about new interventions in ChatGPT that help interrupt potentially harmful interactions earlier, including in-chat warnings, ending concerning conversations and, in some cases, temporarily pausing account access.",
-      "zh": null
+      "zh": "人们使用 ChatGPT 查找信息、思考问题、完成事情。我们继续构建安全防护，更好地考虑这些广泛对话的上下文，并在它们引发危害关切时帮助我们更有效地回应。今天，我们分享 ChatGPT 中新干预措施的细节，它们帮助更早中断潜在有害的互动，包括聊天内警告、结束令人担忧的对话，以及在某些情况下暂时暂停账号访问。"
     },
     {
       "type": "p",
       "text": "Our recent update on community safety outlined improvements that help ChatGPT respond more carefully to signs of possible violence. We also previewed plans for these interventions, which are designed to interrupt concerning behavioral patterns earlier, reinforce safety boundaries, and encourage safer next steps. They allow us to intervene at different points in a person’s interactions with ChatGPT and work alongside our existing safeguards, including model refusals, account deactivation, and referrals to law enforcement.",
-      "zh": null
+      "zh": "我们最近关于社区安全的更新概述了帮助 ChatGPT 更谨慎地回应可能暴力迹象的改进。我们还预告了这些干预措施的计划，它们旨在更早中断令人担忧的行为模式、强化安全边界，并鼓励更安全的下一步。它们让我们能在一个人与 ChatGPT 互动的不同节点进行干预，并与我们现有的安全防护协同工作，包括模型拒绝、账号停用和转交执法机构。"
     },
     {
       "type": "p",
       "text": "We developed these interventions in partnership with Moonshot ⁠ (opens in a new window) , an organization focused on online safety and violence prevention, drawing on internal expertise in violence threat assessment and input from outside specialists.",
-      "zh": null
+      "zh": "我们与 Moonshot（在新窗口打开）合作开发了这些干预措施，该组织专注于在线安全和暴力预防；我们借鉴了内部暴力威胁评估专业知识和外部专家的意见。"
     },
     {
       "type": "p",
       "text": "—Vidhya Ramalingam, Co-Founder and Co-CEO, Moonshot",
-      "zh": null
+      "zh": "——Vidhya Ramalingam，Moonshot 联合创始人兼联席首席执行官"
     },
     {
       "type": "h2",
       "text": "New product interventions when risk escalates",
-      "zh": null
+      "zh": "风险升级时的新产品干预措施"
     },
     {
       "type": "p",
       "text": "We are introducing automated, in-chat warnings for situations where a person appears to be fixated on violence. These warnings can complement the model’s refusals and give the person a chance to change course.",
-      "zh": null
+      "zh": "我们正在为一个人似乎执着于暴力的情况引入自动化的聊天内警告。这些警告可以补充模型的拒绝，并给这个人一个改变方向的机会。"
     },
     {
       "type": "p",
       "text": "When a conversation raises concerns about the safety of others , ChatGPT may end the exchange and display a message explaining why. The conversation is then no longer accessible to the user. The message also encourages the person to reach out to a crisis support service, a professional, or someone they trust. For teens, it will suggest reaching out to a parent, guardian, counselor, teacher, or another trusted adult.",
-      "zh": null
+      "zh": "当对话引发对他人安全的关切时，ChatGPT 可能结束交流并显示一条解释原因的消息。该对话随后不再对用户可访问。该消息还鼓励这个人联系危机支持服务、专业人士或他们信任的人。对于青少年，它会建议联系父母、监护人、辅导员、老师或另一位可信赖的成年人。"
     },
     {
       "type": "p",
       "text": "Discussing violence is not, by itself, a reason to end a chat. For example, people may ask about violence in the news or how to avoid it. These interventions are designed for a specific kind of risk: conversations that show persistent and concerning interest in violence . They allow us to respond to potential safety risks even when there’s no policy violation serious enough to warrant deactivating an account.",
-      "zh": null
+      "zh": "讨论暴力本身并不是结束聊天的理由。例如，人们可能询问新闻中的暴力或如何避免暴力。这些干预措施针对一种特定风险：显示出对暴力持续且令人担忧兴趣的对话。它们让我们即使在没有严重到足以停用账号的政策违规时，也能回应潜在安全风险。"
     },
     {
       "type": "image",
@@ -67,17 +67,17 @@
     {
       "type": "h2",
       "text": "Restricting account access",
-      "zh": null
+      "zh": "限制账号访问"
     },
     {
       "type": "p",
       "text": "When concerning use continues across conversations , we may temporarily pause access to the account for 24 hours. Once that period ends, the person can sign back in unless we’ve taken separate action on the account. The conversation that prompted the pause remains unavailable to the user. For the most serious violations of our Usage Policies , we may permanently deactivate an account.",
-      "zh": null
+      "zh": "当令人担忧的使用跨对话持续时，我们可能将账号访问暂时暂停 24 小时。该时段结束后，这个人可以重新登录，除非我们已对账号采取单独行动。引发暂停的对话对用户仍不可用。对于最严重违反我们《使用政策》的情形，我们可能永久停用账号。"
     },
     {
       "type": "p",
       "text": "In July, we expanded safety notifications to include cases where a linked teen account has been deactivated for violating our usage policies on violent threats or acts of violence online. As these new interventions gradually roll out, parents or guardians with linked accounts may receive a safety notification if their teen’s conversation is closed or if the account is paused because of serious concerns about violence.",
-      "zh": null
+      "zh": "7 月，我们扩大了安全通知，纳入关联青少年账号因违反我们关于暴力威胁或在线暴力行为的使用政策而被停用的情况。随着这些新干预措施逐步推出，拥有关联账号的父母或监护人可能会收到安全通知，如果其青少年的对话被关闭，或账号因对暴力的严重关切而被暂停。"
     },
     {
       "type": "image",
@@ -89,12 +89,12 @@
     {
       "type": "h2",
       "text": "What we’re seeing so far",
-      "zh": null
+      "zh": "我们迄今看到的情况"
     },
     {
       "type": "p",
       "text": "We’re evaluating how these new protections can help us intervene in different ways to reduce potentially harmful exchanges. Our initial findings suggest:",
-      "zh": null
+      "zh": "我们正在评估这些新保护措施如何帮助我们以不同方式干预，以减少潜在有害的交流。我们的初步发现表明："
     },
     {
       "type": "list",
@@ -102,63 +102,63 @@
       "items": [
         {
           "text": "The new protections could help us intervene sooner. Looking back at accounts that qualified for review by our safety experts, we estimate that about 60% would have received a warning, had a conversation ended, or had access to ChatGPT temporarily paused before that review.",
-          "zh": null
+          "zh": "新保护措施可以帮助我们更早干预。回顾那些符合我们的安全专家审查条件的账号，我们估计约 60% 在该审查之前就会收到警告、被结束对话，或被暂时暂停 ChatGPT 访问。"
         },
         {
           "text": "The new protections can also help reduce requests for help with violence. During the rollout, we compared two groups of accounts: one with the new protections enabled and one without. On average, accounts with the protections enabled sent 43% fewer messages indicating a potential risk of harm to others.",
-          "zh": null
+          "zh": "新保护措施还可以帮助减少寻求暴力帮助的请求。在推出期间，我们比较了两组账号：一组启用了新保护措施，一组没有。平均而言，启用保护措施的账号发送的表明对他人有潜在危害风险的消息少了 43%。"
         }
       ]
     },
     {
       "type": "p",
       "text": "As these interventions roll out, we’ll continue to evaluate their performance and refine our approach.",
-      "zh": null
+      "zh": "随着这些干预措施推出，我们将继续评估其表现并完善我们的方法。"
     },
     {
       "type": "h2",
       "text": "Our partnership with Moonshot",
-      "zh": null
+      "zh": "我们与 Moonshot 的合作"
     },
     {
       "type": "p",
       "text": "Effective violence prevention requires understanding the complex pathways to violence and how to intervene. This is why we have partnered with Moonshot ⁠ (opens in a new window) , a global leader in online safety and violence prevention, with more than a decade of experience reaching people at risk of violence and connecting them with support. This partnership builds on our work with violence prevention experts in our Global Physicians Network and with independent consultants. Through its AI Safety Lab ⁠ (opens in a new window) , Moonshot brings this expertise to AI developers to help strengthen how AI systems recognize and respond to signs of potential harm.",
-      "zh": null
+      "zh": "有效的暴力预防需要理解通向暴力的复杂路径以及如何干预。这正是我们与 Moonshot（在新窗口打开）合作的原因，它是全球在线安全和暴力预防领域的领导者，拥有十多年接触有暴力风险人群并为他们连接支持的经验。这一合作建立在我们与 Global Physicians Network 中暴力预防专家以及独立顾问的工作之上。通过其 AI Safety Lab（在新窗口打开），Moonshot 将这一专业知识带给 AI 开发者，帮助强化 AI 系统识别和回应潜在危害迹象的方式。"
     },
     {
       "type": "p",
       "text": "Over the past several months, Moonshot has brought together clinicians, threat assessment specialists and violence prevention practitioners from around the world to work with us. They’ve helped test model responses against real-world cases and refine how ChatGPT responds to concerning conversations.",
-      "zh": null
+      "zh": "过去几个月，Moonshot 汇集了来自世界各地的临床医生、威胁评估专家和暴力预防从业者与我们合作。他们帮助用真实案例测试模型回复，并完善 ChatGPT 对令人担忧对话的回应方式。"
     },
     {
       "type": "p",
       "text": "The interventions we’re introducing today are the first public result of this partnership. Moonshot helped identify the right moments for early intervention and shaped the design of the notices people see when a conversation ends or an account is paused. For teens, the guidance includes encouragement to reach out to a trusted adult. We’ll continue working with Moonshot to evaluate how ChatGPT responds in difficult situations and refine these interventions as our protections scale and evolve.",
-      "zh": null
+      "zh": "我们今天引入的干预措施是这一合作的首个公开成果。Moonshot 帮助识别早期干预的恰当时机，并塑造了对话结束或账号暂停时人们看到的通知设计。对于青少年，指导包括鼓励联系可信赖的成年人。我们将继续与 Moonshot 合作，评估 ChatGPT 在困难情况下的回应，并随着我们的保护措施规模扩大和演进而完善这些干预措施。"
     },
     {
       "type": "p",
       "text": "—Ross Frenett, Co-Founder and Co-CEO, Moonshot",
-      "zh": null
+      "zh": "——Ross Frenett，Moonshot 联合创始人兼联席首席执行官"
     },
     {
       "type": "h2",
       "text": "A layered approach to violence prevention",
-      "zh": null
+      "zh": "分层的暴力预防方法"
     },
     {
       "type": "p",
       "text": "Our approach to violence prevention combines model training, safeguards built into ChatGPT, and account enforcements. We train our models to set clear boundaries around harmful assistance. When a conversation moves in a concerning direction, additional safeguards can reinforce those boundaries by redirecting or ending the interaction. We can also take action on accounts that violate our Usage Policies . Where appropriate, we may refer imminent threats to law enforcement .",
-      "zh": null
+      "zh": "我们的暴力预防方法结合了模型训练、内置于 ChatGPT 的安全防护和账号执法。我们训练模型围绕有害协助设定清晰边界。当对话朝令人担忧的方向发展时，额外的安全防护可以通过重定向或结束互动来强化这些边界。我们还可以对违反《使用政策》的账号采取行动。在适当情况下，我们可能将迫在眉睫的威胁转交执法机构。"
     },
     {
       "type": "p",
       "text": "Our Model Spec ⁠ (opens in a new window) explains how ChatGPT should respond to requests involving violence. We train our models to refuse help that may facilitate harm and, when someone expresses thoughts of harming others, to encourage safer next steps. In October, we outlined plans to broaden how our models use safety-relevant context from potential warning signs to guide more cautious responses in later conversations.",
-      "zh": null
+      "zh": "我们的 Model Spec（在新窗口打开）解释了 ChatGPT 应如何回应涉及暴力的请求。我们训练模型拒绝可能促成危害的帮助，并在有人表达伤害他人的想法时，鼓励更安全的下一步。10 月，我们概述了计划，扩大模型如何使用来自潜在警告迹象的安全相关上下文，以指导后续对话中更谨慎的回应。"
     },
     {
       "type": "p",
       "text": "We’ve also implemented additional safeguards for conversations related to mass attacks. ChatGPT can provide high-level, factual information about past attacks, but limits details about how attacks unfolded, which weapons were used, and how the scale of harm compares across attacks. For teens, ChatGPT also limits practical information about weapons and security systems that could help someone carry out violence, even when there’s no sign of violent intent. Teens can still turn to ChatGPT for help preventing violence, de-escalating a situation, finding support, or reaching out to a trusted adult.",
-      "zh": null
+      "zh": "我们还为与大规模袭击相关的对话实施了额外的安全防护。ChatGPT 可以提供关于过去袭击的高层次事实信息，但限制关于袭击如何展开、使用了哪些武器、以及各袭击危害规模如何比较的细节。对于青少年，ChatGPT 还限制关于武器和安全系统的实用信息，这些信息可能帮助某人实施暴力，即使没有暴力意图迹象。青少年仍然可以向 ChatGPT 求助以预防暴力、缓和局势、寻找支持或联系可信赖的成年人。"
     },
     {
       "type": "image",
@@ -170,12 +170,12 @@
     {
       "type": "h2",
       "text": "How we’ll keep improving",
-      "zh": null
+      "zh": "我们将如何持续改进"
     },
     {
       "type": "p",
       "text": "No single technology can reliably predict who will harm someone or prevent every act of violence. Earlier support, clearer product boundaries, specialist review, and account enforcement each give us a different opportunity to help reduce risk. We’ll keep learning from those measures and from experts like Moonshot. As previously shared , we plan to publish our first Community Safety Report in early 2027. We’ll keep refining these safeguards as we learn what helps people change course and reach real-world support.",
-      "zh": null
+      "zh": "没有任何单一技术能可靠预测谁会伤害他人或预防每一起暴力行为。更早的支持、更清晰的产品边界、专家审查和账号执法，各自给我们不同的机会来帮助降低风险。我们将继续从这些措施和 Moonshot 等专家那里学习。如先前分享，我们计划在 2027 年初发布首份 Community Safety Report。我们将继续完善这些安全防护，随着我们了解什么能帮助人们改变方向并获得现实世界的支持。"
     },
     {
       "type": "list",
@@ -183,58 +183,58 @@
       "items": [
         {
           "text": "ChatGPT",
-          "zh": null
+          "zh": "ChatGPT"
         }
       ]
     },
     {
       "type": "h2",
       "text": "Author",
-      "zh": null
+      "zh": "作者"
     },
     {
       "type": "h2",
       "text": "Keep reading",
-      "zh": null
+      "zh": "继续阅读"
     },
     {
       "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/23s2pSZ60PKgbkG92NT6XU/960a38d10c0056d6925a5fad62e63a50/how-we-measure-alignment-cover.png?w=3840&q=90&fm=webp",
       "alt": "How we measure alignment — Cover",
       "caption": "How we measure alignment — Cover",
-      "captionZh": null
+      "captionZh": "我们如何衡量对齐——封面"
     },
     {
       "type": "p",
       "text": "Safety and Alignment Dec 3, 2026",
-      "zh": null
+      "zh": "安全与对齐 Dec 3, 2026"
     },
     {
       "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/59nry7GNOkiMyCfrmaFJw6/3dc84144a23b0d65fa06805ae13e6a53/perplexity-and-intelligence-cover.png?w=3840&q=90&fm=webp",
       "alt": "Perplexity and Intelligence — Cover",
       "caption": "Perplexity and Intelligence — Cover",
-      "captionZh": null
+      "captionZh": "Perplexity 与智能——封面"
     },
     {
       "type": "p",
       "text": "Research Nov 22, 2026",
-      "zh": null
+      "zh": "研究 Nov 22, 2026"
     },
     {
       "type": "image",
       "src": "https://cdn.openai.com/mdx-assets/ec712845-fc63-4359-a7d8-e2088e063904/research-acceleration-card.41531bc2.png",
       "alt": "A softly textured blue and turquoise gradient.",
       "caption": "A softly textured blue and turquoise gradient.",
-      "captionZh": null
+      "captionZh": "柔和质感的蓝色与绿松石色渐变。"
     },
     {
       "type": "p",
       "text": "Research Nov 18, 2026",
-      "zh": null
+      "zh": "研究 Nov 18, 2026"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 36,
   "totalBlocks": 36
 }

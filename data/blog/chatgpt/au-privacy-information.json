@@ -1,0 +1,92 @@
+{
+  "vendor": "chatgpt",
+  "slug": "au-privacy-information",
+  "title": "Additional information for Australian users",
+  "titleZh": "面向澳大利亚用户的补充信息",
+  "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+  "summaryZh": "了解 OpenAI 的计算机程序可能使用哪些个人信息来管理账号，并为澳大利亚用户个性化服务。",
+  "category": null,
+  "articleType": "news",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-12-10",
+  "url": "https://openai.com/policies/au-privacy-information",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-11T14:18:38.462Z",
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:33Z",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "We have provided the following information to give our Australian users transparency about our management of their personal information in accordance with Australian privacy law.",
+      "zh": "我们提供以下信息，是为了依照澳大利亚隐私法，向澳大利亚用户透明说明我们如何管理其个人信息。"
+    },
+    {
+      "type": "p",
+      "text": "Your personal information may be used by our computer programs to support us in managing our relationship with you, including helping us determine:",
+      "zh": "您的个人信息可能被我们的计算机程序用于协助我们管理与您的关系，包括帮助我们判断："
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Whether to take an enforcement action on your account, including where we detect fraud, misuse or breaches of our Terms of Use or Usage Policies;",
+          "zh": "是否对您的账号采取执法行动，包括我们检测到欺诈、滥用或违反我们的《使用条款》或《使用政策》的情形；"
+        },
+        {
+          "text": "Whether to flag potentially harmful activity for review and possible referral to law enforcement or other relevant authorities;",
+          "zh": "是否将潜在有害活动标记出来以供审查，并可能转交执法机构或其他相关主管部门；"
+        },
+        {
+          "text": "Whether we apply age-appropriate protections; and",
+          "zh": "我们是否适用与年龄相适应的保护措施；以及"
+        },
+        {
+          "text": "Your access to models and features, your usage limits, and any refund entitlements in accordance with your plan.",
+          "zh": "您对模型和功能的访问权限、您的使用限额，以及依照您的套餐您享有的任何退款权益。"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Your personal information may also be used by our computer programs to personalise our services for you, including providing tailored responses and advertising.",
+      "zh": "您的个人信息也可能被我们的计算机程序用于为您个性化我们的服务，包括提供量身定制的回复和广告。"
+    },
+    {
+      "type": "p",
+      "text": "The kinds of personal information we may use include:",
+      "zh": "我们可能使用的个人信息种类包括："
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Your account details and settings, including your inferred age;",
+          "zh": "您的账号详情和设置，包括推断出的您的年龄；"
+        },
+        {
+          "text": "Your usage data such as login activity and location, device and IP address information;",
+          "zh": "您的使用数据，例如登录活动和位置、设备及 IP 地址信息；"
+        },
+        {
+          "text": "Any identity or verification information you provide;",
+          "zh": "您提供的任何身份或验证信息；"
+        },
+        {
+          "text": "Your prompts, uploaded files, conversation history, saved memories and custom instructions (which may include sensitive information); and",
+          "zh": "您的提示词、上传的文件、对话历史、保存的记忆和自定义指令（其中可能包含敏感信息）；以及"
+        },
+        {
+          "text": "Your payment and transaction information.",
+          "zh": "您的付款和交易信息。"
+        }
+      ]
+    }
+  ],
+  "translationStatus": "translated",
+  "translatedBlocks": 13,
+  "totalBlocks": 13
+}
