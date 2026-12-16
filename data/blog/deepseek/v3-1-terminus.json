@@ -14,18 +14,18 @@
   "url": "https://www.deepseek.com/en/news/v3-1-terminus/",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:20.270Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:36.279475Z",
   "blocks": [
     {
       "type": "p",
       "text": "The latest update builds on V3.1's strengths while addressing key user feedback.",
-      "zh": null
+      "zh": "本次最新更新在 V3.1 的优势之上，回应了用户的关键反馈。"
     },
     {
       "type": "p",
       "text": "What's improved?",
-      "zh": null
+      "zh": "改进了什么？"
     },
     {
       "type": "list",
@@ -33,43 +33,43 @@
       "items": [
         {
           "text": "Language consistency: fewer CN/EN mix-ups & no more random chars.",
-          "zh": null
+          "zh": "语言一致性：中英混杂更少，不再出现随机字符。"
         },
         {
           "text": "Agent upgrades: stronger Code Agent & Search Agent performance.",
-          "zh": null
+          "zh": "Agent 升级：Code Agent 与 Search Agent 性能更强。"
         }
       ]
     },
     {
       "type": "p",
       "text": "DeepSeek-V3.1-Terminus delivers more stable & reliable outputs across benchmarks compared to the previous version.",
-      "zh": null
+      "zh": "与上一版本相比，DeepSeek-V3.1-Terminus 在各项基准测试中输出更稳定、更可靠。"
     },
     {
       "type": "image",
       "src": "https://www.deepseek.com/images/blog/v3-1-terminus/deepseek_v3.1_terminus_benchmark_en.png",
       "alt": "DeepSeek V3.1 Terminus Benchmark",
       "caption": "DeepSeek V3.1 Terminus Benchmark",
-      "captionZh": null
+      "captionZh": "DeepSeek V3.1 Terminus 基准测试"
     },
     {
       "type": "p",
       "text": "Available now on: App / Web / API",
-      "zh": null
+      "zh": "现已在以下渠道提供：App / Web / API"
     },
     {
       "type": "p",
       "text": "Open-source weights here: DeepSeek-V3.1-Terminus - Hugging Face",
-      "zh": null
+      "zh": "开源权重在此：DeepSeek-V3.1-Terminus - Hugging Face"
     },
     {
       "type": "p",
       "text": "Thanks to everyone for your feedback. It drives us to keep improving and refining the experience!",
-      "zh": null
+      "zh": "感谢大家的反馈。它推动我们不断改进、打磨体验！"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 9,
   "totalBlocks": 9
 }

@@ -14,28 +14,28 @@
   "url": "https://www.deepseek.com/en/news/v3-2-exp/",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:20.187Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:36.279475Z",
   "blocks": [
     {
       "type": "p",
       "text": "Built on V3.1-Terminus, it debuts DeepSeek Sparse Attention (DSA) for faster, more efficient training & inference on long context.",
-      "zh": null
+      "zh": "基于 V3.1-Terminus 构建，首发 DeepSeek Sparse Attention（DSA），让长上下文的训练与推理（inference）更快、更高效。"
     },
     {
       "type": "p",
       "text": "👉 Now live on App, Web, and API",
-      "zh": null
+      "zh": "👉 现已在 App、Web 和 API 上线"
     },
     {
       "type": "p",
       "text": "API prices cut by 50%+!",
-      "zh": null
+      "zh": "API 价格下调 50% 以上！"
     },
     {
       "type": "h2",
       "text": "Efficiency Gains",
-      "zh": null
+      "zh": "效率提升"
     },
     {
       "type": "list",
@@ -43,11 +43,11 @@
       "items": [
         {
           "text": "DSA achieves fine-grained sparse attention with minimal impact on output quality — boosting long-context performance & reducing compute cost.",
-          "zh": null
+          "zh": "DSA 实现细粒度的稀疏注意力，对输出质量影响极小——提升长上下文性能并降低计算成本。"
         },
         {
           "text": "Benchmarks show V3.2-Exp performs on par with V3.1-Terminus.",
-          "zh": null
+          "zh": "基准测试显示 V3.2-Exp 与 V3.1-Terminus 表现相当。"
         }
       ]
     },
@@ -56,46 +56,46 @@
       "src": "https://www.deepseek.com/images/blog/v3-2-exp/v3_2_cost_compare_en.png",
       "alt": "V3.2 Cost Comparison",
       "caption": "V3.2 Cost Comparison",
-      "captionZh": null
+      "captionZh": "V3.2 成本对比"
     },
     {
       "type": "image",
       "src": "https://www.deepseek.com/images/blog/v3-2-exp/v3_2_benchmark.webp",
       "alt": "V3.2 Benchmark",
       "caption": "V3.2 Benchmark",
-      "captionZh": null
+      "captionZh": "V3.2 基准测试"
     },
     {
       "type": "h2",
       "text": "API Update",
-      "zh": null
+      "zh": "API 更新"
     },
     {
       "type": "p",
       "text": "🎉 Lower costs, same access!",
-      "zh": null
+      "zh": "🎉 成本更低，接入不变！"
     },
     {
       "type": "p",
       "text": "DeepSeek API prices drop 50%+, effective immediately.",
-      "zh": null
+      "zh": "DeepSeek API 价格下调 50% 以上，立即生效。"
     },
     {
       "type": "p",
       "text": "For comparison testing, V3.1-Terminus remains available via a temporary API until Oct 15th, 2025, 15:59 (UTC Time). Details: Comparison Testing Guide - API Docs",
-      "zh": null
+      "zh": "为便于对比测试，V3.1-Terminus 将通过临时 API 提供至 2025 年 10 月 15 日 15:59（UTC 时间）。详情：Comparison Testing Guide - API Docs"
     },
     {
       "type": "image",
       "src": "https://www.deepseek.com/images/blog/v3-2-exp/v3_2_price_en.jpeg",
       "alt": "V3.2 Pricing",
       "caption": "V3.2 Pricing",
-      "captionZh": null
+      "captionZh": "V3.2 定价"
     },
     {
       "type": "h2",
       "text": "Open Source Release",
-      "zh": null
+      "zh": "开源发布"
     },
     {
       "type": "list",
@@ -103,20 +103,20 @@
       "items": [
         {
           "text": "DeepSeek-V3.2-Exp - Hugging Face",
-          "zh": null
+          "zh": "DeepSeek-V3.2-Exp - Hugging Face"
         },
         {
           "text": "DeepSeek-V3.2 Tech Report - GitHub",
-          "zh": null
+          "zh": "DeepSeek-V3.2 Tech Report - GitHub"
         },
         {
           "text": "Key GPU kernels in TileLang & CUDA (use TileLang for rapid research prototyping!)",
-          "zh": null
+          "zh": "TileLang 与 CUDA 中的关键 GPU 内核（用 TileLang 快速做研究原型！）"
         }
       ]
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 17,
   "totalBlocks": 17
 }

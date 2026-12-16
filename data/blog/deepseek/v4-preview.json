@@ -14,13 +14,13 @@
   "url": "https://www.deepseek.com/en/news/v4-preview/",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:20.040Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:36.279475Z",
   "blocks": [
     {
       "type": "p",
       "text": "DeepSeek-V4 Preview is officially live & open-sourced! Welcome to the era of cost-effective 1M context length.",
-      "zh": null
+      "zh": "DeepSeek-V4 Preview 正式上线并开源！欢迎来到高性价比 1M 上下文长度的时代。"
     },
     {
       "type": "list",
@@ -28,18 +28,18 @@
       "items": [
         {
           "text": "DeepSeek-V4-Pro: 1.6T total / 49B active params. Performance rivaling the world's top closed-source models.",
-          "zh": null
+          "zh": "DeepSeek-V4-Pro：总参数 1.6T / 激活参数 49B。性能可与全球顶级闭源模型匹敌。"
         },
         {
           "text": "DeepSeek-V4-Flash: 284B total / 13B active params. Your fast, efficient, and economical choice.",
-          "zh": null
+          "zh": "DeepSeek-V4-Flash：总参数 284B / 激活参数 13B。快速、高效、经济之选。"
         }
       ]
     },
     {
       "type": "p",
       "text": "Try it now at chat.deepseek.com via Expert Mode / Instant Mode. API is updated & available today!",
-      "zh": null
+      "zh": "现在即可在 chat.deepseek.com 通过 Expert Mode / Instant Mode 体验。API 已更新，今日可用！"
     },
     {
       "type": "list",
@@ -47,11 +47,11 @@
       "items": [
         {
           "text": "DeepSeek-V4 Open Weights - Hugging Face",
-          "zh": null
+          "zh": "DeepSeek-V4 Open Weights - Hugging Face"
         },
         {
           "text": "DeepSeek-V4 Technical Report - arXiv",
-          "zh": null
+          "zh": "DeepSeek-V4 Technical Report - arXiv"
         }
       ]
     },
@@ -60,12 +60,12 @@
       "src": "https://www.deepseek.com/images/blog/v4-preview/v4-spec-en.png",
       "alt": "DeepSeek V4 Specifications",
       "caption": "DeepSeek V4 Specifications",
-      "captionZh": null
+      "captionZh": "DeepSeek V4 规格"
     },
     {
       "type": "h2",
       "text": "DeepSeek-V4-Pro",
-      "zh": null
+      "zh": "DeepSeek-V4-Pro"
     },
     {
       "type": "list",
@@ -73,15 +73,15 @@
       "items": [
         {
           "text": "Enhanced Agentic Capabilities: Open-source SOTA in Agentic Coding benchmarks.",
-          "zh": null
+          "zh": "增强的 Agentic 能力：Agentic Coding 基准测试中的开源 SOTA。"
         },
         {
           "text": "Rich World Knowledge: Leads all current open models, trailing only Gemini-3.1-Pro.",
-          "zh": null
+          "zh": "丰富的世界知识：领先所有现有开放模型，仅次于 Gemini-3.1-Pro。"
         },
         {
           "text": "World-Class Reasoning: Beats all current open models in Math/STEM/Coding, rivaling top closed-source models.",
-          "zh": null
+          "zh": "世界级推理：在 Math/STEM/Coding 上胜过所有现有开放模型，可与顶级闭源模型匹敌。"
         }
       ]
     },
@@ -90,12 +90,12 @@
       "src": "https://www.deepseek.com/images/blog/v4-preview/v4-benchmark.png",
       "alt": "DeepSeek V4 Pro Benchmark",
       "caption": "DeepSeek V4 Pro Benchmark",
-      "captionZh": null
+      "captionZh": "DeepSeek V4 Pro 基准测试"
     },
     {
       "type": "h2",
       "text": "DeepSeek-V4-Flash",
-      "zh": null
+      "zh": "DeepSeek-V4-Flash"
     },
     {
       "type": "list",
@@ -103,15 +103,15 @@
       "items": [
         {
           "text": "Reasoning capabilities closely approach V4-Pro.",
-          "zh": null
+          "zh": "推理能力接近 V4-Pro。"
         },
         {
           "text": "Performs on par with V4-Pro on simple Agent tasks.",
-          "zh": null
+          "zh": "在简单 Agent 任务上与 V4-Pro 表现相当。"
         },
         {
           "text": "Smaller parameter size, faster response times, and highly cost-effective API pricing.",
-          "zh": null
+          "zh": "参数规模更小、响应更快，API 定价极具性价比。"
         }
       ]
     },
@@ -120,12 +120,12 @@
       "src": "https://www.deepseek.com/images/blog/v4-preview/v4-benchmark-2.png",
       "alt": "DeepSeek V4 Flash Benchmark",
       "caption": "DeepSeek V4 Flash Benchmark",
-      "captionZh": null
+      "captionZh": "DeepSeek V4 Flash 基准测试"
     },
     {
       "type": "h2",
       "text": "Structural Innovation & Ultra-High Context Efficiency",
-      "zh": null
+      "zh": "结构创新与超高上下文效率"
     },
     {
       "type": "list",
@@ -133,15 +133,15 @@
       "items": [
         {
           "text": "Novel Attention: Token-wise compression + DSA (DeepSeek Sparse Attention).",
-          "zh": null
+          "zh": "新型注意力：逐 token 压缩 + DSA（DeepSeek Sparse Attention）。"
         },
         {
           "text": "Peak Efficiency: World-leading long context with drastically reduced compute & memory costs.",
-          "zh": null
+          "zh": "极致效率：世界领先的长上下文，计算与内存成本大幅降低。"
         },
         {
           "text": "1M Standard: 1M context is now the default across all official DeepSeek services.",
-          "zh": null
+          "zh": "1M 成为标准：1M 上下文现为所有 DeepSeek 官方服务的默认配置。"
         }
       ]
     },
@@ -150,12 +150,12 @@
       "src": "https://www.deepseek.com/images/blog/v4-preview/v4-efficiency.png",
       "alt": "DeepSeek V4 Efficiency",
       "caption": "DeepSeek V4 Efficiency",
-      "captionZh": null
+      "captionZh": "DeepSeek V4 效率"
     },
     {
       "type": "h2",
       "text": "Dedicated Optimizations for Agent Capabilities",
-      "zh": null
+      "zh": "针对 Agent 能力的专门优化"
     },
     {
       "type": "list",
@@ -163,30 +163,30 @@
       "items": [
         {
           "text": "DeepSeek-V4 is seamlessly integrated with leading AI agents like Claude Code, OpenClaw & OpenCode.",
-          "zh": null
+          "zh": "DeepSeek-V4 与 Claude Code、OpenClaw、OpenCode 等领先 AI agent 无缝集成。"
         },
         {
           "text": "Already driving our in-house agentic coding at DeepSeek.",
-          "zh": null
+          "zh": "已在 DeepSeek 内部驱动我们的 agentic coding。"
         }
       ]
     },
     {
       "type": "p",
       "text": "The figure below showcases a sample PDF generated by DeepSeek-V4-Pro.",
-      "zh": null
+      "zh": "下图展示了 DeepSeek-V4-Pro 生成的示例 PDF。"
     },
     {
       "type": "image",
       "src": "https://www.deepseek.com/images/blog/v4-preview/v4-ppt-en.png",
       "alt": "V4 Pro PPT Sample",
       "caption": "V4 Pro PPT Sample",
-      "captionZh": null
+      "captionZh": "V4 Pro PPT 示例"
     },
     {
       "type": "h2",
       "text": "API is Available Today!",
-      "zh": null
+      "zh": "API 今日可用！"
     },
     {
       "type": "list",
@@ -194,29 +194,29 @@
       "items": [
         {
           "text": "Keep base_url, just update model to deepseek-v4-pro or deepseek-v4-flash .",
-          "zh": null
+          "zh": "保持 base_url 不变，只需将模型更新为 deepseek-v4-pro 或 deepseek-v4-flash。"
         },
         {
           "text": "Supports OpenAI ChatCompletions & Anthropic APIs.",
-          "zh": null
+          "zh": "支持 OpenAI ChatCompletions 与 Anthropic API。"
         },
         {
           "text": "Both models support 1M context & dual modes (Thinking / Non-Thinking): Thinking Mode Guide - API Docs",
-          "zh": null
+          "zh": "两个模型均支持 1M 上下文与双模式（Thinking / Non-Thinking）：Thinking Mode Guide - API Docs"
         }
       ]
     },
     {
       "type": "quote",
       "text": "Note: deepseek-chat & deepseek-reasoner will be fully retired and inaccessible after Jul 24th, 2026, 15:59 (UTC Time). Currently routing to deepseek-v4-flash non-thinking/thinking.",
-      "zh": null
+      "zh": "注：deepseek-chat 与 deepseek-reasoner 将在 2026 年 7 月 24 日 15:59（UTC 时间）后完全退役且不可访问。目前路由到 deepseek-v4-flash 的非思考/思考模式。"
     },
     {
       "type": "image",
       "src": "https://www.deepseek.com/images/blog/v4-preview/v4-price-en.png",
       "alt": "V4 API Pricing",
       "caption": "V4 API Pricing",
-      "captionZh": null
+      "captionZh": "V4 API 定价"
     },
     {
       "type": "list",
@@ -224,16 +224,16 @@
       "items": [
         {
           "text": "Amid recent attention, a quick reminder: please rely only on our official accounts for DeepSeek news. Statements from other channels do not reflect our views.",
-          "zh": null
+          "zh": "鉴于近期关注，温馨提醒：DeepSeek 的消息请只以我们的官方账号为准。其他渠道的说法不代表我们的观点。"
         },
         {
           "text": "Thank you for your continued trust. We remain committed to longtermism, advancing steadily toward our ultimate goal of AGI.",
-          "zh": null
+          "zh": "感谢您一如既往的信任。我们坚持长期主义，稳步迈向 AGI 的终极目标。"
         }
       ]
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 35,
   "totalBlocks": 35
 }

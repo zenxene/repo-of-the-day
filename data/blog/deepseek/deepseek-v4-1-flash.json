@@ -14,30 +14,30 @@
   "url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:19.970Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:36.279475Z",
   "blocks": [
     {
       "type": "p",
       "text": "Cache-hit charges often account for a large share of agent costs. Compressing the cache cuts those costs significantly.",
-      "zh": null
+      "zh": "缓存命中费用往往占 agent 成本的很大一部分。压缩缓存能显著降低这些成本。"
     },
     {
       "type": "image",
       "src": "https://www.deepseek.com/images/blog/deepseek-v4-1-flash/kv-cache.png",
       "alt": "DeepSeek KV cache size across model generations",
       "caption": "DeepSeek KV cache size across model generations",
-      "captionZh": null
+      "captionZh": "DeepSeek 各代模型的 KV 缓存大小"
     },
     {
       "type": "h2",
       "text": "V4.1-Flash is now live on the DeepSeek API with native multimodal support.",
-      "zh": null
+      "zh": "V4.1-Flash 现已在 DeepSeek API 上线，原生支持多模态。"
     },
     {
       "type": "p",
       "text": "Set your model to deepseek-flash.",
-      "zh": null
+      "zh": "将模型设置为 deepseek-flash。"
     },
     {
       "type": "list",
@@ -45,32 +45,32 @@
       "items": [
         {
           "text": "V4-Flash & V4-Flash-Vision-Exp are retired. For compatibility, deepseek-v4-flash and deepseek-v4-flash-vision-exp temporarily route to V4.1-Flash.",
-          "zh": null
+          "zh": "V4-Flash 与 V4-Flash-Vision-Exp 已退役。为兼容起见，deepseek-v4-flash 与 deepseek-v4-flash-vision-exp 暂时路由到 V4.1-Flash。"
         },
         {
           "text": "Tests by multiple parties put V4.1-Flash ahead of V4-Pro on performance, cost, speed & total runtime. We’re phasing out V4-Pro.",
-          "zh": null
+          "zh": "多方测试显示，V4.1-Flash 在性能、成本、速度与总运行时间上均领先 V4-Pro。我们正在逐步淘汰 V4-Pro。"
         },
         {
           "text": "Starting at 04:00 UTC on Sept 14, 2026, all deepseek-v4-pro requests will route to V4.1-Flash at V4.1-Flash rates. This will continue until V4.1-Pro launches.",
-          "zh": null
+          "zh": "自 2026 年 9 月 14 日 04:00 UTC 起，所有 deepseek-v4-pro 请求都将路由到 V4.1-Flash，并按 V4.1-Flash 费率计费，直至 V4.1-Pro 发布。"
         }
       ]
     },
     {
       "type": "p",
       "text": "Official partners WorkBuddy (including CodeBuddy) & OpenCode now fully support V4.1-Flash. Try it today!",
-      "zh": null
+      "zh": "官方合作伙伴 WorkBuddy（包括 CodeBuddy）与 OpenCode 现已全面支持 V4.1-Flash。今天就来试试！"
     },
     {
       "type": "h2",
       "text": "More efficient architecture. Lower API prices.",
-      "zh": null
+      "zh": "更高效的架构。更低的 API 价格。"
     },
     {
       "type": "p",
       "text": "V4.1-Flash lets us serve more users at a lower cost. We’re passing the savings on to you.",
-      "zh": null
+      "zh": "V4.1-Flash 让我们能以更低成本服务更多用户。我们把节省下来的成本回馈给您。"
     },
     {
       "type": "list",
@@ -78,15 +78,15 @@
       "items": [
         {
           "text": "Peak/off-peak pricing continues to balance demand.",
-          "zh": null
+          "zh": "继续采用高峰/低谷定价以平衡需求。"
         },
         {
           "text": "Off-peak rates are 50% of peak rates. Schedule flexible workloads off-peak to save.",
-          "zh": null
+          "zh": "低谷费率为高峰费率的 50%。将灵活的工作负载安排在低谷时段可以省钱。"
         },
         {
           "text": "New pricing takes effect at 04:00 UTC on Sept 10, 2026.",
-          "zh": null
+          "zh": "新定价自 2026 年 9 月 10 日 04:00 UTC 起生效。"
         }
       ]
     },
@@ -95,22 +95,22 @@
       "src": "https://www.deepseek.com/images/blog/deepseek-v4-1-flash/pricing-en.jpg",
       "alt": "DeepSeek-V4.1-Flash API pricing",
       "caption": "DeepSeek-V4.1-Flash API pricing",
-      "captionZh": null
+      "captionZh": "DeepSeek-V4.1-Flash API 定价"
     },
     {
       "type": "h2",
       "text": "Supporting open source. Expanding deployment options.",
-      "zh": null
+      "zh": "支持开源。拓展部署选项。"
     },
     {
       "type": "p",
       "text": "We’ll work closely with the open-source community on V4.1-Flash inference support and explore more deployment options.",
-      "zh": null
+      "zh": "我们将与开源社区紧密合作，为 V4.1-Flash 提供推理（inference）支持，并探索更多部署选项。"
     },
     {
       "type": "p",
       "text": "Planning a large-scale deployment with 2,000 GPUs + a storage cluster? Let’s talk.",
-      "zh": null
+      "zh": "计划部署 2,000 张 GPU 加存储集群的大规模方案？欢迎与我们聊聊。"
     },
     {
       "type": "list",
@@ -118,16 +118,16 @@
       "items": [
         {
           "text": "DeepSeek-V4.1-Flash — Hugging Face",
-          "zh": null
+          "zh": "DeepSeek-V4.1-Flash — Hugging Face"
         },
         {
           "text": "DeepSeek-V4.1-Flash Technical Report",
-          "zh": null
+          "zh": "DeepSeek-V4.1-Flash Technical Report"
         }
       ]
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 19,
   "totalBlocks": 19
 }

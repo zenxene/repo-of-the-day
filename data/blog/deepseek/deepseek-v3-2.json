@@ -14,13 +14,13 @@
   "url": "https://www.deepseek.com/en/news/deepseek-v3-2/",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:20.110Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:36.279475Z",
   "blocks": [
     {
       "type": "p",
       "text": "Launching DeepSeek-V3.2 & DeepSeek-V3.2-Speciale — Reasoning-first models built for agents!",
-      "zh": null
+      "zh": "DeepSeek-V3.2 与 DeepSeek-V3.2-Speciale 发布——为 agent 而生的推理优先模型！"
     },
     {
       "type": "list",
@@ -28,30 +28,30 @@
       "items": [
         {
           "text": "DeepSeek-V3.2: Official successor to V3.2-Exp. Now live on App, Web & API.",
-          "zh": null
+          "zh": "DeepSeek-V3.2：V3.2-Exp 的正式继任者，现已在 App、Web 与 API 上线。"
         },
         {
           "text": "DeepSeek-V3.2-Speciale: Pushing the boundaries of reasoning capabilities. API-only for now.",
-          "zh": null
+          "zh": "DeepSeek-V3.2-Speciale： 拓展推理能力的边界。目前仅提供 API。"
         }
       ]
     },
     {
       "type": "p",
       "text": "Tech report: DeepSeek-V3.2 Tech Report - Hugging Face",
-      "zh": null
+      "zh": "技术报告：DeepSeek-V3.2 Tech Report - Hugging Face"
     },
     {
       "type": "image",
       "src": "https://www.deepseek.com/images/blog/deepseek-v3-2/v3.2_251201_benchmark.webp",
       "alt": "V3.2 Benchmark",
       "caption": "V3.2 Benchmark",
-      "captionZh": null
+      "captionZh": "V3.2 基准测试"
     },
     {
       "type": "h2",
       "text": "World-Leading Reasoning",
-      "zh": null
+      "zh": "世界领先的推理"
     },
     {
       "type": "list",
@@ -59,34 +59,34 @@
       "items": [
         {
           "text": "V3.2: Balanced inference vs. length. Your daily driver at GPT-5 level performance.",
-          "zh": null
+          "zh": "V3.2：在推理（inference）与输出长度之间取得平衡，GPT-5 级性能的日常主力。"
         },
         {
           "text": "V3.2-Speciale: Maxed-out reasoning capabilities. Rivals Gemini-3.0-Pro.",
-          "zh": null
+          "zh": "V3.2-Speciale：推理能力拉满，可与 Gemini-3.0-Pro 一较高下。"
         },
         {
           "text": "Gold-Medal Performance: V3.2-Speciale attains gold-level results in IMO, CMO, ICPC World Finals & IOI 2025.",
-          "zh": null
+          "zh": "金牌级表现：V3.2-Speciale 在 IMO、CMO、ICPC World Finals 与 IOI 2025 均达到金牌水平。"
         }
       ]
     },
     {
       "type": "p",
       "text": "Note: V3.2-Speciale dominates complex tasks but requires higher token usage. Currently API-only (no tool-use) to support community evaluation & research.",
-      "zh": null
+      "zh": "注：V3.2-Speciale 在复杂任务上表现强势，但需要更高的 token 用量。目前仅提供 API（不支持工具（tool）调用），以支持社区评测与研究。"
     },
     {
       "type": "image",
       "src": "https://www.deepseek.com/images/blog/deepseek-v3-2/v3.2_251201_benchmark_table_en.png",
       "alt": "V3.2 Benchmark Table",
       "caption": "V3.2 Benchmark Table",
-      "captionZh": null
+      "captionZh": "V3.2 基准测试表"
     },
     {
       "type": "h2",
       "text": "Thinking in Tool-Use",
-      "zh": null
+      "zh": "工具调用中的思考"
     },
     {
       "type": "list",
@@ -94,11 +94,11 @@
       "items": [
         {
           "text": "Introduces a new massive agent training data synthesis method covering 1,800+ environments & 85k+ complex instructions.",
-          "zh": null
+          "zh": "引入全新的大规模 agent 训练数据合成方法，覆盖 1,800 多个环境与 85k 多条复杂指令。"
         },
         {
           "text": "DeepSeek-V3.2 is our first model to integrate thinking directly into tool-use, and also supports tool-use in both thinking and non-thinking modes.",
-          "zh": null
+          "zh": "DeepSeek-V3.2 是我们首个将思考直接融入工具调用的模型，同时在思考与非思考两种模式下都支持工具调用。"
         }
       ]
     },
@@ -107,12 +107,12 @@
       "src": "https://www.deepseek.com/images/blog/deepseek-v3-2/v3.2_251201_agent_benchmark.webp",
       "alt": "V3.2 Agent Benchmark",
       "caption": "V3.2 Agent Benchmark",
-      "captionZh": null
+      "captionZh": "V3.2 Agent 基准测试"
     },
     {
       "type": "h2",
       "text": "API Update",
-      "zh": null
+      "zh": "API 更新"
     },
     {
       "type": "list",
@@ -120,15 +120,15 @@
       "items": [
         {
           "text": "V3.2: Same usage pattern as V3.2-Exp.",
-          "zh": null
+          "zh": "V3.2：用法与 V3.2-Exp 相同。"
         },
         {
           "text": "V3.2-Speciale: Served via a temporary endpoint: base_url=\"https://api.deepseek.com/v3.2_speciale_expires_on_20251215\" . Same pricing as V3.2, no tool calls, available until Dec 15th, 2025, 15:59 (UTC Time).",
-          "zh": null
+          "zh": "V3.2-Speciale：通过临时端点提供服务：base_url=\"https://api.deepseek.com/v3.2_speciale_expires_on_20251215\"。定价与 V3.2 相同，不支持工具调用，有效期至 2025 年 12 月 15 日 15:59（UTC 时间）。"
         },
         {
           "text": "V3.2 now supports Thinking in Tool-Use — details: Thinking Mode Guide - API Docs",
-          "zh": null
+          "zh": "V3.2 现支持工具调用中的思考——详情：Thinking Mode Guide - API Docs"
         }
       ]
     },
@@ -137,12 +137,12 @@
       "src": "https://www.deepseek.com/images/blog/deepseek-v3-2/v3.2_thinking_with_tools_en.jpeg",
       "alt": "Thinking with Tools",
       "caption": "Thinking with Tools",
-      "captionZh": null
+      "captionZh": "带工具的思考"
     },
     {
       "type": "h2",
       "text": "Open Source Release",
-      "zh": null
+      "zh": "开源发布"
     },
     {
       "type": "list",
@@ -150,20 +150,20 @@
       "items": [
         {
           "text": "DeepSeek-V3.2 - Hugging Face",
-          "zh": null
+          "zh": "DeepSeek-V3.2 - Hugging Face"
         },
         {
           "text": "DeepSeek-V3.2-Speciale - Hugging Face",
-          "zh": null
+          "zh": "DeepSeek-V3.2-Speciale - Hugging Face"
         },
         {
           "text": "DeepSeek-V3.2 Tech Report - Hugging Face",
-          "zh": null
+          "zh": "DeepSeek-V3.2 Tech Report - Hugging Face"
         }
       ]
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 24,
   "totalBlocks": 24
 }
