@@ -1,0 +1,493 @@
+{
+  "vendor": "claude",
+  "slug": "wellbeing-ai-use",
+  "title": "Wellbeing and AI use :  A study of 2,000 Claude users",
+  "titleZh": "幸福感与 AI 使用：对 2,000 名 Claude 用户的研究",
+  "summary": "We studied how about 2,000 Claude users’ wellbeing relates to their AI use. How they approached AI tended to be more closely linked to wellbeing than how much they used Claude.",
+  "summaryZh": "我们研究了约 2,000 名 Claude 用户的幸福感与其 AI 使用之间的关系。他们使用 AI 的方式，往往比他们使用 Claude 的多少与幸福感联系更紧密。",
+  "category": "Societal Impacts",
+  "articleType": "research",
+  "sources": [
+    "research"
+  ],
+  "publishedOn": "2026-12-02",
+  "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-11T14:18:31.653Z",
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:10:56Z",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Is AI good for the people who use it? Similar questions have been asked of technologies like smartphones, video games, and social media—often well after they were already widely integrated into everyday life. We have the opportunity to study AI’s impacts sooner. This study is an early attempt at tackling this big and novel question.",
+      "zh": "AI 对使用它的人有好处吗？对于智能手机、电子游戏和社交媒体等技术，人们也问过类似的问题——往往是在它们已经广泛融入日常生活之后很久。我们有机会更早研究 AI 的影响。这项研究是着手探讨这个重大而新颖问题的早期尝试。"
+    },
+    {
+      "type": "p",
+      "text": "Research on earlier technologies provides one place to start. How and why people use a technology (for example, whether their use feels deliberate or compulsive , or whether they want to use it or feel pressured to) can be more closely tied to wellbeing than the amount of time they spend on it. The relationship between use and wellbeing can also vary by age , gender, and platform .",
+      "zh": "对早期技术的研究提供了一个起点。人们如何以及为什么使用一项技术（例如，他们的使用感觉是深思熟虑的还是强迫性的，或者他们是想用它还是感到被迫使用），可能比他们花在上面的时间多少与幸福感联系更紧密。使用与幸福感之间的关系也可能因年龄、性别和平台而异。"
+    },
+    {
+      "type": "p",
+      "text": "To find out whether the same is true of AI, we ran a paid observational study of around 2,000 Claude users, examining how their wellbeing related to their AI use. This included a longitudinal follow-up with around 600 of them six months later. We asked participants about four wellbeing-related measures—their general life satisfaction (a standard measure of wellbeing) and three psychological needs that can support wellbeing:",
+      "zh": "为了弄清 AI 是否也是如此，我们对约 2,000 名 Claude 用户开展了一项付费观察性研究，考察他们的幸福感与其 AI 使用之间的关系。其中包括六个月后对其中约 600 人进行的纵向随访。我们询问了参与者四项与幸福感相关的指标——他们总体的生活满意度（一项衡量幸福感的标准指标），以及三种可以支撑幸福感的心理需求："
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Capabilities: How confident you are in your skills.",
+          "zh": "能力感：你对自己的技能有多自信。"
+        },
+        {
+          "text": "Self-knowledge: How well you know your mind, ideas, and decision-making process.",
+          "zh": "自我认知：你对自己的思想、想法和决策过程了解得有多清楚。"
+        },
+        {
+          "text": "Relationships: How strong your connections with other people feel.",
+          "zh": "关系：你与他人的联系感觉有多牢固。"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "These measures are loosely based on self-determination theory , a framework psychologists have used since the 1980s. It holds that wellbeing is underpinned by a small set of basic psychological needs across cultures , and it has been previously applied to technology use. We also chose these three metrics because we expect that these are areas where AI’s impacts might show up first; all three have come up in previous research, notably our 81,000-person interview study , in which people told us how AI affected them personally.",
+      "zh": "这些指标大致以自我决定理论为基础，这是心理学家自 1980 年代以来一直使用的一个框架。该理论认为，幸福感由跨文化的一小部分基本心理需求所支撑，并且此前已被应用于技术使用。我们选择这三项指标，也是因为我们预计 AI 的影响可能最先在这些领域显现；这三项都出现在以往的研究中，尤其是我们对 81,000 人进行的访谈研究，在那项研究中，人们讲述了 AI 如何在个人层面影响他们。"
+    },
+    {
+      "type": "p",
+      "text": "In that study, people described both hopes and worries in each of the three areas. People hoped AI would help them build skills but feared losing the ones they had (capabilities). They wanted AI to help them learn and think things through but not do their thinking for them (self-knowledge). They were excited about using AI for emotional support but worried about replacing human connection (relationships).",
+      "zh": "在那项研究中，人们在这三个领域都表达了希望和担忧。人们希望 AI 能帮助他们培养技能，但又害怕失去已有的技能（能力感）。他们希望 AI 帮助他们学习和思考问题，但不要替他们思考（自我认知）。他们对用 AI 获得情感支持感到兴奋，但担心它会取代人际联系（关系）。"
+    },
+    {
+      "type": "p",
+      "text": "To measure people’s AI use, we drew on three sources. First, we created a self-reported measure of intentionality , or how deliberate someone’s AI use is (e.g., whether they felt they reached for it out of habit, or made a conscious choice to use AI for a specific task). 1 Second, using Anthropic Interviewer , we conducted Claude-led interviews with each participant about how AI use has affected their life. Finally, we analyzed participants’ time spent on Claude and other usage metrics (in accordance with the privacy notice shared with participants). See Appendices A1 and A2 for more methodological details.",
+      "zh": "为了衡量人们的 AI 使用情况，我们采用了三个来源。首先，我们创建了一项自我报告的意向性指标，即一个人的 AI 使用有多深思熟虑（例如，他们觉得自己是出于习惯拿起它，还是有意识地选择用 AI 完成一项具体任务）。1 其次，我们使用 Anthropic Interviewer，由 Claude 主导访谈每位参与者，了解 AI 使用如何影响了他们的生活。最后，我们分析了参与者在 Claude 上花费的时间和其他使用指标（按照与参与者分享的隐私声明）。更多方法细节见附录 A1 和 A2。"
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/df3411c99c4253cb374100dda554d41cc7180eeb.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "Three-part study overview. Left: three data sources, which are survey questions, AI-led interviews, and Claude.ai chats. Middle: four wellbeing measures are compared with intentionality, attitudes, amount, and patterns of AI use. Right: in an illustrative chart, intentional use and feeling augmented link to higher wellbeing, feeling resigned and reporting a worsening skill link to lower wellbeing, and amount of use is nearly flat with respect to wellbeing. Life satisfaction and intentionality rise with age. From March to September, capabilities scores fell 0.09 points overall and 0.27 among 18- to 24-year-olds.",
+      "caption": "Overview of study. (Left) In March 2026, we surveyed and interviewed about 2,000 Claude.ai users using Anthropic Interviewer, then followed up with 624 of them in September. (Middle) We examined how four measures of wellbeing related to different aspects of their AI use. (Top right) Rising lines show which measures were associated with higher wellbeing; falling lines show which were associated with lower wellbeing. How people approached AI, such as how intentionally they used it, was associated with wellbeing, whereas the amount they used Claude.ai showed almost no association. (Bottom right) Young adults (18–24) reported lower scores than older participants across all wellbeing measures and intentionality in AI use. Across the sample, capabilities scores fell between March and September, with the largest drop among young adults.",
+      "captionZh": "研究概览。（左）2026 年 3 月，我们使用 Anthropic Interviewer 对约 2,000 名 Claude.ai 用户进行了调查和访谈，随后在 9 月对其中 624 人进行了随访。（中）我们考察了四项幸福感指标与他们 AI 使用的不同方面之间的关系。（右上）上升的线条显示哪些指标与更高的幸福感相关；下降的线条显示哪些指标与更低的幸福感相关。人们使用 AI 的方式，例如他们使用 AI 的意向性有多强，与幸福感相关，而他们使用 Claude.ai 的多少则几乎没有关联。（右下）年轻成年人（18–24 岁）在所有幸福感指标和 AI 使用意向性上的得分都低于年长参与者。在整个样本中，能力感得分在 3 月至 9 月间下降，其中年轻成年人的降幅最大。"
+    },
+    {
+      "type": "p",
+      "text": "We found:",
+      "zh": "我们发现："
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Participants’ life satisfaction was comparable to that of the general public, and most were positive about AI’s impacts overall. People rated their capabilities and self-knowledge highest, and their relationships somewhat lower. Eighty percent were net positive about AI (Table 1, Figure 2, Section 1 ).",
+          "zh": "参与者的生活满意度与公众相当，大多数人对 AI 的影响总体持积极态度。人们对自己的能力感和自我认知评价最高，对关系的评价稍低。80% 的人对 AI 的净评价是积极的（表 1、图 2、第 1 节）。"
+        },
+        {
+          "text": "People’s sense of their own capabilities dipped slightly over six months, particularly among young adults. For the 624 people who answered both surveys, their average capabilities score fell from 4.21 to 4.12 (−0.09 points on a five-point scale). Among 18- to 24-year-olds it fell by 0.27. But we found no sign that changes in people’s Claude use explained the drop (Table 1, Figure 3, Section 1 ).",
+          "zh": "人们对自身能力的感受在六个月内略有下降，年轻成年人尤为明显。在两次调查都作答的 624 人中，他们的平均能力感得分从 4.21 降至 4.12（五分量表下降 0.09 分）。在 18 至 24 岁人群中下降了 0.27。但我们没有发现人们 Claude 使用的变化能解释这一下降（表 1、图 3、第 1 节）。"
+        },
+        {
+          "text": "People who used AI more intentionally reported higher wellbeing, and tended to be older. Those with higher AI intentionality scores tended to have higher capabilities, relationships, self-knowledge, and life satisfaction, and also tended to be older (Figures 4–5, Section 2 ).",
+          "zh": "更具意向性地使用 AI 的人报告的幸福感更高，并且往往年龄更大。AI 意向性得分较高的人往往能力感、关系、自我认知和生活满意度都更高，也往往年龄更大（图 4–5、第 2 节）。"
+        },
+        {
+          "text": "People who saw AI as extending their abilities tended to report higher wellbeing, while those who felt resigned to using AI reported lower wellbeing. People who said one of their skills had worsened since they started using AI, or who expressed resignation about their AI use, tended to report lower wellbeing; those who described skill improvements from AI or AI as augmenting them tended to report higher wellbeing ( Section 3 ).",
+          "zh": "认为 AI 扩展了自己能力的人往往报告更高的幸福感，而那些感到无奈接受使用 AI 的人报告的幸福感更低。表示自开始使用 AI 以来自己某项技能变差了的人，或对自己的 AI 使用表达无奈感的人，往往报告更低的幸福感；那些描述 AI 带来了技能提升、或认为 AI 在增强自己的人，往往报告更高的幸福感（第 3 节）。"
+        },
+        {
+          "text": "How much people used Claude.ai had no discernible link with their wellbeing; what they used it for, and how, had small links, mostly to how capable they felt. For Claude.ai, active minutes, active days, number of conversations, and tenure showed almost no link to any wellbeing score (though there was a slight positive association between Claude Code use and both life satisfaction and capabilities). What people used Claude for, and how, had small links to capabilities—particularly for users of Claude Code, who tended to report higher capabilities and lower intentionality ( Section 4 ).",
+          "zh": "人们使用 Claude.ai 的多少与他们的幸福感没有可察觉的联系；他们用它做什么、以及如何用它，则有较小的联系，主要体现在他们感觉自己有多能干。对于 Claude.ai，活跃分钟数、活跃天数、对话数量和使用时长与任何幸福感得分几乎都没有联系（不过 Claude Code 使用与生活满意度和能力感之间存在轻微的正相关）。人们用 Claude 做什么、以及如何用它，与能力感有较小的联系——尤其是 Claude Code 用户，他们往往报告更高的能力感和更低的意向性（第 4 节）。"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Because our study is observational, we can’t say whether wellbeing shapes AI use, AI use shapes wellbeing, or something else shapes both. Likely the answer is a combination of all three. We list other notable limitations in Section 5 . Looking forward, we’re working to study how AI fits into young adults’ lives, running related product experiments, and piloting programs that help external researchers do this type of work. We say more about next steps in the Conclusion .",
+      "zh": "由于我们的研究是观察性的，我们无法断定是幸福感塑造了 AI 使用、AI 使用塑造了幸福感，还是其他因素同时塑造了两者。答案很可能是三者的组合。我们在第 5 节列出了其他值得注意的局限。展望未来，我们正在研究 AI 如何融入年轻成年人的生活，开展相关的产品实验，并试点帮助外部研究者开展这类工作的项目。我们在结论中进一步谈下一步。"
+    },
+    {
+      "type": "h2",
+      "text": "How are Claude users doing?",
+      "zh": "Claude 用户的状况如何？"
+    },
+    {
+      "type": "p",
+      "text": "We looked at participants’ March survey scores, compared their life satisfaction with results from large international surveys, and checked how scores changed for the 624 people who answered again in September. We also had Claude group people’s interview answers about how AI had affected their skills and relationships into common themes and rate each interviewee’s overall sentiment toward AI. (More details are in Appendix A4 .)",
+      "zh": "我们查看了参与者在 3 月调查中的得分，将他们的生活满意度与大型国际调查的结果进行比较，并检查了 9 月再次作答的 624 人的得分如何变化。我们还让 Claude 将人们关于 AI 如何影响其技能和关系的访谈回答归纳为共同主题，并评估每位受访者对 AI 的总体情绪。（更多细节见附录 A4。）"
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/e23cf41a294dbdbe96ac114091bc5d706d92fd09.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "Grouped bar chart of the share of respondents in five life satisfaction bins. All three groups peak in the second-highest bin: 43.9% of our sample, 45.1% of the US, and 36.1% of the world. The top bin holds 25.9%, 27.3%, and 30.2%, and the bottom bin holds under 5% of each group.",
+      "caption": "Life satisfaction in our sample compared with the US and world populations. Each bar shows the share of respondents in that range. We used one question answered on a 1–5 scale (March, n = 2,192); the US and world data comes from the World Values Survey (Wave 7), whose 1–10 scale we grouped into five two-point bins. The scales and wording differ, so read this as a rough comparison of shape (details in Appendix A4 ).",
+      "captionZh": "我们样本中的生活满意度与美国和世界人口的对比。每根柱条显示该区间内受访者所占的比例。我们使用了一个按 1–5 分量表作答的问题（3 月，n = 2,192）；美国和世界数据来自世界价值观调查（第 7 轮），我们将其 1–10 分量表归并为五个两分区间。量表和措辞不同，因此请将其视为对分布形状的粗略比较（细节见附录 A4）。"
+    },
+    {
+      "type": "p",
+      "text": "Participants reported life satisfaction scores on par with those of the general public, and on average rated their capabilities and self-knowledge higher than their relationships. In March, 70% said life was going well or very well, similar to the US and global results (Figure 2, Appendix A4 ). Most also leaned positive on each wellbeing score—that is, on a five-point scale from strongly disagree to strongly agree, their answers averaged 3.5 or above (Table 1). Ninety-two percent leaned positive on capabilities, 85% on self-knowledge, and 60% on relationships.",
+      "zh": "参与者报告的生活满意度得分与公众相当，并且平均而言，他们对能力感和自我认知的评价高于对关系的评价。3 月，70% 的人表示生活过得好或非常好，与美国和全球的结果相似（图 2、附录 A4）。大多数人在每项幸福感得分上也倾向积极——也就是说，在从非常不同意到非常同意的五分量表上，他们的答案平均为 3.5 或以上（表 1）。92% 的人在能力感上倾向积极，85% 在自我认知上，60% 在关系上。"
+    },
+    {
+      "type": "p",
+      "text": "After six months, people reported feeling slightly less capable. Among the 624 people who answered both surveys, the average capabilities score fell 0.09 points on a five-point scale (Table 1), and by 0.27 among 18- to 24-year-olds (Figure 3). Other scores didn’t change significantly. But Claude usage didn’t explain the drop in capabilities scores—if anything, increases in Claude.ai use were slightly associated with increases in capabilities (see Appendix A10 ).",
+      "zh": "六个月后，人们报告感觉自己略微没那么能干了。在两次调查都作答的 624 人中，平均能力感得分在五分量表上下降了 0.09 分（表 1），在 18 至 24 岁人群中下降了 0.27（图 3）。其他得分没有显著变化。但 Claude 使用情况并不能解释能力感得分的下降——如果说有什么的话，Claude.ai 使用的增加与能力感的增加有轻微关联（见附录 A10）。"
+    },
+    {
+      "type": "p",
+      "text": "Scores for all four capabilities questions fell by similar amounts (0.07 to 0.12 points, Table A4.1), though the biggest drop occurred in agreement with the statement “I’m building new skills and knowledge.” This suggests the decrease may reflect a perceived slowdown in capabilities growth more than a decrease in the absolute level of capabilities. Timing could matter too, since September is when many young adults start school or a job. And as we didn’t survey non-Claude users or run a causal study, we can’t attribute this to AI as opposed to broader trends.",
+      "zh": "四个能力感问题的得分都下降了相近的幅度（0.07 至 0.12 分，表 A4.1），不过降幅最大的是对“我正在培养新的技能和知识”这一说法的认同。这表明，这一下降可能更多反映的是人们感知到的能力增长放缓，而不是能力绝对水平的下降。时机也可能有影响，因为 9 月是许多年轻成年人开学或入职的时候。而且由于我们没有调查非 Claude 用户，也没有开展因果研究，我们无法将这归因于 AI 而非更广泛的趋势。"
+    },
+    {
+      "type": "p",
+      "text": "Most people described AI’s effects as neutral to positive. Claude scored each person’s overall attitude toward AI on a 1–7 scale. It rated 80% of respondents as positive about AI overall, 15% as neutral, and 6% as negative (Appendix A4 ). Older participants were more positive (89% of people aged 55 and over scored between 5 and 7, compared with 75% of people aged 18–24). We also directly asked respondents how AI had affected their skills and relationships. When we asked how AI had affected participants’ skills, the most common answers were that people had learned new skills they now considered their own (17%), that AI had sped up their existing work but left their skills unchanged (16%), and that AI had allowed them to learn brand-new domains (16%). Another 13% said AI had weakened their abilities or made them feel dependent (Figure A4.2a ). When we asked how AI had affected their relationships, 48% said nothing had changed. Some did report experiencing changes in their relationships because of AI: 13% said that AI made them more capable, which changed how others saw them or let them do more for other people; 10% used AI to help process their feelings, which changed how they showed up for others; and 8% used AI to prepare before talking to humans. A further 7% said they turned to AI instead of asking humans questions, and 6% said that AI had become something they talked about or bonded over with people. On the more negative side, 5% described their AI use causing friction in their human relationships and 4% said AI was replacing some connection (Figure A4.2b ).",
+      "zh": "大多数人将 AI 的影响描述为中性到积极。Claude 按 1–7 分量表评估了每个人对 AI 的总体态度。它将 80% 的受访者评为对 AI 总体积极，15% 为中性，6% 为消极（附录 A4）。年长参与者更为积极（55 岁及以上人群中有 89% 得分在 5 到 7 之间，而 18–24 岁人群中为 75%）。我们还直接询问了受访者 AI 如何影响了他们的技能和关系。当我们询问 AI 如何影响参与者的技能时，最常见的回答是：人们学会了现在视为自己技能的新技能（17%）、AI 加快了他们现有的工作但没有改变他们的技能（16%），以及 AI 让他们能够学习全新的领域（16%）。另有 13% 的人表示 AI 削弱了他们的能力或让他们感到依赖（图 A4.2a）。当我们询问 AI 如何影响他们的关系时，48% 的人表示没有任何变化。有些人确实报告因 AI 而在关系上发生了变化：13% 的人表示 AI 让他们更有能力，这改变了他人看待他们的方式，或让他们能为他人做更多事；10% 的人用 AI 帮助处理自己的情绪，这改变了他们在他人面前的状态；8% 的人用 AI 在与人交谈前做准备。另有 7% 的人表示他们转而向 AI 提问而不是问人，6% 的人表示 AI 成了他们与人谈论或因此产生联结的话题。在更消极的一面，5% 的人描述他们的 AI 使用在人际关系中造成了摩擦，4% 的人表示 AI 正在取代某种联系（图 A4.2b）。"
+    },
+    {
+      "type": "p",
+      "text": "Most people said they used AI intentionally. Seventy-three percent of people scored 3.5 or higher out of 5 on our AI intentionality measure. Most said that using AI was a deliberate choice (86%), that they felt in control of how much and how often they used it (76%), and that they could easily go a full day without it (69%). But 38% said they sometimes reached for AI out of habit. The overall score didn’t change significantly by September, though scores on the two questions about being in control of one’s AI use and using AI being a deliberate choice did fall (Table A4.1).",
+      "zh": "大多数人表示他们是带着意向性使用 AI 的。73% 的人在我们的 AI 意向性指标上得分达到 5 分中的 3.5 或以上。大多数人表示使用 AI 是一个深思熟虑的选择（86%），他们觉得自己能控制使用的多少和频率（76%），并且可以轻松一整天不用它（69%）。但 38% 的人表示他们有时出于习惯拿起 AI。总体得分到 9 月没有显著变化，不过关于掌控自己 AI 使用和使用 AI 是深思熟虑的选择这两个问题的得分确实下降了（表 A4.1）。"
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/fe1bc9d8c5ceb1a488736197a77d7f084f74a015.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "Table of five self-reported measures, scored out of 5. It shows the share of people scoring 3.5 or higher in March (n = 2,192), then the average score in March and September and the change (n = 624). Life satisfaction: 70%; 3.88 to 3.81 (−0.07). Capabilities: 92%; 4.21 to 4.12 (−0.09, bolded and asterisked for significance). Self-knowledge: 85%; 4.13 to 4.10 (−0.03). Relationships: 60%; 3.68 to 3.67 (−0.02). Intentionality: 73%; 3.88 to 3.81 (−0.06). The table also lists the survey questions behind each measure.",
+      "caption": "How wellbeing and intentionality scores changed from March to September. The March share column covers all 2,192 March participants. It counts people whose answers averaged 3.5 or higher on the 1–5 scale, with negatively worded questions reversed. The change columns cover the 624 people who answered both surveys. An asterisk marks a significant change (paired t-test). Only the capabilities score was significant, at p < .001 after correction. People whose Claude use fell were more likely to drop out, but age, gender, and March wellbeing didn’t predict dropout (Appendix A10 ). Full results are in Table A4.1.",
+      "captionZh": "幸福感和意向性得分从 3 月到 9 月如何变化。3 月比例一栏涵盖全部 2,192 名 3 月参与者。它统计的是答案在 1–5 分量表上平均达到 3.5 或以上的人，其中负向措辞的问题已反向计分。变化栏涵盖两次调查都作答的 624 人。星号标记显著变化（配对 t 检验）。只有能力感得分显著，校正后 p < .001。Claude 使用减少的人更有可能退出，但年龄、性别和 3 月的幸福感并不能预测退出（附录 A10）。完整结果见表 A4.1。"
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/950c24ee862fdaee9772da9c8f704f06a90824d2.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "Dot plot of average capabilities scores in March and September, overall and for five age groups. The overall average falls from about 4.2 to 4.1 over the six months, and ages 18 to 24 fall the most, from about 4.1 to 3.9. The drop shrinks in each older group, and ages 55 and over rise slightly. Only the overall, 18 to 24, and 25 to 34 changes are significant (p below 0.05).",
+      "caption": "Participants’ sense of their capabilities fell slightly between March and September, most of all among 18- to 24-year-olds. Dots show the average March and September scores on the 1–5 scale, first overall and then split out by age, for the 600 follow-up participants who gave their age. Vertical lines represent 95% confidence intervals. The y-axis doesn’t show the full 1–5 range. The 55–64 and 65+ groups are combined due to small sample size.",
+      "captionZh": "参与者对自身能力的感受在 3 月至 9 月间略有下降，其中 18 至 24 岁人群降幅最大。圆点显示 1–5 分量表上 3 月和 9 月的平均得分，先是总体，然后按年龄拆分，对象是提供了年龄的 600 名随访参与者。竖线代表 95% 置信区间。y 轴没有显示完整的 1–5 范围。55–64 岁和 65 岁以上组别因样本量小而合并。"
+    },
+    {
+      "type": "h2",
+      "text": "Intentionality of AI use was associated with wellbeing and age",
+      "zh": "AI 使用的意向性与幸福感和年龄相关"
+    },
+    {
+      "type": "p",
+      "text": "We asked participants how deliberately they used AI—for example, whether they reached for it out of habit or chose it for a specific task. We then looked at three different correlations separately: 1) between intentionality and each of our four wellbeing scores; 2) between age and wellbeing scores; and 3) between intentionality and age. We report correlation coefficients (r) in this section; these range from −1 (perfectly negatively correlated) through 0 (no correlation) to +1 (perfectly positively correlated). More details are in Appendix A5 .",
+      "zh": "我们询问了参与者他们使用 AI 的深思熟虑程度——例如，他们是出于习惯拿起它，还是为一项具体任务选择它。然后我们分别考察了三种不同的相关性：1）意向性与我们四项幸福感得分各自之间的相关；2）年龄与幸福感得分之间的相关；3）意向性与年龄之间的相关。本节我们报告相关系数（r）；其范围从 −1（完全负相关）经 0（无相关）到 +1（完全正相关）。更多细节见附录 A5。"
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/b476061f81365afca73a00d2363c11c268785110.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "Horizontal dot plot of correlations with intentional AI use, on an axis from 0 to 0.5. Self-knowledge is 0.36, relationships 0.29, capabilities 0.21, and life satisfaction 0.17. All four confidence intervals are above zero.",
+      "caption": "Participants who used AI more intentionally scored higher on all four wellbeing measures, most strongly on self-knowledge. Dots show the correlation between intentional use and each score; bars show 95% confidence intervals.",
+      "captionZh": "更具意向性地使用 AI 的参与者在四项幸福感指标上得分都更高，其中自我认知最强。圆点显示意向性使用与每项得分之间的相关；柱条显示 95% 置信区间。"
+    },
+    {
+      "type": "p",
+      "text": "People who used AI more intentionally scored higher on all four wellbeing measures (Figure 4). The link was strongest for self-knowledge (r = 0.36), then relationships (r = 0.29), capabilities (r = 0.21), and life satisfaction (r = 0.17). That is, people who used AI more intentionally tended to report higher self-knowledge and, to a lesser degree, stronger relationships, more confidence in their abilities, and greater satisfaction with their lives.",
+      "zh": "更具意向性地使用 AI 的人在四项幸福感指标上得分都更高（图 4）。联系最强的是自我认知（r = 0.36），其次是关系（r = 0.29）、能力感（r = 0.21）和生活满意度（r = 0.17）。也就是说，更具意向性地使用 AI 的人往往报告更高的自我认知，以及在较小程度上更牢固的关系、对自己能力更强的信心和对生活更高的满意度。"
+    },
+    {
+      "type": "p",
+      "text": "These correlations shrank only slightly when we held age and gender fixed (Table A5.1 ). People who scored high on one measure of wellbeing also tended to score high on all three others (Table A3.2), so we hypothesized that these links could reflect one common factor: some people may simply rate themselves more favorably across the board. To test this, we ran two response-style bias checks (Table A5.3). Under both, intentionality’s correlations with self-knowledge and relationships held up, whereas its correlations with capabilities and life satisfaction were less robust.",
+      "zh": "当我们固定年龄和性别时，这些相关性仅略有缩小（表 A5.1）。在一项幸福感指标上得分高的人，往往在其他三项上得分也高（表 A3.2），因此我们假设这些联系可能反映一个共同因素：有些人可能只是对自己各方面的评价都更正面。为了检验这一点，我们进行了两项作答风格偏差检查（表 A5.3）。在两项检查下，意向性与自我认知和关系的相关性都保持住了，而它与能力感和生活满意度的相关性则没那么稳健。"
+    },
+    {
+      "type": "p",
+      "text": "The older people were, the more intentionally they used AI (r = 0.26, Table A3.2). This finding held when we kept all four wellbeing-related scores fixed (r = 0.20), so it wasn’t explained by older people having higher wellbeing in general.",
+      "zh": "人们年龄越大，使用 AI 就越具意向性（r = 0.26，表 A3.2）。当我们固定全部四项与幸福感相关的得分时，这一发现依然成立（r = 0.20），因此它并不能用年长者总体幸福感更高来解释。"
+    },
+    {
+      "type": "image",
+      "src": "https://assets.claude.com/a57259bd354ffb932b575ebe9436ddfd18311a3e.png?w=2560&q=70&fm=webp&fit=max",
+      "alt": "Five line charts of average score across six age brackets. From the youngest group (18 to 24) to the oldest (65 and over), intentionality rises from 3.54 to 4.50, relationships from 3.52 to 4.29, life satisfaction from 3.77 to 4.26, and self-knowledge from 3.96 to 4.32. Capabilities rises from 4.11 to about 4.3, then dips to 4.13 in the oldest group.",
+      "caption": "Scores and intentionality generally rose with age (n = 2,012), though the capabilities score leveled off after age 35–44. Shaded bands represent 95% confidence intervals.",
+      "captionZh": "得分和意向性总体随年龄上升（n = 2,012），不过能力感得分在 35–44 岁之后趋于平稳。阴影带代表 95% 置信区间。"
+    },
+    {
+      "type": "p",
+      "text": "How we interpret these findings. People who used AI more intentionally reported higher wellbeing across all four of our main metrics: life satisfaction, self-knowledge, relationships, and capabilities. Older participants also tended to score higher on all four, and to use AI more intentionally. These results are roughly in line with external research linking more intentional use of other digital technologies to higher wellbeing. Studies in several Western countries have also found that older people were less prone to habitual or problematic smartphone use and, since about 2020, tended to report higher wellbeing . The correlations we see here between intentional AI use, wellbeing, and age thus seem to broadly match patterns found for other technologies and, in several Western countries, for age and wellbeing.",
+      "zh": "我们如何解读这些发现。更具意向性地使用 AI 的人在我们的四项主要指标上都报告了更高的幸福感：生活满意度、自我认知、关系和能力感。年长参与者往往在这四项上得分也更高，并且更具意向性地使用 AI。这些结果与外部研究大致一致，那些研究将其他数字技术的更具意向性使用与更高的幸福感联系起来。几个西方国家的研究还发现，年长者较不易出现习惯性或问题性的智能手机使用，并且自约 2020 年以来，往往报告更高的幸福感。因此，我们在这里看到的意向性 AI 使用、幸福感和年龄之间的相关性，似乎与针对其他技术发现的模式，以及在几个西方国家针对年龄和幸福感发现的模式大体吻合。"
+    },
+    {
+      "type": "p",
+      "text": "This study can’t tell us why these links exist, but we can make some guesses. That intentionality and self-knowledge are linked seems unsurprising: when you know yourself and understand what you want, it’s easier to decide when and how you want to use AI. The link between intentionality and relationships seems less intuitive—perhaps people who score low on relationships feel more isolated, which leads them to reach for AI reflexively when someone else might turn to a friend. As for the link between intentionality and age, it’s possible that older people, regardless of wellbeing level, have a more established style of working, and so can integrate AI more deliberately into their daily life.",
+      "zh": "这项研究无法告诉我们这些联系为何存在，但我们可以做一些猜测。意向性与自我认知相关似乎并不意外：当你了解自己、明白自己想要什么时，就更容易决定何时以及如何使用 AI。意向性与关系之间的联系则没那么直观——也许在关系上得分低的人感到更孤立，这导致他们反射性地拿起 AI，而其他人可能会转而找朋友。至于意向性与年龄之间的联系，有可能年长者无论幸福感水平如何，都有更成熟的工作方式，因此能更深思熟虑地将 AI 融入日常生活。"
+    },
+    {
+      "type": "p",
+      "text": "Overall, intentionality in AI use seems like a modestly useful indicator of wellbeing. The age pattern also suggests that we should pay careful attention to how young adults are using and being affected by AI.",
+      "zh": "总体而言，AI 使用的意向性似乎是幸福感的一个适度有用的指标。年龄模式也表明，我们应该密切关注年轻成年人如何使用 AI 以及如何受到 AI 的影响。"
+    },
+    {
+      "type": "h2",
+      "text": "Skill changes, augmentation, or resignation: How people’s views of AI tracked their wellbeing",
+      "zh": "技能变化、增强感或无奈感：人们对 AI 的看法如何与他们的幸福感同步变化"
+    },
+    {
+      "type": "p",
+      "text": "In the rest of this post, we report differences in standard deviations (SDs), a measure of how much scores varied among participants. When comparing two groups, we give the gap between their average scores in SDs. For anything measured on a scale, we use standardized beta (β): how many SDs higher or lower a score tends to be when the other measure is one SD higher. A β of 0 means we found no association. We also control for age and gender across analyses.",
+      "zh": "在本篇文章的其余部分，我们以标准差（SD）报告差异，SD 是衡量参与者得分差异程度的指标。在比较两个组别时，我们给出他们平均得分之间的差距，以 SD 表示。对于任何按量表测量的指标，我们使用标准化 beta（β）：当另一项指标高出一个 SD 时，该得分往往高出或低多少个 SD。β 为 0 意味着我们没有发现关联。我们在各项分析中也控制了年龄和性别。"
+    },
+    {
+      "type": "p",
+      "text": "People who said AI improved one of their skills reported feeling more capable; those who said it worsened one reported weaker relationships. We classified the interviews in which we asked people about how AI had changed their skills, recording whether each person mentioned skills that had worsened, improved, been handed off to AI, or been newly acquired (more details in Appendix A6 ). Those who mentioned a skill improving or gaining a wholly new skill reported higher capabilities (+0.33 SD and +0.27 SD). Conversely, those who mentioned a skill worsening reported weaker relationships (−0.34 SD) as well as somewhat lower self-knowledge and life satisfaction. Surprisingly, their capabilities scores weren’t clearly lower (−0.17 SD, p = .20). They also used AI less intentionally (−0.47 SD) and tended to be younger: 25% of 18- to 24-year-olds mentioned a worsened skill, compared with 7% of those 45 and over. Offloading a skill to AI, however, wasn’t clearly associated with differences on any wellbeing measure.",
+      "zh": "表示 AI 提升了自己某项技能的人报告感觉更有能力；表示 AI 使某项技能变差的人报告关系更弱。我们对询问人们 AI 如何改变其技能的访谈进行了分类，记录每个人是否提到了变差、提升、移交给 AI 或新获得的技能（更多细节见附录 A6）。那些提到某项技能提升或获得一项全新技能的人报告了更高的能力感（+0.33 SD 和 +0.27 SD）。相反，那些提到某项技能变差的人报告了更弱的关系（−0.34 SD），以及略低的自我认知和生活满意度。令人意外的是，他们的能力感得分并没有明显更低（−0.17 SD，p = .20）。他们使用 AI 的意向性也更低（−0.47 SD），并且往往更年轻：18 至 24 岁人群中有 25% 提到了技能变差，而 45 岁及以上人群中为 7%。然而，将一项技能卸载给 AI 与任何幸福感指标的差异都没有明确关联。"
+    },
+    {
+      "type": "p",
+      "text": "What skills did people tend to cite as improved, offloaded, or worsened? People seemed to improve on more general cognitive understanding and judging skills, while offloading practical, task-based skills. Entirely new skills tended to involve AI directly (e.g., building apps). The skills that worsened were generally more heterogeneous (see Appendix A7 for more analysis).",
+      "zh": "人们往往会提到哪些技能得到了提升、被卸载或变差了？人们似乎在更一般的认知理解和判断技能上有所提升，同时卸载了实用的、基于任务的技能。全新的技能往往直接涉及 AI（例如构建应用）。变差的技能则总体上更为异质（更多分析见附录 A7）。"
+    },
+    {
+      "type": "p",
+      "text": "Feeling augmented tracked with higher wellbeing; feeling resigned tracked with lower wellbeing. We scored each interview on how much the person felt AI was augmenting them (extending their own thinking and abilities), and how much they felt resignation around AI use (reluctantly accepting their AI use), and we regressed each wellbeing measure on both scores together, controlling for age, gender, and which interview they were assigned. (More details in Appendix A8 .)",
+      "zh": "感到被增强与更高的幸福感同步变化；感到无奈与更低的幸福感同步变化。我们对每份访谈就当事人感到 AI 在多大程度上增强了他们（扩展他们自己的思维和能力），以及他们对 AI 使用感到多少无奈（不情愿地接受自己的 AI 使用）进行评分，并将每项幸福感指标同时对这两项得分进行回归，控制年龄、性别和他们被分配到的访谈。（更多细节见附录 A8。）"
+    },
+    {
+      "type": "p",
+      "text": "Example of augmentation: “AI has enabled me to take on tasks that would’ve been way more time consuming before, such as bibliographic recompilations, expanding my output capacity.”",
+      "zh": "增强感的例子：“AI 使我能够承担以前会耗费多得多的时间的任务，例如书目汇编，从而扩大了我的产出能力。”"
+    },
+    {
+      "type": "p",
+      "text": "Example of resignation: “I do [miss writing code], but there’s no turning back now. That is simply how the wheels of history roll forward.”",
+      "zh": "无奈感的例子：“我确实[怀念写代码]，但现在已经没有回头路了。历史的车轮就是这样向前滚动的。”"
+    },
+    {
+      "type": "p",
+      "text": "Participants who described AI as helping to augment their work tended to score slightly higher on all four wellbeing measures (β = 0.09 to 0.17). Those who expressed resignation about AI use tended to score lower on all four (β = −0.10 to −0.15) (Table A8.1).",
+      "zh": "描述 AI 帮助增强其工作的参与者，在四项幸福感指标上得分往往略高（β = 0.09 至 0.17）。那些对 AI 使用表达无奈感的人，在四项指标上得分往往更低（β = −0.10 至 −0.15）（表 A8.1）。"
+    },
+    {
+      "type": "p",
+      "text": "How we interpret these findings. These results don’t necessarily mean that AI makes people’s skills better or worse and that their wellbeing rises or falls as a result. Reporting a skill gain was associated only with higher capability. Reporting a skill loss seems to be a marker of lower wellbeing more broadly and less deliberate AI use, which was more common among young adults. Those who have a stronger sense of their capabilities may be better able to make the most of AI, whether to extend their abilities or learn new skills. Meanwhile, those doing less well in general—reported skill decline was most clearly associated with feeling worse about one’s relationships—may feel more resigned to using AI and less intentional about that use, and may report a decline in their skills as a result. Causality could run the other way, too: perhaps less intentional AI use leads to perceived skill loss, which in turn diminishes wellbeing (in particular, relationships, if AI use substitutes for human contact). Each could feed the other, forming a self-reinforcing loop, though we didn’t see clear evidence of that in our longitudinal analysis (see Appendix A12 ).",
+      "zh": "我们如何解读这些发现。这些结果并不必然意味着 AI 使人们的技能变好或变差，从而导致他们的幸福感随之升降。报告技能提升仅与更高的能力感相关。报告技能下降似乎是总体幸福感更低和 AI 使用较不深思熟虑的一个标志，而这在年轻成年人中更常见。那些对自身能力有更强感受的人，可能更能充分利用 AI，无论是扩展自己的能力还是学习新技能。与此同时，那些总体状况较差的人——报告的技能下降与对自己关系的感受变差关联最明确——可能对使用 AI 感到更无奈、使用时意向性更低，并可能因此报告技能下降。因果关系也可能反过来：也许意向性较低的 AI 使用导致感知到的技能下降，进而降低幸福感（尤其是关系，如果 AI 使用替代了人际接触）。两者可能相互助长，形成自我强化的循环，不过我们在纵向分析中没有看到明确证据（见附录 A12）。"
+    },
+    {
+      "type": "p",
+      "text": "Interestingly, participants who reported worsened skills didn’t score clearly lower on capabilities—instead, they scored lower on the other wellbeing measures (Table A6.1). One potential explanation is that people consider what they can now do with AI to be a part of their capabilities. For instance, someone whose manual coding skills are now rusty may nevertheless feel as capable as before, because AI makes it possible to accomplish the same work as before. We didn’t ask people directly whether they saw AI this way, but it is a question for future research.",
+      "zh": "有趣的是，报告技能变差的参与者在能力感上得分并没有明显更低——相反，他们在其他幸福感指标上得分更低（表 A6.1）。一种可能的解释是，人们将自己现在借助 AI 能做到的事视为自身能力的一部分。例如，一个手动编码技能已经生疏的人，可能仍然觉得自己和以前一样能干，因为 AI 使他能够完成和以前相同的工作。我们没有直接询问人们是否这样看待 AI，但这是未来研究的一个问题。"
+    },
+    {
+      "type": "h2",
+      "text": "How people used Claude tended to say more about wellbeing than how much they used it",
+      "zh": "人们如何使用 Claude，往往比他们使用多少更能说明幸福感"
+    },
+    {
+      "type": "p",
+      "text": "A natural question to ask about any technology is how the time we spend using it affects us, and whether there’s such a thing as too much. Time spent is one of the easiest things to track, but for digital technology broadly , social media , and video games , it hasn’t always proved the most informative predictor of wellbeing. To look at how time spent with Claude connected with their wellbeing, we compared people’s March survey scores with their Claude usage that month. For those surveyed again in September, we also compared changes in scores with changes in usage. We expected that time spent might be linked to wellbeing, and also ran exploratory tests of other measures, such as what people used Claude for. (More details are in Appendices A9 – A11 ).",
+      "zh": "对于任何技术，一个自然的问题是，我们花在使用它上面的时间如何影响我们，以及是否存在用得太多这回事。花费的时间是最容易追踪的指标之一，但对于数字技术总体、社交媒体和电子游戏而言，它并不总是幸福感最具信息量的预测因素。为了考察花在 Claude 上的时间与幸福感的联系，我们将人们 3 月的调查得分与他们当月的 Claude 使用情况进行了比较。对于 9 月再次接受调查的人，我们还将得分变化与使用变化进行了比较。我们预期花费的时间可能与幸福感相关，也对其他指标进行了探索性检验，例如人们用 Claude 做什么。（更多细节见附录 A9–A11。）"
+    },
+    {
+      "type": "p",
+      "text": "We found that how much people used Claude had relatively little connection to their wellbeing, especially for Claude.ai:",
+      "zh": "我们发现，人们使用 Claude 的多少与他们的幸福感联系相对较小，尤其是对于 Claude.ai："
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Amount of use : Active time, conversation volume, and tenure on Claude.ai in March showed no relationship to any wellbeing score. Among Claude Code users, more minutes and active days were associated with higher life satisfaction (β = 0.12 and β = 0.11), and more minutes were also associated with higher capabilities (β = 0.13). Among the heaviest 5% or 1% of users, we found no sign of lower wellbeing, though these groups were small (Table A9.1, Appendix A9 ).",
+          "zh": "使用量：3 月 Claude.ai 上的活跃时间、对话量和使用时长与任何幸福感得分都没有关系。在 Claude Code 用户中，更多的分钟数和活跃天数与更高的生活满意度相关（β = 0.12 和 β = 0.11），更多的分钟数也与更高的能力感相关（β = 0.13）。在最重度使用的 5% 或 1% 用户中，我们没有发现幸福感更低的迹象，不过这些组别规模较小（表 A9.1、附录 A9）。"
+        },
+        {
+          "text": "Changes in use : Changes in how much people used Claude.ai or Claude Code between March and September mostly didn’t track with changes in wellbeing. Capabilities was the one score that fell significantly over the six months, but we found that rising Claude.ai use had a small link with rising capabilities (β = 0.13). This result holds when correcting for multiple tests within capabilities alone, but not when correcting across all scores (Table A10.1, Appendix A10 ).",
+          "zh": "使用变化：3 月至 9 月间人们使用 Claude.ai 或 Claude Code 的多少变化，大多没有与幸福感变化同步。能力感是六个月内唯一显著下降的得分，但我们发现 Claude.ai 使用上升与能力感上升有较小联系（β = 0.13）。这一结果在仅在能力感内部校正多重检验时成立，但在跨所有得分校正时不成立（表 A10.1、附录 A10）。"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "But how participants used Claude had some small associations with other measures, mostly with capabilities:",
+      "zh": "但参与者如何使用 Claude 与其他指标有一些较小的关联，主要体现在能力感上："
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Claude Code : The Claude Code users in our sample reported slightly higher capabilities and lower intentionality than the non-Claude Code users (Table A9.1, Appendix A9 ).",
+          "zh": "Claude Code：我们样本中的 Claude Code 用户报告的能力感略高于非 Claude Code 用户，意向性则更低（表 A9.1、附录 A9）。"
+        },
+        {
+          "text": "What people used Claude for and how they treated Claude : People who scored higher on capabilities tended to use their personal Claude.ai account more for work-related tasks (β = 0.17) and to use Claude in a more “ automating ” rather than “augmenting” way, handing it tasks to complete rather than collaborating on them (β = 0.08). They also tended to get less sycophantic replies (β = −0.08) and be less hostile to Claude (β = −0.09) (Table A11.1, Appendix A11 ).",
+          "zh": "人们用 Claude 做什么以及如何对待 Claude：能力感得分较高的人，往往更多地将个人 Claude.ai 账户用于与工作相关的任务（β = 0.17），并且以更“自动化”而非“增强”的方式使用 Claude，即把任务交给它完成，而不是与它协作完成（β = 0.08）。他们往往得到的谄媚回复也更少（β = −0.08），对 Claude 的敌意也更少（β = −0.09）（表 A11.1、附录 A11）。"
+        },
+        {
+          "text": "Gender differences : Women in our sample were less likely to use Claude Code (14% vs. 36% of everyone else) and had a smaller share of work chats on their personal Claude.ai accounts (Table A11.1). In the spring, 8% of women’s conversations got clearly sycophantic replies, compared with 2.6% of men’s—this gap shrank substantially (from about 6 to 2 percentage points) once we accounted for the kinds of conversations people had, and by September the rate had decreased to 1% for women and 0.5% for men (Appendix A11 ). Among men, those who used Claude more for emotional support reported feeling slightly less capable (β = −0.11) (Table A11.2, Appendix A11 ).",
+          "zh": "性别差异：我们样本中的女性较少使用 Claude Code（14%，而其他所有人为 36%），并且在个人 Claude.ai 账户中工作聊天的占比更小（表 A11.1）。春季，女性 8% 的对话得到了明显谄媚的回复，而男性为 2.6%——一旦我们考虑到人们进行的对话类型，这一差距大幅缩小（从约 6 个百分点降至 2 个百分点），到 9 月时，该比例已降至女性 1%、男性 0.5%（附录 A11）。在男性中，那些更多地将 Claude 用于情感支持的人报告感觉略微没那么能干（β = −0.11）（表 A11.2、附录 A11）。"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "How we interpret these findings. How people use AI seems more closely linked to wellbeing than how much they use it—where there exists some association between time spent and wellbeing, it exists for Claude Code (rather than Claude.ai) usage, and the links with capabilities and life satisfaction are positive. Such associations may also be small or undetectable because they differ among people: if some do better with more use and others do worse, averaging everyone together can hide these effects.",
+      "zh": "我们如何解读这些发现。人们如何使用 AI 似乎比他们使用多少与幸福感联系更紧密——在花费时间与幸福感之间存在某种关联的地方，它存在于 Claude Code（而非 Claude.ai）使用中，并且与能力感和生活满意度的联系是正向的。这类关联也可能很小或无法检测，因为它们因人而异：如果有些人用得越多状况越好，另一些人用得越多状况越差，将所有人平均在一起就会掩盖这些效应。"
+    },
+    {
+      "type": "p",
+      "text": "Participants who felt more capable tended to use Claude more for work and to automate more tasks with it, and among Claude Code users, those who spent more time using it also reported higher capabilities. There are several possible explanations. The simplest is that feeling capable shapes how people use Claude: those who already feel more capable may take on more ambitious work with it. Using Claude may also make people feel more capable, especially with Claude Code, where agentic tools let people take on bigger projects. Confounders are possible too: higher income, for example, could both pay for more Claude Code use and improve wellbeing.",
+      "zh": "感到更有能力的参与者往往更多地将 Claude 用于工作，并用它自动化更多任务；而在 Claude Code 用户中，那些花更多时间使用它的人也报告了更高的能力感。有几种可能的解释。最简单的是，感到能干塑造了人们使用 Claude 的方式：那些本来就觉得自己更能干的人，可能会用它承担更雄心勃勃的工作。使用 Claude 也可能使人们感到更有能力，尤其是 Claude Code，其 agentic 工具（tool）让人们能够承担更大的项目。混杂因素也可能存在：例如，收入更高既可能支付得起更多的 Claude Code 使用，也可能改善幸福感。"
+    },
+    {
+      "type": "p",
+      "text": "We found that automating more tasks was associated with higher capabilities, but in Section 3 we found that people who felt augmented by AI tended to report higher wellbeing. These findings may appear at odds, but aren’t necessarily in conflict: people may feel augmented overall by being able to automate individual tasks. These preliminary results also suggest emerging gender differences in how people use Claude or other AI tools, which requires further investigation.",
+      "zh": "我们发现自动化更多任务与更高的能力感相关，但在第 3 节中我们发现，感到被 AI 增强的人往往报告更高的幸福感。这些发现看似对立，但不必然冲突：人们可能因为能够自动化单个任务，而总体上感到被增强。这些初步结果也表明，人们使用 Claude 或其他 AI 工具（tool）的方式正在出现性别差异，这需要进一步研究。"
+    },
+    {
+      "type": "h2",
+      "text": "Limitations",
+      "zh": "局限"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Correlation, not causation: This is an observational study, so we can’t say whether AI use affects wellbeing, wellbeing affects AI use, or some confounding variable drives both.",
+          "zh": "相关，而非因果：这是一项观察性研究，因此我们无法断定是 AI 使用影响幸福感、幸福感影响 AI 使用，还是某个混杂变量同时驱动两者。"
+        },
+        {
+          "text": "Our measures : We wrote our own questions, loosely based on self-determination theory, rather than using validated or clinical scales. Self-knowledge and intentionality both touch on autonomy, but neither captures it fully, and in hindsight, we would have included a general measure of it. Internal consistency was low to moderate (Cronbach’s alpha of 0.60 to 0.69) and some of the items were saturated (e.g., 92% agreed with the statement that they were building new skills). We’re continuing to iterate on these questions for future studies.",
+          "zh": "我们的指标：我们自己编写了问题，大致以自我决定理论为基础，而不是使用经过验证的量表或临床量表。自我认知和意向性都涉及自主性，但两者都不能完全捕捉它，事后来看，我们本应纳入一项关于自主性的总体指标。内部一致性为低到中等（Cronbach’s alpha 为 0.60 至 0.69），有些条目已经饱和（例如，92% 的人认同自己正在培养新技能这一说法）。我们正在继续迭代这些问题，以用于未来的研究。"
+        },
+        {
+          "text": "Self-reporting: People may not notice, or accurately report, how they’re doing or how AI affects them. Some may also rate everything favorably (we checked for this in Table A5.3 , which weakened some of the intentionality correlations to wellbeing scores).",
+          "zh": "自我报告：人们可能没有注意到、或没有准确报告自己的状况如何，或 AI 如何影响他们。有些人也可能对一切都给予正面评价（我们在表 A5.3 中对此进行了检查，这削弱了意向性与幸福感得分的一些相关性）。"
+        },
+        {
+          "text": "Selection effects : We only studied active Claude.ai users who opted in to be paid for this study, and they leaned toward heavier and paying users. People who benefit most from Claude may be likeliest to keep using it. Only 624 of the 2,192 March participants (28%) completed the September survey and passed both attention checks (though age, gender, and March scores didn’t predict who dropped out). We also didn’t reach non-Claude users, so we lacked a comparison group. Thus we can’t, for example, say whether the drop in participants’ sense of their capabilities over time was related to AI use. And because we recruited from Claude.ai users, people who mostly use Claude Code were underrepresented. Our Claude Code findings, including the links between time spent and wellbeing, may not apply to Claude Code users more broadly.",
+          "zh": "选择效应：我们只研究了选择付费参与这项研究的活跃 Claude.ai 用户，他们倾向于更重度和付费用户。从 Claude 中获益最多的人可能最有可能继续使用它。2,192 名 3 月参与者中只有 624 人（28%）完成了 9 月调查并通过了两项注意力检查（不过年龄、性别和 3 月得分并不能预测谁会退出）。我们也没有触及非 Claude 用户，因此缺乏对照组。因此，例如，我们无法断定参与者对自身能力的感受随时间下降是否与 AI 使用有关。而且由于我们从 Claude.ai 用户中招募，主要使用 Claude Code 的人代表性不足。我们的 Claude Code 发现，包括花费时间与幸福感之间的联系，可能不适用于更广泛的 Claude Code 用户。"
+        },
+        {
+          "text": "Timing : Seasonal changes between March and September (especially for students), or other life changes, could bias results. At the same time, six months between surveys may also be too short for slow-moving aspects of wellbeing to shift. Additionally, our measures of usage patterns (e.g., sycophancy, share of work chats) come from chats sampled in May, so they may not reflect usage at either survey point—this may have weakened the wellbeing associations we found.",
+          "zh": "时机：3 月至 9 月间的季节变化（尤其是对学生而言），或其他生活变化，可能使结果产生偏差。同时，调查之间六个月的间隔可能也太短，不足以让幸福感中变化缓慢的方面发生转变。此外，我们对使用模式的衡量（例如谄媚程度、工作聊天占比）来自 5 月抽样的聊天，因此它们可能无法反映任一调查时点的使用情况——这可能削弱了我们发现的幸福感关联。"
+        },
+        {
+          "text": "Limits of usage data: We asked participants about AI in general, but only analyzed Claude.ai and Claude Code usage metrics on personal accounts (which excluded, for example, Cowork usage). Patterns may differ in work accounts or other AI products.",
+          "zh": "使用数据的局限：我们询问了参与者关于 AI 总体的情况，但只分析了个人账户上的 Claude.ai 和 Claude Code 使用指标（这排除了例如 Cowork 的使用）。工作账户或其他 AI 产品中的模式可能不同。"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Conclusion and what’s next",
+      "zh": "结论与下一步"
+    },
+    {
+      "type": "p",
+      "text": "In this study, how people used AI said more about their wellbeing than how much they used it. In particular, what tracked wellbeing most closely was intentionality, or whether the time people spent with AI was chosen with care and spent deliberately.",
+      "zh": "在这项研究中，人们如何使用 AI 比他们使用多少更能说明他们的幸福感。尤其是，与幸福感联系最紧密的是意向性，即人们花在 AI 上的时间是否经过慎重选择并深思熟虑地度过。"
+    },
+    {
+      "type": "p",
+      "text": "Most of the significant associations we found between how people used AI and their wellbeing centered on capabilities. This makes some intuitive sense: people mostly use AI as a tool for getting things done, so it bears directly on what people feel able to do. In fact, some people may have begun to view what they can achieve with AI as an intrinsic part of their own skill set. Self-knowledge and relationships were linked mainly to intentionality and to attitudes about AI (e.g. augmented or resigned). Life satisfaction, our broadest measure, had weaker links to intentionality and feeling augmented than the other three measures did. If any of these associations are causal—which this study can’t conclude—one possible explanation is that AI’s effects show up first in the ingredients of wellbeing, like feeling capable, but take time to reach how people feel about their lives overall.",
+      "zh": "我们发现的人们使用 AI 的方式与幸福感之间的大多数显著关联，都集中在能力感上。这在直觉上有一定道理：人们主要将 AI 用作完成事情的工具（tool），因此它直接关系到人们觉得自己能做什么。事实上，有些人可能已经开始将自己借助 AI 能实现的事情视为自身技能组合的内在组成部分。自我认知和关系主要与意向性以及对 AI 的态度（例如增强感或无奈感）相关。生活满意度是我们最宽泛的指标，它与意向性和增强感的联系弱于其他三项指标。如果这些关联中有任何是因果性的——这项研究无法得出这一结论——一种可能的解释是，AI 的影响首先显现在幸福感的构成要素上，例如感到能干，但需要时间才能传导到人们对自己生活的总体感受。"
+    },
+    {
+      "type": "p",
+      "text": "We also saw clear correlations between AI use and age. Older participants tended to show the more positive patterns—higher AI intentionality, higher wellbeing scores, fewer reports of AI worsening a skill. Younger participants tended toward the reverse and also showed the largest drop of any age group in their sense of capabilities over six months. Studying young adults’ relationship with AI, in particular, is a high priority for future work.",
+      "zh": "我们还看到 AI 使用与年龄之间存在明确相关。年长参与者往往呈现更积极的模式——更高的 AI 意向性、更高的幸福感得分、更少报告 AI 使某项技能变差。年轻参与者往往呈现相反的模式，并且在六个月内对自身能力的感受降幅也是所有年龄组中最大的。研究年轻成年人与 AI 的关系，尤其是，是未来工作的高度优先事项。"
+    },
+    {
+      "type": "p",
+      "text": "It’s easy to measure how much people use AI, but it’s much harder to determine whether it’s good for them, or why that might be. At least in this study, the data easiest for us to examine, such as time spent using Claude, turned out to be less predictive of wellbeing than metrics we could only collect through surveys or interviews. And this study has limits: this is an observational study of Claude users, so it can’t establish causal relationships, and may not generalize beyond the people we surveyed. However, as AI use grows, these questions become more important, and we can’t wait for perfect measures. We’re publishing these findings so that others can build on them, and we can all learn faster.",
+      "zh": "衡量人们使用 AI 的多少很容易，但要确定这对他们是否有好处、或为什么有好处，则要难得多。至少在这项研究中，我们最容易考察的数据，例如花在 Claude 上的时间，结果被证明对幸福感的预测力不如我们只能通过调查或访谈收集的指标。而且这项研究有局限：这是一项针对 Claude 用户的观察性研究，因此它无法确立因果关系，也可能无法推广到我们调查的人群之外。然而，随着 AI 使用的增长，这些问题变得更加重要，我们不能等待完美的指标。我们发布这些发现，是为了让其他人能够在此基础上继续研究，这样我们所有人都能学得更快。"
+    },
+    {
+      "type": "p",
+      "text": "Here’s what we’re doing next:",
+      "zh": "以下是我们接下来要做的事："
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Focusing on studying young adults directly: We’re working on a new study of young adults’ experiences with AI (whether or not they are Claude users).",
+          "zh": "专注于直接研究年轻成年人：我们正在开展一项关于年轻成年人 AI 体验的新研究（无论他们是否是 Claude 用户）。"
+        },
+        {
+          "text": "Linking these metrics to product features: Correlations can’t tell us what would happen if people used AI differently, so we’re starting to test product changes designed to improve people’s experiences with Claude. For example, we’re creating a feature where you can talk with Claude about how you want to interact with it, and Claude remembers your preferences, to see if those who choose to do so feel more intentional about how they use Claude.",
+          "zh": "将这些指标与产品功能联系起来：相关性无法告诉我们如果人们以不同方式使用 AI 会发生什么，因此我们正在开始测试旨在改善人们 Claude 体验的产品变化。例如，我们正在创建一个功能，你可以与 Claude 谈论你希望如何与它互动，Claude 会记住你的偏好，以观察选择这样做的人是否对自己使用 Claude 的方式感到更具意向性。"
+        },
+        {
+          "text": "Learning from people outside Anthropic: In September, we convened a group of outside experts in wellbeing science, product design, faith and wisdom traditions, and health AI governance to discuss wellbeing and how we might measure it, and to evaluate self-determination theory as our starting point. We’re continuing to evaluate this framework for assessing and measuring wellbeing, and extending these conversations.",
+          "zh": "向 Anthropic 之外的人学习：9 月，我们召集了一组幸福感科学、产品设计、信仰与智慧传统以及健康 AI 治理领域的外部专家，讨论幸福感以及我们如何衡量它，并评估自我决定理论作为我们的起点。我们正在继续评估这一评估和衡量幸福感的框架，并扩展这些对话。"
+        },
+        {
+          "text": "Opening up the data: We’re piloting a researcher access program to give external researchers privacy-protective access to Claude usage data for their own independent studies so that we can enable more studies on how AI is used, and how it affects people’s lives.",
+          "zh": "开放数据：我们正在试点一个研究者访问项目，为外部研究者提供保护隐私的 Claude 使用数据访问权限，用于他们自己的独立研究，以便我们能够促成更多关于 AI 如何被使用、以及它如何影响人们生活的研究。"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Footnotes",
+      "zh": "脚注"
+    },
+    {
+      "type": "p",
+      "text": "01 We considered measuring automaticity, a well-studied way of capturing habitual behavior. In a pilot after our March survey (n = 229), we adapted the Self-Report Behavioural Automaticity Index (Gardner et al. 2012) to AI, and scores were low: 14–27% of people agreed with each of its four statements. People may reject the more “mindless” wording, or it may be harder to use AI without realizing, since prompting takes some thought. We think “without a clear need” fits better, but our intentionality scale is also broader: it covers deliberate choice, control over use, and ability to go without AI.",
+      "zh": "01 我们考虑过衡量自动性，这是一种经过充分研究的捕捉习惯行为的方法。在 3 月调查后的一项试点中（n = 229），我们将自我报告行为自动性指数（Self-Report Behavioural Automaticity Index，Gardner et al. 2012）改编用于 AI，得分很低：14–27% 的人认同其四个说法中的每一个。人们可能拒绝更“无意识”的措辞，或者由于提示词（prompt）需要一些思考，在没有意识到的情况下使用 AI 可能更难。我们认为“没有明确需求”更贴切，但我们的意向性量表也更宽泛：它涵盖深思熟虑的选择、对使用的控制，以及不用 AI 的能力。"
+    },
+    {
+      "type": "h2",
+      "text": "Acknowledgments",
+      "zh": "致谢"
+    },
+    {
+      "type": "h3",
+      "text": "Contributors",
+      "zh": "贡献者"
+    },
+    {
+      "type": "p",
+      "text": "Saffron Huang*, Jerry Hong*, Jane Leibrock, Mo Julapalli, Thomas Millar, Jake Eaton, Chelsea Larsson, Kunal Handa, Chloe Lubinski, Ryn Linthicum, Adam Farina, Miranda Zhang, Monika Tuchowska, Deep Ganguli, Michael Stern",
+      "zh": "Saffron Huang*、Jerry Hong*、Jane Leibrock、Mo Julapalli、Thomas Millar、Jake Eaton、Chelsea Larsson、Kunal Handa、Chloe Lubinski、Ryn Linthicum、Adam Farina、Miranda Zhang、Monika Tuchowska、Deep Ganguli、Michael Stern"
+    },
+    {
+      "type": "p",
+      "text": "* Equal contribution",
+      "zh": "* 同等贡献"
+    },
+    {
+      "type": "h3",
+      "text": "Acknowledgments",
+      "zh": "致谢"
+    },
+    {
+      "type": "p",
+      "text": "Saffron Huang and Jerry Hong co-led the project. Jerry Hong and Jane Leibrock designed the survey and interviews, while Saffron Huang and Jerry Hong designed the longitudinal analysis. Saffron Huang and Jerry Hong analyzed the data. Saffron Huang wrote the blog post with editorial support from Jake Eaton. Mo Julapalli and Thomas Millar helped with engineering and implementation of the study. Chelsea Larsson and Kunal Handa contributed to study design. Chloe Lubinski and Ryn Linthicum scoped out the areas of concern that later informed the survey measures. Adam Farina led communications. Miranda Zhang helped with operations. Jerry Hong and Monika Tuchowska designed the figures. Deep Ganguli and Michael Stern advised and supported the project.",
+      "zh": "Saffron Huang 和 Jerry Hong 共同领导了该项目。Jerry Hong 和 Jane Leibrock 设计了调查和访谈，Saffron Huang 和 Jerry Hong 设计了纵向分析。Saffron Huang 和 Jerry Hong 分析了数据。Saffron Huang 撰写了博客文章，Jake Eaton 提供了编辑支持。Mo Julapalli 和 Thomas Millar 帮助了该研究的工程和实施。Chelsea Larsson 和 Kunal Handa 为研究设计做出了贡献。Chloe Lubinski 和 Ryn Linthicum 界定了后来为调查指标提供依据的关注领域。Adam Farina 领导了传播工作。Miranda Zhang 帮助了运营工作。Jerry Hong 和 Monika Tuchowska 设计了图表。Deep Ganguli 和 Michael Stern 为项目提供了建议和支持。"
+    },
+    {
+      "type": "p",
+      "text": "Suzanne Wang and Miles McCain helped create the infrastructure that enabled analysis. Heather Whitney, Ankur Rathi, Aisling Keenan, Lindsay Harris, Katie Kennedy, and David Saunders provided legal and privacy guidance. Additionally, we thank Ruth Appel, Ishita Dasgupta, Alex Foss, Jenn Guadagno, Esther Howe, Matt Kearney, Sarah Pollack, Szymon Sacher, and the entire Societal Impacts team for their helpful ideas, discussion, feedback, and support.",
+      "zh": "Suzanne Wang 和 Miles McCain 帮助创建了使分析成为可能的基础设施。Heather Whitney、Ankur Rathi、Aisling Keenan、Lindsay Harris、Katie Kennedy 和 David Saunders 提供了法律和隐私指导。此外，我们感谢 Ruth Appel、Ishita Dasgupta、Alex Foss、Jenn Guadagno、Esther Howe、Matt Kearney、Sarah Pollack、Szymon Sacher 以及整个 Societal Impacts 团队提供的有益想法、讨论、反馈和支持。"
+    },
+    {
+      "type": "p",
+      "text": "We also appreciate the comments and discussion from Nathanael Fast (University of Southern California), Matt Killingsworth (University of Pennsylvania), Tim Lomas (Harvard University), and Jacqueline Nesi (Brown University).",
+      "zh": "我们也感谢 Nathanael Fast（University of Southern California）、Matt Killingsworth（University of Pennsylvania）、Tim Lomas（Harvard University）和 Jacqueline Nesi（Brown University）的评论和讨论。"
+    },
+    {
+      "type": "p",
+      "text": "This work is made possible by everyone at Anthropic.",
+      "zh": "这项工作由 Anthropic 的每一个人使之成为可能。"
+    },
+    {
+      "type": "h3",
+      "text": "Citation",
+      "zh": "引用"
+    },
+    {
+      "type": "code",
+      "text": "@techreport{huang2026wellbeing,\nauthor = {Saffron Huang and Jerry Hong and Jane Leibrock and Mo Julapalli and Thomas Millar and Jake Eaton and Chelsea Larsson and Kunal Handa and Chloe Lubinski and Ryn Linthicum and Adam Farina and Miranda Zhang and Monika Tuchowska and Deep Ganguli and Michael Stern},\ntitle = {Wellbeing and {AI} use: a study of 2,000 {Claude} users},\ndate = {2026-12-02},\nyear = {2026},\nurl = {https://www.anthropic.com/research/wellbeing-ai-use},\ninstitution = {Anthropic},\n}"
+    }
+  ],
+  "translationStatus": "translated",
+  "translatedBlocks": 88,
+  "totalBlocks": 88
+}
