@@ -14,341 +14,341 @@
   "url": "https://www.anthropic.com/research/claude-black-hole-physics",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:15.838Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:52.683039Z",
   "blocks": [
     {
       "type": "p",
       "text": "Modern physics rests on two frameworks: general relativity and quantum mechanics. General relativity describes very large things, like stars; quantum mechanics describes very small things, such as atoms. Both are astonishingly good at predicting how the universe behaves, but they’re mathematically incompatible. Finding a theory that unites them—“quantum gravity”—is one of the field’s biggest goals. Black holes are a natural testing ground, because they’re one of the few areas where both relativity and quantum mechanics matter—they pack immense mass into a very small space.",
-      "zh": null
+      "zh": "现代物理学建立在两个框架之上：广义相对论和量子力学。广义相对论描述非常大的事物，例如恒星；量子力学描述非常小的事物，例如原子。两者在预测宇宙如何运行方面都出奇地出色，但它们在数学上并不相容。找到一个能将两者统一起来的理论——“量子引力”——是这一领域最大的目标之一。黑洞是天然的试验场，因为它们是少数几个相对论和量子力学都至关重要的领域之一——它们把巨大的质量压缩进非常小的空间。"
     },
     {
       "type": "p",
       "text": "One of the most useful tools for studying quantum gravity is called holographic duality . The real universe has three dimensions of space and one of time, which relativity combines into four-dimensional spacetime. But physicists studying quantum gravity often work with simpler model universes that they can understand in more detail.",
-      "zh": null
+      "zh": "研究量子引力最有用的工具（tool）之一叫作全息对偶。真实宇宙有三个空间维度和一个时间维度，相对论将它们合并为四维时空。但研究量子引力的物理学家经常使用更简单的模型宇宙，以便更细致地理解它们。"
     },
     {
       "type": "p",
       "text": "The basic idea of holographic duality is that some of these theoretical universes can be described in two ways: as a complete universe with gravity and spacetime, and in quantum terms, with no gravity at all, “written” on the universe’s outer boundary. Just as a real hologram encodes a 3D image on a 2D plane, the quantum model encodes all the information of the universe in one dimension fewer (a universe with four dimensions of space, for instance, can be fully described by a quantum theory with three). This lets physicists turn hard questions about gravity into questions about quantum physics, which are sometimes easier to answer.",
-      "zh": null
+      "zh": "全息对偶的基本思想是，其中一些理论宇宙可以用两种方式描述：一种是包含引力和时空的完整宇宙；另一种是用量子语言描述、完全没有引力、“写”在宇宙外边界上的版本。正如真实的全息图把三维图像编码在二维平面上，量子模型也用少一个维度编码宇宙的全部信息（例如，一个有四个空间维度的宇宙，可以由一个三维的量子理论完整描述）。这让物理学家能把关于引力的难题转化为关于量子物理的问题，而后者有时更容易回答。"
     },
     {
       "type": "p",
       "text": "The first problem Claude solved concerns what happens when you heat up one of these theoretical universes. At low temperatures, the universe fills up with a gas of particles. Above a certain temperature, a black hole forms instead. In 1983, Stephen Hawking and Don Page showed that this switch is abrupt: it’s a phase transition, similar to how water suddenly boils at 100°C. But Hawking and Page’s calculation relies on general relativity, which holds only when the universe is vast, compared with the tiny scale at which that description breaks down. As the theoretical universe shrinks toward that smaller scale, spacetime loses any definite shape and becomes blurry, and nobody knows how to do the calculation on the gravity side of the duality. On the quantum side, though, the same situation can be calculated, at least in principle.",
-      "zh": null
+      "zh": "Claude 解决的第一个问题，关乎加热其中一个理论宇宙时会发生什么。在低温下，宇宙充满粒子气体。超过某个温度后，形成的则是一个黑洞。1983 年，Stephen Hawking 和 Don Page 表明，这种转变是突变的：它是一种相变，类似于水在 100°C 时突然沸腾。但 Hawking 和 Page 的计算依赖广义相对论，而广义相对论只有当宇宙相对于那个描述失效的微小尺度足够广袤时才成立。当理论宇宙缩小并逼近那个更小的尺度时，时空失去了任何确定的形状，变得模糊不清，也没有人知道如何在对偶的引力一侧进行计算。不过，在量子一侧，至少原则上可以计算同样的情形。"
     },
     {
       "type": "p",
       "text": "In 1999, physicists found that there was a phase transition in that regime as well. But they didn’t know whether it was abrupt, like Hawking and Page’s, or smooth. In 2003, a group of physicists set out the calculation that would settle the question , but it was extremely complex and was never completed. Claude did it by running a small research group of copies of itself, in which it worked out almost every piece of the calculation independently and checked its math against known results. It showed that the phase transition is abrupt. The same sudden switch appears at both extremes, suggesting that black hole formation isn’t just a feature of relativity but is actually built into the underlying quantum theory.",
-      "zh": null
+      "zh": "1999 年，物理学家发现，在那个区间里也存在相变。但他们不知道它是像 Hawking 和 Page 的相变那样突变，还是平滑的。2003 年，一组物理学家列出了能够解决这一问题的计算，但它极其复杂，从未完成。Claude 通过运行一个由自身副本组成的小型研究组完成了计算，其中它几乎独立推导了计算的每一个部分，并用已知结果核对了自己的数学。它表明相变是突变的。同样的突然转变出现在两个极端，表明黑洞形成不只是相对论的一个特征，而是实际上内建于底层的量子理论之中。"
     },
     {
       "type": "p",
       "text": "The second problem concerns a simplified theoretical universe with two dimensions of space instead of three. This universe is straightforward enough to study in detail, but still has black holes and other mysteries similar to those of our own universe. Even in this simpler universe, physicists don’t know how to create a full theory of quantum gravity, so they approach it from the other direction: rather than building a single, correct theory, they try to rule out wrong ones by showing that they are internally inconsistent. This method is called bootstrapping .",
-      "zh": null
+      "zh": "第二个问题关乎一个简化的理论宇宙，它只有两个空间维度，而不是三个。这个宇宙足够简单，可以细致研究，但仍然有黑洞以及与我们宇宙类似的其他谜团。即使在这个更简单的宇宙中，物理学家也不知道如何构建完整的量子引力理论，因此他们从相反方向着手：与其构建一个单一、正确的理论，不如通过证明错误理论内部不一致来排除它们。这种方法叫作自举（bootstrap）。"
     },
     {
       "type": "p",
       "text": "Since 2009, physicists have used a version of this method to set a ceiling on how heavy the lightest black hole in such a universe could be. Any theory that breaks the ceiling is ruled out, and each lowering of the ceiling narrows the search. Results from numerical calculations hinted at where the best possible ceiling lay, but they couldn’t prove it, and the best proven ceiling was well short of what the numerical results suggested.",
-      "zh": null
+      "zh": "自 2009 年以来，物理学家一直使用这种方法的一个版本，为这类宇宙中最轻黑洞的质量设定上限。任何突破上限的理论都会被排除，而上限每降低一次，搜索范围就缩小一分。数值计算的结果暗示了最佳上限可能在哪里，但无法证明它，而已证明的最佳上限远未达到数值结果所暗示的水平。"
     },
     {
       "type": "p",
       "text": "Claude Fable 5.2 noticed a pattern in the numerical results that physicists had missed and borrowed a method from elsewhere in math and physics to calculate the precise ceiling for the simplest version of this technique and prove that it could not be lowered. It doesn’t identify the correct theory, but it may point physicists in the right direction.",
-      "zh": null
+      "zh": "Claude Fable 5.2 注意到了数值结果中物理学家错过的一个模式，并借用了数学和物理学其他领域的一种方法，计算出这一技术最简单版本下的精确上限，并证明它无法再降低。它没有确定正确的理论，但可能为物理学家指明正确的方向。"
     },
     {
       "type": "p",
       "text": "Neither result describes our own universe directly, and neither has practical applications, but both contribute to a long-running theoretical effort to understand how quantum mechanics and relativity fit together.",
-      "zh": null
+      "zh": "这两个结果都不直接描述我们自己的宇宙，也没有实际应用，但两者都为一项长期理论工作作出了贡献：理解量子力学与相对论如何契合在一起。"
     },
     {
       "type": "p",
       "text": "In the rest of this post, we explain in more detail what each problem was and what Claude did to solve them.",
-      "zh": null
+      "zh": "在这篇文章的其余部分，我们将更详细地解释每个问题是什么，以及 Claude 做了什么来解决它们。"
     },
     {
       "type": "h2",
       "text": "A note about Claude’s methods",
-      "zh": null
+      "zh": "关于 Claude 方法的一点说明"
     },
     {
       "type": "p",
       "text": "In August, an Anthropic researcher, Hongbin Chen, was testing Claude’s capabilities as a side project. He asked Claude to draw up a list of interesting open problems in theoretical physics, specifically focusing on black holes and the bootstrap method. Claude came back hours later with 22 candidates, and Hongbin set up separate agents to work on each one; they could read each other’s progress posts and collaborate when working on related problems. The agents ran in the background, with no special setup, for about six weeks.",
-      "zh": null
+      "zh": "8 月，Anthropic 研究员 Hongbin Chen 把测试 Claude 的能力当作一个业余项目。他让 Claude 列出一份理论物理中有趣的开放问题清单，特别聚焦黑洞和自举方法。几个小时后，Claude 给出了 22 个候选问题，Hongbin 为每个问题都设置了单独的 agent；它们可以阅读彼此的进展帖子，并在处理相关问题时协作。这些 agent 在后台运行，没有任何特殊设置，持续了大约六周。"
     },
     {
       "type": "p",
       "text": "The agents solved the two problems in this post. One was the Hawking-Page phase transition, the question of when a hot gas turns into a black hole. Weeks after one of the agents reached a solution, a physicist, who had independently used Claude to tackle the same problem, shared his result, and a colleague realized that Hongbin’s agent had reached the same answer earlier. The two solutions used different methods, so they were a useful check on each other.",
-      "zh": null
+      "zh": "这些 agent 解决了本文中的两个问题。其中一个是 Hawking-Page 相变，即热气体何时变成黑洞的问题。在其中一个 agent 得出解法的几周后，一位曾独立使用 Claude 处理同一问题的物理学家分享了自己的结果，一位同事意识到 Hongbin 的 agent 更早得出了同样的答案。两个解法使用了不同的方法，因此对彼此都是有用的核对。"
     },
     {
       "type": "p",
       "text": "The modular bootstrap result came from several agents. The one that was assigned the problem spotted the pattern in the numerical results when surveying the bootstrap literature, and another one—which was working on a mathematically related problem about how tightly spheres can be packed into a high-dimensional space—turned that pattern into a method. It found that this method reproduced a sphere-packing result recently proved by an OpenAI model . Claude then applied the same method to the bootstrap problem, which an earlier Claude agent had tried, and failed, to solve in 61 parallel attempts. Two other agents also independently arrived at the same answer. One half of the final proof, showing that the ceiling can’t be lowered, follows the strategy of the OpenAI proof. In September, the results were formally verified in Lean, a computerized proof checker. Claude then wrote the paper with minimal guidance, and a physicist checked every main result.",
-      "zh": null
+      "zh": "模自举（modular bootstrap）的结果来自多个 agent。被分配该问题的 agent 在查阅自举文献时发现了数值结果中的模式，另一个 agent——它当时正在处理一个数学上相关的问题，即球体能多紧密地堆积进高维空间——把那个模式转化为一种方法。它发现，这种方法重现了一个最近由 OpenAI 模型证明的球堆积结果。随后 Claude 把同样的方法应用于自举问题；此前一个 Claude agent 曾以 61 次并行尝试试图解决它，但失败了。另外两个 agent 也独立得出了同样的答案。最终证明的一半——表明上限无法再降低——遵循 OpenAI 证明的策略。9 月，这些结果在 Lean（一个计算机证明检查器）中得到形式化验证。随后 Claude 在极少指导下写出了论文，一位物理学家检查了每一个主要结果。"
     },
     {
       "type": "h2",
       "text": "The Hawking-Page transition",
-      "zh": null
+      "zh": "Hawking-Page 转变"
     },
     {
       "type": "p",
       "text": "To understand the first problem, we need to start with something much more familiar: a walk through New York City.",
-      "zh": null
+      "zh": "要理解第一个问题，我们需要从一件熟悉得多的事情开始：在纽约市散步。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/2119f27c7247c0d4f5a23749c13014bff2a6ceae.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "Street map of Midtown Manhattan showing two routes from Penn Station (A) to the High Line (B). Path 1, in red, goes west and then south; Path 2, in blue, goes south and then west.",
       "caption": "Two equally good routes from Penn Station (A) to the High Line entrance (B). In theory, a quantum particle can take both simultaneously.",
-      "captionZh": null
+      "captionZh": "从 Penn Station（A）到 High Line 入口（B）的两条同样好的路线。理论上，一个量子粒子可以同时走两条。"
     },
     {
       "type": "p",
       "text": "Imagine that you’re heading from Penn Station to the High Line entrance on West 30th Street and 10th Avenue, and there are two equally good routes. You could walk west along West 33rd Street and turn south, or head south first and then walk west along West 30th Street. Either way, you have to pick one. In the quantum world, though, that’s not true: a particle can take both routes simultaneously.",
-      "zh": null
+      "zh": "想象你正从 Penn Station 前往位于 West 30th Street 与 10th Avenue 的 High Line 入口，有两条同样好的路线。你可以沿 West 33rd Street 向西走再转向南，也可以先向南再沿 West 30th Street 向西走。无论哪种，你都必须选一条。但在量子世界里并非如此：一个粒子可以同时走两条路线。"
     },
     {
       "type": "p",
       "text": "This is most clearly demonstrated in the famous double-slit experiment. In this test, you fire particles, one at a time, at a barrier cut with two narrow slits, and record where, on a screen behind it, each one lands. Each particle lands at a particular point on the screen, as a particle should. But as you fire more of them, they build up a pattern of stripes that would only be possible if each one had passed through both slits, like a wave.",
-      "zh": null
+      "zh": "这一点在著名的双缝实验中表现得最清楚。在这个实验中，你把粒子逐个射向一块刻有两条窄缝的屏障，并记录每个粒子落在屏障后方屏幕的什么位置。每个粒子都落在屏幕上的一个特定点，正如粒子应有的表现。但当你发射更多粒子时，它们会累积出一种条纹图案，而这种图案只有在每个粒子都像波一样穿过两条缝时才可能出现。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/1993547fd83090335eb0e476fdf049fb340a9422.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "Diagram of the double-slit experiment. Two paths lead from an electron source (A) through two slits in a barrier to the same point (B) on a screen. Beside the screen, individual electron hits build up into a pattern of bright and dark stripes.",
       "caption": "The double-slit experiment. When electrons are fired one at a time from a source (A) toward a barrier with two slits, each lands at a single point on the screen. The hits build up a pattern of stripes that is only possible if each one passed through both slits.",
-      "captionZh": null
+      "captionZh": "双缝实验。当电子从源头（A）逐个射向一块带两条缝的屏障时，每个电子都落在屏幕上的一个点上。这些落点累积出的条纹图案，只有在每个电子都穿过两条缝时才可能出现。"
     },
     {
       "type": "p",
       "text": "To predict what a quantum particle will do more generally, physicists have to add up every path it could possibly take, known as its possible histories . Not every history counts equally; some contribute far more to the sum than others. It’s an extravagant and mysterious way to describe how a single particle behaves, but it’s also one of the most successful ideas in physics.",
-      "zh": null
+      "zh": "要更一般地预测一个量子粒子会做什么，物理学家必须把它的每一条可能路径都加起来，这些路径称为它的可能历史。并非每条历史的权重相同；有些对总和的贡献远大于其他。描述单个粒子的行为，这是一种奢侈而神秘的方式，但它也是物理学最成功的思想之一。"
     },
     {
       "type": "p",
       "text": "This approach, known as the “sum over histories,” is well established for particles and anything made of them. But what about gravity? Einstein showed that gravity is a consequence of curved spacetime: objects with mass bend space and time around them, and we feel that bending as gravity. In a quantum theory of gravity, therefore, what gets summed over is the shape of spacetime itself, rather than just the paths of particles moving through it. To make predictions in a quantum theory of gravity, we would have to add up every shape that the universe could possibly take, and nobody yet knows how to do that. Much of modern quantum gravity research is an attempt to work it out.",
-      "zh": null
+      "zh": "这种方法称为“历史求和”，对于粒子以及由粒子构成的任何事物都已确立。但引力呢？Einstein 表明，引力是时空弯曲的结果：有质量的物体弯曲其周围的空间和时间，我们感受到这种弯曲，即引力。因此，在量子引力理论中，被求和的是时空本身的形状，而不仅仅是粒子在其中运动的路径。要在量子引力理论中作出预测，我们必须把宇宙可能采取的每一种形状都加起来，而目前还没有人知道如何做到。现代量子引力研究的很大一部分，就是试图弄清这一点。"
     },
     {
       "type": "p",
       "text": "Hawking and Page found a case where this sum is simple enough to handle but still interesting. To explain Hawking and Page’s work, we need to imagine a different kind of universe, called anti-de Sitter spacetime. Imagine you’re standing in a giant bowl. No matter how hard you throw an object, it will always roll back to the place you threw it from.",
-      "zh": null
+      "zh": "Hawking 和 Page 找到了一个这种求和简单到可以处理、但仍然有趣的情形。要解释 Hawking 和 Page 的工作，我们需要想象另一种宇宙，称为反德西特（anti-de Sitter）时空。想象你站在一个巨大的碗里。无论你多用力抛掷一个物体，它总会滚回你抛出的地方。"
     },
     {
       "type": "p",
       "text": "Our universe isn’t like that. The difference comes down to a quantity called the cosmological constant , which describes the energy of empty space. In our universe, this energy is positive, which makes space expand ever faster. In anti-de Sitter spacetime, the energy is negative, so everything is pulled back to where it started. Hawking and Page chose this universe for their calculation because of how it behaves when it heats up: the bowl keeps heat in so it can stay at a steady temperature.",
-      "zh": null
+      "zh": "我们的宇宙并非如此。差异源于一个称为宇宙学常数的量，它描述真空的能量。在我们的宇宙中，这种能量是正的，使空间加速膨胀。在反德西特时空中，能量是负的，因此一切都被拉回起点。Hawking 和 Page 选择这个宇宙进行计算，是因为它加热时的行为：这个碗能留住热量，从而保持稳定的温度。"
     },
     {
       "type": "p",
       "text": "At any given temperature, two histories matter far more than all the others. Here, a “history” means an entire version of the universe: a particular shape of spacetime, along with everything in it. In one, the bowl is filled with an ordinary gas of particles—including gravitons, the particles believed to carry gravity. In the other, it contains a black hole. Whichever contributes more to the sum is, in effect, what we would observe—it “wins.” At low temperatures, the gas history wins, and the universe is full of gas; at high temperatures, the black-hole history wins, and the universe contains a black hole. At one particular temperature—which physicists now call the Hawking-Page temperature—the universe switches abruptly from one to the other. This is the phase transition.",
-      "zh": null
+      "zh": "在任何给定温度下，有两条历史的重要性远超其他所有历史。这里的“历史”指整个版本的宇宙：一种特定的时空形状，以及其中一切。在一条历史中，碗里充满普通的粒子气体——包括引力子，即被认为携带引力的粒子。在另一条历史中，碗里包含一个黑洞。哪一条对总和的贡献更大，实际上就是我们会观察到的——它“获胜”。在低温下，气体历史获胜，宇宙充满气体；在高温下，黑洞历史获胜，宇宙包含一个黑洞。在某个特定温度——物理学家现在称之为 Hawking-Page 温度——宇宙从一种状态突变到另一种。这就是相变。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/d913081b89811f38ba99ed3b443810f802c4895c.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "A bar running from cold to hot. The cold side is blue and labeled “the graviton gas wins”; the hot side is red and labeled “the black hole wins.” A line marks the Hawking-Page temperature, where one switches to the other.",
       "caption": "Which history wins depends on temperature. Below the Hawking-Page temperature (black line), the universe is filled with a gas of particles, including gravitons; above it, the universe contains a black hole.",
-      "captionZh": null
+      "captionZh": "哪条历史获胜取决于温度。低于 Hawking-Page 温度（黑线）时，宇宙充满粒子气体，包括引力子；高于该温度时，宇宙包含一个黑洞。"
     },
     {
       "type": "p",
       "text": "It’s a rare case where we can see two very different shapes of spacetime competing in the sum over histories, and can say which one wins.",
-      "zh": null
+      "zh": "这是一个罕见的情形，我们能看到两种非常不同的时空形状在历史求和中竞争，并能说出哪一种获胜。"
     },
     {
       "type": "p",
       "text": "This is where the holographic principle enters the story. In the 1970s, Jacob Bekenstein and Hawking found that the amount of information a black hole can hold is proportional to its surface area, not to its volume. That’s very different from ordinary matter, where every bit of volume holds roughly the same amount of information.",
-      "zh": null
+      "zh": "全息原理正是在这里进入故事。20 世纪 70 年代，Jacob Bekenstein 和 Hawking 发现，黑洞能容纳的信息量与其表面积成正比，而不是与其体积成正比。这与普通物质非常不同，在普通物质中，每一小块体积容纳的信息量大致相同。"
     },
     {
       "type": "p",
       "text": "In the early 1990s, Gerard ’t Hooft and Leonard Susskind proposed that this idea applies to gravity in general—that everything inside a region of space can be fully described by the information on its boundary, just as a flat hologram can display a three-dimensional image. In 1997, Juan Maldacena formalized the idea further. Gravity inside the anti-de Sitter bowl, he argued, is equivalent to an ordinary quantum theory of particles, with no gravity at all, existing on the rim of the bowl (the universe’s outer boundary). These are the gravity side and the quantum side of the duality we described in the introduction—they’re two languages for describing the same underlying reality.",
-      "zh": null
+      "zh": "20 世纪 90 年代初，Gerard ’t Hooft 和 Leonard Susskind 提出，这一思想普遍适用于引力——空间区域内的一切都可以由其边界上的信息完整描述，正如平面全息图可以显示三维图像。1997 年，Juan Maldacena 进一步形式化了这一思想。他认为，反德西特碗内部的引力，等价于一个普通的粒子量子理论，完全没有引力，存在于碗的边缘（宇宙的外边界）上。这就是我们在引言中描述的对偶的引力侧和量子侧——它们是描述同一底层现实的两种语言。"
     },
     {
       "type": "p",
       "text": "In the case Claude studied, the quantum theory on the rim is called N=4 super Yang-Mills theory. It’s related to the theories that describe how particles interact in the real universe, but it has extra symmetries that make it much easier for physicists to work with. (Claude has worked with this theory before, calculating how particles interact within it to a new level of precision .) Since the gravity side predicts two histories competing with each other, the obvious question is: does N=4 super Yang-Mills theory (the quantum side) show the same thing?",
-      "zh": null
+      "zh": "在 Claude 研究的情形中，边缘上的量子理论称为 N=4 超 Yang-Mills 理论。它与描述真实宇宙中粒子如何相互作用的理论相关，但具有额外的对称性，使物理学家更容易处理。（Claude 以前处理过这一理论，以新的精度水平计算了其中粒子如何相互作用。）既然引力侧预测了两条相互竞争的历史，一个显而易见的问题是：N=4 超 Yang-Mills 理论（量子侧）是否表现出同样的现象？"
     },
     {
       "type": "p",
       "text": "For now, physicists can analyze this theory in detail only when its particles barely interact with each other, a condition known as weak coupling . This is the opposite end of the spectrum from where Hawking and Page’s gravitational calculation works. Weak coupling on the quantum side corresponds to the small, blurry universe on the gravity side. So there was no guarantee that any of Hawking and Page’s findings would hold there.",
-      "zh": null
+      "zh": "目前，物理学家只能在粒子几乎不相互作用时细致分析这一理论，这种条件称为弱耦合。这与 Hawking 和 Page 的引力计算有效的那一端恰好相反。量子侧的弱耦合对应引力侧那个小而模糊的宇宙。因此，没有任何保证 Hawking 和 Page 的发现会在那里成立。"
     },
     {
       "type": "p",
       "text": "Remarkably, they do. Bo Sundborg in 1999, and after him Ofer Aharony, Joseph Marsano, Shiraz Minwalla, Kyriakos Papadodimas, and Mark Van Raamsdonk, showed that even at weak coupling, the theory on the rim goes through a transition as it heats up. This is its counterpart of the switch from gas to black hole inside the bowl. But it was still unknown whether this transition is abrupt, like Hawking and Page’s, or smooth and gradual.",
-      "zh": null
+      "zh": "值得注意的是，它们确实成立。Bo Sundborg 在 1999 年，以及在他之后 Ofer Aharony、Joseph Marsano、Shiraz Minwalla、Kyriakos Papadodimas 和 Mark Van Raamsdonk，表明即使在弱耦合下，边缘上的理论在加热时也会经历一次转变。这是碗内从气体到黑洞转变的对应物。但当时仍不清楚这种转变是像 Hawking 和 Page 的那样突变，还是平滑渐进的。"
     },
     {
       "type": "p",
       "text": "When particles barely interact, physicists have to calculate how they behave one step at a time. They start with a simplified version of the theory in which particles don’t interact at all. Then they add a series of corrections, each more precise and harder to compute than the last. Physicists call these steps loops . In 2003, Aharony and his colleagues realized that whether the phase transition was an abrupt jump, as Hawking and Page predicted, or gradual, hinged on a single number that appeared only three loops in. Computing that number involves many thousands of terms, known as diagrams—far too many to work through by hand. In 2005, the same group completed the calculation for a simpler cousin of the theory and found an abrupt transition. But the version for N=4 super Yang-Mills, more than 10 times larger, was never completed.",
-      "zh": null
+      "zh": "当粒子几乎不相互作用时，物理学家必须一步一步地计算它们的行为。他们从理论的简化版本开始，其中粒子完全不相互作用。然后他们加入一系列修正，每一步都比上一步更精确、更难计算。物理学家称这些步骤为圈（loops）。2003 年，Aharony 和他的同事意识到，相变究竟是 Hawking 和 Page 预测的突变跳跃，还是渐进的，取决于一个只在三圈时才出现的数字。计算这个数字涉及成千上万项，称为图——多到无法手工完成。2005 年，同一组人完成了该理论一个更简单“表亲”版本的计算，发现了突变转变。但 N=4 超 Yang-Mills 的版本规模大 10 倍以上，从未完成。"
     },
     {
       "type": "p",
       "text": "The scale of the computational problem, while daunting, wasn’t the only obstacle to completing the calculation. There was a conceptual issue, as well: naively adding up all the parts of the calculation gives an infinite answer, and those infinities have to be tamed carefully to extract a meaningful result.",
-      "zh": null
+      "zh": "计算问题的规模固然令人望而生畏，但它不是完成计算的唯一障碍。还有一个概念性问题：天真地把计算的各部分相加会得到无穷大的答案，必须小心驯服这些无穷大，才能提取有意义的结果。"
     },
     {
       "type": "p",
       "text": "To solve the problem, Claude ran a small research group of agents, all copies of itself. Almost every piece of the calculation was done twice, by agents acting independently. For extra consistency checks, parts of the calculation could also be compared to previous results in the literature.",
-      "zh": null
+      "zh": "为了解决这个问题，Claude 运行了一个由 agent 组成的小型研究组，它们都是 Claude 自身的副本。计算的几乎每个部分都由独立行动的 agent 做了两次。为了额外的自洽性检查，计算的部分还可以与文献中先前的结果比较。"
     },
     {
       "type": "p",
       "text": "The result Claude found is an abrupt jump as the temperature rises, exactly analogous to what Hawking and Page had found using the sum over spacetime histories. The emerging picture is very simple: the transition is abrupt at both weak and strong coupling—the blurry and the smooth ends, in the gravity description. The most natural possibility is that it stays abrupt everywhere in between.",
-      "zh": null
+      "zh": "Claude 发现的结果是随温度升高而出现的突变跳跃，恰好与 Hawking 和 Page 用时空历史求和发现的结果类似。浮现出的图景非常简单：转变在弱耦合和强耦合下都是突变的——在引力描述中，即模糊端和平滑端。最自然的可能性是，它在中间的任何地方都保持突变。"
     },
     {
       "type": "p",
       "text": "This is a beautiful outcome. It shows that a calculation using the sum over histories in gravity qualitatively matches the behavior of an ordinary quantum theory with no gravity at all.",
-      "zh": null
+      "zh": "这是一个优美的结果。它表明，用引力中的历史求和进行的计算，在定性上与一个完全没有引力的普通量子理论的行为相符。"
     },
     {
       "type": "p",
       "text": "Many open questions remain. The abrupt transition Claude found is very much like the one we see whenever we boil water. One interesting feature of abrupt transitions is that the losing side of the competition can survive for a while: for instance, water can be superheated above 100°C without boiling, as you could see for yourself if you were to put a cup of extremely pure water in the microwave. (But please don’t do this; it’s dangerous, and Anthropic would rather not be responsible for an epidemic of scalded readers.)",
-      "zh": null
+      "zh": "许多开放问题仍然存在。Claude 发现的突变转变，很像我们烧水时看到的转变。突变转变的一个有趣特征是，竞争中落败的一方可以存续一段时间：例如，水可以被过热到 100°C 以上而不沸腾，如果你把一杯极纯净的水放进微波炉，你可以亲眼看到。（但请不要这样做；这很危险，Anthropic 也不希望为一场烫伤读者的流行病负责。）"
     },
     {
       "type": "p",
       "text": "Something similar happens here. Above the Hawking-Page temperature, the hot gas of gravitons and other particles can survive for a long time in a superheated state. But at a higher temperature it can no longer survive: this is another transition, the Hagedorn transition, which is a characteristic signature of string theory. On the gravity side, that transition has many interesting properties of its own, and it would be valuable to check in detail whether they also appear in N=4 super Yang-Mills theory.",
-      "zh": null
+      "zh": "类似的事情也发生在这里。高于 Hawking-Page 温度时，引力子和其他粒子的热气体可以在过热状态下存续很长时间。但在更高温度下，它无法再存续：这是另一种转变，即 Hagedorn 转变，它是弦理论的一个特征标志。在引力侧，那种转变本身有许多有趣的性质，细致检查它们是否也出现在 N=4 超 Yang-Mills 理论中将很有价值。"
     },
     {
       "type": "p",
       "text": "Another open question concerns the other possible histories of spacetime. Hawking and Page considered three: one in which their model universe is filled with gas, one that contains a large black hole, and one containing a smaller black hole that never comes to dominate the sum over histories. In principle, there are many more possible histories. As far as anyone knows, none of them ever dominates. But given certain changes to the starting conditions—if the universe is set spinning, for instance, or given a fixed amount of energy or charge—then some of these histories do take over. Working out exactly which ones win, and when, is an interesting problem for the future.",
-      "zh": null
+      "zh": "另一个开放问题关乎时空的其他可能历史。Hawking 和 Page 考虑了三条：一条是他们的模型宇宙充满气体，一条包含一个大黑洞，一条包含一个较小的黑洞，后者从不在历史求和中占主导。原则上，还有许多其他可能的历史。据任何人所知，它们中没有一条曾经占主导。但在某些初始条件改变的情况下——例如让宇宙旋转，或给它固定的能量或电荷——其中一些历史确实会接管。确切算出哪些历史获胜、何时获胜，是未来一个有趣的问题。"
     },
     {
       "type": "h2",
       "text": "The modular bootstrap",
-      "zh": null
+      "zh": "模自举"
     },
     {
       "type": "p",
       "text": "As we saw earlier, one useful model universe has just two dimensions of space and one of time: it’s called “3D gravity” because it describes gravity in three spacetime dimensions. According to the principle of holographic duality, 3D gravity inside the anti-de Sitter bowl is equivalent to an ordinary quantum theory living on the bowl’s rim.",
-      "zh": null
+      "zh": "正如我们前面看到的，一个有用的模型宇宙只有两个空间维度和一个时间维度：它称为“3D 引力”，因为它描述三维时空中的引力。根据全息对偶原理，反德西特碗内部的 3D 引力等价于生活在碗边缘上的一个普通量子理论。"
     },
     {
       "type": "p",
       "text": "As a model, 3D gravity is much simpler than the real thing, but it still allows for black holes and many of the same mysteries. It provides a useful laboratory for studying the sum over spacetime histories. It’s also a good place to test the idea that spacetime isn’t a basic ingredient of the universe, but emerges from something deeper. In general relativity, black holes look smooth. But in quantum gravity, if you zoom in to the smallest scales—the Planck length, around 10 -35 meters, where quantum effects on gravity become impossible to ignore—black holes are made of an enormous number of tiny, individual building blocks. Physicists believe the same is true in our own, four-dimensional universe, but the 3D version is much easier to analyze with holographic duality.",
-      "zh": null
+      "zh": "作为模型，3D 引力比真实情形简单得多，但它仍然允许黑洞存在，并保留许多同样的谜团。它为研究时空历史求和提供了一个有用的实验室。它也是检验这样一种思想的好地方：时空不是宇宙的基本成分，而是从更深层的东西中涌现出来的。在广义相对论中，黑洞看起来是光滑的。但在量子引力中，如果你放大到最小尺度——Planck 长度，约 10^-35 米，在那里引力的量子效应变得无法忽视——黑洞由数量巨大的微小、独立的构件组成。物理学家相信，我们自己的四维宇宙也是如此，但 3D 版本用全息对偶分析起来容易得多。"
     },
     {
       "type": "p",
       "text": "Claude’s results build on a method called the bootstrap, a general strategy for solving quantum theories. Counterintuitively, the strategy doesn’t try to solve a theory directly. For 3D gravity, that isn’t even possible, because nobody knows how to define the theory precisely. Instead, the bootstrap rules theories out by showing that they contradict themselves. Physicists scan over all possible quantum theories and try to eliminate them one by one.",
-      "zh": null
+      "zh": "Claude 的结果建立在一种称为自举的方法之上，这是求解量子理论的一般策略。反直觉的是，该策略并不试图直接求解一个理论。对于 3D 引力，那甚至是不可能的，因为没有人知道如何精确定义该理论。相反，自举通过证明理论自相矛盾来排除它们。物理学家扫描所有可能的量子理论，试图逐一排除它们。"
     },
     {
       "type": "p",
       "text": "Remarkably, in many cases this method makes it possible to pinpoint a single quantum theory and calculate precisely how it behaves. The requirements of relativity and quantum mechanics are so demanding, and so delicately balanced, that together they rule out every alternative. In 2012, the bootstrap was used to solve a quantum field theory called the 3D critical Ising model , a simple model of magnetism that also describes water at the point where liquid and vapor become indistinguishable. Since then, it has been applied to many different quantum systems.",
-      "zh": null
+      "zh": "值得注意的是，在许多情况下，这种方法使确定单个量子理论并精确计算其行为成为可能。相对论和量子力学的要求如此苛刻、平衡如此精妙，以至于两者结合排除了每一个替代选项。2012 年，自举被用来求解一个称为 3D 临界 Ising 模型的量子场论，这是一个简单的磁性模型，也描述液体和蒸气变得不可区分时水的状态。此后，它被应用于许多不同的量子系统。"
     },
     {
       "type": "p",
       "text": "In 2009, Simeon Hellerman introduced a technique called the modular bootstrap , which applies the bootstrap method to 3D gravity. Its goal is to rule out inconsistent theories of quantum gravity in three spacetime dimensions. By combining it with other bootstrap methods, physicists hope to eventually eliminate every inconsistent theory. Whatever is left must be consistent. There could be no consistent theories, or just one, or whole families of them. Any of these outcomes would be interesting, because it would help us understand what spacetime looks like at the Planck scale in this simplified universe, and give us hints about the Planck scale in our own.",
-      "zh": null
+      "zh": "2009 年，Simeon Hellerman 引入了一种称为模自举的技术，它把自举方法应用于 3D 引力。其目标是排除三维时空中不一致的量子引力理论。通过将它与其他自举方法结合，物理学家希望最终排除每一个不一致的理论。剩下的必然是一致的。可能没有一致的理论，可能只有一个，也可能有整个家族。任何一种结果都会很有趣，因为它将帮助我们理解这个简化宇宙中 Planck 尺度上的时空是什么样子，并为我们自己宇宙的 Planck 尺度提供线索。"
     },
     {
       "type": "p",
       "text": "Here’s how the modular bootstrap works. 3D gravity in anti-de Sitter spacetime has a quantity called the central charge (c), which roughly counts how many microscopic building blocks the universe is made of. When general relativity holds, c is very large, because large black holes contain an enormous number of building blocks. A second quantity, M₁, is the mass of the lightest black hole. To run the bootstrap, physicists scan over every possible theory, with every possible value of c and M₁, and look for inconsistencies.",
-      "zh": null
+      "zh": "模自举是这样工作的。反德西特时空中的 3D 引力有一个称为中心荷（c）的量，它大致计算宇宙由多少微观构件组成。当广义相对论成立时，c 非常大，因为大黑洞包含数量巨大的构件。第二个量 M₁ 是最轻黑洞的质量。为了运行自举，物理学家扫描每一个可能的理论、c 和 M₁ 的每一个可能值，并寻找不一致之处。"
     },
     {
       "type": "p",
       "text": "To understand how that search works, we need to go back to the sum over spacetime histories. In 3D gravity, that means adding up different 3D shapes of spacetime. They can be simple, like a ball, or more complicated, like the donut and two-holed donut in the figure below. The spacetime is the inside of the shape—the dough inside the donut. Its surface, like the rim of the bowl in the earlier section, is where the quantum theory is “written,” in one fewer dimension.",
-      "zh": null
+      "zh": "要理解那种搜索如何工作，我们需要回到时空历史求和。在 3D 引力中，那意味着把不同 3D 形状的时空相加。它们可以很简单，如球体，也可以更复杂，如下图中的甜甜圈和双孔甜甜圈。时空是形状的内部——甜甜圈里面的面团。它的表面，如前一节碗的边缘，是量子理论以少一个维度“写”下的地方。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/0aaa39ce8e656316eb9cc8febaedbbe561a83e4f.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "Three shapes labeled “Spacetimes with holes”: a ball with no holes, a donut (or torus) with one hole, and a two-holed donut.",
       "caption": "Three possible shapes of spacetime in 3D gravity: a ball, a donut (or torus), and a two-holed donut. The spacetime is the inside of each shape, and the quantum theory is “written” on its surface.",
-      "captionZh": null
+      "captionZh": "3D 引力中时空的三种可能形状：球体、甜甜圈（或环面）和双孔甜甜圈。时空是每个形状的内部，量子理论“写”在它的表面上。"
     },
     {
       "type": "p",
       "text": "The modular bootstrap starts with a spacetime shaped like an ordinary, one-holed donut, or torus . There are two different ways to interpret this shape, depending on which direction we call “time” and which we call “space.” In the first, the long direction around the hole is time and the other, shorter loop, around the tube, is space. In the second, they’re swapped: the long loop is space and the shorter loop is time.",
-      "zh": null
+      "zh": "模自举从一个形状像普通单孔甜甜圈、即环面的时空开始。根据我们把哪个方向称为“时间”、哪个称为“空间”，这种形状有两种不同的解释方式。在第一种中，绕孔的长方向是时间，另一个较短的环路（绕管）是空间。在第二种中，它们互换：长环路是空间，较短环路是时间。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/9af4b5104bd6e996b926897d822e83232e5644ff.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "Two donut shapes with an arrow between them labeled “swap space and time.” On the left, time runs the long way around the hole and space is the short loop around the tube. On the right, space runs around the hole and time is the short loop.",
       "caption": "Two ways to interpret the same donut-shaped spacetime. (left) Time runs the long way around the hole, and space is represented by the shorter loop; (right) space runs the long way around, and time is represented by the shorter loop.",
-      "captionZh": null
+      "captionZh": "解释同一种甜甜圈形时空的两种方式。（左）时间沿绕孔的长方向运行，空间由较短环路表示；（右）空间沿长方向运行，时间由较短环路表示。"
     },
     {
       "type": "p",
       "text": "In calculations like these, the length of the time loop sets the temperature: the shorter the loop, the hotter the universe. So swapping the two loops trades a cold universe for a hot one. The two interpretations correspond to the two competing histories that Hawking and Page studied. In 3D gravity there are no gravitons, but there is a transition similar to the one that Claude analyzed in N=4 super Yang-Mills theory.",
-      "zh": null
+      "zh": "在这样的计算中，时间环路的长度决定温度：环路越短，宇宙越热。因此交换两个环路，就把冷宇宙换成热宇宙。这两种解释对应 Hawking 和 Page 研究的两条竞争历史。在 3D 引力中没有引力子，但有一种与 Claude 在 N=4 超 Yang-Mills 理论中分析的转变类似的转变。"
     },
     {
       "type": "p",
       "text": "Now we come to the crucial step. In relativity, space and time are on an equal footing. So it can’t matter which loop we label space and which we label time. As far as relativity is concerned, the two interpretations are equivalent, and the physics must be the same for every possible experiment.",
-      "zh": null
+      "zh": "现在我们来到关键步骤。在相对论中，空间和时间地位平等。因此，我们把哪个环路标为空间、哪个标为时间，不可能有影响。就相对论而言，两种解释是等价的，每个可能实验的物理都必须相同。"
     },
     {
       "type": "p",
       "text": "Quantum mechanics, however, treats time differently from space. To calculate anything, you pick a direction to call time and track how the system evolves along it. So, when we calculate observable quantities in quantum gravity, the two interpretations of the donut lead to calculations that look very different. But in relativity, it doesn’t matter which loop is called time, so the two calculations have to give exactly the same answer.",
-      "zh": null
+      "zh": "然而，量子力学以不同于空间的方式对待时间。要计算任何东西，你选择一个方向称为时间，并追踪系统如何沿它演化。因此，当我们在量子引力中计算可观测量时，甜甜圈的两种解释导致看起来非常不同的计算。但在相对论中，哪个环路被称为时间并不重要，所以两个计算必须给出完全相同的答案。"
     },
     {
       "type": "p",
       "text": "If we knew the theory of 3D quantum gravity, we could do both calculations and confirm that they match. We don’t, but with the bootstrap method, that isn’t a problem. Physicists scan over the possible values of c (the number of building blocks) and M₁ (the mass of the lightest black hole). For each pair of values, they try to prove that the theory would be inconsistent—that the two calculations on the donut couldn’t possibly give the same answer. This involves searching for a special mathematical object called a bootstrap functional. If physicists find one, then the theory is inconsistent, and those values are ruled out.",
-      "zh": null
+      "zh": "如果我们知道 3D 量子引力理论，我们可以做两个计算并确认它们相符。我们不知道，但用自举方法，这不是问题。物理学家扫描 c（构件数量）和 M₁（最轻黑洞质量）的可能值。对于每一对值，他们试图证明该理论将是不一致的——甜甜圈上的两个计算不可能给出相同的答案。这涉及搜索一种称为自举泛函的特殊数学对象。如果物理学家找到一个，那么该理论不一致，那些值就被排除。"
     },
     {
       "type": "p",
       "text": "The hope, supported by the bootstrap’s successes elsewhere, is that combining this approach with other bootstrap methods will eventually rule out most possible theories of 3D quantum gravity. The theories left standing would be the only ones consistent with both gravity and quantum mechanics. Physicists could then use them to explore some of the biggest questions in quantum gravity: is there only one theory? Does it rely on string theory, or are there alternatives? What are black holes made of at the microscopic level, and how do we sum over spacetime histories?",
-      "zh": null
+      "zh": "希望在于——自举在其他领域的成功支持了这一希望——将这种方法与其他自举方法结合，最终将排除大多数可能的 3D 量子引力理论。剩下的理论将是唯一同时与引力和量子力学一致的理论。物理学家随后可以用它们探索量子引力中一些最大的问题：是否只有一个理论？它是否依赖弦理论，还是有替代方案？黑洞在微观层面上由什么构成，我们如何对时空历史求和？"
     },
     {
       "type": "p",
       "text": "This strategy can work in principle, but it’s very difficult in practice, because bootstrap functionals are hard to find. What matters for quantum gravity is what happens when c is large—but the larger c gets, the harder the search becomes. In the original paper on the modular bootstrap, Hellerman proved that in any consistent theory of 3D gravity, M₁ can be no larger than c/6, up to small corrections. Theories with a heavier lightest black hole can’t possibly be consistent with both gravity and quantum mechanics.",
-      "zh": null
+      "zh": "这一策略原则上可以奏效，但在实践中非常困难，因为自举泛函很难找到。对量子引力重要的是 c 很大时发生什么——但 c 越大，搜索越困难。在关于模自举的原始论文中，Hellerman 证明，在任何一致的 3D 引力理论中，M₁ 都不能大于 c/6（至多小修正）。最轻黑洞更重的理论，不可能同时与引力和量子力学一致。"
     },
     {
       "type": "p",
       "text": "The goal of the modular bootstrap is to push this ceiling as low as possible, pinning down how heavy the lightest black hole can be. Physicists write the ceiling as M₁ ≤ c/Λ. A lower ceiling means a larger number Λ. The results below, including Claude’s, concern the simplest and most-studied version of the method, which ignores how the black holes spin.",
-      "zh": null
+      "zh": "模自举的目标是把这个上限尽可能压低，确定最轻黑洞能有多重。物理学家把上限写为 M₁ ≤ c/Λ。更低的上限意味着更大的 Λ。下面的结果，包括 Claude 的结果，关乎该方法最简单、研究最多的版本，它忽略黑洞如何自旋。"
     },
     {
       "type": "p",
       "text": "Over the past 15 years, physicists have worked to lower the ceiling and pin down the theory as tightly as possible. There are two ways to do this. One is analytical—building a bootstrap functional by hand, with pen-and-paper mathematics. The other is numerical—using computers to search for functionals and optimize them. The results of these numerical calculations suggested that the modular bootstrap could push the ceiling down to about c/9.1. But these calculations get harder as c grows, so they couldn’t settle the question. On the analytical side, Tom Hartman, Dalimil Mazáč, and Leonardo Rastelli proved a ceiling of c/8.5, but because this was higher than the numerical results had suggested, this clearly wasn’t the best the modular bootstrap could do. Since then, just how tightly the modular bootstrap can constrain quantum gravity has remained an open question.",
-      "zh": null
+      "zh": "过去 15 年里，物理学家一直致力于降低上限，尽可能紧地确定该理论。有两种方法。一种是解析的——用纸笔数学手工构建自举泛函。另一种是数值的——用计算机搜索泛函并优化它们。这些数值计算的结果表明，模自举可以把上限压低到约 c/9.1。但这些计算随 c 增大而变难，因此无法解决该问题。在解析方面，Tom Hartman、Dalimil Mazáč 和 Leonardo Rastelli 证明了 c/8.5 的上限，但由于这高于数值结果所暗示的水平，这显然不是模自举所能做到的最佳结果。此后，模自举究竟能多紧地约束量子引力，一直是一个开放问题。"
     },
     {
       "type": "p",
       "text": "Claude set about solving the problem by running numerical experiments and reproducing results from the literature. In doing so, it noticed a pattern that physicists had so far missed, involving the way the numerical ceiling shifted slightly as c grew. Based on that pattern, Claude developed a hypothesis about the behavior of the bootstrap functional, using a mathematical tool called a spectral curve . Spectral curves are well known in other areas of mathematics and physics, but had never been applied to this problem. Claude found the spectral curve that governs the modular bootstrap at large values of c. It then used it to prove that the lightest black hole in 3D quantum gravity can be no heavier than c/Λ, where Λ is given by an exact formula and is approximately 9.1266. It also proved that this ceiling is optimal: it’s the lowest this version of the modular bootstrap can ever go. Claude delivered the solution across four research notes, which it later merged into a single paper.",
-      "zh": null
+      "zh": "Claude 通过运行数值实验并重现文献中的结果着手解决该问题。在此过程中，它注意到了一个物理学家迄今错过的模式，涉及数值上限随 c 增大而轻微移动的方式。基于那个模式，Claude 提出了一个关于自举泛函行为的假设，使用了一种称为谱曲线的数学工具（tool）。谱曲线在数学和物理学的其他领域广为人知，但从未被应用于这个问题。Claude 找到了在 c 很大时支配模自举的谱曲线。随后它用它证明，3D 量子引力中最轻的黑洞不能重于 c/Λ，其中 Λ 由一个精确公式给出，约为 9.1266。它还证明这个上限是最优的：它是该版本模自举所能达到的最低限度。Claude 在四份研究笔记中给出了该解法，后来将其合并为一篇论文。"
     },
     {
       "type": "p",
       "text": "This is one of the first times the bootstrap has been used to derive an exact result in the regime of quantum gravity where black holes matter. It also shows that this version of the method can’t, on its own, push the ceiling down to c/12, the mass at which black holes first appear; that will take other ingredients. Although it doesn’t pin down the theory of quantum gravity in three dimensions by itself, it provides a starting point and helps to narrow the search.",
-      "zh": null
+      "zh": "这是自举首次被用于在黑洞至关重要的量子引力区间推导精确结果的案例之一。它还表明，该版本的方法本身无法把上限压低到 c/12，即黑洞首次出现的质量；那需要其他成分。尽管它本身没有确定三维量子引力理论，但它提供了一个起点，并有助于缩小搜索范围。"
     },
     {
       "type": "h2",
       "text": "Conclusion",
-      "zh": null
+      "zh": "结论"
     },
     {
       "type": "p",
       "text": "These two results show Claude doing two very different kinds of research. The first is a known calculation that physicists had set aside for two decades, because the work was too long and error-prone to complete by hand. The second required a new idea: spotting a pattern others had missed and bringing in a mathematical tool from another area of physics. Both were carried out largely autonomously. Neither result settles the question of quantum gravity, or even comes close to doing so, but each pushes physics forward in a longstanding area of research.",
-      "zh": null
+      "zh": "这两个结果展示了 Claude 进行两种非常不同的研究。第一种是物理学家搁置了二十年的已知计算，因为工作太长、太容易出错，无法手工完成。第二种需要一个新想法：发现他人错过的模式，并引入物理学另一领域的数学工具（tool）。两者都在很大程度上自主完成。两个结果都没有解决量子引力问题，甚至远未接近，但每一个都把物理学在一个长期研究领域向前推进了。"
     },
     {
       "type": "p",
       "text": "Read the black hole phase transition paper here , and the modular bootstrap paper here .",
-      "zh": null
+      "zh": "在这里阅读黑洞相变论文，在这里阅读模自举论文。"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 64,
   "totalBlocks": 64
 }
