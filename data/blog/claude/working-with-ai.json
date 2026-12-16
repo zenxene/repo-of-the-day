@@ -14,13 +14,13 @@
   "url": "https://www.anthropic.com/research/working-with-ai",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:15.651Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:10:56Z",
   "blocks": [
     {
       "type": "p",
       "text": "How are businesses across the economy adopting AI? What bottlenecks and challenges have they faced? How can employers reorganize human expertise around increasingly capable models? To understand businesses’ experiences better, we conducted 66 interviews with 58 of Anthropic’s enterprise customers. We found:",
-      "zh": null
+      "zh": "整个经济中的企业如何采用 AI？它们面临了哪些瓶颈和挑战？雇主如何围绕能力日益增强的模型重组人类专业知识？为了更好地理解企业的经历，我们对 Anthropic 的 58 家企业客户进行了 66 次访谈。我们发现："
     },
     {
       "type": "list",
@@ -28,494 +28,494 @@
       "items": [
         {
           "text": "Sources of AI value. Companies are deploying AI across a dizzying range of knowledge work tasks. In particular, they are increasingly using coding agents to bring software capabilities to nontechnical roles. Interviewees report that most uses of AI add value by increasing their output, rather than by cutting costs. They attribute this both to AI accelerating existing work and to its role in introducing novel product and service improvements.",
-          "zh": null
+          "zh": "AI 价值的来源。公司正在令人眼花缭乱的各类知识工作任务中部署（deployment）AI。特别是，它们越来越多地使用编码 agent 将软件能力带给非技术岗位。受访者报告说，AI 的大多数用途是通过增加产出而非削减成本来创造价值。他们将此归因于 AI 加速了现有工作，以及其在引入新颖产品和服务改进方面的作用。"
         },
         {
           "text": "Impact on employment. Across our interviews, we saw very few examples of domestic layoffs that were driven by AI automation. Although some companies reported hiring more due to AI, most companies reported hiring less due to AI. Many also reported reducing their use of contractors, particularly offshore ones. These reported cuts could be an early warning of job disruption in the international business services industry.",
-          "zh": null
+          "zh": "对就业的影响。在我们的访谈中，我们看到很少有国内裁员是由 AI 自动化驱动的例子。尽管一些公司报告因 AI 而招聘更多，但大多数公司报告因 AI 而招聘更少。许多公司还报告减少了对承包商的使用，尤其是离岸承包商。这些报告的削减可能是国际商业服务业就业扰动的早期警告。"
         },
         {
           "text": "Bottlenecks. Companies reported a range of bottlenecks, including experts resisting AI deployment and tasks that are not accelerated by AI. As coding speeds up, for example, other tasks—like code review, sales, and strategic decision-making—increasingly need to keep pace.",
-          "zh": null
+          "zh": "瓶颈。公司报告了一系列瓶颈，包括专家抵制 AI 部署，以及 AI 无法加速的任务。例如，随着编码速度加快，其他任务——如代码审查、销售和战略决策——越来越需要跟上步伐。"
         },
         {
           "text": "Limits to top-down and bottom-up approaches. Many companies approach AI by identifying a workflow to automate and rolling out a top-down solution. This approach can lead to job insecurity, fears of workplace surveillance, and resistance from the experts needed to set up an effective and durable workflow. Companies that distribute AI tools and wait for bottom-up adoption see some valuable AI use but face bottlenecks from unequal adoption and single-task AI implementations.",
-          "zh": null
+          "zh": "自上而下和自下而上方法的局限。许多公司采用 AI 的方式是确定一个要自动化的工作流，然后推出自上而下的解决方案。这种方法可能导致工作不安全感、对工作场所监控的恐惧，以及来自建立有效且持久的工作流所需的专家的抵制。分发 AI 工具（tool）并等待自下而上采用的公司，确实看到一些有价值的 AI 使用，但面临采用不均和单任务 AI 实施带来的瓶颈。"
         },
         {
           "text": "Reorganizing for AI. Interviewees described the highest-value uses as involving meaningful reorganization. Some companies are broadening their employees’ roles to ensure individuals can take ownership over whole workflows, and are redeploying employees to the “bottleneck” tasks that AI models cannot do. Some also seek to empower employees by building out infrastructure to support nondeveloper coding and by providing broad-based internal access to business data. These companies are reorganizing to take advantage of ongoing model capability improvements rather than settling on a fixed approach that assumes AI tools will remain as powerful as they are today.",
-          "zh": null
+          "zh": "为 AI 重组。受访者将价值最高的用途描述为涉及有意义的重组。一些公司正在拓宽员工的角色，以确保个人能够对整个工作流负责，并将员工重新部署到 AI 模型无法完成的“瓶颈”任务上。一些公司还力图通过构建支持非开发者编码的基础设施，并提供广泛的内部业务数据访问，来赋能员工。这些公司正在重组，以利用模型能力的持续改进，而不是满足于一种假定 AI 工具（tool）将保持今天这样强大的固定方法。"
         }
       ]
     },
     {
       "type": "h2",
       "text": "Introduction",
-      "zh": null
+      "zh": "引言"
     },
     {
       "type": "p",
       "text": "The use of LLMs has exploded across the economy. How are human organizations reshaping around these strange new collaborators? Consider an employee at a midsize law firm that we spoke to. For years, the firm’s mailroom had followed the same protocol: a scanner sent PDFs of incoming correspondence to an inbox; a mail clerk opened each PDF, skimmed it, clicked “Save As,” renamed it, and placed it in the firm’s file system. The process took five minutes per letter. One day, a senior developer visited the mailroom to watch the mail being processed. In a month, he built an AI system that eventually became two API calls, which name the document based on its first page and then assign it a place in the firm’s document system. The mail clerks “were blown away.”",
-      "zh": null
+      "zh": "LLM 的使用在整个经济中爆发式增长。人类组织如何围绕这些陌生的新协作者重塑自身？考虑一下我们交谈过的一家中型律师事务所的员工。多年来，该事务所的收发室一直遵循同样的流程：一台扫描仪将收到的信件 PDF 发送到一个收件箱；一名收发员打开每个 PDF，浏览一下，点击“另存为”，重命名，然后将其放入事务所的文件系统。整个过程每封信需要五分钟。一天，一名高级开发者来到收发室观看邮件处理过程。在一个月内，他构建了一个 AI 系统，最终变成了两次 API 调用，它们根据文件的第一页为其命名，然后在事务所的文档系统中为其分配位置。收发员们“惊呆了”。"
     },
     {
       "type": "p",
       "text": "An employee at another law firm we interviewed hoped AI would create “a second brain” for the firm. (“For higher-level stuff, it just opens up possibilities.”) But the firm struggled to get everyone to use AI effectively. Demand letters to potential defendants were filled with excessive em dashes and occasional errors. Attorneys building apps kept “running into the wall based on hallucinated menus or buttons that don’t exist.” Others worried about confidentiality and data security, or they just didn’t “have time to get onto this AI train.” A few power users inundated the firm with AI prose, “casually sending Claude-prompted seven-page instructions to the IT team.”",
-      "zh": null
+      "zh": "我们访谈的另一家律师事务所的一名员工希望 AI 能为事务所创造“第二个大脑”。（“对于更高层次的事情，它只是打开了可能性。”）但该事务所难以让所有人有效地使用 AI。发给潜在被告的索赔函充斥着过多的破折号和偶尔的错误。构建应用的律师不断“撞墙，原因是幻觉出的菜单或不存在的按钮”。其他人担心保密和数据安全，或者只是没有“时间登上这列 AI 列车”。少数重度用户用 AI 散文淹没了事务所，“随随便便就把用 Claude 提示词（prompt）生成的七页说明发给 IT 团队”。"
     },
     {
       "type": "p",
       "text": "A third law firm we spoke to adopted AI early and achieved strong uptake. One of the firm’s early projects was an AI timekeeping system that saved attorneys work tracking billable hours. IT staff saw parts of their job automated, but they then focused on building secure infrastructure to host apps and manage context that served the rest of the firm. As AI tools spread, the firm realized that associates were no longer needed to write first drafts of certain legal documents. But without writing, “how does an associate know if that’s a good draft or a bad draft?” So it introduced a new workflow where junior lawyers were “required to really take that first [AI-written] draft and work with a senior attorney,” pairing off and marking up and editing the draft together.",
-      "zh": null
+      "zh": "我们交谈的第三家律师事务所较早采用了 AI，并实现了强劲的普及。该事务所早期的项目之一是一个 AI 计时系统，为律师节省了跟踪计费工时的工作。IT 人员看到他们工作的一部分被自动化，但他们随后专注于构建安全的基础设施来托管应用和管理上下文（context），为事务所的其他部门服务。随着 AI 工具（tool）的普及，该事务所意识到，助理律师不再需要撰写某些法律文件的初稿。但如果不写作，“助理律师如何知道那是一份好草稿还是坏草稿？”因此它引入了一种新的工作流，初级律师被“要求真正拿起那份第一版[AI 撰写的]草稿，与一名高级律师一起工作”，结对共同批注和编辑草稿。"
     },
     {
       "type": "p",
       "text": "These three firms applied the same technology in the same industry but in different ways. The first firm automated a workflow, creating efficiency gains but risking job displacement for the mail clerks. For the second, bottlenecks to adoption and effective implementation prevented job displacement but also blunted productivity gains that would benefit the firm. The third reorganized work without eliminating any jobs, because effective use of the technology required redeploying employees toward new tasks. The firm redesigned roles to maintain human expertise as a complement to increasingly capable AI models.",
-      "zh": null
+      "zh": "这三家事务所在同一行业应用了同一项技术，但方式不同。第一家事务所自动化了一个工作流，创造了效率收益，但面临收发员工作被取代的风险。对于第二家，采用和有效实施的瓶颈阻止了工作被取代，但也削弱了本可使事务所受益的生产力收益。第三家重组了工作而没有消除任何工作，因为有效使用这项技术需要将员工重新部署到新任务上。该事务所重新设计了角色，以保持人类专业知识作为能力日益增强的 AI 模型的补充。"
     },
     {
       "type": "p",
       "text": "In this article, we explore the connections between AI-driven value and work reorganization through 66 face-to-face interviews conducted across 58 companies in the US, all of which are in the midst of adopting AI. We interviewed executives, managers, and individual contributors. We talked to employees at AI-native startups and 100-year-old businesses. We interviewed people at manufacturers and tech companies. We spoke with structural engineers, dentists, and accountants; employees at hedge funds, law firms, and private equity firms; a property manager, a trucking company, and a publisher. They’re all Anthropic customers, but many also use other AI tools. They were selected for this study because of their range across industry, size, and AI usage, though they are not a random or systematically representative sample.",
-      "zh": null
+      "zh": "在本文中，我们通过在美国 58 家公司进行的 66 次面对面访谈，探讨 AI 驱动的价值与工作重组之间的联系，所有这些公司都正在采用 AI。我们访谈了高管、经理和个人贡献者。我们与 AI 原生初创公司和有 100 年历史的企业的员工交谈。我们访谈了制造商和科技公司的人。我们与结构工程师、牙医和会计师交谈；与对冲基金、律师事务所和私募股权公司的员工交谈；与一名物业经理、一家卡车运输公司和一家出版商交谈。他们都是 Anthropic 的客户，但许多人也使用其他 AI 工具（tool）。他们因其在行业、规模和 AI 使用方面的多样性而被选入这项研究，尽管他们不是随机或系统性有代表性的样本。"
     },
     {
       "type": "p",
       "text": "As in other qualitative research, we present stories and a framework to organize them, with the expectation that follow-up quantitative research can test these ideas further. The interviews were done anonymously, both for the interviewees and their companies. Any names in the report are pseudonyms.",
-      "zh": null
+      "zh": "与在其他定性研究中一样，我们呈现故事和一个组织这些故事的框架，期望后续的定量研究能够进一步检验这些想法。访谈是匿名的，对受访者和他们的公司都是如此。报告中的任何名字都是化名。"
     },
     {
       "type": "h2",
       "text": "How are businesses adapting to AI?",
-      "zh": null
+      "zh": "企业如何适应 AI？"
     },
     {
       "type": "p",
       "text": "In our interviews, we gained insight into how AI has become embedded in businesses across the economy. Some of the AI agents we heard about are sending faxes back and forth, as doctors’ offices refer and intake patients. Other agents are giving advice to technicians when an X-ray machine breaks, and still others are then marking up the X-rays to help patients better understand them. Agents are reading property deeds from the 1800s and working out delivery routes for gaming machines. Recently, an AI agent analyzed a company’s organizational chart and suggested departments where the company could add headcount: “Three heads here, we need to add two there, zero here.”",
-      "zh": null
+      "zh": "在我们的访谈中，我们深入了解了 AI 如何嵌入整个经济中的企业。我们听说到的一些 AI agent 正在来回发送传真，因为医生办公室在转诊和接收患者。其他 agent 在 X 光机发生故障时为技术人员提供建议，还有一些则在 X 光片上做标记，帮助患者更好地理解它们。agent 正在阅读 1800 年代的房产契据，并为游戏机规划配送路线。最近，一个 AI agent 分析了一家公司的组织结构图，并建议了公司可以增加人手的部门：“这里三个人头，我们需要在那里增加两个，这里零个。”"
     },
     {
       "type": "p",
       "text": "Mostly, agents are writing code. Interviewees described 100 pieces of software that they wrote with AI in enough detail that we could categorize them. Eighty percent of this software automated previously manual work, like spreadsheet-based financial updates or taking meeting notes. Another 20% replaced existing software, often previously purchased from outside vendors. Agents are building apps for private parking enforcement, 401(k) audits, and trademark checks for new product names. They are making dashboards to track portfolio companies, equipment repairs, and debt collectors’ phone calls.",
-      "zh": null
+      "zh": "大多数情况下，agent 正在编写代码。受访者足够详细地描述了他们用 AI 编写的 100 件软件，使我们能够对其分类。其中 80% 的软件自动化了以前的手工工作，如基于电子表格的财务更新或做会议记录。另外 20% 取代了现有软件，通常是以前从外部供应商购买的。agent 正在为私人停车执法、401(k) 审计和新产品名称的商标检查构建应用。它们正在制作仪表盘来跟踪投资组合公司、设备维修和债务催收员的电话。"
     },
     {
       "type": "p",
       "text": "How have human organizations harnessed these new assistants? We use our interviews to explore several aspects of these deployments. We begin by estimating how much value interviewees ascribe to AI deployments and relate that to a measure of how much organizational change they required to implement. Figure 1 plots nearly 300 AI applications that interviewees discussed in detail. We define an application as a specific AI use case in a specific company. We coded discussions of each application according to the value interviewees attributed to it and the extent to which the organization had to make significant organizational changes to accommodate it. These value assessments are primarily qualitative descriptions on the part of interviewees, not typically based on A/B tests or other quantitative assessments. 1",
-      "zh": null
+      "zh": "人类组织如何利用这些新助手？我们利用访谈来探讨这些部署（deployment）的几个方面。我们首先估计受访者赋予 AI 部署（deployment）多少价值，并将其与实施它们所需的组织变革程度的衡量联系起来。图 1 绘制了受访者详细讨论的近 300 个 AI 应用。我们将一个应用定义为一家特定公司中的一个具体 AI 用例。我们根据受访者赋予每个应用的价值，以及组织为适应它必须做出重大组织变革的程度，对每个应用的讨论进行了编码。这些价值评估主要是受访者方面的定性描述，通常不基于 A/B 测试或其他定量评估。1"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/c31ec00df169743b88562ec419df063053313cfd.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "AI use cases by organization. AI applications are arrayed by self-reported value to the business and the extent of organizational change interviewees reported. Self-reported value is coded on a scale from no value or net negative, convenience and small quality gains, material and measurable savings, to a large economic effect on the company. Organizational change was coded by an automated reviewer on a scale of 0 (only the user’s own work changed) to 100 (multiple roles or functions were merged or cut). The coder implemented this scale according to how deep a given change was, how many organizational changes were made, and how many different functions the change involved.",
-      "captionZh": null
+      "captionZh": "按组织划分的 AI 用例。AI 应用按自我报告的对业务的价值和受访者报告的组织变革程度排列。自我报告的价值按一个量表编码，从无价值或净负面、便利和小幅质量提升、实质性且可衡量的节省，到对公司产生重大经济影响。组织变革由一名自动审查者按 0（只有用户自己的工作发生变化）到 100（多个角色或职能被合并或削减）的量表编码。编码者根据给定变革的深度、做出了多少组织变革，以及该变革涉及多少不同职能来实施这一量表。"
     },
     {
       "type": "p",
       "text": "Figure 1 shows that many light-touch AI applications can fit into an existing organizational structure, like ad hoc data analysis or slide deck design. However, many of the simplest applications were rated as relatively low value by the employees who described them. Higher-value deployments tend to require changes to processes, like AI review of every code commit, or roles, like a marketing manager who edits skill.mds containing branding guidelines instead of designing individual documents.",
-      "zh": null
+      "zh": "图 1 显示，许多轻触式 AI 应用可以融入现有的组织结构，如临时数据分析或幻灯片设计。然而，许多最简单的应用被描述它们的员工评为相对低价值。价值更高的部署（deployment）往往需要流程上的变革，如 AI 审查每一次代码提交，或角色上的变革，如一位营销经理编辑包含品牌指南的 skill.md，而不是设计单个文档。"
     },
     {
       "type": "p",
       "text": "Several interviewees described AI adoption as essentially a challenge of organizational change: flattening organizations, shifting reporting lines, or dropping functions. At one firm, for example, executives decided that junior analysts were no longer necessary because executives could complete their own SQL queries. As one accountant put it, “It’s a combination of process re-engineering and systematic discipline.”",
-      "zh": null
+      "zh": "几位受访者将 AI 采用描述为本质上是组织变革的挑战：扁平化组织、改变汇报关系或取消职能。例如，在一家公司，高管决定不再需要初级分析师，因为高管可以完成自己的 SQL 查询。正如一位会计师所说，“这是流程再造和系统纪律的结合。”"
     },
     {
       "type": "p",
       "text": "There are several reasons why the most valuable applications led to significant organizational change. In some cases, the AI applications required a structural change in order to be successful, such as when a policy had to be clarified so that AI agents could rigorously apply it in an assessment workflow. In other cases, initial success spurred excitement about making larger organizational changes to further harness AI. In others, the success of using AI forced downstream changes. One commercial real estate company saw its staff start sending out client-facing documents themselves. But this meant they had violated company rules that asked employees to route external materials through the marketing department. As an IT director explained, “That’s good because, hey, we got another client. That’s bad because our standard operating procedures are starting to fall apart.” These stories echo academic research that shows that organizational change is necessary to derive value from transformative technologies .",
-      "zh": null
+      "zh": "最有价值的应用导致重大组织变革有几个原因。在某些情况下，AI 应用需要结构性变革才能成功，例如当一项政策必须被澄清，以便 AI agent 能够在评估工作流中严格应用它时。在其他情况下，初步成功激发了对做出更大组织变革以进一步利用 AI 的兴奋。在其他情况下，使用 AI 的成功迫使下游变革。一家商业房地产公司看到其员工开始自己发送面向客户的文档。但这意味着他们违反了要求员工通过营销部门发送外部材料的公司规定。正如一位 IT 总监所解释的，“这很好，因为，嘿，我们又多了一个客户。这很糟，因为我们的标准操作程序开始崩溃了。”这些故事与学术研究相呼应，该研究表明组织变革对于从变革性技术中获取价值是必要的。"
     },
     {
       "type": "p",
       "text": "Next, we studied what, exactly, value means in the context of AI adoption. Figure 2 shows that interviewees described most AI applications as adding value by increasing a firm’s output rather than cutting costs. Around half of the applications that increased output were due to AI accelerating or expanding existing work. The other half were the result of AI improving the quality of products and services or creating new products altogether. For instance, a medical group improved service quality by using AI to give patients an up-front estimate of after-insurance costs. A commercial real estate manager mocked up vacant units for potential tenants with their own branding (“Here’s what your sandwich place would look like in this space”). A dental company introduced an after-hours AI answering service, so patients’ midnight calls no longer went to voicemail.",
-      "zh": null
+      "zh": "接下来，我们研究了在 AI 采用的背景下，价值究竟意味着什么。图 2 显示，受访者将大多数 AI 应用描述为通过增加公司的产出而非削减成本来创造价值。约一半增加产出的应用是由于 AI 加速或扩展了现有工作。另一半是 AI 改善产品和服务质量或完全创造新产品的结果。例如，一个医疗集团通过使用 AI 为患者提供保险后费用的预先估计，改善了服务质量。一位商业房地产经理为潜在租户用他们自己的品牌模拟了空置单元（“这就是你的三明治店在这个空间里的样子”）。一家牙科公司引入了非工作时间的 AI 应答服务，这样患者午夜的电话就不再转到语音信箱了。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/b8a511edb078752c5aa30a54fcb1f882a39d5a2f.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "How often different types of AI value come up in 66 interviews. AI applications (use cases by firm) in which an interviewee specified whether and where benefits of the application appeared. Bars reflect the percent of applications that produced different types of value. An automated coder classified applications according to the surrounding discussion in interview transcripts.",
-      "captionZh": null
+      "captionZh": "不同类型的 AI 价值在 66 次访谈中出现的频率。受访者指明应用的益处是否出现以及出现在哪里的 AI 应用（按公司划分的用例）。柱条反映产生不同类型价值的应用百分比。一名自动编码者根据访谈记录中周围的讨论对应用进行了分类。"
     },
     {
       "type": "p",
       "text": "In one-tenth of the use cases laid out in Figure 2, value was captured directly by employees, who were either doing more enjoyable work or were doing less work altogether. One manager described how bringing AI into his construction company meant that “work can be a joy again instead of a difficult, painful thing.” Senior engineers at an engineering consultancy described being thrilled to be free of tedious standards reconciliation work.",
-      "zh": null
+      "zh": "在图 2 列出的十分之一的用例中，价值直接由员工获得，他们要么在做更愉快的工作，要么总体上做更少的工作。一位经理描述，将 AI 引入他的建筑公司意味着“工作可以再次成为一种乐趣，而不是一件困难、痛苦的事情”。一家工程咨询公司的高级工程师描述说，他们很高兴摆脱了繁琐的标准协调工作。"
     },
     {
       "type": "p",
       "text": "This sentiment was particularly common in cases where AI sped up peripheral tasks that were distracting to experts, like making pitch decks for product developers or preparing CRM reports for sales representatives. An employee at one construction materials company said they appreciated a whole series of small, personal automations that were “changing my life because now I do so much less work.” An executive at a food industry company remarked on “the number of people who just have thanked me because they could take a vacation.” (This is consistent with a Danish survey that found that around 10% of employees who save time with AI chatbots say they take more breaks or have more leisure time .) But some managers were less enthused. One frustrated executive described his employees as hiding their AI-enabled successes, saying, “They don’t want you to know, because they want to use those 10 hours a week to go walk their dog.” A private equity manager suspected that, among workers at companies in his portfolio, “some of them are working basically half days.”",
-      "zh": null
+      "zh": "这种情绪在 AI 加速了分散专家注意力的外围任务的情况下尤为常见，如为产品开发者制作推介幻灯片或为销售代表准备 CRM 报告。一家建筑材料公司的一名员工说，他们欣赏一整系列小的个人自动化，这些自动化“改变了我的生活，因为现在我做的工作少得多了”。一家食品行业公司的一位高管谈到“只是因为他们可以休假而感谢我的人数”。（这与一项丹麦调查一致，该调查发现，约 10% 用 AI 聊天机器人节省时间的员工表示他们休息更多或休闲时间更多。）但一些经理则不那么热情。一位沮丧的高管描述他的员工隐藏他们由 AI 实现的成功，说：“他们不想让你知道，因为他们想用每周那 10 个小时去遛狗。”一位私募股权经理怀疑，在他投资组合公司的工人中，“他们中的一些人基本上只工作半天”。"
     },
     {
       "type": "p",
       "text": "Our interviews show substantial variation in the degree and kind of value companies derive from AI. The highest-value applications involve wide-reaching organizational change. These patterns warrant attention to the specifics of AI deployments across these companies. In the following section, we assess three common adoption strategies that we observed in our interviews: top-down automation, bottom-up experimentation, and a broader reorganization around AI.",
-      "zh": null
+      "zh": "我们的访谈显示，公司从 AI 中获得的价值程度和种类存在很大差异。价值最高的应用涉及广泛的组织变革。这些模式值得关注这些公司 AI 部署（deployment）的具体情况。在下一节中，我们评估我们在访谈中观察到的三种常见采用策略：自上而下的自动化、自下而上的实验，以及围绕 AI 的更广泛重组。"
     },
     {
       "type": "h2",
       "text": "Top-down automation",
-      "zh": null
+      "zh": "自上而下的自动化"
     },
     {
       "type": "p",
       "text": "Mark racked his brain: had he messed anything up recently? As a paralegal at his law firm, he was rarely called into a partner’s office and even more rarely ended up in an office with two of the firm’s equity partners. They wanted to “talk about his AI use,” a topic that filled him with dread. He had already realized that models’ continued improvement would mean “the beginning of the end for my work.” He worried, “Why would anyone want to employ someone like me?”",
-      "zh": null
+      "zh": "Mark 绞尽脑汁：他最近搞砸了什么吗？作为他律师事务所的一名律师助理，他很少被叫进合伙人的办公室，更少最终与事务所的两名权益合伙人同处一间办公室。他们想“谈谈他的 AI 使用”，这个话题让他充满恐惧。他已经意识到模型的持续改进将意味着“我工作的终结的开始”。他担心，“为什么有人会想雇佣像我这样的人？”"
     },
     {
       "type": "p",
       "text": "Mark’s fears were understandable—and far from unique. This past year, AI has loomed especially large in performance assessments across industries. Some of the most sobering moments in our interviews were when managers described making difficult decisions to terminate employees who wouldn’t adopt AI. One engineering leader described experiencing a “morale hit” after the company terminated a developer who, they said, “just kind of shut down instead of trying to embrace it.” As one person at a financial services firm said of their company’s AI push, “You either get on board or don’t. And this might not be the place for you [if you don’t].” An engineering executive described grappling with the massive performance differences he saw emerging between AI users and AI resisters. Ultimately, he said, “we had a couple people who started off extremely anti-AI, and they moved a little along the spectrum, but not enough, and so we ended up letting them go.” But even heavy AI users were not immune to fears of losing their jobs or falling behind: one operations manager said she woke at 3 a.m., fearing for her career, and asked Claude, “How do I make sure I set myself apart so that AI can’t do everything that I do?”",
-      "zh": null
+      "zh": "Mark 的恐惧是可以理解的——而且远非独一无二。过去一年，AI 在各行业的绩效评估中尤为突出。我们访谈中一些最令人清醒的时刻，是经理们描述做出解雇不愿采用 AI 的员工的艰难决定。一位工程负责人描述，在公司解雇了一名据他们说“只是有点关闭自己，而不是试图接受它”的开发者后，经历了“士气打击”。正如一家金融服务公司的一名员工谈到他们公司的 AI 推动时所说，“你要么上船，要么不上。如果你不上，这里可能不适合你。”一位工程高管描述了他与所看到的 AI 用户和 AI 抵制者之间出现的巨大绩效差异的纠结。最终，他说，“我们有几个人一开始极度反 AI，他们在谱系上移动了一点，但还不够，所以我们最终让他们走了。”但即使是重度 AI 用户也不能免于失去工作或落后的恐惧：一名运营经理说她在凌晨 3 点醒来，为自己的职业生涯担忧，并问 Claude：“我如何确保自己脱颖而出，让 AI 无法做我所做的一切？”"
     },
     {
       "type": "p",
       "text": "These cases were rare. Overall, people at five companies described pushing out employees who would not adopt AI, and only two had seen AI automation fully eliminate a position and lead to someone losing their job. (By contrast, 10 companies reported hiring more due to AI, primarily into AI implementation roles and to bolster IT support, and others had grown rapidly for a variety of business reasons.) But layoffs weren’t the only adverse employment effect. People at two-thirds of the companies we spoke to reported reduced hiring due to AI: as one person put it, “We may not be firing, but we’re not hiring.” A third of these hiring declines were due to companies actively shrinking functions through attrition without backfilling the roles. But most were the result of companies forgoing hiring that, in the absence of AI, they would have needed to scale their businesses—a finding consistent with past work suggesting that AI-native startups employ fewer workers . As an engineering leader at a health management company put it, “We’ve added a lot of capacity by buying tokens instead of hiring people.”",
-      "zh": null
+      "zh": "这些情况很少见。总体而言，五家公司的人描述了将不愿采用 AI 的员工排挤出去，只有两家看到 AI 自动化完全消除了一个职位并导致某人失去工作。（相比之下，10 家公司报告因 AI 而招聘更多，主要进入 AI 实施角色和加强 IT 支持，其他公司则因各种业务原因迅速增长。）但裁员并不是唯一的不利就业影响。我们交谈的三分之二公司的人报告因 AI 而减少招聘：正如一个人所说，“我们可能没有解雇，但我们也没有招聘。”这些招聘下降中有三分之一是由于公司通过自然减员主动缩小职能而不填补角色。但大多数是公司放弃了在没有 AI 的情况下为扩大业务所需的招聘的结果——这一发现与以往的研究一致，该研究表明 AI 原生初创公司雇佣的工人更少。正如一家健康管理公司的工程负责人所说，“我们通过购买 token 而不是雇佣人，增加了大量产能。”"
     },
     {
       "type": "p",
       "text": "Beyond terminations and reduced hiring, nine companies described cutting contracted software developers, customer service representatives, legal counsel, and a range of back-office functions, many of which they had already offshored. These outsourced jobs, which are based on modular tasks (self-contained pieces of work that can be handed off separately), sometimes without high expectations for quality, have been particularly vulnerable to replacement. An executive at a company that worked with an offshore design firm said, “We’ve since fired them because now we can get better quality things faster and cheaper” with AI. A finance company downsized well over 100 offshore data and developer contractors. An operations leader at a software company explained that with AI-driven contract reviews, their “legal bill has just completely disappeared.”",
-      "zh": null
+      "zh": "除了解雇和减少招聘，九家公司描述了削减签约的软件开发者、客户服务代表、法律顾问和一系列后台职能，其中许多他们已经离岸外包了。这些外包工作基于模块化任务（可以单独移交的自包含工作片段），有时对质量没有很高的期望，特别容易被取代。一家与离岸设计公司合作的公司的高管说，“我们已经解雇了他们，因为现在我们可以用 AI 更快、更便宜地获得更高质量的东西”。一家金融公司裁减了远超过 100 名离岸数据和开发者承包商。一家软件公司的运营负责人解释说，随着 AI 驱动的合同审查，他们的“法律账单已经完全消失了”。"
     },
     {
       "type": "p",
       "text": "These reductions were often the result of top-down workflow automation. For example, one financial technology company adopted AI customer service agents and cut its offshore customer service contracts. Instead of managing human customer service representatives and fielding escalated calls themselves, customer service managers now review transcripts of conversations with the AI agents and edit the agents’ prompts, knowledge graphs, and general operating procedures. One company built an agent as part of a document review workflow. The agent reads submissions against the company’s approval policies and passes a structured analysis to human reviewers. Deploying the agent led the company to cut the number of reviewers it expected to hire for the coming year by more than 90%.",
-      "zh": null
+      "zh": "这些削减往往是自上而下工作流自动化的结果。例如，一家金融科技公司采用了 AI 客户服务 agent，并削减了其离岸客户服务合同。客户服务经理不再管理人类客户服务代表并亲自处理升级的电话，而是审查与 AI agent 的对话记录，并编辑 agent 的提示词（prompt）、知识图谱和一般操作程序。一家公司构建了一个 agent，作为文档审查工作流的一部分。该 agent 根据公司的批准政策阅读提交材料，并将结构化分析传递给人类审查者。部署（deployment）该 agent 导致该公司将明年预计招聘的审查者人数削减了 90% 以上。"
     },
     {
       "type": "p",
       "text": "These agentic automations—in which AI agents are given instructions and then operate largely autonomously—are more advanced than the chatbots that still define many employees’ experiences with AI. AI-native startups take these automated workflows to the extreme, both in the products they offer and in how they organize their own work. One Chief Operating Officer walked us through his one-stop agentic portal for operations, noting that 90% of his operations budget was spent on AI tokens and 10% on headcount. He said of his approach, “Look, don’t hire anybody on the back office. I’m going to automate it.”",
-      "zh": null
+      "zh": "这些 agentic 自动化——其中 AI agent 被给予指令，然后在很大程度上自主运行——比仍然定义许多员工 AI 体验的聊天机器人更先进。AI 原生初创公司将这些自动化工作流推向极致，无论是在他们提供的产品中，还是在他们组织自己工作的方式中。一位首席运营官带我们参观了他一站式的 agentic 运营门户，指出他的运营预算 90% 花在 AI token 上，10% 花在人手上。他谈到自己的方法时说：“听着，不要雇佣任何后台人员。我要把它自动化。”"
     },
     {
       "type": "p",
       "text": "One AI startup founder told us bluntly that their company’s pitch was to replace the back-office workers their customers currently employed: “You’re trying to fire your [data] labelers, I guess.” A founder of a marketing startup described how their “marketing factory” had flipped from humans doing 80% of the work and AI doing 20% to the opposite. Another startup founder estimated that their company spent as much on internal AI use as on labor, and that it would need three times as many employees without AI. Overall, the six startups that gave us an estimate said they would need, on average, four times as many employees without AI.",
-      "zh": null
+      "zh": "一家 AI 初创公司创始人直言不讳地告诉我们，他们公司的推销是取代客户目前雇佣的后台工人：“你想解雇你的[数据]标注员，我猜。”一家营销初创公司的创始人描述了他们的“营销工厂”如何从人类做 80% 的工作、AI 做 20%，翻转到相反。另一家初创公司创始人估计，他们公司在内部 AI 使用上的花费与在劳动力上的花费一样多，没有 AI 的话将需要三倍的员工。总体而言，给我们估计的六家初创公司表示，没有 AI 的话，他们平均需要四倍的员工。"
     },
     {
       "type": "p",
       "text": "Another top-down deployment involves using AI to monitor employees more closely. Under the Anthropic Usage Policy, employee monitoring and its scope must be disclosed to employees, and the monitoring must be limited to employers’ systems for security, safety, logistics, or compliance purposes. The policy further defines employment decisions, like evaluating an employee’s performance, as high-risk, and requires a human in the loop and disclosure to employees. The workplace monitoring we heard about appeared to be compliant with these restrictions, and did not always involve Claude.",
-      "zh": null
+      "zh": "另一种自上而下的部署（deployment）涉及使用 AI 更密切地监控员工。根据 Anthropic 使用政策，员工监控及其范围必须向员工披露，并且监控必须限于雇主的系统，用于安全、安保、物流或合规目的。该政策进一步将就业决定，如评估员工绩效，定义为高风险，并要求人在回路中以及向员工披露。我们听说的职场监控似乎符合这些限制，并且并不总是涉及 Claude。"
     },
     {
       "type": "p",
       "text": "One engineering executive explained, “You want to make your work legible to your manager. But nowadays I think you want to make your work legible to the agents your manager uses.” This executive, and others we spoke to, were ambivalent about the implications of these capabilities, seeing both the benefits of more accurate performance feedback and the risks of workplace surveillance—a “panopticon effect,” as one executive put it. An operations supervisor said he started each day by reviewing an AI report on the throughput and error rate of each member of his 12-person document extraction team: “If somehow there was a lag, then I can question back to them, ‘Okay, what happened this hour?’” Another operations director set up an AI-based assessment process for the firm’s customer service representatives. An agent codes their transcripts according to dozens of performance dimensions, then routes the results to a dashboard monitored by the customer service representatives’ managers.",
-      "zh": null
+      "zh": "一位工程高管解释说：“你想让你的工作对你的经理可读。但如今我想你想让你的工作对你的经理使用的 agent 可读。”这位高管和我们交谈的其他人对这些能力的影响感到矛盾，既看到更准确的绩效反馈的好处，也看到职场监控的风险——正如一位高管所说，一种“全景监狱效应”。一名运营主管说，他每天开始时都会审查一份关于他的 12 人文档提取团队每位成员的吞吐（throughput）和错误率的 AI 报告：“如果不知怎么出现了滞后，那么我可以回问他们，‘好吧，这一小时发生了什么？’”另一位运营总监为该事务所的客户服务代表设立了一个基于 AI 的评估流程。一个 agent 根据数十个绩效维度对他们的记录进行编码，然后将结果路由到一个由客户服务代表的经理监控的仪表盘。"
     },
     {
       "type": "p",
       "text": "Top-down deployments like these shift power from employees to executives and owners. But they can also be brittle, because they can quickly become out of date or obsolete. For example, the dozens of performance dimensions that customer service representatives were rated on are scored by a two-year-old model and are not taken seriously by managers. Similarly, a law firm built a series of automations for document management but ended up with a number of low-quality “zombie” apps that were hardly used. One engineering leader described a chatbot their company had built for customer service workers—an early experiment built on an open-source chat interface—as “super basic; just chat and answer.” They said the system was difficult to update and maintain, and that “we haven’t spent any more time or money on it.”",
-      "zh": null
+      "zh": "像这样的自上而下部署（deployment）将权力从员工转移到高管和所有者。但它们也可能很脆弱，因为它们可能很快过时或被淘汰。例如，客户服务代表被评级的数十个绩效维度由一个两年前模型评分，经理们并不认真对待。同样，一家律师事务所为文档管理构建了一系列自动化，但最终得到了一批几乎不被使用的低质量“僵尸”应用。一位工程负责人将他们公司为客户服务人员构建的一个聊天机器人——一个建立在开源聊天界面上的早期实验——描述为“超级基础；只是聊天和回答”。他们说该系统难以更新和维护，并且“我们没有再在它上面花更多时间或金钱”。"
     },
     {
       "type": "p",
       "text": "These systems are largely built by outside vendors rather than developed directly by internal users, and are marketed as targeted solutions for a specific industry and function. In interview after interview, companies described how improvements in model capabilities rendered these products outdated. As one employee said of one such system, “It’ll be obsolete in three months.” One executive despaired of the up-front investments needed to build top-down workflows as models rapidly improved: “It’s almost like we’re trying to throw darts at a spinning dart board.”",
-      "zh": null
+      "zh": "这些系统在很大程度上由外部供应商构建，而不是由内部用户直接开发，并作为针对特定行业和职能的定向解决方案进行营销。在一次又一次的访谈中，公司描述了模型能力的改进如何使这些产品过时。正如一名员工谈到这样一个系统时所说，“它将在三个月内过时。”一位高管对在模型迅速改进时构建自上而下工作流所需的前期投资感到绝望：“这几乎就像我们试图向旋转的飞镖靶投飞镖。”"
     },
     {
       "type": "p",
       "text": "Similar problems emerge in even the most ambitious automation attempts, those targeting knowledge work that requires deep expertise. Standing up effective workflows in these areas typically requires experts to design the agents’ prompts and evaluate their outputs. But this means experts are effectively being asked to build and maintain the very systems that could replace them. One software engineer, who we’ll call Ellen, described her first encounter with automated coding: “I don’t think that my job is secure… software engineers are going to be obsolete.” Another employee put it even more bluntly: “If I’m open to this, I’m essentially building my own coffin.”",
-      "zh": null
+      "zh": "即使在最雄心勃勃的自动化尝试中——那些针对需要深厚专业知识的知识工作的尝试——也会出现类似的问题。在这些领域建立有效的工作流通常需要专家设计 agent 的提示词（prompt）并评估其输出。但这意味着专家实际上被要求构建和维护那些可能取代他们的系统。一名我们称之为 Ellen 的软件工程师描述了她与自动化编码的第一次接触：“我不认为我的工作是安全的……软件工程师将要过时了。”另一名员工说得更直白：“如果我对此持开放态度，我本质上是在建造自己的棺材。”"
     },
     {
       "type": "p",
       "text": "Managers also end up facing understandable resistance from employees . Recall the company that used AI to automate an approval workflow. It intended to double the output of expert reviewers and reduce hiring by more than 90%. The human reviewers balked. As one executive put it, “Just because [a reviewer] can now do double the amount of cases, how do you incentivize them to do double the amount of cases?” The company considered offering gift cards to get reviewers to comply. At the time of our interview, the executive noted that while some reviewers were down to two minutes of review per submission, “there’s some that are hanging out in the 10-plus minutes.”",
-      "zh": null
+      "zh": "经理们最终也面临员工可以理解的抵制。回想那家使用 AI 自动化批准工作流的公司。它打算使专家审查者的产出翻倍，并将招聘减少 90% 以上。人类审查者退缩了。正如一位高管所说，“仅仅因为[审查者]现在可以处理两倍的案件，你如何激励他们处理两倍的案件？”该公司考虑提供礼品卡以让审查者配合。在我们访谈时，该高管指出，虽然一些审查者已降到每份提交材料两分钟的审查时间，但“有些人还停留在 10 多分钟”。"
     },
     {
       "type": "p",
       "text": "Likewise, recall the senior developer who’d automated one law firm’s mailroom. Fresh off that success, he told us, his COO put him on a more ambitious project: using AI to check for conflicts of interest among the firm’s prospective clients. Under the existing process, conflict staff would run a search, print out any hits, and pass “the buck right onto the attorney.” In under a week, he built a workflow that let attorneys request a check from an AI agent in plain language, which then routed the request through conflict-checking software. But the new workflow left it to the conflict staff to work through each potential conflict—and would often surface the types of complex and difficult conflicts that had previously been passed to the attorneys. Faced with this new work, the staff pushed back, the agent was shelved, and the firm returned to its old process.",
-      "zh": null
+      "zh": "同样，回想那位自动化了一家律师事务所收发室的高级开发者。他告诉我们，刚取得那次成功，他的 COO 就让他负责一个更雄心勃勃的项目：使用 AI 检查事务所潜在客户之间的利益冲突。在现有流程下，冲突工作人员会运行搜索，打印出任何命中结果，并将“责任直接推给律师”。在不到一周的时间里，他构建了一个工作流，让律师用通俗语言向 AI agent 请求检查，然后通过冲突检查软件路由该请求。但新的工作流将处理每个潜在冲突的工作留给了冲突工作人员——并且经常会浮现出以前传递给律师的那种复杂而困难的冲突。面对这项新工作，工作人员进行了反击，agent 被搁置，事务所恢复了旧流程。"
     },
     {
       "type": "p",
       "text": "Top-down AI deployment is already changing hiring and contracting patterns by automating whole workflows. It is also prompting resistance from experts and raising fears of workplace surveillance. That resistance can result in abandoned or fragile automations.",
-      "zh": null
+      "zh": "自上而下的 AI 部署（deployment）已经通过自动化整个工作流改变了招聘和签约模式。它还在引发专家的抵制，并引发对职场监控的恐惧。这种抵制可能导致自动化被放弃或变得脆弱。"
     },
     {
       "type": "h2",
       "text": "Bottom-up experimentation",
-      "zh": null
+      "zh": "自下而上的实验"
     },
     {
       "type": "p",
       "text": "For many companies, the problems of layoffs or the AI panopticon haven’t really arrived. Recall Mark, the paralegal who worried for his job after being called in to meet his bosses. The meeting was not the one he expected. Mark explained to us that at the meeting, the partners noted that his demand letters were better than others’ and asked him how he'd prompted AI so effectively. Mark said he’d felt hesitant about sharing his workflows. He remembered telling them, “That’s my secret sauce. I have my own workflow, my own process, and respectfully—please, do not take this the wrong way—I do not want to share with anyone.”",
-      "zh": null
+      "zh": "对于许多公司来说，裁员或 AI 全景监狱的问题还没有真正到来。回想 Mark，那位在被叫去见老板后担心自己工作的律师助理。那次会议不是他预期的那样。Mark 向我们解释说，在会议上，合伙人指出他的索赔函比其他人的好，并问他如何如此有效地提示 AI。Mark 说他曾对分享他的工作流感到犹豫。他记得告诉他们：“那是我的秘方。我有自己的工作流，自己的流程，恕我直言——请不要误解——我不想与任何人分享。”"
     },
     {
       "type": "p",
       "text": "This pattern, of a few individual contributors thriving with AI, came up in many of our interviews, particularly for companies doing bottom-up deployments. Nontechnical knowledge workers with substantial expertise in a given domain often derived the highest value from such deployments. This is in line with prior research on Claude Code usage , which found that nontechnical experts had the highest task success rates. One accountant described “vibe-coding” an app that audits whether the 401(k) payments employers process actually end up in the investment fund they are intended for. This audit process requires matching payment records across dozens of different systems and providers and previously took accountants 80 hours. “I was able to show that to our team. They were like, ‘Wow, this is super cool,’” the accountant said. “They looked at me and they were like, ‘You built this?’ And I was like, ‘Sort of. I told Claude what I needed to do.’”",
-      "zh": null
+      "zh": "这种少数个人贡献者在 AI 方面蓬勃发展的模式，在我们的许多访谈中都出现了，特别是对于进行自下而上部署（deployment）的公司。在给定领域拥有丰富专业知识的非技术知识工作者，往往从此类部署（deployment）中获得最高价值。这与以往关于 Claude Code 使用的研究一致，该研究发现非技术专家的任务成功率最高。一位会计师描述了“氛围编码”一个应用，该应用审计雇主处理的 401(k) 付款是否真的进入了它们本应进入的投资基金。这个审计过程需要跨数十个不同系统和提供商匹配付款记录，以前需要会计师 80 小时。“我能够向我们的团队展示那个。他们说，‘哇，这超级酷，’”会计师说。“他们看着我说，‘你构建了这个？’我说，‘算是吧。我告诉 Claude 我需要做什么。’”"
     },
     {
       "type": "p",
       "text": "In these cases, coding tools clearly empower domain experts. A former airport operations manager told us about building a vehicle tracking app, saying, “I was wielding AI like Excalibur.” Quality assurance supervisors at a chemical plant built an app to monitor filtration rates despite having no coding experience: “They know they’re using Python because [Claude] told them.”",
-      "zh": null
+      "zh": "在这些情况下，编码工具（tool）显然赋能了领域专家。一位前机场运营经理告诉我们构建一个车辆跟踪应用，说：“我像挥舞 Excalibur 一样挥舞 AI。”一家化工厂的质量保证主管在没有编码经验的情况下构建了一个监控过滤率的应用：“他们知道自己在使用 Python，因为 [Claude] 告诉了他们。”"
     },
     {
       "type": "p",
       "text": "However, even the most dramatic success stories were often limited to changes that could be made from the bottom up. An employee at a manufacturing company explained, “We’re getting just these pockets of really cool stuff that could be great for our organization, but not necessarily a way to enable everyone to use that.” Swapping out a single software tool or building a new personal productivity app can be done by ambitious individual contributors. One investment manager at a real estate firm developed a deal tracker that replaced a third-party product that cost $10,000 per year. Another created a legacy Windows XP app that would have cost $250,000 to replace.",
-      "zh": null
+      "zh": "然而，即使是最引人注目的成功故事，也往往仅限于可以自下而上做出的改变。一家制造公司的一名员工解释说：“我们只是得到这些真正很酷的东西的小口袋，它们可能对我们的组织很棒，但不一定是一种让每个人都能使用它的方法。”更换单个软件工具（tool）或构建一个新的个人生产力应用可以由雄心勃勃的个人贡献者完成。一家房地产公司的一位投资经理开发了一个交易跟踪器，取代了一个每年花费 10,000 美元的第三方产品。另一位创建了一个遗留的 Windows XP 应用，取代它本将花费 250,000 美元。"
     },
     {
       "type": "p",
       "text": "While many of these homegrown software replacements seem like notable upgrades at first, they still require review and ongoing maintenance—which means they can result in relatively small savings overall. How customized (and, therefore, how complex) does a deal tracker really need to be? An operations director at a large law firm considered building out dashboards to monitor their recruitment pipeline, but realized:",
-      "zh": null
+      "zh": "虽然许多这些自制软件替代品乍一看似乎是显著的升级，但它们仍然需要审查和持续维护——这意味着它们总体上可能导致相对较小的节省。一个交易跟踪器真正需要多定制（因此多复杂）？一家大型律师事务所的运营总监考虑构建仪表盘来监控他们的招聘管道，但意识到："
     },
     {
       "type": "quote",
       "text": "That’s small beans. There are plenty of SaaS [products] out there that can help you make dashboards. What is it—$30 a month, $50 a month, $100 a month, even? So, we can save that money by vibe coding. But the maintenance cost obviously goes up as well, and we have to get our talent manager to start maintaining a vibe-coded dashboard.",
-      "zh": null
+      "zh": "那是小钱。外面有很多 SaaS [产品]可以帮助你制作仪表盘。那是多少钱——每月 30 美元、50 美元，甚至 100 美元？所以，我们可以通过氛围编码节省那笔钱。但维护成本显然也会上升，我们必须让人才经理开始维护一个氛围编码的仪表盘。"
     },
     {
       "type": "p",
       "text": "Likewise, an engineer at a government services firm considered using AI to customize their software but decided that even if it helped them win a few contracts, “we don’t think it’s super sustainable from the maintenance and support side still. It just requires a lot of staffing.”",
-      "zh": null
+      "zh": "同样，一家政府服务公司的工程师考虑使用 AI 定制他们的软件，但决定即使它帮助他们赢得几份合同，“我们仍然认为从维护和支持方面来看，它不是超级可持续的。它只需要大量人员配备。”"
     },
     {
       "type": "p",
       "text": "Figure 3 summarizes the 140 pieces of software that interviewees described as being built with AI, broken down by the software’s purpose and the role of the person who worked with AI to build it. It shows that product features and technical infrastructure remain solidly within the purview of technical employees, while nontechnical employees focus on internal apps and dashboards. This implies that the bulk of software built by nondevelopers still requires support or infrastructure from technical employees.",
-      "zh": null
+      "zh": "图 3 总结了受访者描述的用 AI 构建的 140 件软件，按软件的用途和与 AI 一起构建它的人的角色划分。它显示产品功能和技术基础设施仍然牢固地在技术员工的职权范围内，而非技术员工则专注于内部应用和仪表盘。这意味着非开发者构建的大部分软件仍然需要技术员工的支持或基础设施。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/2cfb3389391d51357b0fcf4b360e0e20faaabaff.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Software built with AI, across technical and nontechnical functions. Each piece of AI-generated software discussed in our interviews. Rows indicate the roles of the software’s authors; columns indicate the software’s purpose. Bubble sizes reflect the number of examples in each role by purpose. An automated coder classified both the software authors and the types of software according to the descriptions in the interview transcripts.",
-      "captionZh": null
+      "captionZh": "用 AI 构建的软件，跨技术和非技术职能。我们访谈中讨论的每一件 AI 生成的软件。行表示软件作者的角色；列表示软件的用途。气泡大小反映每个角色按用途的例子数量。一名自动编码者根据访谈记录中的描述对软件作者和软件类型进行了分类。"
     },
     {
       "type": "p",
       "text": "Beyond maintenance, these one-off, bottom-up coding projects can create substantially more work elsewhere in the organization, either in the last mile of production or through uneven acceleration across different tasks. The 401(k) audit app prototype mentioned above had to be implemented by a third-party vendor and was still not in active use months later. An engineer at an equipment manufacturer realized that AI could translate the text on their product surfaces into 10 different languages, but “we don’t have anybody that can answer the phone in those languages… So we ended up turning that [feature] off. We didn’t even ship it.” As coding accelerates relative to other functions, it hits bottlenecks: “Without the proper scaffolding in place, that bottleneck is immediate.”",
-      "zh": null
+      "zh": "除了维护，这些一次性的、自下而上的编码项目可以在组织的其他地方创造大量更多的工作，无论是在生产环境（production）的最后一公里，还是通过不同任务间的不均衡加速。上面提到的 401(k) 审计应用原型必须由第三方供应商实施，几个月后仍未积极使用。一家设备制造商的工程师意识到 AI 可以将他们产品表面上的文本翻译成 10 种不同的语言，但“我们没有人能用那些语言接电话……所以我们最终关闭了那个[功能]。我们甚至没有发布它。”随着编码相对于其他职能加速，它遇到了瓶颈：“没有适当的脚手架到位，那个瓶颈是立即的。”"
     },
     {
       "type": "p",
       "text": "These uneven changes in productivity can also run into organizational politics. As one manager put it, “In our world, it’s like Billy in Sales doesn’t trust Sally in Marketing.” Exacerbating these conflicts is the fact that the uneven adoption of AI can impose costs on nonadopters. Power users lob “Claude grenades” and shoot “Claude cannons” at the rest of the organization, while AI skeptics respond, “Guys, I’m not reading your AI email.” In one case, an AI agent put together a set of profit and loss projections that a Chief Investment Officer realized were based on outdated assumptions. As one frustrated executive put it, “A mediocre engineer with an AI is a menace to society.”",
-      "zh": null
+      "zh": "这些不均衡的生产力变化也可能遇到组织政治。正如一位经理所说，“在我们的世界里，就像销售部的 Billy 不信任营销部的 Sally。”加剧这些冲突的是，AI 的不均衡采用可能给非采用者带来成本。重度用户向组织的其余部分投掷“Claude 手榴弹”和发射“Claude 大炮”，而 AI 怀疑者回应说：“伙计们，我不读你的 AI 邮件。”在一个案例中，一个 AI agent 拼凑了一组损益预测，一位首席投资官意识到这些预测基于过时的假设。正如一位沮丧的高管所说，“一个平庸的工程师加上 AI 是社会的威胁。”"
     },
     {
       "type": "p",
       "text": "Figure 4 summarizes the bottlenecks to deriving value from AI discussed across the interviews. Many involve the uneven acceleration of tasks. The difficulty of reviewing AI outputs came up again and again, as their volume swamped scarce human attention. In one incident, an agent added an errant “S” to an API endpoint and broke a carefully planned feature release. In other cases, when coding accelerated, other functions could not keep up. Uneven employee adoption was also common, as the enthusiasm of power users failed to rub off on their peers. Companies also often noted that they lacked the necessary context and infrastructure to support AI-generated software. By contrast, customer skepticism and regulation were rarely cited as bottlenecks. The bulk of bottlenecks appear to emerge from the process of adopting AI within the organization itself.",
-      "zh": null
+      "zh": "图 4 总结了访谈中讨论的从 AI 中获取价值的瓶颈。许多涉及任务的不均衡加速。审查 AI 输出的困难一再出现，因为其数量淹没了稀缺的人类注意力。在一起事件中，一个 agent 在一个 API 端点上添加了一个错误的“S”，破坏了一个精心计划的功能发布。在其他情况下，当编码加速时，其他职能无法跟上。不均衡的员工采用也很常见，因为重度用户的热情未能感染他们的同行。公司还经常指出，他们缺乏支持 AI 生成软件所需的上下文（context）和基础设施。相比之下，客户怀疑和监管很少被引用为瓶颈。大部分瓶颈似乎源于组织内部采用 AI 的过程本身。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/2dbedd21386ce0c58466096b0cc640231b76ce6c.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "Embedded artifact",
       "caption": "Embedded artifact",
-      "captionZh": null
+      "captionZh": "嵌入式工件"
     },
     {
       "type": "p",
       "text": "These examples evoke Paul David’s mill buildings retrofitted with electric engines—a classic account of why productivity growth may lag technological implementation. Individual contributors can only revamp processes and decisions within their own small corners of an organization, while the broader division of labor remains in place. As one hotel services operations director put it, “The individual doesn’t have the authority to change the work. They can only apply it in their own area.” The head of AI at an investment firm voiced similar frustration with the bottom-up projects he had seen: “How can we upskill and tear down our workflows and rebuild like we were starting the company again now?… Not ‘Claude, write the email,’ but, ‘Why are you even getting the email?’”",
-      "zh": null
+      "zh": "这些例子唤起了 Paul David 用电动机改造的磨坊建筑——一个关于生产力增长为何可能滞后于技术实施的经典论述。个人贡献者只能改造他们自己在组织中小角落内的流程和决策，而更广泛的分工仍然存在。正如一家酒店服务运营总监所说，“个人没有权力改变工作。他们只能在自己的领域应用它。”一家投资公司的 AI 负责人对他看到的自下而上项目表达了类似的沮丧：“我们如何提升技能，拆除我们的工作流，像现在重新创办公司一样重建？……不是‘Claude，写邮件’，而是‘你为什么甚至要收到这封邮件？’”"
     },
     {
       "type": "p",
       "text": "One manager described the challenge of using AI agents to automate production planning. Setting output targets required input from a half-dozen functions spanning procurement, logistics, manufacturing, sales, and planning: “They’ve done a poor job at defining who has accountability and authority to make decisions.” The manager noted that only executive pressure could force change: “Getting them to imagine doing their job differently… can’t come from them. It has to come top-down.”",
-      "zh": null
+      "zh": "一位经理描述了使用 AI agent 自动化生产计划的挑战。设定产出目标需要来自采购、物流、制造、销售和计划等六个职能的输入：“他们在定义谁有责任和权力做出决策方面做得很差。”该经理指出，只有高管压力才能迫使变革：“让他们想象以不同方式做他们的工作……不能来自他们自己。它必须自上而下。”"
     },
     {
       "type": "h2",
       "text": "Reorganizing around AI",
-      "zh": null
+      "zh": "围绕 AI 重组"
     },
     {
       "type": "p",
       "text": "What is the alternative? Can AI deployment avoid both brittle automation of low-value tasks and the bottleneck of hobbyist projects the organization can’t absorb? Mark, the paralegal, ultimately agreed to share his approach with the partners and the rest of his firm. He had effectively automated the most relaxed part of his job—firing off AI-written demand letters. But he gained a new responsibility: supporting his firm’s AI transition and enablement.",
-      "zh": null
+      "zh": "替代方案是什么？AI 部署（deployment）能否避免低价值任务的脆弱自动化和组织无法吸收的业余项目瓶颈？Mark，那位律师助理，最终同意与合伙人和事务所的其他人分享他的方法。他有效地自动化了他工作中最轻松的部分——发出 AI 撰写的索赔函。但他获得了一项新职责：支持事务所的 AI 转型和赋能。"
     },
     {
       "type": "p",
       "text": "Some companies are experimenting with complementary organizational changes in response to AI rather than just automating existing workflows or handing out AI tools. Here, we look at three ways companies have pursued these organizational changes: broadening roles to reduce coordination costs, redeploying employees toward “bottleneck” tasks, and building common infrastructure to support nontechnical builders.",
-      "zh": null
+      "zh": "一些公司正在尝试与 AI 相辅相成的组织变革，而不是仅仅自动化现有工作流或分发 AI 工具（tool）。在这里，我们考察公司追求这些组织变革的三种方式：拓宽角色以降低协调成本、将员工重新部署到“瓶颈”任务上，以及构建共同基础设施以支持非技术构建者。"
     },
     {
       "type": "h3",
       "text": "Broadening roles",
-      "zh": null
+      "zh": "拓宽角色"
     },
     {
       "type": "p",
       "text": "When firms broaden employees’ roles, individuals become responsible for an entire workflow rather than one narrow type of expertise. Engineers, for example, might start working across product, design, and even customer engagement. One healthcare startup asked all of its engineers—not just its business people—to speak regularly to medical professionals who used their product. Having a single employee or small team own an entire product or customer relationship limits the organizational friction and potential vetoes that can otherwise block AI acceleration. As one engineering leader put it, “Two people plus Claude is the most amazing thing… if two people agree on something, just ship it.”",
-      "zh": null
+      "zh": "当公司拓宽员工的角色时，个人对整个工作流负责，而不是一种狭窄的专业知识。例如，工程师可能开始跨产品、设计甚至客户参与工作。一家医疗保健初创公司要求其所有工程师——不仅仅是其业务人员——定期与使用其产品的医疗专业人员交谈。让单个员工或小团队拥有整个产品或客户关系，限制了否则可能阻碍 AI 加速的组织摩擦和潜在否决。正如一位工程负责人所说，“两个人加 Claude 是最神奇的事情……如果两个人就某事达成一致，就发布它。”"
     },
     {
       "type": "p",
       "text": "As production—not just of code but also of legal research, data analysis, financial modeling, and other aspects of knowledge work—speeds up, agreeing on what to build across the organization can become slow and costly. But the more a single individual or a small team controls an entire workflow, the less these coordination costs appear. One executive described rethinking their lead sourcing, account executive, and customer success roles, merging them into a single role that handles the whole customer life cycle. AI tools made keeping up with the details of each step in the deal process easier, and made the “context loss” associated with handing a task off to a colleague more costly. One startup founder described exclusively employing individual contributors and giving each of them ownership over a distinct part of the product and business. At another company, a manager explained that “we essentially collapse designer, product manager, engineer, and QA, and even infrastructure, into a singular role.” Another engineering leader aimed at “more full-body contact of engineers with customers.” Figure 5 shows examples of roles broadening from specific functions to whole workflows.",
-      "zh": null
+      "zh": "随着生产——不仅仅是代码，还有法律研究、数据分析、财务建模和其他知识工作方面——加速，在整个组织中就构建什么达成一致可能变得缓慢且昂贵。但单个个人或小团队控制整个工作流越多，这些协调成本就越少出现。一位高管描述了重新思考他们的线索来源、客户经理和客户成功角色，将它们合并为一个处理整个客户生命周期的单一角色。AI 工具（tool）使跟上交易过程每一步的细节更容易，并使将任务移交给同事相关的“上下文（context）丢失”代价更高。一位初创公司创始人描述了专门雇佣个人贡献者，并让他们每个人对产品和业务的一个不同部分负责。在另一家公司，一位经理解释说“我们基本上将设计师、产品经理、工程师和 QA，甚至基础设施，折叠成一个单一角色”。另一位工程负责人旨在实现“工程师与客户的更多全身接触”。图 5 显示了角色从特定职能拓宽到整个工作流的例子。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/91b8f4998c83a5b4af153c6d8ea6737c71a9e2f2.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "",
       "caption": "Examples of role broadening. Examples of role broadening across functions from our interviews. Some instances are changes to existing roles; others are new roles that combine tasks from multiple traditional functions.",
-      "captionZh": null
+      "captionZh": "角色拓宽的例子。我们访谈中跨职能的角色拓宽例子。一些实例是对现有角色的改变；其他是结合多个传统职能任务的新角色。"
     },
     {
       "type": "p",
       "text": "Another benefit of role broadening is that even as some parts of a job are automated, experts have less reason to fear job loss. At current model capabilities, agentic workflows still typically need active expert engagement and input to develop . They also require ongoing maintenance as models improve and workflows change. For example, one engineer automated a system to respond to production-alert tickets, which had previously been a substantial part of his job. For two months after deploying the system, the engineer read transcripts of every conversation with the AI agent and tweaked the prompts, repaired broken integrations, supplied missing vendor documentation, and approved agents’ authorization requests. Six months in, with the system working well, he still sampled transcripts every two weeks to update and maintain the system. He also kept building on it. The alert agent became a company-wide Slack agent (“the company basically runs on it now”), and then an agent that keeps skills and context up to date on everyone’s laptop.",
-      "zh": null
+      "zh": "角色拓宽的另一个好处是，即使工作的某些部分被自动化，专家也有更少的理由害怕失去工作。在当前模型能力下，agentic 工作流通常仍然需要专家的积极参与和输入来开发。它们还需要随着模型改进和工作流变化进行持续维护。例如，一位工程师自动化了一个响应生产环境（production）警报工单的系统，这以前是他工作的重要部分。在部署（deployment）该系统后的两个月里，该工程师阅读了与 AI agent 的每一次对话记录，并调整提示词（prompt）、修复损坏的集成、提供缺失的供应商文档，并批准 agent 的授权请求。六个月后，系统运行良好，他仍然每两周抽样记录以更新和维护系统。他还继续在其基础上构建。警报 agent 成为了全公司的 Slack agent（“公司基本上靠它运行”），然后成为一个让每个人笔记本电脑上的技能和上下文（context）保持最新的 agent。"
     },
     {
       "type": "p",
       "text": "Some companies have also found creative ways to transfer employees to new roles and build their expertise. A financial services firm, for example, shifted its internship program away from its immediate business needs toward helping interns develop domain expertise, such that now the “sole purpose is to build expertise and domain knowledge for that person.”",
-      "zh": null
+      "zh": "一些公司还找到了创造性的方法将员工转移到新角色并培养他们的专业知识。例如，一家金融服务公司将其实习计划从其直接业务需求转向帮助实习生发展领域专业知识，以至于现在“唯一目的是为那个人培养专业知识和领域知识”。"
     },
     {
       "type": "h3",
       "text": "Redeploying employees toward bottleneck tasks",
-      "zh": null
+      "zh": "将员工重新部署到瓶颈任务上"
     },
     {
       "type": "p",
       "text": "Some companies respond to AI-enabled acceleration by shifting employees toward the tasks that are still bottlenecks. If employees can chase down bottlenecks, they can better complement the capabilities of AI models. Recall Ellen, the software engineer who was initially afraid she would lose her job to coding agents. She eventually accepted that “the entire job has switched right from writing code to making decisions.” At a consulting company, consultants helped automate the process of reconciling best practices and standards documents that conflicted with one another. The consultants then shifted to more “person-to-person consulting work instead of sifting through documents.” Likewise, an engineering director suggested that their team spend more time “talking to your PM [product manager] and helping your PM raise relevant questions against the user journey.” An operations leader said automation gave them “more time for the process change and the buy-in. Honestly, that is the biggest battle—that process change.” In these cases, the work shifted toward the interpersonal and strategic tasks that limit models’ productivity.",
-      "zh": null
+      "zh": "一些公司通过将员工转向仍然是瓶颈的任务来应对 AI 带来的加速。如果员工能够追逐瓶颈，他们就能更好地补充 AI 模型的能力。回想 Ellen，那位最初害怕自己会因编码 agent 失去工作的软件工程师。她最终接受了“整个工作已经从写代码完全转变为做决策”。在一家咨询公司，顾问帮助自动化了协调相互冲突的最佳实践和标准文档的流程。顾问随后转向更多“人与人之间的咨询工作，而不是筛选文档”。同样，一位工程总监建议他们的团队花更多时间“与你的 PM[产品经理]交谈，帮助你的 PM 针对用户旅程提出相关问题”。一位运营负责人说，自动化给了他们“更多时间用于流程变革和认同。老实说，那是最大的战斗——那个流程变革”。在这些情况下，工作转向了限制模型生产力的人际和战略任务。"
     },
     {
       "type": "p",
       "text": "As another example, project managers at a construction company contributed to an agentic workflow for checking in across construction sites. Previously, project managers would call crew members at different sites every morning, put notes together, and write up a daily report for customers. Now, an AI agent pings crew members, who “talk to the robot” instead. The agent synthesizes the responses, reviews previous reports, drafts a new one, and sends it to the customer. Project managers said they got their mornings back to talk to customers about more pressing needs: “an excellent customer experience—that’s number one.” Similarly, one CTO shifted his product managers’ focus to aspects of the role that require more taste, or the ability to identify product-market fit. As the CTO put it, “Claude is a terrible product manager... So it’s a lot of taste deciding what features are important.”",
-      "zh": null
+      "zh": "作为另一个例子，一家建筑公司的项目经理为一个跨建筑工地签到的 agentic 工作流做出了贡献。以前，项目经理每天早上给不同工地的团队成员打电话，汇总笔记，并为客户写一份日报。现在，一个 AI agent 给团队成员发消息，他们转而“与机器人交谈”。该 agent 综合回复，审查以前的报告，起草一份新的，并发送给客户。项目经理说他们找回了早晨来与客户谈论更紧迫的需求：“卓越的客户体验——那是第一位的。”同样，一位 CTO 将其产品经理的重点转向该角色中需要更多品味，或识别产品-市场契合度的能力方面。正如 CTO 所说，“Claude 是一个糟糕的产品经理……所以决定哪些功能重要在很大程度上是品味。”"
     },
     {
       "type": "p",
       "text": "For engineers, code review became a critical bottleneck , so many of them have worked on solving it. One engineer explained, “You find a bottleneck. Find out how to tackle that. Have someone own that. …Code’s no longer the problem. Let’s put time in user experience testing. Let’s put time in requirements gathering.” Some companies worked on automating code review, while others expanded the share of time engineers spent reviewing code. One company abandoned formal code review altogether but had developers work side by side with Claude to assess code.",
-      "zh": null
+      "zh": "对于工程师来说，代码审查成为了一个关键瓶颈，因此许多人致力于解决它。一位工程师解释说：“你找到一个瓶颈。找出如何应对它。让某人负责它。……代码不再是问题。让我们把时间花在用户体验测试上。让我们把时间花在需求收集上。”一些公司致力于自动化代码审查，而其他公司则扩大了工程师花在审查代码上的时间比例。一家公司完全放弃了正式的代码审查，但让开发者与 Claude 并肩工作来评估代码。"
     },
     {
       "type": "p",
       "text": "The pressure to flexibly shift toward bottlenecks is especially strong with AI, because the models improve too fast for any fixed organizational plan to keep pace. As one HR manager put it, “You wait three months, and something new you didn’t think AI could do is now possible. And you’re like, ‘Well, okay, let me revise my whole plan.’” A CTO said, “If the world could just pause for a minute and let us get some harnesses in place, that would be great.” AI adoption benefits from scaffolding that makes role changes easier as the bottlenecks keep moving.",
-      "zh": null
+      "zh": "灵活转向瓶颈的压力在 AI 方面尤其强，因为模型改进太快，任何固定的组织计划都无法跟上。正如一位 HR 经理所说，“你等三个月，一些你没想过 AI 能做的新事情现在就可能了。然后你说，‘好吧，让我修订我的整个计划。’”一位 CTO 说：“如果世界能暂停一分钟，让我们把一些 harness（运行框架）就位，那就太好了。”AI 采用受益于使角色变化更容易的脚手架，因为瓶颈不断移动。"
     },
     {
       "type": "p",
       "text": "Figure 6 shows what these role changes look like across a variety of jobs. As software development becomes the purview of a whole gamut of nontechnical functions, engineers broaden their scope across design, product management, and even core business functions. At the same time, new tasks emerge : certified public accountants grade an AI finance agent’s outputs; marketing executives edit branding skill prompts; IT decides which nondeveloper apps to put into production; a client experience manager builds synthetic customers to pitch ideas to. Production planners, accustomed to poring over spreadsheets, become data labelers, providing qualitative context for AI agents to better understand the numbers: “You should be a journalist… you should not think about competing with AI.”",
-      "zh": null
+      "zh": "图 6 显示了这些角色变化在各种工作中是什么样子。随着软件开发成为各种非技术职能的职权范围，工程师拓宽了他们跨设计、产品管理甚至核心业务职能的范围。与此同时，新任务出现：注册会计师为 AI 金融 agent 的输出评分；营销高管编辑品牌技能提示词（prompt）；IT 决定将哪些非开发者应用投入生产环境（production）；客户体验经理构建合成客户来推销想法。习惯于仔细研读电子表格的生产计划员成为数据标注员，为 AI agent 提供定性上下文（context）以更好地理解数字：“你应该成为一名记者……你不应该想着与 AI 竞争。”"
     },
     {
       "type": "p",
       "text": "Representatives at the largest firms we interviewed said they were systematically inventorying employees’ skills and tracking shifts in their labor needs to formalize these changes. At one HR support firm, an agentic workflow automated the work of a team that had assessed clients’ employees for benefits eligibility. The team pivoted to client-facing work, answering calls and providing high-touch customer support, which the company had not previously had the resources to do. At a construction company, a contract administrator helped automate their own data-gathering work and was redeployed to integrate AI across the company and maintain agentic workflows. Redeployments like these can keep automation from leading to layoffs.",
-      "zh": null
+      "zh": "我们访谈的最大公司的代表表示，他们正在系统地盘点员工的技能并跟踪其劳动力需求的变化，以将这些变革正式化。在一家 HR 支持公司，一个 agentic 工作流自动化了一个曾评估客户员工福利资格的团队的工作。该团队转向面向客户的工作，接听电话并提供高接触的客户支持，这是公司以前没有资源做的。在一家建筑公司，一名合同管理员帮助自动化了自己的数据收集工作，并被重新部署到在全公司集成 AI 并维护 agentic 工作流。像这样的重新部署可以防止自动化导致裁员。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/6f10ea6a3d2cb3d21aa39137a38c40658925847b.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "Embedded artifact",
       "caption": "Embedded artifact",
-      "captionZh": null
+      "captionZh": "嵌入式工件"
     },
     {
       "type": "h3",
       "text": "Building common infrastructure",
-      "zh": null
+      "zh": "构建共同基础设施"
     },
     {
       "type": "p",
       "text": "Several companies have set up common infrastructure that allows nontechnical people to build apps that do not expose security vulnerabilities or require substantial maintenance by engineers. “Every single employee now is a developer… creating additional attack surface every day,” a data security executive told us. The head of engineering at a real estate company said they “went from having a team of five developers to a team of [dozens of] developers that all want to release software.”",
-      "zh": null
+      "zh": "几家公司已经建立了共同基础设施，允许非技术人员构建不暴露安全漏洞或不需要工程师大量维护的应用。“现在每个员工都是开发者……每天都在创造额外的攻击面，”一位数据安全高管告诉我们。一家房地产公司的工程负责人说，他们“从一个五名开发者的团队变成了一个[数十名]都想发布软件的开发者的团队”。"
     },
     {
       "type": "p",
       "text": "Perhaps the most important shared infrastructure is company data, which provides context both for increasingly autonomous agents and for employees across functions. With AI, an executive can query business data “at the moment of need” rather than waiting for a regular report from data analysts. A trucking company built an agent-accessible “data warehouse,” and managers across the company began creating their own analyses based on that data: “they’re absolutely addicted to it,” a person at the company said. Instead of a business intelligence or data science team mediating every request for analysis—“it would have ended up on the queue, sometimes a year or two”—a broad range of knowledge workers started running SQL queries themselves. At another company, a sales team leapt into data analysis, linking sales and finance data: “Anybody can do it. And so now everybody does it.” Without AI, one employee said, “they probably would have never seen [the data], or they would have never tried to do anything with it.” And the trust and safety team at an online marketplace used their new data analytics tools to identify fraud patterns. As one team member explained, “we can [now] go parse through all of our logs.” These examples all depended on companies first pulling in and consolidating their data so that AI had the context it needed. This is consistent with prior research on enterprise use, which found that more complex tasks tend to require more context from users ( measured in input tokens ).",
-      "zh": null
+      "zh": "也许最重要的共享基础设施是公司数据，它为日益自主的 agent 和跨职能的员工提供上下文（context）。有了 AI，高管可以在“需要的那一刻”查询业务数据，而不是等待数据分析师的定期报告。一家卡车运输公司构建了一个 agent 可访问的“数据仓库”，全公司的经理开始基于该数据创建自己的分析：“他们绝对对它上瘾了，”公司的一名员工说。不是由商业智能或数据科学团队中介每一个分析请求——“它最终会进入队列，有时一两年”——广泛的知识工作者开始自己运行 SQL 查询。在另一家公司，一个销售团队跃入数据分析，连接销售和财务数据：“任何人都可以做。所以现在每个人都做。”没有 AI，一名员工说，“他们可能永远不会看到[数据]，或者他们永远不会尝试用它做任何事情。”一家在线市场的信任与安全团队使用他们新的数据分析工具（tool）来识别欺诈模式。正如一名团队成员所解释的，“我们[现在]可以去解析我们所有的日志。”这些例子都依赖于公司首先拉入并整合他们的数据，以便 AI 拥有所需的上下文（context）。这与以往关于企业使用的研究一致，该研究发现更复杂的任务往往需要用户提供更多上下文（context）（以输入 token 衡量）。"
     },
     {
       "type": "p",
       "text": "Making data available to the whole organization can shift power downward. As one executive put it, “You have to trust the democratization of data.” At one company, the reporting team initially protested: “Hey, we have to stop Claude from accessing data. People are reporting on things that we normally report on.” But the AI advocates won out, and the work of the reporting and business intelligence teams changed. Rather than creating reports and building dashboards, the teams were able to offer advice and insight derived from more rapid and sophisticated analysis.",
-      "zh": null
+      "zh": "向整个组织提供数据可以将权力向下转移。正如一位高管所说，“你必须信任数据的民主化。”在一家公司，报告团队最初抗议：“嘿，我们必须阻止 Claude 访问数据。人们正在报告我们通常报告的事情。”但 AI 倡导者胜出了，报告和商业智能团队的工作发生了变化。团队不再创建报告和构建仪表盘，而是能够提供源自更快速、更复杂分析的建议和洞察。"
     },
     {
       "type": "p",
       "text": "For AI-native startups, a structured pool of data is critical. Teams transcribe and graph customer calls and pull meeting transcripts into Slack and other public surfaces: “We just, like, transcribe everything.” An AI lead at an investment firm described urging employees to move out of direct messages and “work out loud.”",
-      "zh": null
+      "zh": "对于 AI 原生初创公司，结构化的数据池至关重要。团队转录客户电话并将其绘制成图，并将会议记录拉入 Slack 和其他公共表面：“我们只是，比如，转录一切。”一家投资公司的 AI 负责人描述了敦促员工走出私信并“大声工作”。"
     },
     {
       "type": "p",
       "text": "The same data and AI tooling can give executives more oversight of employees and give employees more leverage in the organization. Prior research has found that information technologies tend to push decision-making down to employees, while communication technologies tend to centralize it. Our interviews suggest that how organizations set up AI tools, such as who can access data, can tilt a given technology toward empowering employees.",
-      "zh": null
+      "zh": "同样的数据和 AI 工具（tool）可以给高管更多对员工的监督，也可以给员工在组织中更多的杠杆。以往的研究发现，信息技术往往将决策向下推给员工，而通信技术往往将其集中化。我们的访谈表明，组织如何设置 AI 工具（tool），如谁可以访问数据，可以使给定技术倾向于赋能员工。"
     },
     {
       "type": "h2",
       "text": "Conclusion",
-      "zh": null
+      "zh": "结论"
     },
     {
       "type": "p",
       "text": "The dozens of people we interviewed told us that AI has substantially automated a range of work at their companies, particularly in software engineering, customer service, and back-office roles. But we also heard about a variety of bottlenecks that prevented productivity gains on particular tasks from translating into overall benefits for businesses. As one executive put it, “The closer you are to the money, the harder it is for models to excel in that job.” If prototyping is fast but deployment is not, or production is fast but marketing is slow, then AI tools deliver far less than model evaluations and capabilities would imply.",
-      "zh": null
+      "zh": "我们访谈的数十人告诉我们，AI 已经在他们的公司大幅自动化了一系列工作，特别是在软件工程、客户服务和后台角色中。但我们也听说了一系列瓶颈，阻止了特定任务的生产力收益转化为企业的总体收益。正如一位高管所说，“你离钱越近，模型在那份工作中就越难表现出色。”如果原型制作很快但部署（deployment）不快，或者生产环境（production）很快但营销缓慢，那么 AI 工具（tool）提供的远少于模型评测（eval）和能力所暗示的。"
     },
     {
       "type": "p",
       "text": "The people working alongside AI face even deeper problems. In top-down deployments, automation and surveillance threaten to undermine employees. In bottom-up deployments, inconsistent velocity across the organization leads to inequality in performance between employees or teams.",
-      "zh": null
+      "zh": "与 AI 一起工作的人面临更深层的问题。在自上而下的部署（deployment）中，自动化和监控威胁要削弱员工。在自下而上的部署（deployment）中，组织内不一致的速度导致员工或团队之间绩效的不平等。"
     },
     {
       "type": "p",
       "text": "Companies that reorganized around AI addressed the challenges associated with both top-down and bottom-up approaches. Developers broadened their remit across the full software stack, then shifted toward product, design, and quality assurance. Nontechnical employees found themselves needed for a whole range of novel tasks. The underlying approach was to shift people’s jobs toward the tasks that AI can’t yet accomplish. Broadening jobs also gave the people closest to the work the authority to redesign their workflows. And shared data and infrastructure helped knowledge workers collaborate with AI, extending the benefits of coding agents beyond engineers.",
-      "zh": null
+      "zh": "围绕 AI 重组的公司解决了与自上而下和自下而上方法都相关的挑战。开发者拓宽了他们跨整个软件栈的职责范围，然后转向产品、设计和质量保证。非技术员工发现自己被需要承担一整系列新任务。基本方法是将人们的工作转向 AI 还无法完成的任务。拓宽工作也给了最接近工作的人重新设计其工作流的权力。共享数据和基础设施帮助知识工作者与 AI 协作，将编码 agent 的益处扩展到工程师之外。"
     },
     {
       "type": "p",
       "text": "Our interviews suggest a path that could benefit both employees and employers. Given current model capabilities, experts are still critical to building and reviewing AI workflows. Interpersonal and strategic tasks are currently the central bottlenecks where humans are needed, but the details of these roles will continue to change as models improve. Employers that develop systems to redeploy employees in new roles and broaden their scope may be best placed to take advantage of these intelligence gains without displacing employees.",
-      "zh": null
+      "zh": "我们的访谈表明了一条可以使员工和雇主都受益的道路。鉴于当前模型能力，专家对于构建和审查 AI 工作流仍然至关重要。人际和战略任务目前是需要人类的核心瓶颈，但随着模型改进，这些角色的细节将继续变化。开发系统将员工重新部署到新角色并拓宽其范围的雇主，可能最有能力利用这些智能收益而不取代员工。"
     },
     {
       "type": "p",
       "text": "How can employers deliver on this potential? Our interviews suggest that some companies are already sharing the gains of AI deployments with their employees, using productivity gains to improve job quality and lighten tedious work. Sharing the gains in this way may also motivate employees to contribute their expertise to redesigning workflows for AI tools. Companies that commit to internal worker reallocation must plan ahead for where those workers could go. And they can give employees, including nontechnical ones, broad access to the data and infrastructure they need to make the most of new AI tools. Finally, model developers like Anthropic must support these practices by offering training and help to business customers. We hope the findings in this report will inform those efforts.",
-      "zh": null
+      "zh": "雇主如何实现这一潜力？我们的访谈表明，一些公司已经在与员工分享 AI 部署（deployment）的收益，利用生产力收益来改善工作质量并减轻繁琐工作。以这种方式分享收益也可能激励员工贡献他们的专业知识来为 AI 工具（tool）重新设计工作流。致力于内部工人重新分配的公司必须提前计划这些工人可以去哪里。他们可以给员工，包括非技术员工，广泛访问他们充分利用新 AI 工具（tool）所需的数据和基础设施。最后，像 Anthropic 这样的模型开发者必须通过向企业客户提供培训和帮助来支持这些实践。我们希望本报告的发现将为这些努力提供信息。"
     },
     {
       "type": "p",
       "text": "None of this is a guarantee against AI-induced job loss, and it will not replace a strong policy response in the event of substantial technological disruption. But the wide variation in how employers are deploying the same technology suggests they have some say in how AI changes work.",
-      "zh": null
+      "zh": "这些都不能保证防止 AI 引起的失业，如果发生重大的技术扰动，它也不会取代强有力的政策回应。但雇主部署（deployment）同一技术的广泛差异表明，他们在 AI 如何改变工作方面有一定的发言权。"
     },
     {
       "type": "h2",
       "text": "Appendix and references",
-      "zh": null
+      "zh": "附录与参考文献"
     },
     {
       "type": "p",
       "text": "For technical details on the study, see the Appendix in our report PDF . The PDF also contains a full list of the sources used in this research.",
-      "zh": null
+      "zh": "关于该研究的技术细节，见我们报告 PDF 中的附录。该 PDF 还包含本研究使用的完整来源列表。"
     },
     {
       "type": "h2",
       "text": "Footnotes",
-      "zh": null
+      "zh": "脚注"
     },
     {
       "type": "p",
       "text": "01 Note that a given use case can be attributed different degrees of value and come with different levels of organizational change in different companies. Coding agents for frontend development, for example, can supercharge product development at one organization and degrade the codebase at another.",
-      "zh": null
+      "zh": "01 请注意，一个给定用例在不同公司可以被赋予不同程度的价值，并伴随不同程度的组织变革。例如，用于前端开发的编码 agent 可以在一个组织中大幅增强产品开发，而在另一个组织中使代码库退化。"
     },
     {
       "type": "h2",
       "text": "Acknowledgments",
-      "zh": null
+      "zh": "致谢"
     },
     {
       "type": "h3",
       "text": "Acknowledgments",
-      "zh": null
+      "zh": "致谢"
     },
     {
       "type": "p",
       "text": "We are grateful to the Anthropic customers who took the time to talk candidly with us about how they are implementing AI. For very helpful comments and assistance, we thank Kia Amiri, Scott Booth, Keir Bradwell, Yena Cho, Brian Clarke, Eleanor Dorfman, Adam Farina, Rebecca Hiscott, Hanah Ho, Tyler Kivley, Caitlin Love, Kerry Persen, Celeste Ridlen, Szymon Sacher, David Saunders, Carolyn Stein, Monika Tuchowska, Scott White, Heather Whitney, and Kim Withee. For help facilitating interviews, we thank Nanita Balagopal, Craig Barry, Alyssa Bonadies, Carolyn Briggs, Travis Bryant, Emily Cole, Tania Ehrsam, Maddie Field, Emily Gray, Bets Hudson, Don Hutchinson, Kelly Kevin, Bill Kolman, Kelly Loftus, Brian Malconian, Katie McNamara, Cope Ono, Camy Pearson, Dartagnan Phan, Naresh Pillay, Meghana Reddy, Conrad Sager, Gurneev Sareen, Lucy Stebbins, Chase Taylor, Michael Taylor, Drew Visconti, Josh Walden, and Robby Weitzman.",
-      "zh": null
+      "zh": "我们感谢抽出时间坦率地与我们谈论他们如何实施 AI 的 Anthropic 客户。对于非常有帮助的评论和协助，我们感谢 Kia Amiri、Scott Booth、Keir Bradwell、Yena Cho、Brian Clarke、Eleanor Dorfman、Adam Farina、Rebecca Hiscott、Hanah Ho、Tyler Kivley、Caitlin Love、Kerry Persen、Celeste Ridlen、Szymon Sacher、David Saunders、Carolyn Stein、Monika Tuchowska、Scott White、Heather Whitney 和 Kim Withee。对于帮助促进访谈，我们感谢 Nanita Balagopal、Craig Barry、Alyssa Bonadies、Carolyn Briggs、Travis Bryant、Emily Cole、Tania Ehrsam、Maddie Field、Emily Gray、Bets Hudson、Don Hutchinson、Kelly Kevin、Bill Kolman、Kelly Loftus、Brian Malconian、Katie McNamara、Cope Ono、Camy Pearson、Dartagnan Phan、Naresh Pillay、Meghana Reddy、Conrad Sager、Gurneev Sareen、Lucy Stebbins、Chase Taylor、Michael Taylor、Drew Visconti、Josh Walden 和 Robby Weitzman。"
     },
     {
       "type": "h3",
       "text": "Citation",
-      "zh": null
+      "zh": "引用"
     },
     {
       "type": "code",
       "text": "@techreport{wilmers2026working,\nauthor = {Nathan Wilmers and Maxim Massenkoff and Peter McCrory},\ntitle = {Working with AI},\ninstitution = {The Anthropic Institute},\ntype = {Technical Report},\nyear = {2026},\nmonth = {NOV},\nurl = {https://www.anthropic.com/research/working-with-ai}\n}"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 96,
   "totalBlocks": 96
 }

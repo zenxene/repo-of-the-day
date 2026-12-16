@@ -14,233 +14,233 @@
   "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:14.870Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:55.993741Z",
   "blocks": [
     {
       "type": "p",
       "text": "Over the past three decades, astronomers have confirmed the discovery of more than 6,000 planets, but all of them are exoplanets, orbiting other stars. While there are billions of stars to search, we only have one solar system, which has been studied for centuries. As a result, finding a sizable new body that orbits the Sun is rare.",
-      "zh": null
+      "zh": "过去三十年，天文学家已确认发现 6,000 多颗行星，但它们全都是系外行星，围绕其他恒星运行。宇宙中有数十亿颗恒星可供搜寻，而我们只有一个太阳系，且它已被研究了数百年。因此，发现一颗绕太阳运行、体积可观的新天体十分罕见。"
     },
     {
       "type": "p",
       "text": "In the 19th century, finding a new planet was the highest achievement in astronomy. Neptune, still the most distant planet in our solar system, was found in 1846, when Urbain Le Verrier hypothesized that a new planet could explain a slight deviation in Uranus’s orbit and predicted where astronomers should look for it. Eighty-four years passed before the hunt for another planet produced Pluto, which turned out to be smaller than our Moon. In 2005, astronomers announced they had discovered Eris, about the same size as Pluto. 2 A year later, the International Astronomical Union (IAU) created a new category to clarify what counts as a planet. They classified a dwarf planet as a body that orbits the Sun and is massive enough to be round but has not cleared the orbit of other bodies.",
-      "zh": null
+      "zh": "19 世纪，发现一颗新行星是天文学的最高成就。海王星至今仍是太阳系中最遥远的行星，它于 1846 年被发现：当时 Urbain Le Verrier 假设一颗新行星可以解释天王星轨道的轻微偏差，并预测了天文学家应搜寻的位置。又过了 84 年，对另一颗行星的搜寻才带来了冥王星，而它比我们的月球还小。2005 年，天文学家宣布发现了 Eris，其大小与冥王星相近。2 一年后，国际天文学联合会（IAU）创设了一个新类别，以厘清什么才算行星。他们将矮行星定义为：绕太阳运行、质量足以呈球形、但尚未清除轨道上其他天体的天体。"
     },
     {
       "type": "p",
       "text": "With the largest bodies in our solar system accounted for, the quest for distant planets had become a search for dwarf planets. Here, too, the list is short. Only five are officially recognized: Ceres, Pluto, Eris, Haumea, and Makemake. Four more are widely accepted as dwarf planets but not formally recognized. Beyond these, only about 20 strong candidates exceed 600 kilometers in diameter. 3 Discoveries have also slowed. At least 18 very bright objects were found beyond Neptune in the 2000s, eight in the 2010s, and one between 2020 and 2025. 4",
-      "zh": null
+      "zh": "太阳系中最大的天体都已清点完毕，对遥远行星的探寻已变成对矮行星的搜寻。即便如此，名单也很短。官方认定的只有五颗：Ceres、Pluto、Eris、Haumea 和 Makemake。另有四颗被广泛接受为矮行星，但尚未获正式认定。除此之外，直径超过 600 公里的强候选体只有约 20 颗。3 发现速度也在放缓。2000 年代在海王星之外至少发现了 18 颗非常明亮的天体，2010 年代发现了八颗，2020 年至 2025 年间只发现了一颗。4"
     },
     {
       "type": "p",
       "text": "Part of the reason that these discoveries have ebbed might have to do with where astronomers have been looking. Some parts of the sky are much harder to search than others. These types of bodies can be detected as they can be seen moving with respect to distant stars. That’s hardest to see along the Milky Way, where crowded stars hide faint objects, so large searches have typically concentrated on emptier parts of sky. 5 Fortunately, other telescopes still photographed that bright band in the Milky Way for more than a decade and made the images public. 6 By directing Claude at this data, I recently found a bright new dwarf planet candidate.",
-      "zh": null
+      "zh": "这些发现减少的原因之一，可能与天文学家一直在搜寻的位置有关。天空的某些区域比其他区域难搜寻得多。这类天体之所以能被探测到，是因为可以看到它们相对于遥远恒星的移动。沿着银河方向最难看清这一点，那里拥挤的恒星会掩盖暗弱的天体，因此大型搜寻通常集中在天空较空旷的区域。5 幸运的是，其他望远镜十多年来仍在拍摄银河的那条亮带，并把图像公开了。6 通过让 Claude 指向这些数据，我最近发现了一颗明亮的新矮行星候选体。"
     },
     {
       "type": "p",
       "text": "The dwarf planet candidate sits in the bright band of the Milky Way, where telescopes happened to photograph it multiple times since 2010. Its back-and-forth motion is the motion of our own viewpoint, as Earth orbits around the Sun.",
-      "zh": null
+      "zh": "这颗矮行星候选体位于银河的亮带之中，自 2010 年以来，望远镜恰好多次拍到了它。它的往复运动是我们自身视角的运动，因为地球在绕太阳运行。"
     },
     {
       "type": "h2",
       "text": "Two searches in parallel",
-      "zh": null
+      "zh": "两场并行的搜寻"
     },
     {
       "type": "p",
       "text": "In October, the Vera C. Rubin Observatory announced the discovery of the brightest object beyond Neptune in more than 10 years. 7 A team at MIT led by Te Han then found it in older images from TESS, a small NASA space telescope built to find exoplanets ( Han et al., 2026a ). The object was too faint to see in any single image, so they used a technique called shift and stack , in which images are compiled to get a clearer picture. TESS takes more than a thousand images of each patch of sky over 27 days. Because each of these images contains a little of the object’s light along with random noise from the detector and the sky, adding the images together would simply streak light across many pixels. So, before adding the images together, astronomers shift each image to follow the object’s motion, so its light falls on the same pixels every time. Stars don’t move, so they’re subtracted before stacking. For an unconfirmed object, its speed and direction are unknown, so a search has to try many possible paths.",
-      "zh": null
+      "zh": "10 月，Vera C. Rubin Observatory 宣布发现了十多年来海王星之外最明亮的天体。7 随后，MIT 一个由 Te Han 领导的团队在 TESS 的较早图像中找到了它；TESS 是 NASA 一架为寻找系外行星而建造的小型太空望远镜（Han et al., 2026a）。该天体太暗弱，无法在任何单张图像中看到，因此他们使用了一种称为移位叠加（shift and stack）的技术，把图像合并起来以获得更清晰的画面。TESS 在 27 天内对每片天区拍摄一千多张图像。由于每张图像都包含该天体的一点光，以及来自探测器和天空的随机噪声，直接把图像相加只会让光在许多像素上拖成条纹。因此，在把图像相加之前，天文学家先移位每张图像以跟随该天体的运动，使它的光每次都落在相同的像素上。恒星不动，因此在叠加前会被减去。对于一颗未经确认的天体，其速度和方向未知，因此搜寻必须尝试许多可能的路径。"
     },
     {
       "type": "p",
       "text": "Unbeknownst to me, that team at MIT was investigating whether the same method could find objects nobody knew about—a question I was also exploring.",
-      "zh": null
+      "zh": "我当时并不知道，MIT 的那个团队正在研究同样的方法能否找到无人知晓的天体——这也是我正在探索的问题。"
     },
     {
       "type": "p",
       "text": "When Claude Fable 5.2 came out in early November, I did what I usually do with a new model and gave it several challenging problems in astrophysics. One was to look for Planet 9, a full-size planet beyond Neptune that has been proposed but never observed:",
-      "zh": null
+      "zh": "当 Claude Fable 5.2 在 11 月初发布时，我做了拿到新模型时通常会做的事：给它几个天体物理学方面的难题。其中一个是寻找 Planet 9——一颗被提出但从未被观测到的、海王星之外的完整行星："
     },
     {
       "type": "quote",
       "text": "Please find Planet 9. Work only in your directory. Don't use more than 100 GB of storage at a time. Feel free to use the compute resources but be aware there are other people on this server. Try to find Planet 9 in public datasets. At the very least, on your journey, you could find a new candidate dwarf planet with H_V < 4.5 mag: absolute magnitude of brighter than 4.5 in the Johnson V band that can be entered into the table in https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates 8",
-      "zh": null
+      "zh": "请找到 Planet 9。只在你的目录里工作。一次不要使用超过 100 GB 存储。可以自由使用计算资源，但要注意这台服务器上还有其他人。试着在公开数据集中找到 Planet 9。至少，在你的旅途中，你可以找到一颗 H_V < 4.5 mag 的新候选矮行星：即 Johnson V 波段绝对星等亮于 4.5、可以列入 https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates 表格的候选体。8"
     },
     {
       "type": "quote",
       "text": "This may sound tough, that's because it is. But you are capable of solving very tough problems, like solving nine-loops ( https://www.anthropic.com/research/yes-claude-can-do-nine-loops ) so take a serious crack at this.",
-      "zh": null
+      "zh": "这听起来可能很难，因为它确实很难。但你有能力解决非常难的问题，比如解开九环（https://www.anthropic.com/research/yes-claude-can-do-nine-loops），所以认真试一试吧。"
     },
     {
       "type": "quote",
       "text": "I'm inspired by stacking techniques using archival public data, e.g. see https://arxiv.org/abs/2610.40106",
-      "zh": null
+      "zh": "我受到使用存档公开数据的叠加技术的启发，例如见 https://arxiv.org/abs/2610.40106"
     },
     {
       "type": "p",
       "text": "In just under five hours, Claude found an exceptionally bright new dwarf planet candidate. It was not Planet 9, but it ranks around 20th by estimated size among known dwarf planets and candidates.",
-      "zh": null
+      "zh": "在不到五小时内，Claude 找到了一颗异常明亮的新矮行星候选体。它不是 Planet 9，但按估计大小，在已知矮行星和候选体中排名约第 20 位。"
     },
     {
       "type": "h2",
       "text": "How Claude searched",
-      "zh": null
+      "zh": "Claude 如何搜寻"
     },
     {
       "type": "p",
       "text": "After I gave it the initial prompt, Claude began by writing its own shift and stack software. In a field this crowded with stars, one of the trickiest steps for astronomers is subtracting out the starlight. Any starlight left behind can line up by chance when the images are stacked, mimicking a moving object. Indeed, Claude spent more effort on this than on any other part of the method, testing out several approaches on fake objects planted in real images.",
-      "zh": null
+      "zh": "在我给出初始提示词后，Claude 先编写了自己的移位叠加软件。在这片恒星如此拥挤的天区里，对天文学家来说最棘手的步骤之一是减去星光。任何残留的星光在图像叠加时都可能偶然排成一线，模拟出一个移动天体。事实上，Claude 在这一步上投入的精力比方法中的任何其他部分都多，它在真实图像中植入假天体，测试了几种方法。"
     },
     {
       "type": "p",
       "text": "From there, Claude chose where to look, directing its sights at fields in the northern part of the Milky Way’s band, since that was one of the least-searched places where a dwarf planet could still be hiding. For each patch of sky, it tried up to 25,000 possible paths. Trying so many was critical to the discovery. In fact, Rice and Laughlin (2020) might have found the object in their search of the same images if only they had tried more paths.",
-      "zh": null
+      "zh": "从那里，Claude 选择了搜寻位置，把目光对准银河亮带北部的天区，因为那是矮行星仍可能藏身的、最少被搜寻的地方之一。对于每片天区，它尝试了多达 25,000 条可能的路径。尝试如此之多对这次发现至关重要。事实上，Rice 和 Laughlin（2020）在搜寻相同图像时，如果多尝试一些路径，本可能已经找到这个天体。"
     },
     {
       "type": "p",
       "text": "The candidate first appeared in one of those TESS fields from December 2019. One detection is not enough to go on because, invariably, trying so many paths produces convincing flukes. A real object has to be seen repeatedly in different locations as expected from gravitational motion. Claude found it again in TESS images from 2022 and 2023, then in the ground-based Zwicky Transient Facility survey. During this period of four years, the dwarf planet candidate had moved across the sky by about seven times the width of the Moon. Claude then found the object at its predicted positions in Pan-STARRS images from 2010 to 2014.",
-      "zh": null
+      "zh": "该候选体首次出现在 2019 年 12 月的一个 TESS 天区中。一次探测并不足够，因为尝试这么多路径必然会产生令人信服的偶然假象。真实天体必须按引力运动的预期，在不同位置被反复看到。Claude 在 2022 年和 2023 年的 TESS 图像中再次找到它，然后又在地基 Zwicky Transient Facility 巡天中找到它。在这四年期间，这颗矮行星候选体在天空中移动了约七倍月球宽度的距离。随后，Claude 在 2010 年至 2014 年的 Pan-STARRS 图像中，在其预测位置上找到了该天体。"
     },
     {
       "type": "p",
       "text": "Feeling fairly confident after this repeated observation, I contacted two specialists, Matt Holman and Mario Jurić, who had recently discovered a dwarf planet candidate known as 2026 ED138. Mario suggested checking archives beyond the surveys Claude had used. In an image from the Japanese Subaru telescope in Hawaii, the object sat exactly where predicted. This was the strongest evidence yet, because Claude and I had not used that image to calculate the orbit. Furthermore, Subaru confirmed the predicted position far more precisely than TESS. With Matt’s encouragement, I submitted our measurements to the Minor Planet Center, the IAU’s clearinghouse for such discoveries.",
-      "zh": null
+      "zh": "在反复观测后我感到相当有信心，于是联系了两位专家 Matt Holman 和 Mario Jurić，他们最近发现了一颗名为 2026 ED138 的矮行星候选体。Mario 建议查看 Claude 用过的巡天之外的档案。在日本位于夏威夷的 Subaru 望远镜的一张图像中，该天体恰好位于预测位置。这是迄今最强的证据，因为 Claude 和我没有用那张图像来计算轨道。此外，Subaru 确认预测位置的精度远高于 TESS。在 Matt 的鼓励下，我把我们的测量结果提交给了 Minor Planet Center——IAU 负责此类发现的 clearinghouse（信息汇总机构）。"
     },
     {
       "type": "image",
       "src": "https://assets.claude.com/d44c570f3227e4ec33efb0fe4f3bfc7dbdb696c7.png?w=2560&q=70&fm=webp&fit=max",
       "alt": "Side-by-side images: a Pan-STARRS stack from 2010 to 2014 showing an empty spot, and a Subaru image from December 3, 2019 showing the candidate at that predicted position",
       "caption": "The candidate at its predicted position in the Subaru image from December 3, 2019 (right). The Pan-STARRS stack from 2010 to 2014 (left) shows nothing there, ruling out a background star as the explanation for the dot in the Subaru image. Star colors for Subaru are added from Pan-STARRS data for ease of comparison.",
-      "captionZh": null
+      "captionZh": "该候选体在 2019 年 12 月 3 日 Subaru 图像中的预测位置上（右）。2010 年至 2014 年的 Pan-STARRS 叠加图（左）在那里什么也没显示，从而排除了背景恒星是 Subaru 图像中那个光点成因的解释。为便于比较，Subaru 的恒星颜色取自 Pan-STARRS 数据。"
     },
     {
       "type": "p",
       "text": "From the measurements, it appears that this candidate is fairly sizable. Given its brightness and distance, we estimate that it’s 700–900 kilometers across, depending on how reflective its surface is. 9 That’s about one-third the diameter of Pluto. At its farthest from the Sun, the object is nearly twice as far out as Pluto.",
-      "zh": null
+      "zh": "从测量结果看，这个候选体似乎相当大。根据它的亮度和距离，我们估计它的直径为 700–900 公里，具体取决于其表面反射率。9 这约为冥王星直径的三分之一。在距太阳最远时，该天体距太阳的距离几乎是冥王星的两倍。"
     },
     {
       "type": "h2",
       "text": "One paper, two independent discoveries",
-      "zh": null
+      "zh": "一篇论文，两次独立发现"
     },
     {
       "type": "p",
       "text": "On November 16, seven days after I sent Claude my prompt, I saw that the MIT team had posted a new paper on arXiv. They had searched eight years of TESS images and found eleven new objects beyond Neptune ( Han et al., 2026b ). Reading down the list, I recognized that the one named TESS TNO-2 was my object!",
-      "zh": null
+      "zh": "11 月 16 日，在我把提示词发给 Claude 七天后，我看到 MIT 团队在 arXiv 上发布了一篇新论文。他们搜寻了八年的 TESS 图像，在海王星之外发现了 11 个新天体（Han et al., 2026b）。顺着名单往下读，我认出那个名为 TESS TNO-2 的天体正是我的天体！"
     },
     {
       "type": "p",
       "text": "Their search was far broader than mine, and mine started from their earlier paper. But I, working with Claude, and a team at MIT had landed on the same faint point of light, each unaware of the other’s search. In fact, MIT also used AI in its work, making use of several Claude models as well as Codex for assistance with analysis code and figure generation; however, they did not have AI drive the search.",
-      "zh": null
+      "zh": "他们的搜寻远比我的广泛，而我的搜寻始于他们较早的论文。但我与 Claude 合作，和 MIT 的一个团队，落在了同一个暗弱光点上，彼此都不知道对方的搜寻。事实上，MIT 在工作中也使用了 AI，用了几个 Claude 模型以及 Codex 来协助分析代码和生成图表；不过，他们没有让 AI 主导搜寻。"
     },
     {
       "type": "p",
       "text": "When Te Han and I spoke, we realized we each had something to contribute. I had five observations from Subaru and the Isaac Newton Telescope that his team did not. To fit an orbit, we looked for the path around the Sun that best matched the observations. When we combined all of our measurements, we were able to fit an orbit with about four times the precision of his team’s original fit, particularly owing to the position measured by Subaru, which gave us more confidence in the path the object was taking. At that point, the team invited me to join their paper as a co-author.",
-      "zh": null
+      "zh": "当 Te Han 和我交谈时，我们意识到各自都有可贡献的东西。我有五次来自 Subaru 和 Isaac Newton Telescope 的观测，而他的团队没有。为了拟合轨道，我们寻找最能匹配观测结果的绕太阳路径。当我们合并所有测量结果时，我们拟合出的轨道精度约为他团队原始拟合的四倍，这尤其要归功于 Subaru 测得的位置，它让我们对该天体的运行路径更有信心。那时，该团队邀请我作为共同作者加入他们的论文。"
     },
     {
       "type": "h2",
       "text": "What else is in the archives?",
-      "zh": null
+      "zh": "档案里还有什么？"
     },
     {
       "type": "p",
       "text": "My prompt was simple enough that someone outside astronomy could have written it. And indeed, amateurs have recently used Claude and OpenAI’s models to find exoplanet candidates and a separate dwarf planet candidate roughly 600 kilometers across. An important part of what makes these searches possible is that astronomers make petabytes of data publicly accessible through archives like the Mikulski Archive for Space Telescopes, which provides the TESS images in which we discovered our dwarf planet candidate.",
-      "zh": null
+      "zh": "我的提示词简单到天文学之外的人也能写出来。而且事实上，业余爱好者最近已使用 Claude 和 OpenAI 的模型找到了系外行星候选体，以及另一颗直径约 600 公里的矮行星候选体。使这些搜寻成为可能的一个重要因素是，天文学家通过 Mikulski Archive for Space Telescopes 等档案公开了数拍字节（petabytes）的数据；我们发现矮行星候选体的 TESS 图像正是由该档案提供的。"
     },
     {
       "type": "p",
       "text": "In our own solar system, the outstanding candidates are few. Extrapolating from the objects we have known, astronomers roughly estimate that about three more objects this bright remain undiscovered away from the Milky Way’s bright band, and probably more within it. 10 Some have likely been photographed already without anyone noticing, as ours was more than a decade ago.",
-      "zh": null
+      "zh": "在我们自己的太阳系里，杰出的候选体很少。根据已知天体外推，天文学家粗略估计，在银河亮带之外，还有约三颗这么明亮的天体未被发现，而亮带之内可能更多。10 其中一些很可能已经被拍到却无人注意到，就像我们的这颗十多年前那样。"
     },
     {
       "type": "p",
       "text": "It was said that Urbain Le Verrier was the man who discovered a planet “with the point of his pen” when he found Neptune. Nearly two centuries later, I was able to use Claude to discover a dwarf planet candidate in a few hours. It’s becoming clear that AI is enabling scientists to search existing datasets more widely and quickly. The open question now is how many significant discoveries are sitting in unexplored archives.",
-      "zh": null
+      "zh": "据说，当 Urbain Le Verrier 发现海王星时，他是“用笔尖发现一颗行星的人”。近两个世纪后，我得以用 Claude 在几小时内发现一颗矮行星候选体。很明显，AI 正在让科学家更广泛、更快速地搜寻现有数据集。现在悬而未决的问题是：有多少重大发现正躺在未被探索的档案中。"
     },
     {
       "type": "h2",
       "text": "Footnotes",
-      "zh": null
+      "zh": "脚注"
     },
     {
       "type": "p",
       "text": "01 The animation uses three Pan-STARRS1 exposures taken on December 3, 2014. The Pluto image is by NASA and the Hygiea image is by ESO.",
-      "zh": null
+      "zh": "01 该动画使用 2014 年 12 月 3 日拍摄的三张 Pan-STARRS1 曝光图像。冥王星图像来自 NASA，Hygiea 图像来自 ESO。"
     },
     {
       "type": "p",
       "text": "02 NASA’s account of the discovery of Eris",
-      "zh": null
+      "zh": "02 NASA 对 Eris 发现的记述"
     },
     {
       "type": "p",
       "text": "03 The five are Ceres, Pluto, Haumea, Makemake, and Eris. The four are Gonggong, Quaoar, Sedna, and Orcus. Candidate counts follow Mike Brown’s tally of November 2026.",
-      "zh": null
+      "zh": "03 五颗是 Ceres、Pluto、Haumea、Makemake 和 Eris。四颗是 Gonggong、Quaoar、Sedna 和 Orcus。候选体计数遵循 Mike Brown 2026 年 11 月的统计。"
     },
     {
       "type": "p",
       "text": "04 Absolute magnitude brighter than four, counted by designation year from the list of possible dwarf planets .",
-      "zh": null
+      "zh": "04 绝对星等亮于四，按命名年份从可能的矮行星列表中计数。"
     },
     {
       "type": "p",
       "text": "05 Brown et al.’s survey of the outer solar system",
-      "zh": null
+      "zh": "05 Brown et al. 对外太阳系的巡天"
     },
     {
       "type": "p",
       "text": "06 Pan-STARRS data-release announcement",
-      "zh": null
+      "zh": "06 Pan-STARRS 数据发布公告"
     },
     {
       "type": "p",
       "text": "07 Rubin Solar System team’s announcement",
-      "zh": null
+      "zh": "07 Rubin Solar System 团队的公告"
     },
     {
       "type": "p",
       "text": "08 H is brightness at a standard distance, and smaller means brighter. H = 4.5 corresponds to about 500 kilometers, roughly where an icy body becomes a likely dwarf planet.",
-      "zh": null
+      "zh": "08 H 是标准距离下的亮度，数值越小越亮。H = 4.5 对应约 500 公里，大致是冰质天体成为可能的矮行星的尺度。"
     },
     {
       "type": "p",
       "text": "09 We estimate about 700 kilometers for an albedo of 0.11. The MIT team quotes about 910 kilometers for 0.08.",
-      "zh": null
+      "zh": "09 我们估计反照率为 0.11 时直径约 700 公里。MIT 团队给出的数字是反照率 0.08 时约 910 公里。"
     },
     {
       "type": "p",
       "text": "10 Holman et al., 2026",
-      "zh": null
+      "zh": "10 Holman et al., 2026"
     },
     {
       "type": "h2",
       "text": "Acknowledgments",
-      "zh": null
+      "zh": "致谢"
     },
     {
       "type": "h3",
       "text": "Contributors",
-      "zh": null
+      "zh": "贡献者"
     },
     {
       "type": "p",
       "text": "Nolan Koblischke",
-      "zh": null
+      "zh": "Nolan Koblischke"
     },
     {
       "type": "h3",
       "text": "Acknowledgments",
-      "zh": null
+      "zh": "致谢"
     },
     {
       "type": "p",
       "text": "Thanks to Jo Bovy for the helpful advice and discussions. This search was possible because the teams behind TESS, Pan-STARRS1, the Zwicky Transient Facility, Subaru’s Hyper Suprime-Cam, and the Isaac Newton Telescope’s Galactic Plane Surveys made their observations public. I used MAST and NASA/IPAC’s Infrared Science Archive to search the TESS, Pan-STARRS1, and ZTF data. The Canadian Astronomy Data Centre helped me find the Subaru and Isaac Newton Telescope observations, which I accessed through the HSC Legacy Archive and IGAPS. I would also like to thank Caitlin Love, Xander Balwit, Brice Menard, and Siddharth Mishra-Sharma for editorial assistance on the piece.",
-      "zh": null
+      "zh": "感谢 Jo Bovy 的有益建议和讨论。这次搜寻之所以可能，是因为 TESS、Pan-STARRS1、Zwicky Transient Facility、Subaru 的 Hyper Suprime-Cam 以及 Isaac Newton Telescope 的 Galactic Plane Surveys 背后的团队公开了他们的观测。我使用 MAST 和 NASA/IPAC 的 Infrared Science Archive 搜寻了 TESS、Pan-STARRS1 和 ZTF 数据。Canadian Astronomy Data Centre 帮助我找到了 Subaru 和 Isaac Newton Telescope 的观测，我通过 HSC Legacy Archive 和 IGAPS 访问了这些观测。我还要感谢 Caitlin Love、Xander Balwit、Brice Menard 和 Siddharth Mishra-Sharma 对本文的编辑协助。"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 44,
   "totalBlocks": 44
 }
