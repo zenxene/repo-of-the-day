@@ -2,9 +2,9 @@
   "vendor": "chatgpt",
   "slug": "honoring-human-rights-defenders",
   "title": "Honoring human rights defenders",
-  "titleZh": null,
+  "titleZh": "向人权捍卫者致敬",
   "summary": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
-  "summaryZh": null,
+  "summaryZh": "在人权日，OpenAI 为使用 AI 的人权捍卫者分享资源。了解如何保护你的账号、管理数据并报告关切。",
   "category": null,
   "articleType": "news",
   "sources": [
@@ -14,58 +14,58 @@
   "url": "https://openai.com/index/honoring-human-rights-defenders",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:48:40.355Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:09:33Z",
   "blocks": [
     {
       "type": "p",
       "text": "On Human Rights Day, we share resources for those defenders who choose to use AI",
-      "zh": null
+      "zh": "在人权日，我们为选择使用 AI 的人权捍卫者分享资源"
     },
     {
       "type": "p",
       "text": "OpenAI’s mission is to ensure that artificial general intelligence (AGI) benefits all of humanity. We believe AI should expand what people can do while keeping them in control of the future it helps shape ⁠ . Human rights are foundational to this mission, and this Human Rights Day, we’re recognizing the work of human rights defenders.",
-      "zh": null
+      "zh": "OpenAI 的使命是确保通用人工智能（AGI）造福全人类。我们相信，AI 应扩展人们能做的事情，同时让人们始终掌控它所参与塑造的未来。人权是这一使命的基石；在这个人权日，我们向人权捍卫者的工作致敬。"
     },
     {
       "type": "p",
       "text": "Human rights defenders ⁠ (opens in a new window) are people who work peacefully, alone or with others, to protect and advance human rights. They include community organizers, lawyers, journalists, researchers, and others whose work helps people exercise their rights and hold power to account. Their work documenting abuses, supporting communities, and challenging institutions helps ensure governments protect, and companies respect, human rights in practice. Defenders and the organizations that support them often do this painstaking work under pressure, sometimes at personal risk.",
-      "zh": null
+      "zh": "人权捍卫者（在新窗口打开）是那些以和平方式、独自或与他人一起保护和推进人权的人。他们包括社区组织者、律师、记者、研究者，以及其他帮助人们行使权利、让权力接受问责的人。他们记录侵害行为、支持社区、挑战机构的工作，有助于确保政府在实践中保护人权、企业尊重人权。捍卫者及支持他们的组织常常在压力之下、甚至冒着人身风险，做着这项艰辛细致的工作。"
     },
     {
       "type": "p",
       "text": "As AI becomes more capable, defenders are seeing new implications for their work. Rodrigo Camarena recalls immigrant cooks and domestic workers coming to his South Brooklyn office because they had been underpaid or not paid at all. His team at Justicia Lab ⁠ (opens in a new window) , part of Scale Justice, worked with them and the New York Legal Assistance Group to create Reclamo AI, which helps communities understand wage theft in their own language and find legal help to protect their right to fair pay.",
-      "zh": null
+      "zh": "随着 AI 能力不断增强，捍卫者正看到这对他们工作的新影响。Rodrigo Camarena 回忆说，移民厨师和家政工人来到他在南布鲁克林的办公室，因为他们被少付工资、甚至完全没拿到工资。他在 Justicia Lab（在新窗口打开）——Scale Justice 的一部分——的团队与他们以及 New York Legal Assistance Group 合作，创建了 Reclamo AI，帮助社区用自己的语言理解工资盗窃，并找到法律帮助，保护自己获得公平报酬的权利。"
     },
     {
       "type": "p",
       "text": "Work like this is why, alongside our longstanding engagement with civil society, we are speaking directly with defenders about how AI’s growing capabilities affect their work, what risks they see, and what they need from us.",
-      "zh": null
+      "zh": "正是这样的工作，让我们在与公民社会长期往来的同时，直接与捍卫者对话，了解 AI 日益增长的能力如何影响他们的工作、他们看到哪些风险、他们需要我们做什么。"
     },
     {
       "type": "p",
       "text": "—Chris Lehane, Chief Global Affairs Officer, OpenAI",
-      "zh": null
+      "zh": "——Chris Lehane，OpenAI 首席全球事务官"
     },
     {
       "type": "h2",
       "text": "Resources for human rights defenders",
-      "zh": null
+      "zh": "面向人权捍卫者的资源"
     },
     {
       "type": "p",
       "text": "Human rights defenders often work with small teams and limited resources, across places they cannot safely or easily reach. AI can help them review material from afar, translate across languages, find patterns and leads they might otherwise miss, and organize evidence to hold power accountable. That AI-assisted work can help defenders document abuses and get reliable information to journalists, lawyers, and public authorities more quickly, while leaving more time for the human work of building trust, expertly assessing the credibility of evidence, talking to more sources, and strategizing for maximum impact.",
-      "zh": null
+      "zh": "人权捍卫者往往团队很小、资源有限，工作遍及他们无法安全或轻易抵达的地方。AI 可以帮助他们远程审阅材料、跨语言翻译、发现原本可能错过的模式和线索，并整理证据以追究权力者的责任。这种 AI 辅助的工作能帮助捍卫者记录侵害行为，更快地把可靠信息送到记者、律师和公共机构手中，同时为那些属于人的工作留出更多时间：建立信任、专业地评估证据可信度、与更多消息来源交谈、为最大影响制定策略。"
     },
     {
       "type": "p",
       "text": "Human rights defenders often need to protect the identities of sources, witnesses, colleagues, and themselves and their families. The safeguards below are relevant to that work. Their limits matter too, when defenders decide whether to use an AI tool for sensitive material.",
-      "zh": null
+      "zh": "人权捍卫者往往需要保护消息来源、证人、同事以及他们自己和家人的身份。以下安全防护与这项工作相关。当捍卫者决定是否把 AI 工具用于敏感材料时，这些防护的局限同样重要。"
     },
     {
       "type": "p",
       "text": "These resources explain available protections, choices about data, and ways to raise a concern.",
-      "zh": null
+      "zh": "这些资源说明了可用的保护措施、关于数据的选择，以及提出关切的途径。"
     },
     {
       "type": "list",
@@ -73,52 +73,52 @@
       "items": [
         {
           "text": "Our account security guidance ⁠ (opens in a new window) covers passkeys and multi-factor authentication, while Advanced Account Security ⁠ (opens in a new window) offers stronger protections to eligible accounts. Lockdown Mode ⁠ (opens in a new window) limits certain connections that could expose sensitive information through malicious instructions.",
-          "zh": null
+          "zh": "我们的账号安全指南（在新窗口打开）涵盖通行密钥和多因素认证，Advanced Account Security（在新窗口打开）则为符合条件的账号提供更强的保护。Lockdown Mode（在新窗口打开）会限制某些连接，防止敏感信息经由恶意指令被暴露。"
         },
         {
           "text": "Data controls and Temporary Chat ⁠ (opens in a new window) explain choices about training, history, and retention.",
-          "zh": null
+          "zh": "数据控制与 Temporary Chat（在新窗口打开）说明了关于训练、历史记录和保留的选择。"
         },
         {
           "text": "Organizations can also explore nonprofit access to ChatGPT ⁠ (opens in a new window) and learning resources from OpenAI Academy ⁠ (opens in a new window) .",
-          "zh": null
+          "zh": "组织还可以了解面向非营利组织的 ChatGPT 访问（在新窗口打开），以及 OpenAI Academy（在新窗口打开）的学习资源。"
         }
       ]
     },
     {
       "type": "p",
       "text": "Human rights defenders can also face sophisticated cyberattacks with a fraction of the resources available to those targeting them. Daybreak ⁠ gives qualified teams access to advanced capabilities for authorized defensive work, including finding vulnerabilities and investigating threats. Because those capabilities can also be misused, access is limited to approved users and subject to safeguards and restrictions on use.",
-      "zh": null
+      "zh": "人权捍卫者还可能面临复杂的网络攻击，而他们能调动的资源只是攻击者的零头。Daybreak 为合格团队提供先进能力，用于经授权的防御工作，包括发现漏洞和调查威胁。由于这些能力也可能被滥用，访问仅限于获批用户，并受安全防护和使用限制约束。"
     },
     {
       "type": "p",
       "text": "We hope defenders will tell us when they encounter problems with our tools. They can report problematic content ⁠ (opens in a new window) or find guidance on account restrictions and appeals ⁠ (opens in a new window) . We’re currently developing a pathway for human rights defenders to bring forward issues that are unique to their work so we can better address them.",
-      "zh": null
+      "zh": "我们希望捍卫者在遇到我们的工具（tool）的问题时告诉我们。他们可以举报有问题的内容（在新窗口打开），或查看关于账号限制与申诉的指南（在新窗口打开）。我们正在开发一条渠道，让人权捍卫者提出其工作中特有的问题，以便我们更好地加以解决。"
     },
     {
       "type": "h2",
       "text": "Protecting defenders, learning from them",
-      "zh": null
+      "zh": "保护捍卫者，向他们学习"
     },
     {
       "type": "p",
       "text": "AI can be used to target the people doing this work in contravention of our terms and policies ⁠ . Our public threat reports ⁠ document cases involving surveillance and harassment of critics, among other forms of misuse. In a case reported in June, as one example, we banned accounts likely originating in China ⁠ that used our models to generate content intended to harass Chinese dissidents.",
-      "zh": null
+      "zh": "AI 可能被用来针对从事这项工作的人，这违反了我们的条款和政策。我们的公开威胁报告记录了涉及监视和骚扰批评者等滥用案例。举例来说，在 6 月报告的一起案例中，我们封禁了一批可能源自中国的账号，它们使用我们的模型生成意在骚扰中国异见人士的内容。"
     },
     {
       "type": "p",
       "text": "As part of our ongoing engagement with human rights defenders, we are convening a series of focused roundtables with defenders and practitioners from different regions, including critics of AI and OpenAI itself. We want to understand their priorities and experiences, then bring that feedback to the teams responsible for our safety practices and products.",
-      "zh": null
+      "zh": "作为我们与人权捍卫者持续往来的一部分，我们正在召集一系列专题圆桌会，邀请来自不同地区的捍卫者和从业者，包括 AI 和 OpenAI 本身的批评者。我们希望理解他们的优先事项和经历，再把这些反馈带给负责我们安全实践和产品的团队。"
     },
     {
       "type": "h2",
       "text": "For the Work Ahead",
-      "zh": null
+      "zh": "面向未来的工作"
     },
     {
       "type": "p",
       "text": "Much of the work of human rights defenders happens out of sight and receives too little recognition. This Human Rights Day, we celebrate the people who do the work and the communities they stand beside. We will continue working directly with human rights defenders to understand the threats they face, improve the safeguards available to them, and help ensure that advances in AI strengthen, rather than undermine, their ability to do this work.",
-      "zh": null
+      "zh": "人权捍卫者的许多工作发生在看不见的地方，得到的认可也太少。在这个人权日，我们致敬做这项工作的人，以及他们所站立守护的社区。我们将继续直接与人权捍卫者合作，理解他们面临的威胁，改进可供他们使用的安全防护，并帮助确保 AI 的进步是强化而非削弱他们做这项工作的能力。"
     },
     {
       "type": "list",
@@ -126,62 +126,62 @@
       "items": [
         {
           "text": "2026",
-          "zh": null
+          "zh": "2026"
         },
         {
           "text": "Global Affairs",
-          "zh": null
+          "zh": "全球事务"
         }
       ]
     },
     {
       "type": "h2",
       "text": "Author",
-      "zh": null
+      "zh": "作者"
     },
     {
       "type": "h2",
       "text": "Keep reading",
-      "zh": null
+      "zh": "继续阅读"
     },
     {
       "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&q=90&fm=webp",
       "alt": "People must remain in control of the future — Cover",
       "caption": "People must remain in control of the future — Cover",
-      "captionZh": null
+      "captionZh": "人类必须始终掌控未来——封面"
     },
     {
       "type": "p",
       "text": "Company Nov 30, 2026",
-      "zh": null
+      "zh": "公司 Nov 30, 2026"
     },
     {
       "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/7s66NRbeeddt0jh03kqYVr/e24d600e7890401b9ee82255ec7cb915/empowering-cyber-defenders-cover.png?w=3840&q=90&fm=webp",
       "alt": "Democratic governance of frontier AI, part II: Empowering cyber defenders — Cover",
       "caption": "Democratic governance of frontier AI, part II: Empowering cyber defenders — Cover",
-      "captionZh": null
+      "captionZh": "前沿 AI 的民主治理，第二部分：赋能网络防御者——封面"
     },
     {
       "type": "p",
       "text": "Global Affairs Oct 21, 2026",
-      "zh": null
+      "zh": "全球事务 Oct 21, 2026"
     },
     {
       "type": "image",
       "src": "https://images.ctfassets.net/kftzwdyauwt9/2wgLGyEPUNlB5pI0rK8Pld/a33fa3e03c8833d03b3876d6cf91d0ac/managing-frontier-ai-risk-cover.png?w=3840&q=90&fm=webp",
       "alt": "Managing frontier AI risk: From training to deployment — Cover",
       "caption": "Managing frontier AI risk: From training to deployment — Cover",
-      "captionZh": null
+      "captionZh": "管理前沿 AI 风险：从训练到部署——封面"
     },
     {
       "type": "p",
       "text": "Safety and Alignment Nov 18, 2026",
-      "zh": null
+      "zh": "安全与对齐 Nov 18, 2026"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 30,
   "totalBlocks": 30
 }

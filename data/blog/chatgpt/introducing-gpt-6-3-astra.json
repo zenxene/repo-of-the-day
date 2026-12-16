@@ -1,0 +1,624 @@
+{
+  "vendor": "chatgpt",
+  "slug": "introducing-gpt-6-3-astra",
+  "title": "GPT-6.3 Astra",
+  "titleZh": "GPT-6.3 Astra",
+  "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+  "summaryZh": "我们推出 GPT‑6.3 Astra，我们面向你最艰难工作的新旗舰模型。",
+  "category": null,
+  "articleType": "news",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-12-11",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-12T09:50:58.064Z",
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:10:44Z",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work. It’s smarter, faster, and a better collaborator.",
+      "zh": "我们推出 GPT‑6.3 Astra，我们面向你最艰难工作的新旗舰模型。它更聪明、更快，也是更好的协作者。"
+    },
+    {
+      "type": "p",
+      "text": "GPT‑6.3 Astra sets a new frontier across coding, visual design, and professional work. Together, these advances unlock the ability to build things end to end that no model could before. On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task.",
+      "zh": "GPT‑6.3 Astra 在编码、视觉设计和专业工作方面树立了新前沿。这些进步共同解锁了端到端构建以往任何模型都无法构建之物的能力。在 Terminal-Bench 4.1 上，GPT‑6.3 Astra 的得分高于 Gemini 4 Neon 和 Claude Fable 5.2，而每任务成本仅为 Fable 的十分之一。"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          {
+            "text": "Benchmark",
+            "zh": "基准测试",
+            "header": true
+          },
+          {
+            "text": "GPT-6.3 Astra",
+            "zh": "GPT-6.3 Astra",
+            "header": true
+          },
+          {
+            "text": "Claude Opus 5.5",
+            "zh": "Claude Opus 5.5",
+            "header": true
+          },
+          {
+            "text": "Claude Fable 5.2",
+            "zh": "Claude Fable 5.2",
+            "header": true
+          },
+          {
+            "text": "Gemini 4 Neon",
+            "zh": "Gemini 4 Neon",
+            "header": true
+          }
+        ],
+        [
+          {
+            "text": "Vals Index v2.3 Professional work",
+            "zh": "Vals Index v2.3 专业工作",
+            "header": true
+          },
+          {
+            "text": "71.7% $15.94",
+            "zh": "71.7% $15.94",
+            "header": false
+          },
+          {
+            "text": "68.6% $24.93",
+            "zh": "68.6% $24.93",
+            "header": false
+          },
+          {
+            "text": "70.4% $17.93",
+            "zh": "70.4% $17.93",
+            "header": false
+          },
+          {
+            "text": "69.8% $7.36",
+            "zh": "69.8% $7.36",
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "AA Intelligence Index v5.0.2 General capabilities",
+            "zh": "AA Intelligence Index v5.0.2 通用能力",
+            "header": true
+          },
+          {
+            "text": "64.0 $6.13",
+            "zh": "64.0 $6.13",
+            "header": false
+          },
+          {
+            "text": "59.1 $10.04",
+            "zh": "59.1 $10.04",
+            "header": false
+          },
+          {
+            "text": "64.8 $26.54",
+            "zh": "64.8 $26.54",
+            "header": false
+          },
+          {
+            "text": "61.5 $6.44",
+            "zh": "61.5 $6.44",
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Terminal-Bench 4.1 Agentic coding",
+            "zh": "Terminal-Bench 4.1 Agent 编码",
+            "header": true
+          },
+          {
+            "text": "67.3% $4.40",
+            "zh": "67.3% $4.40",
+            "header": false
+          },
+          {
+            "text": "65.8% $14.30",
+            "zh": "65.8% $14.30",
+            "header": false
+          },
+          {
+            "text": "65.8% $49.98",
+            "zh": "65.8% $49.98",
+            "header": false
+          },
+          {
+            "text": "61.2% $5.82",
+            "zh": "61.2% $5.82",
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "FrontierCode-AA 2.0 Agentic coding",
+            "zh": "FrontierCode-AA 2.0 Agent 编码",
+            "header": true
+          },
+          {
+            "text": "48.4% $7.78",
+            "zh": "48.4% $7.78",
+            "header": false
+          },
+          {
+            "text": "46.9% $13.46",
+            "zh": "46.9% $13.46",
+            "header": false
+          },
+          {
+            "text": "48.8% $43.37",
+            "zh": "48.8% $43.37",
+            "header": false
+          },
+          {
+            "text": "44.4% $8.65",
+            "zh": "44.4% $8.65",
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Vals Code Migration v1.1 Agentic coding",
+            "zh": "Vals Code Migration v1.1 Agent 编码",
+            "header": true
+          },
+          {
+            "text": "89.6% $46.77",
+            "zh": "89.6% $46.77",
+            "header": false
+          },
+          {
+            "text": "80.5% $72.30",
+            "zh": "80.5% $72.30",
+            "header": false
+          },
+          {
+            "text": "85.8% $68.68",
+            "zh": "85.8% $68.68",
+            "header": false
+          },
+          {
+            "text": "75.8% $18.09",
+            "zh": "75.8% $18.09",
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Terminal-Bench-Science 0.1 Scientific research",
+            "zh": "Terminal-Bench-Science 0.1 科学研究",
+            "header": true
+          },
+          {
+            "text": "78.9% $10.28",
+            "zh": "78.9% $10.28",
+            "header": false
+          },
+          {
+            "text": "63.3% $23.21",
+            "zh": "63.3% $23.21",
+            "header": false
+          },
+          {
+            "text": "74.6% —",
+            "zh": "74.6% —",
+            "header": false
+          },
+          {
+            "text": "70.5% —",
+            "zh": "70.5% —",
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Harvey Legal Agent Benchmark-AA v1.1 Multi-step legal tasks",
+            "zh": "Harvey Legal Agent Benchmark-AA v1.1 多步骤法律任务",
+            "header": true
+          },
+          {
+            "text": "17.5% $13.22",
+            "zh": "17.5% $13.22",
+            "header": false
+          },
+          {
+            "text": "4.2% $17.93",
+            "zh": "4.2% $17.93",
+            "header": false
+          },
+          {
+            "text": "7.2% $39.84",
+            "zh": "7.2% $39.84",
+            "header": false
+          },
+          {
+            "text": "5.8% $7.57",
+            "zh": "5.8% $7.57",
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Julius DeepFinance Deal analysis",
+            "zh": "Julius DeepFinance 交易分析",
+            "header": true
+          },
+          {
+            "text": "64.7% $5.99",
+            "zh": "64.7% $5.99",
+            "header": false
+          },
+          {
+            "text": "54.8% $8.63",
+            "zh": "54.8% $8.63",
+            "header": false
+          },
+          {
+            "text": "62.0% $37.77",
+            "zh": "62.0% $37.77",
+            "header": false
+          },
+          {
+            "text": "—",
+            "zh": "—",
+            "header": false
+          }
+        ],
+        [
+          {
+            "text": "Data Science (internal) Business data analysis",
+            "zh": "Data Science（内部）商业数据分析",
+            "header": true
+          },
+          {
+            "text": "51.0% $13.83",
+            "zh": "51.0% $13.83",
+            "header": false
+          },
+          {
+            "text": "38.9% $15.74",
+            "zh": "38.9% $15.74",
+            "header": false
+          },
+          {
+            "text": "43.5% $42.31",
+            "zh": "43.5% $42.31",
+            "header": false
+          },
+          {
+            "text": "45.7% $5.24",
+            "zh": "45.7% $5.24",
+            "header": false
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "At medium effort, a setting people more commonly use for day-to-day work, GPT‑6.3 Astra achieves the highest scores and the lowest cost per task across key benchmarks.",
+      "zh": "在中等 effort——人们日常工作中更常用的设置——下，GPT‑6.3 Astra 在关键基准测试中取得了最高分和最低的每任务成本。"
+    },
+    {
+      "type": "p",
+      "text": "We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work. And in the API, we’re increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastest frontier model to date.",
+      "zh": "与 GPT-6.2 Astra 相比，我们将 ChatGPT Plus、Pro 和 Business 用户的 GPT-6.3 Astra 用量提高 3 倍，让更多人在更多工作中用得上我们的前沿模型。在 API 中，我们将标准模式和快速模式的服务速度都提高 25%，使 GPT-6.3 Astra 成为我们迄今最快的前沿模型。"
+    },
+    {
+      "type": "p",
+      "text": "GPT-6.3 Astra is also a better collaborator—it communicates clearly, uses your context effectively, and better gets what you mean. Early testers especially appreciated how approachable it felt, even when working through complex ideas.",
+      "zh": "GPT-6.3 Astra 也是更好的协作者——它沟通清晰、有效利用你的上下文，并更懂你的意思。早期测试者尤其欣赏它即使在处理复杂想法时也显得平易近人。"
+    },
+    {
+      "type": "p",
+      "text": "And for the first time, Astra can perceive motion and sound directly. This allows it to understand how speech, audio, and action fit together, picking up on details that a transcript or still frames would miss.",
+      "zh": "而且，Astra 首次能直接感知运动和声音。这让它能理解语音、音频和动作如何结合，捕捉文字稿或静帧会遗漏的细节。"
+    },
+    {
+      "type": "h2",
+      "text": "Software and hardware engineering",
+      "zh": "软件和硬件工程"
+    },
+    {
+      "type": "p",
+      "text": "Internal designers and early testers found GPT-6.3 Astra’s frontend designs to be more stylistically creative and responsive. Across 855 website prompts, reviewers preferred the sites built by GPT‑6.3 Astra over those built by GPT‑6.2 Astra in nearly four out of five comparisons.",
+      "zh": "内部设计师和早期测试者发现 GPT-6.3 Astra 的前端设计在风格上更具创造力、响应性更好。在 855 个网站提示词中，评审者在近五分之四的对比中更喜欢 GPT‑6.3 Astra 构建的网站，而非 GPT‑6.2 Astra 构建的。"
+    },
+    {
+      "type": "p",
+      "text": "GPT‑6.3 Astra is better at learning from how a team has built and tested similar features and following the project’s conventions. It’s also better at judging when to involve a developer. If a test won’t run, Astra is more likely to investigate and resolve the issue on its own.",
+      "zh": "GPT‑6.3 Astra 更善于从团队构建和测试类似功能的方式中学习，并遵循项目规范。它也更善于判断何时让开发者介入。如果测试无法运行，Astra 更可能自行调查并解决问题。"
+    },
+    {
+      "type": "p",
+      "text": "GPT‑6.3 Astra sets a new high of 89.6% on the Vals AI Code Migration ⁠ (opens in a new window) benchmark, which measures how well models can rewrite programs in another language without changing how they work. With a single prompt, an early tester used Astra to build a tool for bringing games to Apple devices. It translates shaders—the code behind visual effects like reflections on water—from DirectX and Vulkan to Metal, Apple’s graphics API.",
+      "zh": "GPT‑6.3 Astra 在 Vals AI Code Migration（在新窗口打开）基准测试中创下 89.6% 的新高，该基准衡量模型在不改变程序工作方式的情况下用另一种语言重写程序的能力。一位早期测试者用单个提示词让 Astra 构建了一个把游戏带到 Apple 设备的工具（tool）。它将着色器——水面反射等视觉效果背后的代码——从 DirectX 和 Vulkan 翻译到 Metal，Apple 的图形 API。"
+    },
+    {
+      "type": "p",
+      "text": "Alex Starr, AMD Corporate Fellow of Applied AI",
+      "zh": "Alex Starr，AMD 应用 AI 企业院士"
+    },
+    {
+      "type": "p",
+      "text": "Matt Lee, Sr. Staff Engineer, Datadog",
+      "zh": "Matt Lee，Datadog 高级 Staff 工程师"
+    },
+    {
+      "type": "h3",
+      "text": "Physical engineering",
+      "zh": "物理工程"
+    },
+    {
+      "type": "p",
+      "text": "GPT-6.3 Astra sets a new standard for professional engineering capabilities across mechanical engineering, electrical engineering, and simulation. Astra can take on more complex engineering tasks and is better at seeing them through. Improvements in 3D visual understanding and engineering knowledge help Astra take on time-intensive tasks like converting 3D models into 2D technical drawings, laying out complex circuit boards, and working with dense assemblies. It’s also better at working across multiple stages of an engineering project, including running simulations and using the results to refine a design for greater efficiency and performance, as we recently highlighted in our work with Mazda ⁠ .",
+      "zh": "GPT-6.3 Astra 在机械工程、电气工程和仿真方面的专业工程能力上树立了新标准。Astra 能承担更复杂的工程任务，并更善于将其贯彻到底。3D 视觉理解和工程知识的改进，帮助 Astra 承担耗时的任务，如把 3D 模型转换为 2D 技术图纸、布局复杂电路板、处理密集装配体。它也更善于跨工程项目的多个阶段工作，包括运行仿真并利用结果精修设计以提高效率和性能，正如我们最近在与 Mazda 的工作中所强调的。"
+    },
+    {
+      "type": "h2",
+      "text": "Visual and audio intelligence",
+      "zh": "视觉和音频智能"
+    },
+    {
+      "type": "p",
+      "text": "Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video. GPT‑6.3 Astra can process sound directly as tokens, much as it does text and images, allowing it to pick up on changes in a speaker’s tone and background sounds a transcript might miss. In video, Astra can pick up on movements too subtle to notice in still frames and understand how sounds line up with the action on screen.",
+      "zh": "迄今为止，我们的模型依赖工具（tool）分析录音，例如转录语音或从视频中提取单帧。GPT‑6.3 Astra 能像处理文本和图像那样，直接把声音作为 token 处理，让它能捕捉说话者语调的变化和文字稿可能遗漏的背景声音。在视频中，Astra 能捕捉静帧中难以察觉的细微动作，并理解声音如何与屏幕上的动作对齐。"
+    },
+    {
+      "type": "p",
+      "text": "GPT‑6.3 Astra can also encode video frames together, a form of compression that uses fewer tokens than processing each frame individually. This makes video analysis faster and less expensive. To catch details it might otherwise miss, Astra can also decide when to revisit a few seconds of an hour-long video at a higher frame rate or listen again to a short exchange.",
+      "zh": "GPT‑6.3 Astra 还能把视频帧一起编码，这是一种压缩形式，使用的 token 少于逐帧处理。这使视频分析更快、更便宜。为了捕捉否则可能遗漏的细节，Astra 还能决定何时以更高帧率重看一小时视频中的几秒，或重听一段简短对话。"
+    },
+    {
+      "type": "p",
+      "text": "LVBench tests how well models answer questions about hour-long videos.",
+      "zh": "LVBench 测试模型回答关于一小时视频问题的能力。"
+    },
+    {
+      "type": "p",
+      "text": "We gave GPT‑6.3 Astra an AI-generated video of a tennis rally from a single camera angle behind the server. By listening for each racket hit and watching the movements of the players and the ball, Astra reconstructed the ball’s path in three dimensions, including a perspective view showing how high the ball cleared the net, and an overhead view showing where it bounced.",
+      "zh": "我们给了 GPT‑6.3 Astra 一段 AI 生成的网球回合视频，来自发球者后方的单个摄像机角度。通过聆听每次击球声并观察球员和球的动作，Astra 在三维中重建了球的路径，包括一个显示球高出球网多少的透视图，以及一个显示球落在哪里的俯视图。"
+    },
+    {
+      "type": "p",
+      "text": "Hannah Elsakr, Global VP, GenAI New Business, Adobe",
+      "zh": "Hannah Elsakr，Adobe GenAI 新业务全球副总裁"
+    },
+    {
+      "type": "p",
+      "text": "Agustin Rodríguez, Head of AI Tools, Magnific",
+      "zh": "Agustin Rodríguez，Magnific AI 工具（tool）负责人"
+    },
+    {
+      "type": "p",
+      "text": "Toktar Akhmetov, Head of Agentic Products, Higgsfield",
+      "zh": "Toktar Akhmetov，Higgsfield Agent 产品负责人"
+    },
+    {
+      "type": "p",
+      "text": "David Wardrope, Staff Machine Learning Scientist, Fin",
+      "zh": "David Wardrope，Fin Staff 机器学习科学家"
+    },
+    {
+      "type": "p",
+      "text": "David Zhao, Co-Founder and CTO, LiveKit",
+      "zh": "David Zhao，LiveKit 联合创始人兼 CTO"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Adobe",
+          "zh": "Adobe"
+        },
+        {
+          "text": "Magnific",
+          "zh": "Magnific"
+        },
+        {
+          "text": "Higgsfield",
+          "zh": "Higgsfield"
+        },
+        {
+          "text": "Fin",
+          "zh": "Fin"
+        },
+        {
+          "text": "LiveKit",
+          "zh": "LiveKit"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Creating and communicating with video",
+      "zh": "用视频创作和沟通"
+    },
+    {
+      "type": "image",
+      "src": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/aa1b62eb-52d1-49a4-b9d2-b2fff24cc72c.586f05b4.jpg",
+      "alt": "",
+      "caption": "",
+      "captionZh": null
+    },
+    {
+      "type": "p",
+      "text": "GPT‑6.3 Astra is our best model yet for accelerating creative work, with higher-quality outputs in domains like marketing, design, gaming, and entertainment. This model is substantially better at creating and editing videos and animations—improvements in visual reasoning and coding help it follow a storyboard more closely, create more natural movement, and make precise changes to a scene according to your vision. It’s able to create vivid worlds with a cohesive story, pacing, and dialogue, enabling more people to bring their vision to life.",
+      "zh": "GPT‑6.3 Astra 是我们迄今加速创意工作的最佳模型，在营销、设计、游戏和娱乐等领域产出质量更高。该模型在创建和编辑视频与动画方面大幅改进——视觉推理和编码的改进帮助它更紧密地遵循分镜、创造更自然的动作，并根据你的愿景对场景做精确修改。它能创造具有连贯故事、节奏和对话的生动世界，让更多人把愿景变为现实。"
+    },
+    {
+      "type": "p",
+      "text": "At OpenAI, our product teams have been using 6.3 Astra to take ideas end-to-end from message to functional prototypes to narrated walkthroughs, while marketing teams have used it to bring storyboards to life.",
+      "zh": "在 OpenAI，我们的产品团队一直使用 6.3 Astra 把想法端到端地从消息带到功能原型再到带旁白的演示，营销团队则用它让分镜活起来。"
+    },
+    {
+      "type": "h2",
+      "text": "Professional work",
+      "zh": "专业工作"
+    },
+    {
+      "type": "p",
+      "text": "GPT‑6.3 Astra can solve more difficult problems across disciplines and complete assignments to a higher degree of polish. It’s better at keeping track of important details over the course of a long project and connecting information across documents, images, video, and apps like Slack.",
+      "zh": "GPT‑6.3 Astra 能解决跨学科的更困难问题，并以更高的精致程度完成任务。它更善于在长项目过程中跟踪重要细节，并连接文档、图像、视频和 Slack 等应用中的信息。"
+    },
+    {
+      "type": "p",
+      "text": "GPT‑6.3 Astra handles complex investment banking and financial modeling work more reliably. It shows stronger judgment in identifying what drives a company’s performance, spotting subtle patterns across financial documents, and explaining what they mean for investors.",
+      "zh": "GPT‑6.3 Astra 更可靠地处理复杂的投资银行和财务建模工作。它在识别什么驱动公司业绩、发现财务文档中的微妙模式、并解释它们对投资者意味着什么方面，表现出更强的判断力。"
+    },
+    {
+      "type": "p",
+      "text": "It will also power Astra for Law ⁠ , which pairs the model with specialized instructions and search tools to help legal professionals find relevant case law, draft briefs, and conduct legal research.",
+      "zh": "它还将驱动 Astra for Law，该产品把模型与专用指令和搜索工具（tool）结合，帮助法律专业人士查找相关判例法、起草简报和进行法律研究。"
+    },
+    {
+      "type": "p",
+      "text": "Anton Biryukov, Director, Applied AI",
+      "zh": "Anton Biryukov，应用 AI 总监"
+    },
+    {
+      "type": "p",
+      "text": "Daniel Vogel, Chief Operating Officer at Epic Games",
+      "zh": "Daniel Vogel，Epic Games 首席运营官"
+    },
+    {
+      "type": "p",
+      "text": "Dan Shipper, Co-founder and CEO, Every",
+      "zh": "Dan Shipper，Every 联合创始人兼首席执行官"
+    },
+    {
+      "type": "p",
+      "text": "Adithya Ramanathan, Head of Applied AI, Hebbia",
+      "zh": "Adithya Ramanathan，Hebbia 应用 AI 负责人"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Ramp",
+          "zh": "Ramp"
+        },
+        {
+          "text": "Epic Games",
+          "zh": "Epic Games"
+        },
+        {
+          "text": "Every",
+          "zh": "Every"
+        },
+        {
+          "text": "Hebbia",
+          "zh": "Hebbia"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Persistent mode",
+      "zh": "持久模式"
+    },
+    {
+      "type": "p",
+      "text": "With GPT‑6.3 Astra, we’re introducing persistent mode in Codex and the Responses API. Persistent mode gives Astra more time to work on a single request than it would typically spend, even at max effort. It can work independently for hours, sometimes for more than a day, questioning its assumptions and using what it learns from each attempt to improve the next.",
+      "zh": "随着 GPT‑6.3 Astra，我们在 Codex 和 Responses API 中引入持久模式。持久模式给 Astra 比通常——即使在 max effort 下——更多的时间处理单个请求。它可以独立工作数小时，有时超过一天，质疑自己的假设，并利用每次尝试学到的东西改进下一次。"
+    },
+    {
+      "type": "p",
+      "text": "For an animation, Astra can build a custom renderer and fine-tune the lighting until it looks perfect. For a game, it can simulate thousands of playthroughs to find and resolve sudden spikes in difficulty.",
+      "zh": "对于动画，Astra 可以构建自定义渲染器并微调光照，直到看起来完美。对于游戏，它可以仿真数千次游玩，以发现和解决难度的突然飙升。"
+    },
+    {
+      "type": "p",
+      "text": "We see the benefits of that extra time on two of our hardest internal evaluations. Given up to 24 hours per problem, GPT‑6.3 Astra in persistent mode scored 78.5% on a set of difficult mathematical research problems that were open when first posed, up from 67.3% at max effort. On our KernelGen 1P benchmark, which tests the ability to write correct, high-performance kernels for custom AI hardware, it scored 76.5%, up from 60.8% at max effort.",
+      "zh": "我们在两个最艰难的内部评测中看到了额外时间的益处。给定每道题最多 24 小时，持久模式下的 GPT‑6.3 Astra 在一组最初提出时尚未解决的困难数学研究问题上得分 78.5%，高于 max effort 下的 67.3%。在我们的 KernelGen 1P 基准测试上——它测试为定制 AI 硬件编写正确、高性能内核的能力——它得分 76.5%，高于 max effort 下的 60.8%。"
+    },
+    {
+      "type": "h2",
+      "text": "Safety and alignment",
+      "zh": "安全与对齐"
+    },
+    {
+      "type": "p",
+      "text": "We’ve expanded our safety evaluations and updated our safeguards to deploy GPT-6.3 Astra and its new capabilities.",
+      "zh": "我们扩大了安全评测并更新了安全防护，以部署 GPT-6.3 Astra 及其新能力。"
+    },
+    {
+      "type": "p",
+      "text": "Since GPT-6.3 Astra can natively understand audio and video, we’ve adapted how we evaluate and safeguard these inputs. Our safety checks review transcripts of audio and video uploads, and selected video frames for biological and cyber-specific risks.",
+      "zh": "由于 GPT-6.3 Astra 能原生理解音频和视频，我们调整了评测和保护这些输入的方式。我们的安全检查审查音频和视频上传的文字稿，以及选定的视频帧，以排查生物和网络特定风险。"
+    },
+    {
+      "type": "p",
+      "text": "GPT-6.3 Astra meets the same thresholds as GPT-6.2 Astra under our Preparedness Framework ⁠ : Critical for cybersecurity and High for both biological and chemical capabilities and AI self-improvement.",
+      "zh": "GPT-6.3 Astra 在我们的 Preparedness Framework 下达到与 GPT-6.2 Astra 相同的阈值：网络安全为 Critical，生物和化学能力以及 AI 自我改进均为 High。"
+    },
+    {
+      "type": "p",
+      "text": "GPT-6.3 Astra performed similarly to GPT-6.2 Astra on most of our alignment evaluations. We trained GPT-6.3 Astra to be more helpful and better at working through obstacles. In testing, it completed more tasks when alternative approaches were permitted. However, in some evaluations, it was also more likely to continue past warnings or take actions beyond what the user had asked it to do. These regressions were primarily in lower-severity behaviors.",
+      "zh": "GPT-6.3 Astra 在我们大多数对齐评测中表现与 GPT-6.2 Astra 相似。我们训练 GPT-6.3 Astra 更有帮助、更善于克服障碍。在测试中，当允许替代方法时，它完成了更多任务。然而，在一些评测中，它也更可能越过警告继续，或采取超出用户要求它做的事情的行动。这些退步主要在较低严重程度的行为上。"
+    },
+    {
+      "type": "p",
+      "text": "We’ve also improved GPT-6.3 Astra’s ability to distinguish between disallowed and allowed requests. In our evaluations of challenging prompts, it achieved a lower rate of unnecessary refusals while handling requests for disallowed content safely at a similar rate to GPT‑6.2 Astra.",
+      "zh": "我们还改进了 GPT-6.3 Astra 区分不允许和允许请求的能力。在我们对挑战性提示词的评测中，它实现了更低的不必要拒绝率，同时以与 GPT‑6.2 Astra 相似的比率安全处理不允许内容的请求。"
+    },
+    {
+      "type": "p",
+      "text": "For cybersecurity requests, our safeguards may still block legitimate work more often than we intend. We’ll continue to calibrate these safeguards to minimize unnecessary disruptions. Individual security researchers can express interest in joining the Daybreak Blue alpha for GPT‑6 Astra ⁠ (opens in a new window) as we prepare to bring more capable models to more of the security community.",
+      "zh": "对于网络安全请求，我们的安全防护仍可能比我们打算的更频繁地阻断合法工作。我们将继续校准这些安全防护，以尽量减少不必要的干扰。个人安全研究人员可以表达加入 GPT‑6 Astra 的 Daybreak Blue alpha（在新窗口打开）的兴趣，因为我们正准备把更有能力的模型带给更多安全社区成员。"
+    },
+    {
+      "type": "p",
+      "text": "More information can be found in our system card ⁠ (opens in a new window) .",
+      "zh": "更多信息可在我们的系统卡（在新窗口打开）中找到。"
+    },
+    {
+      "type": "h2",
+      "text": "Pricing and availability",
+      "zh": "定价与可用性"
+    },
+    {
+      "type": "p",
+      "text": "GPT‑6.3 Astra is rolling out starting today in ChatGPT and Codex for all Plus, Pro, Business, Edu, and Enterprise users, as well as in the API as gpt-6.3-astra . In the API, prices per million tokens are unchanged from GPT-6.2 Astra ($8 for input, $0.40 for cached input, and $40 for output, all per million tokens).",
+      "zh": "GPT‑6.3 Astra 从今天起在 ChatGPT 和 Codex 中向所有 Plus、Pro、Business、Edu 和 Enterprise 用户推出，在 API 中则以 gpt-6.3-astra 形式推出。在 API 中，每百万 token 的价格与 GPT-6.2 Astra 不变（输入 $8、缓存输入 $0.40、输出 $40，均为每百万 token）。"
+    },
+    {
+      "type": "p",
+      "text": "We’re rolling out audio and video understanding with GPT‑6.3 Astra in ChatGPT and Codex. To get started, simply drop in a video or audio recording and ask Astra a question about it. Developers can also access audio and video understanding capabilities through the Responses API and the Agents API.",
+      "zh": "我们正在 ChatGPT 和 Codex 中随 GPT‑6.3 Astra 推出音频和视频理解。要开始，只需放入一段视频或音频录音，并就此向 Astra 提问。开发者还可以通过 Responses API 和 Agents API 访问音频和视频理解能力。"
+    },
+    {
+      "type": "p",
+      "text": "You can enable persistent mode in your Codex settings.",
+      "zh": "你可以在 Codex 设置中启用持久模式。"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "2026",
+          "zh": "2026"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Author",
+      "zh": "作者"
+    }
+  ],
+  "translationStatus": "translated",
+  "translatedBlocks": 112,
+  "totalBlocks": 112
+}

@@ -1,0 +1,190 @@
+{
+  "vendor": "chatgpt",
+  "slug": "mozilla-firefox-security",
+  "title": "How Mozilla used GPT‑6 Cyber to find 146 Firefox bugs",
+  "titleZh": "Mozilla 如何用 GPT‑6 Cyber 发现 146 个 Firefox bug",
+  "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+  "summaryZh": "Mozilla 报告称，在约三周使用 GPT-6 Cyber 的测试中发现了 146 个 Firefox bug。其浏览器工程师在修复到达用户之前评估发现并审查修复。",
+  "category": null,
+  "articleType": "news",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-12-11",
+  "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-12T09:50:58.908Z",
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:10:03Z",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Mozilla built an agentic GPT‑6 Cyber workflow that found 146 Firefox bugs in about three weeks, including 17 high-severity issues.",
+      "zh": "Mozilla 构建了一个基于 GPT‑6 Cyber 的 agent 工作流，在约三周内发现了 146 个 Firefox bug，其中包括 17 个高严重程度问题。"
+    },
+    {
+      "type": "p",
+      "text": "146",
+      "zh": "146"
+    },
+    {
+      "type": "p",
+      "text": "Bugs found in about 3 weeks of live testing",
+      "zh": "约 3 周实测中发现的 bug"
+    },
+    {
+      "type": "p",
+      "text": "~8x",
+      "zh": "~8x"
+    },
+    {
+      "type": "p",
+      "text": "Bugs discovered and fixed across Mozilla’s security program in 2026 compared with 2025, as reported in October",
+      "zh": "据 10 月报告，Mozilla 安全计划在 2026 年发现并修复的 bug 相比 2025 年的倍数"
+    },
+    {
+      "type": "p",
+      "text": "17",
+      "zh": "17"
+    },
+    {
+      "type": "p",
+      "text": "High-severity bugs within the 146 findings",
+      "zh": "146 项发现中的高严重程度 bug"
+    },
+    {
+      "type": "p",
+      "text": "Mozilla used GPT‑6 Cyber to identify new vulnerabilities in Firefox, a browser it had spent decades hardening. In about three weeks of testing on current Firefox code, Mozilla reported finding 146 bugs, 17 of which were high-severity.",
+      "zh": "Mozilla 使用 GPT‑6 Cyber 在 Firefox 中识别新漏洞——这是一款它花了数十年加固的浏览器。在对当前 Firefox 代码约三周的测试中，Mozilla 报告发现了 146 个 bug，其中 17 个为高严重程度。"
+    },
+    {
+      "type": "p",
+      "text": "The team built an agentic workflow around GPT‑6 Cyber to inspect Firefox code, test suspected vulnerabilities with Mozilla’s fuzzing tools, and produce reproducible test cases and suggested fixes. Verified findings move into Mozilla’s engineering review process, where browser engineers assess the evidence, develop the final patches, and have another engineer review them before they are merged into Firefox’s codebase. This process turns validated findings into security improvements that protect Firefox’s millions of users.",
+      "zh": "团队围绕 GPT‑6 Cyber 构建了一个 agent 工作流，用于检查 Firefox 代码、用 Mozilla 的模糊测试工具（tool）测试疑似漏洞，并生成可复现的测试用例和建议修复。经验证的发现进入 Mozilla 的工程审查流程，浏览器工程师在那里评估证据、开发最终补丁，并由另一名工程师审查，然后才合并进 Firefox 的代码库。这一流程把经验证的发现转化为安全改进，保护 Firefox 的数百万用户。"
+    },
+    {
+      "type": "quote",
+      "text": "“Every vulnerability we fix makes Firefox safer for our users. OpenAI cyber models, like GPT-6 Cyber, help our engineers find more bugs, fix them, and ship security updates to millions of users.”",
+      "zh": "“我们修复的每一个漏洞都让 Firefox 对用户更安全。OpenAI 的网络模型，如 GPT-6 Cyber，帮助我们的工程师发现更多 bug、修复它们，并把安全更新推送给数百万用户。”"
+    },
+    {
+      "type": "h2",
+      "text": "Finding and verifying vulnerabilities with GPT‑6 Cyber",
+      "zh": "用 GPT‑6 Cyber 发现和验证漏洞"
+    },
+    {
+      "type": "p",
+      "text": "Mozilla built the workflow around testing tools its security researchers already used, with a thin Python wrapper around the Codex SDK providing orchestration. The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs. Mozilla’s technical documentation and threat model guide target selection, alongside file-level risk factors such as memory safety and exposure to web content.",
+      "zh": "Mozilla 围绕其安全研究人员已经在用的测试工具（tool）构建了该工作流，并用一个围绕 Codex SDK 的薄 Python 封装提供编排。该流水线将对选定代码的扫描与提交扫描、以及对已知 bug 相关模式的搜索结合起来。Mozilla 的技术文档和威胁模型指导目标选择，此外还有文件级风险因素，如内存安全性和对网页内容的暴露。"
+    },
+    {
+      "type": "p",
+      "text": "Each target goes to an agent in its own virtual machine, with access to Firefox’s source code and Mozilla’s fuzzing tools. The agent develops theories about potential vulnerabilities and tests them. A finding must pass a deterministic check, such as producing a test case that crashes Firefox. A second agent checks whether the finding is valid, including whether the first agent altered the code to create the crash, and assesses its severity against Mozilla’s threat model. “Between those two gates, we actually have an extremely low false positive rate,” Grinstead says.",
+      "zh": "每个目标交给一个位于其自有虚拟机中的 agent，该 agent 可访问 Firefox 源代码和 Mozilla 的模糊测试工具（tool）。agent 形成关于潜在漏洞的理论并加以测试。一项发现必须通过确定性检查，例如生成一个能使 Firefox 崩溃的测试用例。第二个 agent 检查该发现是否有效，包括第一个 agent 是否篡改代码制造了崩溃，并对照 Mozilla 的威胁模型评估其严重程度。“在这两道关口之间，我们的误报率实际上极低，”Grinstead 说。"
+    },
+    {
+      "type": "p",
+      "text": "The pipeline also produces a suggested patch and test case. A browser engineer evaluates the evidence and checks whether the patch addresses the underlying problem, rather than only the demonstrated crash. The engineer makes any necessary changes and submits the fix for another engineer’s review, which also covers code conventions and regression testing.",
+      "zh": "该流水线还会生成建议补丁和测试用例。浏览器工程师评估证据，检查补丁是否解决了根本问题，而不仅仅是演示出的崩溃。工程师做任何必要的修改，并把修复提交给另一名工程师审查，审查还涵盖代码规范和回归测试。"
+    },
+    {
+      "type": "quote",
+      "text": "“Reproducible test cases and fixed patches keep our engineers in the driver's seat, but help them get fixes out the door quickly.”",
+      "zh": "“可复现的测试用例和已修复的补丁让我们的工程师始终掌握主导权，同时帮助他们快速把修复推出去。”"
+    },
+    {
+      "type": "p",
+      "text": "Mozilla uses the feedback from that work to improve the pipeline. The team brings together comments from Bugzilla, Slack, and code review to identify recurring problems in generated patches and reports. If engineers need a test written for a particular harness, for example, the team can add that guidance to the agent’s instructions. Engineers’ everyday review work becomes a source of improvements to future runs. Across Mozilla’s broader security program, both discovery and fixes have increased substantially.",
+      "zh": "Mozilla 利用这项工作的反馈来改进流水线。团队汇集 Bugzilla、Slack 和代码审查中的评论，以识别生成补丁和报告中反复出现的问题。例如，如果工程师需要为某个特定 harness（运行框架）编写测试，团队可以把该指导加入 agent 的指令。工程师的日常审查工作成为未来运行改进的来源。在 Mozilla 更广泛的安全计划中，发现和修复都大幅增加。"
+    },
+    {
+      "type": "quote",
+      "text": "“We’re finding roughly eight times as many bugs as in 2025. Just as importantly, we’re fixing roughly eight times as many, too.”",
+      "zh": "“我们发现的 bug 大约是 2025 年的八倍。同样重要的是，我们修复的也大约是八倍。”"
+    },
+    {
+      "type": "p",
+      "text": "Mozilla’s collaboration with OpenAI had already helped it ship fixes ahead of the 2026 Pwn2Own hacking competition. Shortly before the event, OpenAI’s cyber team reported vulnerabilities that Mozilla fixed and moved into updated Firefox releases. According to Grinstead, some registered attacks relied on those same bugs, and no competitor successfully compromised Firefox at the event.",
+      "zh": "Mozilla 与 OpenAI 的合作已经帮助它在 2026 年 Pwn2Own 黑客竞赛之前推送了修复。活动前不久，OpenAI 的网络团队报告了漏洞，Mozilla 修复并将其纳入更新的 Firefox 版本。据 Grinstead 说，一些已登记的攻击依赖的正是这些 bug，活动上没有参赛者成功攻破 Firefox。"
+    },
+    {
+      "type": "h2",
+      "text": "Architectural hardening and variant scanning",
+      "zh": "架构加固与变体扫描"
+    },
+    {
+      "type": "p",
+      "text": "In addition to finding new bugs, GPT‑6 Cyber has changed how Mozilla approaches known issues. In some cases, GPT‑6 Cyber has found ways around existing security protections, revealing that vulnerabilities previously considered low-risk were actually high-severity. “GPT‑6 Cyber helps us prioritize the vulnerabilities that matter most and identify where we can strengthen Firefox’s layered defenses,” Grinstead says.",
+      "zh": "除了发现新 bug，GPT‑6 Cyber 还改变了 Mozilla 处理已知问题的方式。在某些情况下，GPT‑6 Cyber 找到了绕过现有安全保护的方法，揭示出此前被认为低风险的漏洞实际上是高严重程度。“GPT‑6 Cyber 帮助我们优先处理最重要的漏洞，并识别我们可以在哪里强化 Firefox 的分层防御，”Grinstead 说。"
+    },
+    {
+      "type": "p",
+      "text": "Mozilla uses GPT‑6 Cyber for variant scans as well, where the agent searches for patterns related to known security bugs across the codebase. In one run, the team used 198 targets derived from high-severity bugs fixed in 2023 and found 14 new bugs, including three rated high-severity. Across the team’s scanning program, variant scans accounted for the majority of bugs found in September, making them a central part of Mozilla’s approach.",
+      "zh": "Mozilla 还将 GPT‑6 Cyber 用于变体扫描，agent 在整个代码库中搜索与已知安全 bug 相关的模式。在一次运行中，团队使用了源自 2023 年修复的高严重程度 bug 的 198 个目标，发现了 14 个新 bug，其中三个评为高严重程度。在团队的扫描计划中，变体扫描占了 9 月发现 bug 的大多数，使其成为 Mozilla 方法的核心部分。"
+    },
+    {
+      "type": "p",
+      "text": "Mozilla is now focused on improving suggested patches and expanding commit scanning to catch vulnerabilities in newly added code. “We’re working toward a future where browser security bugs are tremendously hard to find,” Grinstead says. “We don’t know exactly when we’ll get there, but that would be a better world than the one we started with.”",
+      "zh": "Mozilla 现在专注于改进建议补丁，并扩大提交扫描，以捕捉新加入代码中的漏洞。“我们正在努力实现一个未来，在那里浏览器安全 bug 极其难以被发现，”Grinstead 说。“我们不确切知道何时能到达那里，但那将是一个比我们出发时更好的世界。”"
+    },
+    {
+      "type": "h2",
+      "text": "Join the new era of work",
+      "zh": "加入工作的新时代"
+    },
+    {
+      "type": "h2",
+      "text": "Get OpenAI for Business updates",
+      "zh": "获取 OpenAI for Business 更新"
+    },
+    {
+      "type": "p",
+      "text": "Product updates, practical guides, upcoming events, and more.",
+      "zh": "产品更新、实用指南、即将举行的活动，等等。"
+    },
+    {
+      "type": "h2",
+      "text": "Keep reading",
+      "zh": "继续阅读"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/5q4VOt40pfrhHPZH1rJqGD/6aeaf059327df5697f8c0118b2256412/Intuit-NightFalcon-art-card.png?w=3840&q=90&fm=webp",
+      "alt": "Intuit NightFalcon — layered acrylic art card",
+      "caption": "Intuit NightFalcon — layered acrylic art card",
+      "captionZh": "Intuit NightFalcon——分层亚克力艺术卡片"
+    },
+    {
+      "type": "p",
+      "text": "Dec 3, 2026",
+      "zh": "Dec 3, 2026"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/17XC18jG1Vt9dEIify6yzP/6a655e923838191e798befc500b97b97/GoDaddy-Art-Card-1080x1080.png?w=3840&q=90&fm=webp",
+      "alt": "GoDaddy customer story — art card",
+      "caption": "GoDaddy customer story — art card",
+      "captionZh": "GoDaddy 客户故事——艺术卡片"
+    },
+    {
+      "type": "p",
+      "text": "Dec 2, 2026",
+      "zh": "Dec 2, 2026"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/7mfDJaGQCldY0Jgf79EXQK/7b6185f4288b3428e6540950c59f1857/ifood-customer-story-card.png?w=3840&q=90&fm=webp",
+      "alt": "iFood customer story card",
+      "caption": "iFood customer story card",
+      "captionZh": "iFood 客户故事卡片"
+    },
+    {
+      "type": "p",
+      "text": "Nov 24, 2026",
+      "zh": "Nov 24, 2026"
+    }
+  ],
+  "translationStatus": "translated",
+  "translatedBlocks": 32,
+  "totalBlocks": 32
+}

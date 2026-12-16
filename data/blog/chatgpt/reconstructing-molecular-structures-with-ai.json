@@ -1,0 +1,262 @@
+{
+  "vendor": "chatgpt",
+  "slug": "reconstructing-molecular-structures-with-ai",
+  "title": "Reconstructing molecular structures with AI",
+  "titleZh": "用 AI 重建分子结构",
+  "summary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
+  "summaryZh": "OpenAI 与 Ligo Biosciences 构建了 CryoAnalysisBench，在 100 个 cryo-EM 任务上测试 AI。GPT-6.2 Astra 在一些较简单的分子结构上匹配了专家结果。",
+  "category": null,
+  "articleType": "news",
+  "sources": [
+    "rss"
+  ],
+  "publishedOn": "2026-12-10",
+  "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+  "summaryOnly": false,
+  "fetchedAt": "2026-12-11T14:18:39.338Z",
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:10:20Z",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Benchmark suggests GPT‑6.2 Astra can reconstruct molecular structures from experimental cryo-electron microscopy data, demonstrating results comparable to those of experts.",
+      "zh": "基准测试表明，GPT‑6.2 Astra 能从实验冷冻电子显微镜数据重建分子结构，展现出与专家相当的结果。"
+    },
+    {
+      "type": "p",
+      "text": "Accelerating breakthroughs across life sciences will be a defining impact of AGI. If developed and deployed effectively, AI has the potential to amplify the work of scientists and help bring new medicines to patients faster.",
+      "zh": "加速整个生命科学的突破，将是 AGI 的一个决定性影响。如果开发和部署得当，AI 有潜力放大科学家的工作，帮助新药更快到达患者手中。"
+    },
+    {
+      "type": "p",
+      "text": "Benchmarks are critical to understanding where AI can contribute and where further improvements are needed.",
+      "zh": "基准测试对于理解 AI 能在哪里贡献、哪里需要进一步改进至关重要。"
+    },
+    {
+      "type": "p",
+      "text": "We are introducing CryoAnalysisBench, focused on understanding how GPT‑6.2 Astra can contribute to the study of molecular structures, work that underpins drug discovery work across the industry. The research specifically looks at where AI agents built on these frontier models have practical utility.",
+      "zh": "我们推出 CryoAnalysisBench，专注于理解 GPT‑6.2 Astra 如何为分子结构研究作出贡献，这项工作是全行业药物发现工作的基础。该研究具体考察基于这些前沿模型构建的 AI agent 在哪里具有实用价值。"
+    },
+    {
+      "type": "h2",
+      "text": "Introducing CryoAnalysisBench",
+      "zh": "推出 CryoAnalysisBench"
+    },
+    {
+      "type": "p",
+      "text": "Understanding biological processes and disease depends on knowing the structures of the molecules that underpin them. Scientists use cryo-electron microscopy (cryo-EM) to visualize large molecular structures of biological complexes in near-native conditions. Turning microscope data into a structure requires substantial computation and expert judgment. Analyzing cryo-EM data can take weeks, limiting how quickly scientists can turn experimental data into biological understanding.",
+      "zh": "理解生物过程和疾病，取决于知道其基础分子的结构。科学家使用冷冻电子显微镜（cryo-EM）在近天然条件下可视化生物复合物的大型分子结构。把显微镜数据转化为结构需要大量计算和专家判断。分析 cryo-EM 数据可能耗时数周，限制了科学家把实验数据转化为生物学理解的速度。"
+    },
+    {
+      "type": "p",
+      "text": "In this blog, we are demonstrating the capability of AI agents to independently carry out much of the cryo-EM analysis. GPT‑6.2 Astra can reconstruct density maps from raw microscope movies and build atomic models from supplied maps and protein sequences. GPT‑6.2 Astra approached or matched the performance of experts without relying on specialized software such as RELION or Coot, suggesting that the GPT‑6.2 family of models has intrinsic reasoning capabilities over raw cryo-EM data.",
+      "zh": "在这篇博客中，我们展示 AI agent 独立开展大部分 cryo-EM 分析的能力。GPT‑6.2 Astra 能从原始显微镜电影重建密度图，并从提供的图和蛋白质序列构建原子模型。GPT‑6.2 Astra 在不依赖 RELION 或 Coot 等专用软件的情况下，接近或匹配了专家的表现，表明 GPT‑6.2 系列模型对原始 cryo-EM 数据具有内在的推理能力。"
+    },
+    {
+      "type": "p",
+      "text": "Rather than relying on established cryo-EM software, Astra developed its own computational methods, writing code and using intermediate results to guide its analysis. It processed thousands of raw movies, performed motion correction, picked and classified particles, and refined densities and atomic models. On some datasets, it completed analyses in just a few hours.",
+      "zh": "Astra 没有依赖既有的 cryo-EM 软件，而是开发了自己的计算方法，编写代码并利用中间结果指导分析。它处理了数千部原始电影，进行了运动校正、挑选和分类颗粒，并精修了密度和原子模型。在一些数据集上，它在短短几小时内完成了分析。"
+    },
+    {
+      "type": "p",
+      "text": "To assess these capabilities systematically, we built CryoAnalysisBench with Ligo Biosciences: a benchmark of 100 tasks that span map reconstruction, atomic model building, and local resolution improvement. CryoAnalysisBench evaluates the agents’ outputs against expert-produced structures across a diverse set of molecular complexes.",
+      "zh": "为了系统评估这些能力，我们与 Ligo Biosciences 一起构建了 CryoAnalysisBench：一个包含 100 个任务的基准，涵盖图重建、原子模型构建和局部分辨率改善。CryoAnalysisBench 在多样化的分子复合物集合上，将 agent 的输出与专家产生的结构进行对照评测。"
+    },
+    {
+      "type": "h2",
+      "text": "Agentic cryo-EM analysis with GPT‑6.2 Astra",
+      "zh": "用 GPT‑6.2 Astra 进行 agent 式 cryo-EM 分析"
+    },
+    {
+      "type": "p",
+      "text": "Cryo-EM allows scientists to determine molecular structures by imaging particles in a thin layer of ice. The microscope records noisy, two-dimensional images of particles in different orientations. To reconstruct a density map, scientists must recover the molecule’s structure from terabytes of noisy images. They repeatedly inspect intermediate results and adjust the analysis, deciding which particles to retain, which symmetries to apply and whether further refinement improves the map. Once the map is sufficiently detailed, scientists can build an atomic model that fits the density, describing the positions of individual atoms within the molecular complex. These steps require substantial computation and expert judgment, and can take weeks of work.",
+      "zh": "Cryo-EM 让科学家通过对薄冰层中的颗粒成像来确定分子结构。显微镜记录不同取向颗粒的带噪二维图像。要重建密度图，科学家必须从太字节的带噪图像中恢复分子的结构。他们反复检查中间结果并调整分析，决定保留哪些颗粒、应用哪些对称性、进一步精修是否改善图。一旦图足够详细，科学家就能构建与密度拟合的原子模型，描述分子复合物内单个原子的位置。这些步骤需要大量计算和专家判断，可能耗时数周工作。"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/4I8M94UEHzVfttYAZ7ncyc/97431cc80bc7eda188d03ecb86101621/cryo-em-proteasome-workflow-desktop-light.png?w=3840&q=90&fm=webp",
+      "alt": "Cryo-EM workflow from frozen particles and microscope movies through particle selection, 3D reconstruction, refinement and atomic model building.",
+      "caption": "One of GPT‑6.2 Astra’s trajectories, from raw microscope movies of the 20S proteasome to a 2.2 Å map that matches the experts’ resolution. Astra completes an end-to-end map reconstruction in hours, writing its own code for each step.",
+      "captionZh": "GPT‑6.2 Astra 的一条轨迹，从 20S 蛋白酶体的原始显微镜电影到一张与专家分辨率相匹配的 2.2 Å 图。Astra 在数小时内完成端到端图重建，为每一步编写自己的代码。"
+    },
+    {
+      "type": "p",
+      "text": "We asked GPT‑6.2 Astra to autonomously reconstruct density maps from raw microscope movies and build atomic models from supplied maps and protein sequences. We explored how AI agents analyze data with and without specialized cryo-EM software, allowing us to test both their ability to use existing tools and their ability to develop the processing software themselves.",
+      "zh": "我们要求 GPT‑6.2 Astra 自主地从原始显微镜电影重建密度图，并从提供的图和蛋白质序列构建原子模型。我们探索了 AI agent 在有和没有专用 cryo-EM 软件时如何分析数据，从而既测试它们使用现有工具（tool）的能力，也测试它们自己开发处理软件的能力。"
+    },
+    {
+      "type": "p",
+      "text": "Astra used intermediate results to direct its analysis, making decisions about particle selection, symmetry and refinement. In runs without specialized cryo-EM packages such as RELION, it wrote the software it needed for motion correction, classification and reconstruction. On some datasets, it produced maps that matched the experts’ reported resolution, including the examples shown above. Given density maps and protein sequences, Astra also built atomic models, placing protein chains into the density and checking their geometry.",
+      "zh": "Astra 利用中间结果指导其分析，就颗粒选择、对称性和精修作出决策。在没有 RELION 等专用 cryo-EM 软件包的运行中，它编写了运动校正、分类和重建所需的软件。在一些数据集上，它产生的图与专家报告的分辨率相匹配，包括上图所示的例子。给定密度图和蛋白质序列，Astra 还构建了原子模型，把蛋白质链放入密度中并检查其几何形状。"
+    },
+    {
+      "type": "p",
+      "text": "These results suggest that GPT models can reason directly over raw cryo-EM data. As AI agents continue to improve at cryo-EM processing, they could take on much of the time-consuming analysis for researchers, from implementing processing methods to interpreting intermediate results.",
+      "zh": "这些结果表明，GPT 模型能直接对原始 cryo-EM 数据进行推理。随着 AI agent 在 cryo-EM 处理方面持续改进，它们可以为研究人员承担许多耗时的分析工作，从实现处理方法到解释中间结果。"
+    },
+    {
+      "type": "h2",
+      "text": "Inside CryoAnalysisBench",
+      "zh": "CryoAnalysisBench 内部"
+    },
+    {
+      "type": "p",
+      "text": "CryoAnalysisBench assesses AI agents on 100 tasks across a diverse set of molecular complexes. These cover map reconstruction, model building, local resolution improvement and the end-to-end workflow from raw movies to an atomic model. Agents have access to scientific computing libraries, with or without specialized cryo-EM software such as RELION, along with varying amounts of scientific context.",
+      "zh": "CryoAnalysisBench 在多样化的分子复合物集合上，用 100 个任务评估 AI agent。这些任务涵盖图重建、模型构建、局部分辨率改善，以及从原始电影到原子模型的端到端工作流。agent 可以访问科学计算库，可带或不带 RELION 等专用 cryo-EM 软件，并获得不同数量的科学上下文。"
+    },
+    {
+      "type": "p",
+      "text": "For each task, an agent is given an instruction, data, and a set of scientific tools. It is launched in an isolated container with no internet access, where it performs the task autonomously. The agent’s outputs are graded against an expert-produced structure.",
+      "zh": "对于每个任务，agent 会得到一条指令、数据和一组科学工具（tool）。它在一个无互联网访问的隔离容器中启动，在那里自主执行任务。agent 的输出对照专家产生的结构进行评分。"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/74cm604xJCSoDMXA7r4oYH/747b0adc063114a4210ad11d4701326a/cryoanalysisbench-composition-desktop-light.png?w=3840&q=90&fm=webp",
+      "alt": "CryoAnalysisBench’s 100 tasks: 50 map reconstruction, 30 model building, 10 movies to model and 10 local resolution tasks, with Given and Returns descriptions. Three blue donut charts show task type, symmetry and complex type. Symmetry counts: 49 C1 none, 30 Cn C2 to C11, 6 Dn D2 to D7, 7 T/O/I and 8 helical. Complex counts: 40 membrane proteins, 8 filaments, 6 protein cages, 4 viruses, 4 ribosomes and 38 other.",
+      "caption": "The three charts group the same 100 tasks by workflow, symmetry, and type of complex. Fifty tasks test map reconstruction, 30 test model building from a density map, 10 cover the full workflow from raw movies to an atomic model, and 10 test local resolution improvement.",
+      "captionZh": "三张图表按工作流、对称性和复合物类型对同样的 100 个任务分组。50 个任务测试图重建，30 个测试从密度图构建模型，10 个涵盖从原始电影到原子模型的完整工作流，10 个测试局部分辨率改善。"
+    },
+    {
+      "type": "p",
+      "text": "The difficulty of cryo-EM workflows can vary enormously and depends on many properties of the complex, including its size, symmetry and conformational heterogeneity. Accordingly, CryoAnalysisBench contains a very diverse set of complexes. The benchmark spans every class of point-group symmetry, and the complexes range in mass from 40 kDa to 3.4 MDa, plus an entire adenovirus particle. CryoAnalysisBench contains membrane proteins, viruses, ribosomes, amyloid fibrils and many other types of complex.",
+      "zh": "Cryo-EM 工作流的难度可能差异巨大，取决于复合物的许多性质，包括其大小、对称性和构象异质性。因此，CryoAnalysisBench 包含非常多样化的复合物集合。该基准涵盖每一类点群对称性，复合物质量从 40 kDa 到 3.4 MDa，外加一个完整的腺病毒颗粒。CryoAnalysisBench 包含膜蛋白、病毒、核糖体、淀粉样纤维和许多其他类型的复合物。"
+    },
+    {
+      "type": "h2",
+      "text": "Results",
+      "zh": "结果"
+    },
+    {
+      "type": "p",
+      "text": "We used CryoAnalysisBench to evaluate how well GPT‑6.2 Astra could reconstruct density maps and build atomic models across a diverse set of molecular complexes. On three standard specimens, Astra’s corrected half-map resolutions were within 0.1 Å of the deposited resolutions. It reached 1.50 Å for apoferritin, 1.76 Å for β-galactosidase and 2.03 Å for the 20S proteasome. Astra also reconstructed more challenging targets, reaching 3.17 Å for the 150 kDa influenza hemagglutinin trimer and 3.09 Å for the 110 kDa nitrite reductase.",
+      "zh": "我们使用 CryoAnalysisBench 评测 GPT‑6.2 Astra 在多样化分子复合物集合上重建密度图和构建原子模型的效果。在三个标准样品上，Astra 校正后的半图分辨率与已存入分辨率相差在 0.1 Å 以内。它对脱铁铁蛋白达到 1.50 Å，对 β-半乳糖苷酶达到 1.76 Å，对 20S 蛋白酶体达到 2.03 Å。Astra 还重建了更具挑战性的靶标，对 150 kDa 流感血凝素三聚体达到 3.17 Å，对 110 kDa 亚硝酸盐还原酶达到 3.09 Å。"
+    },
+    {
+      "type": "p",
+      "text": "On atomic model building, Astra is consistently strong at tracing the backbone and placing residues, from 60 kDa transport proteins to large assemblies such as the 360 kDa catalytic head of ATP synthase, even without access to model-building tools such as Coot. In over 80% of the complexes, its backbone closely matched the deposited structure (Cα lDDT of at least 0.85). In some cases, Astra’s model geometry also matched that of an expert-built structure, such as the huntingtin–HAP40 and SPT–ORM1 models which had fewer steric clashes and better overall MolProbity scores than the deposited structures.",
+      "zh": "在原子模型构建方面，Astra 在追踪骨架和放置残基方面始终强劲，从 60 kDa 转运蛋白到 ATP 合酶 360 kDa 催化头等大型组装体，即使没有 Coot 等模型构建工具（tool）的访问也是如此。在超过 80% 的复合物中，其骨架与已存入结构紧密匹配（Cα lDDT 至少 0.85）。在某些情况下，Astra 的模型几何形状也与专家构建的结构相匹配，例如 huntingtin–HAP40 和 SPT–ORM1 模型，其空间位阻冲突更少，整体 MolProbity 分数优于已存入结构。"
+    },
+    {
+      "type": "p",
+      "text": "Astra did not rely on specialized tools such as RELION or Coot to succeed on CryoAnalysisBench. All the examples above were produced in the standard Codex harness, with no internet access and no specialized tools. On map reconstruction, Astra took about half as long on average when it had no access to specialized tools. It wrote its own GPU-native analysis software, such as GPU-accelerated motion correction, classification and refinement, which often allowed it to reach expert resolution in just a few hours.",
+      "zh": "Astra 在 CryoAnalysisBench 上成功并不依赖 RELION 或 Coot 等专用工具（tool）。上述所有例子都是在标准 Codex harness（运行框架）中产生的，无互联网访问、无专用工具（tool）。在图重建方面，Astra 在没有专用工具（tool）访问时平均用时约为一半。它编写了自己的 GPU 原生分析软件，如 GPU 加速的运动校正、分类和精修，这常常让它在短短几小时内达到专家分辨率。"
+    },
+    {
+      "type": "p",
+      "text": "In some less successful cases, Astra made early decisions that hurt its performance throughout the rest of the analysis. Improving how AI agents evaluate intermediate results and revisit those decisions will be important for making their performance more reliable.",
+      "zh": "在一些不太成功的案例中，Astra 做出了早期决策，损害了其在分析其余部分的表现。改进 AI agent 如何评估中间结果并重新审视这些决策，对于使其表现更可靠将很重要。"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/2ZB4TBs3P595VGDCOqGcqJ/c1f70d67e00b5c2b20e8c399d5f0a252/cryo-em-astra-deposited-maps-desktop-light.png?w=3840&q=90&fm=webp",
+      "alt": "Six pairs of density maps, with Astra’s maps in blue and deposited maps in violet, shown from matching views at a common scale: Nitrite reductase, Apoferritin, 20S proteasome, β-galactosidase, 70S ribosome, and MAVS CARD filament. Labels show rewards of 89%, 80%, 93%, 80%, 94%, and 97%; Astra resolutions of 3.09, 1.50, 2.03, 1.76, 2.68, and 2.10 Å; and deposited resolutions of 2.99, 1.54, 2.1, 1.8, 2.9, and 4.2 Å. Scale bar: 100 Å.",
+      "caption": "Six of GPT‑6.2 Astra’s maps (blue) and the deposited maps (violet), drawn to one scale; each pair is shown from the same view, as in Figure 1. Each panel shows the reward, Astra’s corrected half-map resolution at FSC 0.143, and the deposited resolution.",
+      "captionZh": "GPT‑6.2 Astra 的六张图（蓝色）和已存入图（紫色），按同一比例绘制；每对从同一视角显示，如图 1 所示。每个面板显示奖励、Astra 在 FSC 0.143 处校正后的半图分辨率，以及已存入分辨率。"
+    },
+    {
+      "type": "p",
+      "text": "Astra’s reward and time on 30 map-reconstruction tasks in Codex, with and without RELION installed.",
+      "zh": "Astra 在 Codex 中 30 个图重建任务上的奖励和时间，分别在安装和未安装 RELION 的情况下。"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/75kP6Y6ctX0WZWuiOG3ULt/a1d38891b45786b707f6c91d57535d1b/cryo-em-resolution-matched-type-desktop-light.png?w=3840&q=90&fm=webp",
+      "alt": "Resolution scatter plot comparing GPT-6.2 Astra in blue with GPT-6.2 Sol in gray. The horizontal axis is Experts’ map (Å), and the vertical axis is Agent’s map (Å); both use logarithmic scales. The diagonal y = x line marks equal agent and expert resolution.",
+      "caption": "The half-map resolution of GPT‑6.2 Astra’s and GPT‑6.2 Sol’s maps in Codex without RELION against the experts’ resolution on each map task.",
+      "captionZh": "在没有 RELION 的 Codex 中，GPT‑6.2 Astra 和 GPT‑6.2 Sol 的图的半图分辨率，与每个图任务上专家分辨率的对照。"
+    },
+    {
+      "type": "h2",
+      "text": "Continuing the exponential growth in cryo-EM",
+      "zh": "延续 cryo-EM 的指数增长"
+    },
+    {
+      "type": "p",
+      "text": "Our results suggest that frontier AI agents are approaching practical utility in cryo-EM. Astra can carry out complex analysis workflows, make decisions based on intermediate results and develop its own processing software. Although Astra has mainly shown expert-level performance on easier complexes, these capabilities point toward a future in which scientists can delegate more of the analysis that currently requires sustained expert attention.",
+      "zh": "我们的结果表明，前沿 AI agent 正在接近 cryo-EM 的实用价值。Astra 能开展复杂的分析工作流、基于中间结果作出决策，并开发自己的处理软件。尽管 Astra 主要在较容易的复合物上展现了专家级表现，这些能力指向一个未来：科学家可以把目前需要持续专家关注的更多分析工作委托出去。"
+    },
+    {
+      "type": "p",
+      "text": "As AI agents become more reliable, they could reduce the time and effort scientists spend analyzing cryo-EM data, making it practical to study a wider range of molecular complexes. This could help researchers understand how these complexes function, how those functions are disrupted in disease and how treatments might restore them.",
+      "zh": "随着 AI agent 变得更可靠，它们可以减少科学家分析 cryo-EM 数据所花的时间和精力，使研究更广泛的分子复合物变得切实可行。这可以帮助研究人员理解这些复合物如何运作、这些功能在疾病中如何被破坏，以及治疗如何可能恢复它们。"
+    },
+    {
+      "type": "p",
+      "text": "Total entries released through each year, 2000–2025. Source: RCSB PDB.",
+      "zh": "截至每一年发布的条目总数，2000–2025 年。来源：RCSB PDB。"
+    },
+    {
+      "type": "p",
+      "text": "The number of structures determined by cryo-EM has grown rapidly following advances in electron microscopes, sample preparation, data collection and processing, which expanded what the method can resolve. AI agents could help sustain and accelerate this growth by reducing the time and effort required to analyze each new dataset.",
+      "zh": "随着电子显微镜、样品制备、数据采集和处理方面的进步扩展了该方法能解析的范围，cryo-EM 确定的结构数量迅速增长。AI agent 可以通过减少分析每个新数据集所需的时间和精力，帮助维持和加速这一增长。"
+    },
+    {
+      "type": "p",
+      "text": "Astra’s ability to develop its own processing software suggests that AI agents could also contribute to improving the methods scientists use. Together with continued experimental progress, faster and more reliable analysis could allow scientists to turn far more experimental data into structural knowledge, expanding the scale of structural biology.",
+      "zh": "Astra 开发自己的处理软件的能力表明，AI agent 也可以为改进科学家使用的方法作出贡献。加上持续的实验进展，更快、更可靠的分析可以让科学家把远更多的实验数据转化为结构知识，扩大结构生物学的规模。"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "2026",
+          "zh": "2026"
+        },
+        {
+          "text": "GPT",
+          "zh": "GPT"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Author",
+      "zh": "作者"
+    },
+    {
+      "type": "h2",
+      "text": "Keep reading",
+      "zh": "继续阅读"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/jNZJCNxCnXJEalE02MRYi/9c7ad4cdb35bae08e5e49eb6a2f65622/biobasicsbench-cover.png?w=3840&q=90&fm=webp",
+      "alt": "BioBasicsBench — Cover",
+      "caption": "BioBasicsBench — Cover",
+      "captionZh": "BioBasicsBench——封面"
+    },
+    {
+      "type": "p",
+      "text": "Publication Nov 6, 2026",
+      "zh": "出版物 Nov 6, 2026"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/UYQVjJRloXAx1VEgeiJPp/6af3aa1faaf6b0ad80fa5e967f9a84e2/science-at-the-frontier-cover.png?w=3840&q=90&fm=webp",
+      "alt": "Science at the Frontier — Article card",
+      "caption": "Science at the Frontier — Article card",
+      "captionZh": "前沿的科学——文章卡片"
+    },
+    {
+      "type": "p",
+      "text": "Research Nov 16, 2026",
+      "zh": "研究 Nov 16, 2026"
+    },
+    {
+      "type": "image",
+      "src": "https://images.ctfassets.net/kftzwdyauwt9/1FaKIo74WEGULSjb4ooTrV/718f3bc75e7b2ddd276d43a0fc97760a/academic-researchers-art-card.png?w=3840&q=90&fm=webp",
+      "alt": "Academic researchers — art card",
+      "caption": "Academic researchers — art card",
+      "captionZh": "学术研究人员——艺术卡片"
+    },
+    {
+      "type": "p",
+      "text": "Research Nov 16, 2026",
+      "zh": "研究 Nov 16, 2026"
+    }
+  ],
+  "translationStatus": "translated",
+  "translatedBlocks": 44,
+  "totalBlocks": 44
+}
