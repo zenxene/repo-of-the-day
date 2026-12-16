@@ -14,307 +14,307 @@
   "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
   "summaryOnly": false,
   "fetchedAt": "2026-12-10T14:06:23.762Z",
-  "translator": null,
-  "translatedAt": null,
+  "translator": "machine-seed (assistant-translated)",
+  "translatedAt": "2026-12-16T12:10:45.115436Z",
   "blocks": [
     {
       "type": "p",
       "text": "Robert Brunck, Stefan Ganscha, Swaroop Guntupalli, Dariusz Lasecki, Gabriella Marfani, Jack Mason, Hussain Masoom, Rose Mirshafian, Eliseo Papa and Zoi Tsangalidou",
-      "zh": null
+      "zh": "Robert Brunck、Stefan Ganscha、Swaroop Guntupalli、Dariusz Lasecki、Gabriella Marfani、Jack Mason、Hussain Masoom、Rose Mirshafian、Eliseo Papa 与 Zoi Tsangalidou"
     },
     {
       "type": "p",
       "text": "Built in collaboration with analytical chemists and using community-developed tools, Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra, lay out chemical evidence, and match frontier-level retrieval accuracy even with a lightweight model.",
-      "zh": null
+      "zh": "Mass Spec Skills 与分析化学家合作构建，并使用社区开发的工具（tool），使使用 Google Antigravity 的科学家能够解析串联质谱、列出化学证据，并即便使用轻量模型也能达到前沿水平的检索准确率。"
     },
     {
       "type": "p",
       "text": "Every sample of blood, soil or plant tissue contains a vast array of small molecules, such as nutrients, hormones, drugs and their breakdown products, pollutants, or bioactive compounds with therapeutic potential. A modern mass spectrometer can detect tens of thousands of these molecular signals in a single drop of sample extract, measuring the masses of charged molecules and, in tandem mass spectrometry (MS/MS), the fragments they break into.",
-      "zh": null
+      "zh": "每一份血液、土壤或植物组织样本都含有大量小分子，如营养素、激素、药物及其分解产物、污染物，或具有治疗潜力的生物活性化合物。现代质谱仪能在一滴样本提取物中检测数万个这样的分子信号，测量带电分子的质量，并在串联质谱（MS/MS）中测量它们碎裂成的碎片。"
     },
     {
       "type": "p",
       "text": "These measurements, however, do not directly reveal the molecular structure. Researchers cannot immediately tell which compound produced a signal and relate it to its biological role or downstream use cases.",
-      "zh": null
+      "zh": "然而，这些测量并不能直接揭示分子结构。研究人员无法立即判断是哪个化合物产生了某个信号，并将其与生物学作用或下游用例联系起来。"
     },
     {
       "type": "p",
       "text": "To fully map the diversity of small molecules, which remains largely uncharted, researchers need ways to translate mass spectra to molecular structures at scale. The standard approach is to match each spectrum against reference spectra from previously measured molecules. Yet even after a decade of expanding reference libraries, spectral searches annotate on average only about 5% of measured spectra, and 10% for human samples; the rest has been called the \"dark matter\" of mass spectrometry.",
-      "zh": null
+      "zh": "为全面绘制小分子的多样性——其大部分仍未探明——研究人员需要能大规模将质谱转化为分子结构的方法。标准方法是将每张谱图与此前测得的分子的参考谱图匹配。然而，即便参考库已扩充十年，谱图搜索平均也只能注释约 5% 的测得谱图，人类样本为 10%；其余部分被称为质谱的“暗物质”。"
     },
     {
       "type": "p",
       "text": "Many of the molecules producing these unannotated signals are already listed in public chemical databases, but their spectra have not been recorded, so there is no reference spectrum to compare against. Elucidating them instead requires inferring the structure directly from the observed fragment ions.",
-      "zh": null
+      "zh": "产生这些未注释信号的许多分子已经列在公共化学数据库中，但它们的谱图尚未记录，因此没有可供比较的参考谱图。要阐明它们，需要直接从观察到的碎片离子推断结构。"
     },
     {
       "type": "p",
       "text": "Analytical chemists have a well-tested, step-by-step workflow for narrowing down candidate structures from tandem (MS/MS) spectra: check spectral reference libraries, find the molecular formula and retrieve candidate structures from chemical databases, and then test every candidate against observed fragment peaks.",
-      "zh": null
+      "zh": "分析化学家有一套经过充分检验的分步工作流，用于从串联（MS/MS）谱图缩小候选结构范围：检查谱图参考库、找到分子式并从化学数据库检索候选结构，然后将每个候选结构与观察到的碎片峰对照测试。"
     },
     {
       "type": "p",
       "text": "The tools for each step exist and are openly available, but running the full workflow would take a domain expert a significant amount of time for every single spectrum. Because a single study can produce thousands of spectra, manual analysis cannot keep up, leaving most of these signals unannotated.",
-      "zh": null
+      "zh": "每一步的工具都存在且开放可用，但对每张谱图运行完整工作流需要领域专家花费大量时间。由于一项研究就能产生数千张谱图，手动分析无法跟上，使大多数信号未被注释。"
     },
     {
       "type": "p",
       "text": "Today, we are sharing Mass Spec Skills for Google Antigravity , a suite of domain skills that pair Gemini's chemical reasoning with the ability to run established mass spectrometry tools and query public chemical databases on the user's behalf to fulfil their request. Antigravity runs these skills, combines their results, and reasons about the chemistry, laying out the evidence for a chemist to review.",
-      "zh": null
+      "zh": "今天，我们分享面向 Google Antigravity 的 Mass Spec Skills——一套领域 skills，将 Gemini 的化学推理与代表用户运行成熟质谱工具、查询公共化学数据库以完成其请求的能力结合起来。Antigravity 运行这些 skills、组合其结果，并对化学进行推理，列出证据供化学家审查。"
     },
     {
       "type": "p",
       "text": "For molecules that are already catalogued in a database, identification is much faster. For undiscovered molecules, the agent still helps: it narrows down the formula and the parts of the structure supported by the fragments to guide full structure elucidation. A language model cannot do this on its own, since matching fragments to a structure takes precise mass calculations, searches across databases of millions of compounds, and simulations of how bonds break. Pairing Gemini’s reasoning with dedicated chemistry tools brings those steps into one workflow.",
-      "zh": null
+      "zh": "对于已编入数据库的分子，鉴定快得多。对于未被发现的分子，agent 仍能帮忙：它缩小分子式范围和碎片所支持的结构部分，为完整结构阐明提供指导。语言模型无法独自完成这项工作，因为将碎片与结构匹配需要精确的质量计算、在数百万种化合物的数据库中搜索，以及模拟化学键如何断裂。将 Gemini 的推理与专用化学工具结合，把这些步骤带入一个工作流。"
     },
     {
       "type": "p",
       "text": "Dr Phanankosi Moyo University of Pretoria",
-      "zh": null
+      "zh": "Dr Phanankosi Moyo，University of Pretoria"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/ZC6JSXIz2lVOvhwl/AGY_Mass-spec_fig-1__light.svg",
       "alt": "An infographic flowchart illustrating the four-step process of identifying a molecule from its spectrum: Prepare, Libraries, Formula to Structure, and Cross-check.",
       "caption": "Figure 1. How a molecule is identified from its tandem mass spectrum: prepare the signal, search reference libraries, deduce the formula and rank candidate structures, then cross-check and refine. Each step is carried out by our Mass Spec Skills built on established, openly available tools.",
-      "captionZh": null
+      "captionZh": "图 1。如何从串联质谱鉴定分子：准备信号、搜索参考库、推导分子式并对候选结构排名，然后交叉检查与细化。每一步都由我们的 Mass Spec Skills 完成，建立在成熟、开放可用的工具之上。"
     },
     {
       "type": "p",
       "text": "Researchers can describe their task and any instrument-specific tolerances in plain language without having to configure each underlying tool. The agent selects and chains the relevant skills, lowering the technical barrier to entry for scientists less familiar with computational tools. From a single prompt, the agent can take an unannotated tandem mass spectrum all the way to a proposed chemical structure and an auditable report (Figure 2).",
-      "zh": null
+      "zh": "研究人员可以用通俗语言描述任务和任何仪器特定的容差，无需配置每个底层工具。agent 选择并串联相关 skills，降低了不熟悉计算工具的科学家的技术门槛。从单个提示词出发，agent 就能将一张未注释的串联质谱一路推进到提出化学结构和可审计报告（图 2）。"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/uA0uODt1WDAW73Tw/Antigravity__prompt_figure_02__light.svg",
       "alt": "A user interface text input card containing a prompt to run structure elucidation on an MS2 spectrum file.",
       "caption": "Figure 2. The agent preprocesses the raw recording, identifies the molecular formula C 20 H 21 ClN 6 O, ranks 845 PubChem isomers against simulated fragments and neutral losses, and summarises the evidence alongside the top candidate structure. It also compiles a detailed report mapping predicted fragment substructures onto 14 of the 19 signal peaks (97.7% of summed fragment intensity).",
-      "captionZh": null
+      "captionZh": "图 2。agent 预处理原始记录，鉴定分子式 C 20 H 21 ClN 6 O，将 845 种 PubChem 异构体与模拟碎片和中性丢失对照排名，并总结证据与首选候选结构。它还编制了一份详细报告，将预测的碎片子结构映射到 19 个信号峰中的 14 个（占碎片强度总和的 97.7%）。"
     },
     {
       "type": "image",
       "src": "https://lh3.googleusercontent.com/05L6anjVe9-5UuaQUuZcHq4gTVgYtSp_vzPsKnDPJG6yA2wDwbxG1TzDyscUw59HefkHA06VguB-NmGKIiYlFiltIJEUIwIMfatFqhbWKxKZHpYwfA=w1440",
       "alt": "A screenshot of a dark-mode chemical analysis interface showing an MS2 mass spectrometry structure elucidation report, featuring molecular structures, an annotated spectrum plot, and data tables.",
       "caption": "A screenshot of a dark-mode chemical analysis interface showing an MS2 mass spectrometry structure elucidation report, featuring molecular structures, an annotated spectrum plot, and data tables.",
-      "captionZh": null
+      "captionZh": "一张深色模式化学分析界面的截图，展示 MS2 质谱结构阐明报告，包含分子结构、带注释的谱图和数据表。"
     },
     {
       "type": "p",
       "text": "Each stage of that workflow can also be run on its own for smaller everyday tasks, from cleaning up a noisy recording to annotating peaks or comparing candidate isomers:",
-      "zh": null
+      "zh": "该工作流的每个阶段也可以单独运行，处理更小的日常任务，从清理嘈杂记录到注释峰或比较候选异构体："
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/hfHGXtlfSy-wGvAq/Antigravity__prompt-carousel__16x9__light_01.svg",
       "alt": "a Gemini prompt box containing the prompt \"Clean this spectrum.\" with a \"Carbon\" dropdown selector and a microphone icon.",
       "caption": "Spotting the precursor ion and removing baseline noise: the agent converts the negative-mode precursor peak at m/z 395.1387 ([M−H]−) into a neutral molecular mass of 396.1459 Da. Using matchms with configurable intensity thresholds, it strips out over 1,700 low-intensity background noise spikes from the raw recording, leaving a clean spectrum of fragment signals ready for structural analysis.",
-      "captionZh": null
+      "captionZh": "定位前体离子并去除基线噪声：agent 将 m/z 395.1387（[M−H]−）处的负模式前体峰转换为 396.1459 Da 的中性分子质量。使用带可配置强度阈值的 matchms，它从原始记录中去除 1,700 多个低强度背景噪声尖峰，留下一张干净的碎片信号谱图，可供结构分析。"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/MjC0_dNBw38OqMfQ/Antigravity__prompt-carousel__16x9__light_02.svg",
       "alt": "A Gemini prompt box containing the prompt \"Search reference libraries for this spectrum.\"",
       "caption": "Checking public spectral libraries for known compounds: the agent queries experimental MS/MS reference libraries ( GNPS and MoNA ) using user-specified or instrument-matched mass tolerances, scoring de-noised fragment peaks by cosine similarity. In this example, the search returns no high-confidence library match, prompting the agent to fall back to formula prediction and chemical database search.",
-      "captionZh": null
+      "captionZh": "在公共谱图库中查找已知化合物：agent 使用用户指定或与仪器匹配的质量容差查询实验 MS/MS 参考库（GNPS 与 MoNA），按余弦相似度为去噪后的碎片峰打分。在此例中，搜索没有返回高置信度的库匹配，促使 agent 回退到分子式预测与化学数据库搜索。"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/tMXd-snp1ssBu6qj/Antigravity__prompt-carousel__16x9__light_03.svg",
       "alt": "A Gemini prompt box displaying the prompt \"Predict the molecular formula for this spectrum.\" with a \"Carbon\" dropdown button and a microphone icon.",
       "caption": "Pinning down the exact elemental composition: combining the neutral mass with SIRIUS fragmentation-tree scoring across ten candidate elements, the agent identifies the chlorinated formula C 20 H 21 ClN 6 O at −1.5 ppm mass error (score 37.86, well ahead of the runner-up at 28.33) and confirms that the main fragment formulas add up to the intact molecule.",
-      "captionZh": null
+      "captionZh": "锁定确切的元素组成：将中性质量与 SIRIUS 在十种候选元素上的碎裂树打分结合，agent 以 −1.5 ppm 质量误差鉴定出含氯分子式 C 20 H 21 ClN 6 O（得分 37.86，远 领先 于第二名的 28.33），并确认主要碎片分子式加总为完整分子。"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/V2JqvRZ8F3Zz9gs-/Antigravity__prompt-carousel__16x9__light_04.svg",
       "alt": "A text input field containing the prompt \"Annotate the peaks in this LC-MS/MS spectrum.\" with a \"Carbon\" dropdown, a plus icon, and a microphone icon at the bottom.",
       "caption": "Assigning fragments and diagnostic neutral losses: using MAGMa , MetFrag , and pairwise neutral-loss lookup, the agent accounts for 97.7% of the summed fragment intensity (matching 14 of the 19 preprocessed peaks). It links the measured peaks through sequential neutral losses of hydrogen chloride (HCl) and isocyanic acid (HNCO), placing a chlorine atom and a urea group on the same half of the molecule.",
-      "captionZh": null
+      "captionZh": "归属碎片与诊断性中性丢失：使用 MAGMa、MetFrag 与成对中性丢失查找，agent 解释了碎片强度总和的 97.7%（匹配 19 个预处理峰中的 14 个）。它通过氯化氢（HCl）与异氰酸（HNCO）的连续中性丢失连接测得的峰，将一个氯原子和一个脲基置于分子的同一半上。"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/PAE8mYmvn9In6hMb/Antigravity__prompt-carousel__16x9__light_05.svg",
       "alt": "A text input box displaying the prompt \"Compare the evidence of two structure candidates.\" with options for \"Carbon\" and a microphone icon.",
       "caption": "Breaking a score tie with reaction chemistry: when top isomers in PubChem account for the exact same share of the preprocessed spectrum (97.7% of summed fragment intensity across 14 of 19 peaks), the agent tests whether their bond connectivity and functional groups match the observed fragmentation pathways, ruling out candidates that lack a central urea linkage and identifying the top candidate that explains the major cleavages.",
-      "captionZh": null
+      "captionZh": "用反应化学打破得分平局：当 PubChem 中排名靠前的异构体解释预处理谱图的份额完全相同（19 个峰中 14 个占碎片强度总和的 97.7%）时，agent 测试它们的键连接与官能团是否与观察到的碎裂通路匹配，排除缺乏中央脲连接的候选，并鉴定出能解释主要断裂的首选候选。"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/xPwvb6zuVcAWEkif/Antigravity__prompt-carousel__16x9__light_06.svg",
       "alt": "A Gemini prompt box containing the text \"Visualise the predicted structure.\" with a plus icon, an \"Argon\" dropdown menu, and a microphone icon at the bottom.",
       "caption": "Validating the final molecule and its cleavage sites: the agent verifies with RDKit that the winning structure is chemically valid and matches the exact mass and formula, then draws the 2D molecule and highlights the central bond cleavage that produces the dominant fragment pair.",
-      "captionZh": null
+      "captionZh": "验证最终分子及其断裂位点：agent 用 RDKit 验证获胜结构化学上有效且与确切质量和分子式匹配，然后绘制 2D 分子并高亮产生主导碎片对的中央键断裂。"
     },
     {
       "type": "p",
       "text": "Dr Scott Jarmusch Assistant Professor at the Technical University of Denmark (DTU)",
-      "zh": null
+      "zh": "Dr Scott Jarmusch，丹麦技术大学（DTU）助理教授"
     },
     {
       "type": "h2",
       "text": "From raw spectrum to structure end-to-end",
-      "zh": null
+      "zh": "从原始谱图到结构的端到端过程"
     },
     {
       "type": "p",
       "text": "To see how the chemical evidence fits together in practice, consider the negative-mode tandem mass spectrum from the end-to-end run in Figure 2 (precursor [M−H]− at m/z 395.1387; Figure 3).",
-      "zh": null
+      "zh": "为看清化学证据在实践中如何拼合，考虑图 2 端到端运行中的负模式串联质谱（前体 [M−H]− 位于 m/z 395.1387；图 3）。"
     },
     {
       "type": "image",
       "src": "https://lh3.googleusercontent.com/tfASjYIZzUxSNgnsX6ckv9WJemi0esg5LI4MzkFhF5qY3odc2K_JuSDfjSvyf-A9RmBBdz8FdPfI4EPzNu9_uFds_5kX6z-AbC9l7wLANdjKDAHGeg=w1440",
       "alt": "A screenshot of the Google Antigravity interface for mass spectrometry structure elucidation, showing detailed MS2 spectrum graphs and analyzed neutral losses in response to a user prompt.",
       "caption": "Figure 3. Top: negative-mode tandem mass spectrum ([M−H]− precursor at m/z 395.1387; 1,761 raw peaks filtered to 19 preprocessed peaks), with peaks involved in known neutral-loss pairs highlighted in red, including the two complementary halves from central urea cleavage at m/z 162.1037 (45.1%) and m/z 232.0283 (6.8%). Bottom: zoomed fragment region (m/z 85–245) annotated with literature neutral losses, showing the closed HCl and HNCO loss loop from m/z 232.0283 (via m/z 196.0511 and m/z 189.0238 to m/z 153.0453) alongside secondary NH 3 and H 2 losses.",
-      "captionZh": null
+      "captionZh": "图 3。上：负模式串联质谱（[M−H]− 前体位于 m/z 395.1387；1,761 个原始峰过滤为 19 个预处理峰），参与已知中性丢失对的峰以红色高亮，包括中央脲断裂产生的两个互补半部，位于 m/z 162.1037（45.1%）与 m/z 232.0283（6.8%）。下：放大的碎片区域（m/z 85–245），注释了文献中的中性丢失，展示从 m/z 232.0283 出发的闭合 HCl 与 HNCO 丢失环路（经 m/z 196.0511 与 m/z 189.0238 到 m/z 153.0453），以及次级 NH 3 与 H 2 丢失。"
     },
     {
       "type": "p",
       "text": "Negative-ion spectra are traditionally much harder to annotate than positive-ion recordings due to limited reference libraries and less well-characterised fragmentation mechanisms. With spectral library lookup disabled, the agent used SIRIUS to pin down the molecular formula C 20 H 21 ClN 6 O. In the fragmentation tree, the molecule splits cleanly into two complementary halves at m/z 162.1037 ([C 9 H 12 N 3 ]−) and m/z 232.0283 ([C 11 H 7 ClN 3 O]−), whose formulas add up to the intact precursor. From the m/z 232.0283 half, sequential neutral losses of HCl and isocyanic acid (HNCO) in both orders form a closed loop indicating a central urea linkage.",
-      "zh": null
+      "zh": "负离子谱图传统上比正离子记录难注释得多，原因是参考库有限、碎裂机制表征较少。在禁用谱图库查找的情况下，agent 使用 SIRIUS 锁定分子式 C 20 H 21 ClN 6 O。在碎裂树中，分子在 m/z 162.1037（[C 9 H 12 N 3 ]−）与 m/z 232.0283（[C 11 H 7 ClN 3 O]−）处干净地分裂为两个互补半部，其分子式加总为完整前体。从 m/z 232.0283 半部出发，HCl 与异氰酸（HNCO）以两种顺序的连续中性丢失形成闭合环路，表明存在中央脲连接。"
     },
     {
       "type": "p",
       "text": "With the molecular formula and these fragmentation clues established, the agent retrieved and scored all 845 C 20 H 21 ClN 6 O isomers in PubChem. Several high-scoring candidates, including a fused triazolobenzazepinol isomer (CID 154638626), accounted for 97.7% of the summed fragment intensity across 14 of the 19 preprocessed peaks, so the Gemini-powered agent tested whether they were chemically consistent with the observed losses. The triazolobenzazepinol isomer lacks a urea linkage, leaving it with no route to lose HNCO, and despite carrying a secondary alcohol, the spectrum has only baseline noise at the expected water-loss masses (m/z 377.1281 and m/z 214.0178). Filtering the 845 isomers for structures with a central urea bond that cleaves into the two measured halves ruled out close amide isomers such as the runner-up (CID 55558151; Figure 4) and narrowed the list to five urea regioisomers, where secondary fragments from the chlorophenyl-pyrazole side (m/z 206.0485 and m/z 126.0114) singled out the true molecule ( CID 137835447 ). The verified structure and both rejected non-urea isomers accounted for the same 97.7% of summed fragment intensity, so distinguishing them required testing their fragmentation pathways.",
-      "zh": null
+      "zh": "在确定分子式与这些碎裂线索后，agent 检索并为 PubChem 中全部 845 种 C 20 H 21 ClN 6 O 异构体打分。几个高分候选，包括一种稠合三唑并苯并氮杂卓醇异构体（CID 154638626），在 19 个预处理峰中的 14 个上解释了碎片强度总和的 97.7%，因此由 Gemini 驱动的 agent 测试它们与观察到的丢失在化学上是否一致。该三唑并苯并氮杂卓醇异构体缺乏脲连接，没有丢失 HNCO 的途径；尽管带有仲醇，谱图在预期的失水质量（m/z 377.1281 与 m/z 214.0178）处只有基线噪声。将 845 种异构体过滤为具有中央脲键、且能断裂成测得的两个半部的结构，排除了第二名（CID 55558151；图 4）等接近的酰胺异构体，并将名单缩小到五种脲区域异构体，其中来自氯苯基-吡唑一侧的次级碎片（m/z 206.0485 与 m/z 126.0114）锁定了真正的分子（CID 137835447）。经验证的结构与两种被拒绝的非脲异构体解释了相同的碎片强度总和 97.7%，因此区分它们需要测试其碎裂通路。"
     },
     {
       "type": "image",
       "src": "https://lh3.googleusercontent.com/bjGvBMiAMrU7RQH0n5TI8wfeFZwO-b9Zmu0202SqJBFPZrv_3Ab2EUh3B2isXEHI5DVorSZhXIQ-U1353UO5dzrkes3M9v-4nvfXJpJQsDGW3i2kPA=w1440",
       "alt": "Google Antigravity interface displaying a side-by-side molecular structure comparison of two chemical candidates with highlighted differences.",
       "caption": "Figure 4. Side-by-side comparison of the top two C 20 H 21 ClN 6 O isomer candidates, which both match 14 of 19 preprocessed peaks (97.7% of fragment intensity) in MAGMa and differ by inverted attachment of the central piperidine ring. Left: the verified Rank 1 structure (CID 137835447), whose asymmetric urea C−N bond cleaves directly into m/z 162.1037 and m/z 232.0283 and whose C-linked pyrimidine forms the low-mass fragments (m/z 93.0463–119.0611) without breaking aromatic rings (sum bond-break score 26.0). Right: the Rank 2 runner-up (CID 55558151), where inverting the piperidine ring turns the urea into an amide (requiring C−C cleavage) and leaves an N-linked pyrimidine with no attached carbon to form [C 5 H 5 N 2 ]− (m/z 93.0463) without breaking aromatic rings (sum bond-break score 49.0; lower indicates a lower cleavage penalty).",
-      "captionZh": null
+      "captionZh": "图 4。排名前二的 C 20 H 21 ClN 6 O 异构体候选并排比较，两者在 MAGMa 中都匹配 19 个预处理峰中的 14 个（碎片强度的 97.7%），区别在于中央哌啶环的连接方向反转。左：经验证的排名第 1 结构（CID 137835447），其不对称脲 C−N 键直接断裂为 m/z 162.1037 与 m/z 232.0283，其 C 连接的嘧啶在不破坏芳香环的情况下形成低质量碎片（m/z 93.0463–119.0611）（键断裂得分总和 26.0）。右：排名第 2 的次选（CID 55558151），哌啶环反转使脲变为酰胺（需要 C−C 断裂），并留下一个 N 连接的嘧啶，没有连接的碳来在不破坏芳香环的情况下形成 [C 5 H 5 N 2 ]−（m/z 93.0463）（键断裂得分总和 49.0；越低表示断裂惩罚越低）。"
     },
     {
       "type": "p",
       "text": "Spectral coverage measures how much peak intensity a candidate matches by mass alone, without testing whether its functional groups and bond connectivity can plausibly form those fragments. Checking candidates against diagnostic neutral losses and bond cleavages, just as an analytical chemist would, lets Antigravity rule out high-scoring mismatches on its own and verify the final structure.",
-      "zh": null
+      "zh": "谱图覆盖度衡量候选仅凭质量匹配多少峰强度，而不测试其官能团与键连接能否合理形成这些碎片。像分析化学家那样，用诊断性中性丢失与键断裂检查候选，使 Antigravity 能自行排除高分的不匹配项并验证最终结构。"
     },
     {
       "type": "h2",
       "text": "Reliable library identification and verification, even with a lightweight model",
-      "zh": null
+      "zh": "可靠的库鉴定与验证，即便使用轻量模型"
     },
     {
       "type": "p",
       "text": "Even when a compound's reference spectrum is already stored in a public library, finding and verifying it is harder than simply giving an AI agent internet access. To test how reliably Antigravity handles end-to-end identification and verification, we evaluated it on 100 compounds sampled from the Enamine REAL MS/MS collection in MoNA (with structures also catalogued in PubChem), after filtering out under-fragmented recordings such as intact precursors or dimers that barely broke apart.",
-      "zh": null
+      "zh": "即便化合物的参考谱图已存储在公共库中，找到并验证它也比简单地给 AI agent 互联网访问更难。为测试 Antigravity 处理端到端鉴定与验证的可靠性，我们在 MoNA 的 Enamine REAL MS/MS 集合中采样的 100 种化合物上对其进行评测（结构也编入 PubChem），此前过滤掉了碎裂不足的记录，如完整前体或几乎没有碎裂的二聚体。"
     },
     {
       "type": "p",
       "text": "We compared three set-ups: (1) Antigravity with no internet access or skills (to test what the models can deduce from the peak list alone), (2) Antigravity with user-permitted internet access to query public libraries and databases on the user's behalf, and (3) Antigravity with that same access plus the Mass Spec Skills, across three models: the lightweight Gemini 3.8 Flash and two frontier models, Gemini 4 Argon and Gemini 4 Carbon .",
-      "zh": null
+      "zh": "我们比较了三种设置：(1) 无互联网访问或 skills 的 Antigravity（测试模型仅凭峰列表能推导出什么），(2) 具有用户许可的互联网访问、可代表用户查询公共库与数据库的 Antigravity，以及 (3) 具有相同访问权限加 Mass Spec Skills 的 Antigravity，跨三种模型：轻量的 Gemini 3.8 Flash 与两种前沿模型 Gemini 4 Argon 和 Gemini 4 Carbon。"
     },
     {
       "type": "p",
       "text": "With no internet access or skills, accuracy remained below 4% across all three models, confirming that they cannot reliably deduce molecular structures from the peak list alone. Giving the agent limited internet access allowed it to query online libraries, but custom search scripts written from scratch proved brittle around precursor windows, adducts, and noisy peaks, causing the frontier models to miss a quarter to a third of the spectra and the lightweight model to miss more than three-quarters.",
-      "zh": null
+      "zh": "在无互联网访问或 skills 时，三个模型的准确率都低于 4%，确认它们无法仅凭峰列表可靠推导分子结构。给 agent 有限的互联网访问使它能查询在线库，但从零编写的自定义搜索脚本在前体窗口、加合物与嘈杂峰方面表现脆弱，导致前沿模型遗漏四分之一到三分之一的谱图，轻量模型遗漏四分之三以上。"
     },
     {
       "type": "p",
       "text": "With the Mass Spec Skills added, all three models identified and verified the exact molecule in around 97% of attempts, with the lightweight model matching the frontier models' accuracy (Figure 5a).",
-      "zh": null
+      "zh": "加入 Mass Spec Skills 后，三个模型在约 97% 的尝试中鉴定并验证了确切分子，轻量模型的准确率与前沿模型相当（图 5a）。"
     },
     {
       "type": "p",
       "text": "Skills also cut token cost and effort. Without internet or skills, the models used the most tokens per attempt trying to deduce structures from raw peak lists, and with internet access alone they still spent substantial tokens improvising API queries and debugging one-off scripts. With the Mass Spec Skills, the agent in Antigravity calls validated, ready-made skills instead, cutting generated tokens per attempt across every model: by nearly four times on Flash, by half on Argon, and by nearly a fifth on Carbon (Figure 5b).",
-      "zh": null
+      "zh": "skills 还降低了 token 成本与工作量。无互联网或 skills 时，模型每次尝试使用最多 token 试图从原始峰列表推导结构；仅有互联网访问时，它们仍花费大量 token 即兴编写 API 查询与调试一次性脚本。有了 Mass Spec Skills，Antigravity 中的 agent 改为调用经验证的现成 skills，降低每个模型每次尝试生成的 token：Flash 降低近四倍，Argon 降低一半，Carbon 降低近五分之一（图 5b）。"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/IsxadwTjRmxuf9LN/AGY_Mass-spec_fig-7__light.svg",
       "alt": "A bar chart comparing exact-match accuracy (%) across three AI models—Gemini 3.8 Flash, Gemini 4 Argon, and Gemini 4 Carbon—under three conditions: \"No internet, no skills\" (extremely low), \"Internet\" (moderate to high), and \"Internet + skills\" (consistently near 100%).",
       "caption": "Figure 5a. Exact-match identification accuracy on 100 benchmark spectra available in public reference libraries (three attempts per spectrum), comparing Antigravity alone (no internet, no skills), with internet access only, and with internet access plus the Mass Spec Skills (mean and 95% confidence interval). Attempts exceeding the one-hour wall-clock budget were scored as failures (0% accuracy); transient infrastructure and quota errors were excluded.",
-      "captionZh": null
+      "captionZh": "图 5a。在公共参考库中可得的 100 张基准谱图上的确切匹配鉴定准确率（每张谱图三次尝试），比较单独的 Antigravity（无互联网、无 skills）、仅有互联网访问、以及互联网访问加 Mass Spec Skills（均值与 95% 置信区间）。超过一小时挂钟时间预算的尝试计为失败（0% 准确率）；瞬时基础设施与配额错误被排除。"
     },
     {
       "type": "image",
       "src": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/2aj6bbgSOGsnalbJ/AGY_Mass-spec_fig-8__light.svg",
       "alt": "A bar chart showing the relative generated tokens for three Gemini models (3.8 Flash, 4 Argon, and 4 Carbon) under three configurations: \"No internet, no skills\" (grey, resulting in the highest relative tokens), \"Internet\" (light blue, moderate tokens), and \"Internet + skills\" (blue, resulting in the fewest tokens).",
       "caption": "Figure 5b. Generated tokens per attempt on the same benchmark runs relative to the Gemini 4 Argon with internet access baseline (dashed line at 1.0×; mean and 95% confidence interval, excluding transient infrastructure and quota errors).",
-      "captionZh": null
+      "captionZh": "图 5b。相同基准运行中每次尝试生成的 token，相对于具有互联网访问的 Gemini 4 Argon 基线（虚线在 1.0×；均值与 95% 置信区间，排除瞬时基础设施与配额错误）。"
     },
     {
       "type": "p",
       "text": "Dr Xi Xing Professional Specialist at Princeton University (The Rabinowitz Lab)",
-      "zh": null
+      "zh": "Dr Xi Xing，普林斯顿大学专业专家（The Rabinowitz Lab）"
     },
     {
       "type": "h2",
       "text": "A collaborative analytical assistant",
-      "zh": null
+      "zh": "协作式分析助手"
     },
     {
       "type": "p",
       "text": "Antigravity’s Mass Spec Skills pair mass spectrometry tools trusted by the community with transparent agentic reasoning, performing the time-consuming groundwork of spectral interpretation and keeping the chemist in control of decisions requiring scientific judgement.",
-      "zh": null
+      "zh": "Antigravity 的 Mass Spec Skills 将社区信赖的质谱工具与透明的 agentic 推理结合，执行谱图解析中耗时费力的基础工作，并让化学家掌控需要科学判断的决策。"
     },
     {
       "type": "p",
       "text": "However, there are some questions that cannot be answered from an LC-MS/MS spectrum at all, such as mirror-image molecules and some closely related isomers. These molecules all break apart in nearly identical ways; telling them apart requires other measurements, such as chromatographic retention time, ion mobility, or NMR.",
-      "zh": null
+      "zh": "然而，有些问题根本无法从 LC-MS/MS 谱图回答，例如镜像分子与一些密切相关的异构体。这些分子都以近乎相同的方式碎裂；区分它们需要其他测量，如色谱保留时间、离子淌度或 NMR。"
     },
     {
       "type": "p",
       "text": "Genuinely new molecules, including many natural products, are not in any existing database, so Antigravity cannot retrieve or confirm a structure on its own. It does, however, give an informed starting point for chemists, with a predicted formula, peak assignments, and a detailed annotation table.",
-      "zh": null
+      "zh": "真正的新分子，包括许多天然产物，不在任何现有数据库中，因此 Antigravity 无法自行检索或确认结构。不过，它确实为化学家提供了一个有依据的起点，包含预测的分子式、峰归属与详细的注释表。"
     },
     {
       "type": "p",
       "text": "Scaling automated spectral interpretation from single spectra to full metabolomics studies can help researchers identify far more of the unknown small molecules across human health, environmental science, and natural-product discovery.",
-      "zh": null
+      "zh": "将自动化谱图解析从单张谱图扩展到完整的代谢组学研究，可以帮助研究人员在人类健康、环境科学与天然产物发现领域鉴定出多得多的未知小分子。"
     },
     {
       "type": "h2",
       "text": "Acknowledgements",
-      "zh": null
+      "zh": "致谢"
     },
     {
       "type": "p",
       "text": "Mass Spec Skills empowers scientists to run end-to-end spectral interpretation through agentic workflows, letting researchers call software and public scientific infrastructure developed by the analytical chemistry and cheminformatics communities. We are grateful to the creators and maintainers of matchms , SIRIUS , MAGMa , MetFrag , and RDKit , as well as the teams behind the public spectral libraries and chemical databases GNPS / GNPS2 , MoNA , and PubChem . Their work enables these skills to encode domain best practices directly into the agent's workflow.",
-      "zh": null
+      "zh": "Mass Spec Skills 使科学家能通过 agentic 工作流运行端到端谱图解析，让研究人员调用分析化学与化学信息学社区开发的软件与公共科学基础设施。我们感谢 matchms、SIRIUS、MAGMa、MetFrag 与 RDKit 的创建者与维护者，以及公共谱图库与化学数据库 GNPS / GNPS2、MoNA 与 PubChem 背后的团队。他们的工作使这些 skills 能将领域最佳实践直接编码进 agent 的工作流。"
     },
     {
       "type": "p",
       "text": "We would like to acknowledge the contributions of the following team members: Joao Madeira Araujo, Andrew Campbell, Valentin De Bortoli, Antoine Dedieu, Arnaud Doucet, Julian Eisenschlos, Romu Elie, Doug Fritz, Gena Hong, Dan Horgan, Victoria Johnston, Anna Koivuniemi, Ira Korshunova, Agata Laydon, Vlad Mnih, Filip Radlinski, Sukhdeep Singh, Artem Sobolev, Lexi Walker and the Biocompatibility team.",
-      "zh": null
+      "zh": "我们希望感谢以下团队成员的贡献：Joao Madeira Araujo、Andrew Campbell、Valentin De Bortoli、Antoine Dedieu、Arnaud Doucet、Julian Eisenschlos、Romu Elie、Doug Fritz、Gena Hong、Dan Horgan、Victoria Johnston、Anna Koivuniemi、Ira Korshunova、Agata Laydon、Vlad Mnih、Filip Radlinski、Sukhdeep Singh、Artem Sobolev、Lexi Walker 与 Biocompatibility 团队。"
     },
     {
       "type": "h2",
       "text": "Get Started",
-      "zh": null
+      "zh": "开始使用"
     },
     {
       "type": "p",
       "text": "The Mass Spec Skills are available on Google Antigravity today. Download the Antigravity App and install the Mass Spec plugin to start using these skills.",
-      "zh": null
+      "zh": "Mass Spec Skills 今日已在 Google Antigravity 上可用。下载 Antigravity App 并安装 Mass Spec 插件即可开始使用这些 skills。"
     },
     {
       "type": "p",
       "text": "You can also get started with Mass Spec Skills on Antigravity today as an Enterprise user, by choosing “Use Business Account” and logging into the app with your Google Cloud credentials.",
-      "zh": null
+      "zh": "你也可以作为企业用户在 Antigravity 上开始使用 Mass Spec Skills，选择“Use Business Account”并用你的 Google Cloud 凭据登录 app。"
     },
     {
       "type": "p",
       "text": "To further advance the pace of research, we’re offering 10,000 scientists the highest usage tier in Google Antigravity free of charge for 6 months (onboarded on a rolling basis), subject to eligibility, capacity, and selection. Applications are now open .",
-      "zh": null
+      "zh": "为进一步推进研究速度，我们向 10,000 名科学家免费提供 Google Antigravity 最高使用层级 6 个月（滚动入驻），视资格、容量与遴选而定。申请现已开放。"
     },
     {
       "type": "h2",
       "text": "Related posts",
-      "zh": null
+      "zh": "相关文章"
     },
     {
       "type": "h3",
       "text": "Agentic cheminformatics with Google Antigravity",
-      "zh": null
+      "zh": "用 Google Antigravity 做 agentic 化学信息学"
     },
     {
       "type": "h3",
       "text": "Accelerating the search for antimicrobial peptides with Google Antigravity",
-      "zh": null
+      "zh": "用 Google Antigravity 加速抗菌肽搜索"
     }
   ],
-  "translationStatus": "pending",
-  "translatedBlocks": 0,
+  "translationStatus": "translated",
+  "translatedBlocks": 54,
   "totalBlocks": 54
 }
