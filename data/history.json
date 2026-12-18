@@ -17390,6 +17390,234 @@
         "stars": 15524,
         "forks": 1606
       }
-    }
+    },
+    "papersTop": [
+      {
+        "arxivId": "2612.28863",
+        "title": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
+        "url": "https://arxiv.org/abs/2612.28863",
+        "doi": null,
+        "doiUrl": null,
+        "authors": [
+          "Hengjie Zhu",
+          "Yongxin Wang",
+          "Dayan Wu",
+          "Jingxuan Yu",
+          "Sijia Yao",
+          "Siyuan Liu"
+        ],
+        "authorCount": 12,
+        "categories": [
+          "cs.AI",
+          "cs.SE"
+        ],
+        "venue": null,
+        "publishedAt": "2026-12-17T14:59:46Z",
+        "ageDays": 0,
+        "themes": [
+          "沙箱",
+          "评测"
+        ],
+        "citations": null,
+        "influentialCitations": null,
+        "citationVelocityWeek": null,
+        "citedByBoard": false,
+        "codeRepo": null,
+        "score": 40,
+        "scoreBreakdown": {
+          "theme": 30,
+          "citations": 0,
+          "velocity": 0,
+          "influential": 0,
+          "recency": 10,
+          "code": 0
+        },
+        "anomaly": false,
+        "reason": "聚焦沙箱 / 评测：Modern software and terminal agents are post-trained and evaluated inside uniform \"greenhouse\" containers with permissive defaults,…",
+        "source": "arxiv"
+      },
+      {
+        "arxivId": "2612.28911",
+        "title": "Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech",
+        "url": "https://arxiv.org/abs/2612.28911",
+        "doi": null,
+        "doiUrl": null,
+        "authors": [
+          "Project Alicization Team",
+          "Xiangxiang Ji",
+          "Chang Zeng",
+          "Xuan Shi",
+          "Junqing Ma",
+          "Chuanbo Hua"
+        ],
+        "authorCount": 9,
+        "categories": [
+          "cs.SD",
+          "cs.AI",
+          "cs.CL"
+        ],
+        "venue": null,
+        "publishedAt": "2026-12-17T15:24:26Z",
+        "ageDays": 0,
+        "themes": [
+          "agent 运行时",
+          "记忆"
+        ],
+        "citations": null,
+        "influentialCitations": null,
+        "citationVelocityWeek": null,
+        "citedByBoard": false,
+        "codeRepo": {
+          "fullName": "kkcc-1/Alicization",
+          "url": "https://github.com/kkcc-1/Alicization",
+          "stars": 124
+        },
+        "score": 39,
+        "scoreBreakdown": {
+          "theme": 24,
+          "citations": 0,
+          "velocity": 0,
+          "influential": 0,
+          "recency": 10,
+          "code": 5
+        },
+        "anomaly": false,
+        "reason": "聚焦agent 运行时 / 记忆：Full-duplex voice agents need sub-second interruption handling alongside multi-second reasoning and tool use.",
+        "source": "arxiv"
+      },
+      {
+        "arxivId": "2612.29028",
+        "title": "MemDirector: Instance-Conditioned Policy Routing for Adaptive Long-Term Memory Management",
+        "url": "https://arxiv.org/abs/2612.29028",
+        "doi": null,
+        "doiUrl": null,
+        "authors": [
+          "Yukai Wu",
+          "Yunpeng Huan",
+          "Shuai Zheng",
+          "Hongguang Zhu",
+          "Zhenfeng Zhu",
+          "Chuangchuang Tan"
+        ],
+        "authorCount": 8,
+        "categories": [
+          "cs.AI"
+        ],
+        "venue": null,
+        "publishedAt": "2026-12-17T16:05:59Z",
+        "ageDays": 0,
+        "themes": [
+          "agent 运行时",
+          "记忆"
+        ],
+        "citations": null,
+        "influentialCitations": null,
+        "citationVelocityWeek": null,
+        "citedByBoard": false,
+        "codeRepo": null,
+        "score": 35,
+        "scoreBreakdown": {
+          "theme": 25,
+          "citations": 0,
+          "velocity": 0,
+          "influential": 0,
+          "recency": 10,
+          "code": 0
+        },
+        "anomaly": false,
+        "reason": "聚焦agent 运行时 / 记忆：Long-term memory systems enable LLM agents to retain and reuse information across long-horizon interactions.",
+        "source": "arxiv"
+      },
+      {
+        "arxivId": "2612.28759",
+        "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
+        "url": "https://arxiv.org/abs/2612.28759",
+        "doi": null,
+        "doiUrl": null,
+        "authors": [
+          "Max Ruiz Luyten",
+          "Rahul Duggal",
+          "Tomas Pfister",
+          "Mihaela van der Schaar",
+          "Jinsung Yoon"
+        ],
+        "authorCount": 5,
+        "categories": [
+          "cs.AI",
+          "cs.CL",
+          "cs.MA"
+        ],
+        "venue": null,
+        "publishedAt": "2026-12-17T14:17:55Z",
+        "ageDays": 0,
+        "themes": [
+          "评测",
+          "多智能体"
+        ],
+        "citations": null,
+        "influentialCitations": null,
+        "citationVelocityWeek": null,
+        "citedByBoard": false,
+        "codeRepo": null,
+        "score": 33,
+        "scoreBreakdown": {
+          "theme": 23,
+          "citations": 0,
+          "velocity": 0,
+          "influential": 0,
+          "recency": 10,
+          "code": 0
+        },
+        "anomaly": false,
+        "reason": "聚焦评测 / 多智能体：Should developers optimize a single-agent system (SAS) or build a multi-agent system (MAS)?",
+        "source": "arxiv"
+      },
+      {
+        "arxivId": "2612.29131",
+        "title": "EvoSynth: Self-Evolving Data Synthesis for Tool-Use Agents via Capability Diagnosis",
+        "url": "https://arxiv.org/abs/2612.29131",
+        "doi": null,
+        "doiUrl": null,
+        "authors": [
+          "Yifan Zhou",
+          "Wenhao Wang",
+          "Ruiwen Hu",
+          "Yaxin Du",
+          "Yijun Lu",
+          "Lifeng Fan"
+        ],
+        "authorCount": 7,
+        "categories": [
+          "cs.AI"
+        ],
+        "venue": null,
+        "publishedAt": "2026-12-17T16:56:28Z",
+        "ageDays": 0,
+        "themes": [
+          "工具治理",
+          "评测"
+        ],
+        "citations": null,
+        "influentialCitations": null,
+        "citationVelocityWeek": null,
+        "citedByBoard": false,
+        "codeRepo": null,
+        "score": 32,
+        "scoreBreakdown": {
+          "theme": 22,
+          "citations": 0,
+          "velocity": 0,
+          "influential": 0,
+          "recency": 10,
+          "code": 0
+        },
+        "anomaly": false,
+        "reason": "聚焦工具治理 / 评测：Automated data synthesis helps improve LLMs on long-horizon tool-use tasks, yet existing methods often fail to target specific weaknesses…",
+        "source": "arxiv"
+      }
+    ],
+    "papersSource": "arxiv+s2",
+    "papersSnapshots": {},
+    "papersNote": "Semantic Scholar 主题检索暂不可用（未认证接口限流），本期以 arXiv 主池 + 引用补全为准；Semantic Scholar 引用补全暂不可用，本期引用信号缺失、仅按主题与时效排序"
   }
 ]
