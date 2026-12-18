@@ -1,0 +1,432 @@
+// Papers 文献推荐 — 零依赖（Node 20+ 内置 fetch）
+//
+// 入选标准（公开站口径，信号以文献自身为主，代码仓只作加分）：
+// 候选池：arXiv cs.AI / cs.CL / cs.LG / cs.SE 近期新论文（主池）
+// + Semantic Scholar 主题检索的引用增量候选（可选池，未认证
+// 接口常限流，失败降级并在页面标注，不编造）。
+// 信号（按强度）：
+// 1. 引用增速——Semantic Scholar citationCount 的自建每日快照差值
+// （history entry.papersSnapshots，次日起有数，首日明示无快照）；
+// 2. 被引用关系——influentialCitationCount（有影响力的引用），以及
+// 被当日精选仓 / Skills 榜描述直接引用（arXiv 编号命中才算）；
+// 3. 主题命中公共关注面：agent 运行时 / 工具治理 / 记忆 / 沙箱 /
+// 评测 / 多智能体（标题+摘要关键词，命中主题数计分）；
+// 4. 加分项：作者公开实现代码（摘要/注释中的 GitHub 链接，标注为
+// 作者实现而非文献本身）计固定加分，仓 stars 仅展示作证据强度参考、不计分。
+// 排除：纯综述（标题含 survey/review/overview 等）、标题党（感叹/全大写
+// 堆叠）、重复（arXiv 编号/标题去重，近 historyExcludeDays 天
+// 入选过的不重复，候选不足时放宽）。
+// 异常：引用增速或总量异常量级打「异常量级 · 需人工核验」，不删除。
+// 展示三件套：论文链接（arXiv/DOI）、命中信号及数值、一句话推荐原因
+// （公共价值陈述：主题 + 摘要首句抽取，不绑私人项目、不编造方法结论）。
+
+const DAY = 86_400_000;
+const UA = { 'User-Agent': 'repository-of-the-day/1.0 (papers board; daily static generation)'};
+const S2_HEADERS = process.env.S2_API_KEY ? { 'x-api-key': process.env.S2_API_KEY } : {};
+
+export const PAPER_THEMES = [
+{ id: 'agent-runtime', weight: 8, label: 'agent 运行时', terms: ['agent runtime', 'agent harness', 'llm agent', 'language agent', 'autonomous agent', 'agent framework', 'agentic', 'tool use', 'tool calling', 'function calling']},
+{ id: 'tool-governance', weight: 14, label: '工具治理', terms: ['tool governance', 'mcp', 'model context protocol', 'tool permission', 'sandboxed tool', 'agent safety', 'tool security', 'guardrail', 'human approval', 'least privilege']},
+{ id: 'memory', weight: 12, label: '记忆', terms: ['agent memory', 'long-term memory', 'episodic memory', 'memory system', 'retrieval-augmented', 'rag ', 'context management', 'context compression']},
+{ id: 'sandbox', weight: 14, label: '沙箱', terms: ['sandbox', 'code execution environment', 'isolated execution', 'container isolation', 'execution environment']},
+{ id: 'evaluation', weight: 7, label: '评测', terms: ['benchmark', 'evaluation', 'evaluating', 'eval harness', 'agent benchmark', 'verifier', 'reward model']},
+{ id: 'multi-agent', weight: 12, label: '多智能体', terms: ['multi-agent', 'multiagent', 'agent collaboration', 'agent communication', 'agent-to-agent', 'a2a ']},
+];
+
+const SURVEY_RE = /\b(survey|review|overview|taxonomy|meta-analysis|systematic literature)\b/i;
+const ANOMALY_VELOCITY_WEEK = 300; // 引用周增速异常线
+const ANOMALY_CITATIONS_YOUNG = 50_000; // 发表一年内引用异常线
+
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const logScale = (v, cap) => clamp01(Math.log10(1 + Math.max(0, v)) / Math.log10(1 + cap));
+const clean = (s) => String(s?? '').replace(/\s+/g, ' ').trim();
+const unesc = (s) => String(s?? '')
+.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+.replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+.replace(/&amp;/g, '&');
+
+async function fetchTimeout(url, opts = {}, ms = 30_000) {
+const ctl = new AbortController();
+const t = setTimeout(() => ctl.abort(), ms);
+try { return await fetch(url, {...opts, signal: ctl.signal, headers: {...UA,...(opts.headers?? {})}});}
+finally { clearTimeout(t);}
+}
+
+// ---------- arXiv 主池 ----------
+function parseArxivAtom(xml) {
+const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g)?? [];
+const out = [];
+for (const e of entries) {
+const idM = e.match(/<id>https?:\/\/arxiv\.org\/abs\/([^<]+)<\/id>/);
+const titleM = e.match(/<title>([\s\S]*?)<\/title>/);
+if (!idM ||!titleM) continue;
+const arxivId = idM[1].replace(/v\d+$/, '');
+const summary = clean(unesc(e.match(/<summary>([\s\S]*?)<\/summary>/)?.[1]?? ''));
+const comment = clean(unesc(e.match(/<arxiv:comment[^>]*>([\s\S]*?)<\/arxiv:comment>/)?.[1]?? ''));
+const authors = [...e.matchAll(/<author>\s*<name>([^<]+)<\/name>/g)].map((m) => clean(unesc(m[1])));
+const categories = [...e.matchAll(/<category term="([^"]+)"/g)].map((m) => m[1]);
+const doi = e.match(/<arxiv:doi[^>]*>([^<]+)<\/arxiv:doi>/)?.[1]?.trim() || null;
+out.push({
+arxivId, title: clean(unesc(titleM[1])), abstract: summary, comment,
+authors, categories, doi,
+publishedAt: e.match(/<published>([^<]+)<\/published>/)?.[1]?? null,
+url: `https://arxiv.org/abs/${arxivId}`,
+source: 'arxiv',
+});
+}
+return out;
+}
+
+async function fetchArxivPool(cfg) {
+const cats = cfg.arxivCategories?? ['cs.AI', 'cs.CL', 'cs.LG', 'cs.SE'];
+const q = cats.map((c) => `cat:${c}`).join(' OR ');
+const max = cfg.arxivMaxResults?? 200;
+const url = 'https://export.arxiv.org/api/query?search_query=' + encodeURIComponent(q)
++ `&sortBy=submittedDate&sortOrder=descending&start=0&max_results=${max}`;
+const res = await fetchTimeout(url);
+if (!res.ok) throw new Error(`arXiv HTTP ${res.status}`);
+return parseArxivAtom(await res.text());
+}
+
+// ---------- Semantic Scholar：batch 补引用（可靠）+ search 可选池 ----------
+const S2_FIELDS = 'title,abstract,citationCount,influentialCitationCount,externalIds,publicationDate,venue,url,authors';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function s2Batch(arxivIds) {
+// 未认证共享限流池：小分片 + 间隔 + 429 退避重试，仍失败由调用方降级
+const map = new Map();
+for (let i = 0; i < arxivIds.length; i += 20) {
+const chunk = arxivIds.slice(i, i + 20);
+let res = null;
+for (let attempt = 0; attempt < 3; attempt++) {
+res = await fetchTimeout(
+`https://api.semanticscholar.org/graph/v1/paper/batch?fields=${S2_FIELDS}`,
+{ method: 'POST', headers: { 'Content-Type': 'application/json', ...S2_HEADERS },
+body: JSON.stringify({ ids: chunk.map((id) => `ARXIV:${id}`) }) });
+if (res.status !== 429) break;
+if (attempt < 2) await sleep(attempt === 0 ? 5000 : 15000);
+}
+if (res.status === 400) {
+// 整批编号均未被 Semantic Scholar 收录（新论文常见）：记为无数据，不算故障
+continue;
+}
+if (!res.ok) throw new Error(`Semantic Scholar batch HTTP ${res.status}`);
+const data = await res.json();
+data.forEach((p, j) => { if (p) map.set(chunk[j], p); });
+if (i + 20 < arxivIds.length) await sleep(1100);
+}
+return map;
+}
+
+async function s2SearchPool(cfg) {
+// 未认证 search 接口共享限流池，常 429；失败由调用方降级标注。
+const queries = cfg.s2Queries?? ['LLM agent tool use', 'multi-agent systems benchmark'];
+const out = [];
+for (const query of queries) {
+const url = 'https://api.semanticscholar.org/graph/v1/paper/search?query=' + encodeURIComponent(query)
++ `&limit=20&fields=${S2_FIELDS}&sort=citationCount:desc`;
+const res = await fetchTimeout(url, { headers: S2_HEADERS });
+if (!res.ok) throw new Error(`Semantic Scholar search HTTP ${res.status}`);
+for (const p of (await res.json()).data?? []) {
+const arxivId = p.externalIds?.ArXiv?? null;
+if (!arxivId ||!p.title) continue;
+out.push({
+arxivId, title: clean(p.title), abstract: clean(p.abstract?? ''), comment: '',
+authors: (p.authors?? []).map((a) => a.name).filter(Boolean),
+categories: [], doi: p.externalIds?.DOI?? null,
+publishedAt: p.publicationDate?? null,
+url: `https://arxiv.org/abs/${arxivId}`, source: 'semantic-scholar',
+venue: p.venue || null,
+citations: p.citationCount?? null,
+influentialCitations: p.influentialCitationCount?? null,
+});
+}
+}
+return out;
+}
+
+// ---------- 信号与评分 ----------
+function themeHits(p) {
+const text = ` ${p.title} ${p.abstract} `.toLowerCase();
+const title = ` ${p.title} `.toLowerCase();
+const hits = [];
+for (const th of PAPER_THEMES) {
+const terms = th.terms.filter((t) => text.includes(t));
+if (terms.length) {
+hits.push({ id: th.id, label: th.label, terms, weight: th.weight,
+inTitle: th.terms.some((t) => title.includes(t)) });
+}
+}
+return hits;
+}
+
+function themeScoreOf(p) {
+// 稀缺主题（工具治理/沙箱）权重高于泛主题（评测/agent 运行时），标题命中加分
+const raw = p.themes.reduce((a, h) =>
+a + h.weight + (h.inTitle ? 4 : 0) + Math.min(2, h.terms.length - 1), 0);
+return Math.min(30, raw);
+}
+
+function isClickbait(title) {
+if (/[!！]{2,}|\?{2,}/.test(title)) return true;
+const letters = title.replace(/[^A-Za-z]/g, '');
+return letters.length > 20 && letters.replace(/[^A-Z]/g, '').length / letters.length > 0.7;
+}
+
+function codeRepoOf(p) {
+const m = `${p.abstract} ${p.comment}`.match(/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/);
+if (!m) return null;
+const fullName = m[1].replace(/\.git$/, '').replace(/[).,]+$/, '');
+return fullName.includes('/')? { fullName, url: `https://github.com/${fullName}`}: null;
+}
+
+async function fetchCodeStars(fullName) {
+try {
+const headers = { Accept: 'application/vnd.github+json'};
+if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+const res = await fetchTimeout(`https://api.github.com/repos/${fullName}`, { headers}, 15_000);
+if (!res.ok) return null;
+const d = await res.json();
+return typeof d.stargazers_count === 'number'? d.stargazers_count: null;
+} catch { return null;}
+}
+
+function reasonFor(p, hits) {
+// 一句话公共价值陈述：主题 + 摘要首句抽取（原文措辞，截断标注省略号）
+const theme = hits.map((h) => h.label).join(' / ') || '相关方向';
+const first = clean(p.abstract).split(/(?<=[.!?])\s+/)[0]?? '';
+const clause = first.length > 140? first.slice(0, 140).replace(/\s+\S*$/, '') + '…': first;
+return clause? `聚焦${theme}：${clause}`: `聚焦${theme}，详见论文摘要。`;
+}
+
+// 主入口：返回 { top, snapshots, source, note}
+// history/today 由 generate.mjs 传入；citedByTexts 为当日精选+Skills 描述文本
+export async function fetchPapersBoard(config, history, today, citedByTexts = []) {
+const cfg = config.papers?? {};
+if (cfg.enabled === false) return { top: [], snapshots: {}, source: 'disabled', note: null};
+const now = new Date(today + 'T00:00:00Z');
+const lookbackDays = cfg.lookbackDays?? 14;
+
+let pool = [];
+const sourceNotes = [];
+try {
+pool = await fetchArxivPool(cfg);
+console.log(`Papers arXiv 主池：${pool.length} 篇`);
+} catch (e) { sourceNotes.push(`arXiv 主池暂不可用（${e.message}）`); console.warn('Papers arXiv 失败：', e.message);}
+
+try {
+const extra = await s2SearchPool(cfg);
+const seen = new Set(pool.map((p) => p.arxivId));
+pool.push(...extra.filter((p) =>!seen.has(p.arxivId)));
+console.log(`Papers Semantic Scholar 可选池：新增 ${extra.length} 篇候选`);
+} catch (e) {
+sourceNotes.push('Semantic Scholar 主题检索暂不可用（未认证接口限流），本期以 arXiv 主池 + 引用补全为准');
+console.warn('Papers S2 search 降级：', e.message);
+}
+if (!pool.length) return { top: [], snapshots: {}, source: 'fallback', note: sourceNotes.join('；') || null};
+
+// 过滤：综述 / 标题党 / 重复 / 过旧。S2 池按 citationCount 检索会
+// 返回老高引经典，其引用总量分会碾压当日新论文、把每日推荐变成
+// 经典轮播，与「近 7 日引用增量」口径相悖，故 S2 候选设年龄上限
+// （默认 180 天，可由 papers.s2MaxAgeDays 配置）；增量信号靠自建
+// 快照差值，不靠总量入选。
+const seenTitle = new Set();
+const candidates = [];
+for (const p of pool) {
+const key = p.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+if (seenTitle.has(key)) continue;
+seenTitle.add(key);
+if (SURVEY_RE.test(p.title) || isClickbait(p.title)) continue;
+const ageDays = p.publishedAt? (now - new Date(p.publishedAt)) / DAY: null;
+if (p.source === 'arxiv' && ageDays!= null && ageDays > lookbackDays) continue;
+if (p.source === 'semantic-scholar' && ageDays!= null && ageDays > (cfg.s2MaxAgeDays?? 180)) continue;
+p.ageDays = ageDays == null? null: Math.max(0, Math.round(ageDays));
+p.themes = themeHits(p);
+candidates.push(p);
+}
+
+// 引用补全：先按主题/时效/代码预排，只查前 40，控制限流池请求量
+for (const p of candidates) {
+p.codeRepo = codeRepoOf(p);
+p.preScore = themeScoreOf(p)
++ (p.ageDays == null ? 0 : 10 * clamp01(1 - p.ageDays / 30))
++ (p.codeRepo ? 5 : 0);
+}
+const toEnrich = candidates
+.filter((p) => p.themes.length || p.source === 'semantic-scholar')
+.sort((a, b) => b.preScore - a.preScore).slice(0, 40);
+let s2 = new Map();
+try {
+s2 = await s2Batch([...new Set(toEnrich.map((p) => p.arxivId))]);
+if (!s2.size) sourceNotes.push('Semantic Scholar 尚未收录本期新论文，引用信号积累中，本期按主题与时效排序');
+} catch (e) {
+sourceNotes.push('Semantic Scholar 引用补全暂不可用，本期引用信号缺失、仅按主题与时效排序');
+console.warn('Papers S2 batch 降级：', e.message);
+}
+for (const p of candidates) {
+const hit = s2.get(p.arxivId);
+if (hit) {
+p.citations = hit.citationCount?? p.citations?? null;
+p.influentialCitations = hit.influentialCitationCount?? p.influentialCitations?? null;
+p.venue = p.venue?? (hit.venue || null);
+if (!p.abstract && hit.abstract) p.abstract = clean(hit.abstract);
+}
+p.citations??= null;
+p.influentialCitations??= null;
+}
+
+// 引用增速：与最近一次 papersSnapshots 差值归一到周；首日为 null
+const prev = [...history].filter((h) => h.date < today && h.papersSnapshots)
+.sort((a, b) => b.date.localeCompare(a.date))[0];
+const velocityOf = (p) => {
+const old = prev?.papersSnapshots?.[p.arxivId];
+if (!old || p.citations == null || old.citations == null) return null;
+const days = Math.max(1, Math.round((new Date(today) - new Date(prev.date)) / DAY));
+return Math.round(((p.citations - old.citations) / days) * 7);
+};
+
+const citedText = citedByTexts.join('\n');
+for (const p of candidates) {
+p.citationVelocityWeek = velocityOf(p);
+p.citedByBoard = citedText.includes(p.arxivId);
+const themeScore = themeScoreOf(p);
+const citationScore = p.citations == null? 0: 25 * logScale(p.citations, 5000);
+const velocityScore = p.citationVelocityWeek == null? 0: 25 * logScale(Math.max(0, p.citationVelocityWeek), 200);
+const influentialScore = p.influentialCitations == null? 0: 10 * logScale(p.influentialCitations, 500);
+const recencyScore = p.ageDays == null? 0: 10 * clamp01(1 - p.ageDays / 30);
+p.scoreBreakdown = {
+theme: +themeScore.toFixed(1), citations: +citationScore.toFixed(1),
+velocity: +velocityScore.toFixed(1), influential: +influentialScore.toFixed(1),
+recency: +recencyScore.toFixed(1), code: p.codeRepo? 5: 0,
+};
+p.score = +Object.values(p.scoreBreakdown).reduce((a, b) => a + b, 0).toFixed(1);
+p.anomaly = (p.citationVelocityWeek?? 0) > ANOMALY_VELOCITY_WEEK
+|| (p.ageDays!= null && p.ageDays < 365 && (p.citations?? 0) > ANOMALY_CITATIONS_YOUNG);
+}
+
+const ranked = candidates
+.filter((p) => p.themes.length > 0 || (p.citationVelocityWeek?? 0) > 0 || p.citedByBoard)
+.sort((a, b) => b.score - a.score
+|| (b.citations ?? 0) - (a.citations ?? 0)
+|| String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')));
+console.log(`Papers 候选：${candidates.length} 篇过滤后，主题/信号命中 ${ranked.length} 篇`);
+if (!ranked.length) return { top: [], snapshots: {}, source: 'fallback', note: sourceNotes.join('；') || null};
+
+// 快照：候选前 100 的引用数，供次日算增速（只存数值与编号）
+const snapshots = {};
+for (const p of ranked.slice(0, 100)) {
+if (p.citations!= null) snapshots[p.arxivId] = { citations: p.citations};
+}
+
+// 近 historyExcludeDays 天入选过的不重复；不足时放宽
+const topCount = cfg.topCount?? 5;
+const recent = new Set(
+history.filter((h) => h.date < today && (now - new Date(h.date)) / DAY < (config.historyExcludeDays?? 60))
+.flatMap((h) => (h.papersTop?? []).map((p) => p.arxivId)),
+);
+let picked = ranked.filter((p) =>!recent.has(p.arxivId));
+if (picked.length < topCount) picked = ranked;
+const top = picked.slice(0, topCount);
+
+// 作者实现代码仓 stars（加分证据，仅查入选篇，失败不阻塞）
+await Promise.all(top.map(async (p) => {
+if (p.codeRepo) p.codeRepo.stars = await fetchCodeStars(p.codeRepo.fullName);
+}));
+
+const shaped = top.map((p) => ({
+arxivId: p.arxivId, title: p.title, url: p.url,
+doi: p.doi?? null, doiUrl: p.doi? `https://doi.org/${p.doi}`: null,
+authors: p.authors.slice(0, 6), authorCount: p.authors.length,
+categories: p.categories, venue: p.venue?? null,
+publishedAt: p.publishedAt, ageDays: p.ageDays,
+themes: p.themes.map((h) => h.label),
+citations: p.citations, influentialCitations: p.influentialCitations,
+citationVelocityWeek: p.citationVelocityWeek,
+citedByBoard: p.citedByBoard,
+codeRepo: p.codeRepo? {...p.codeRepo, stars: p.codeRepo.stars?? null}: null,
+score: p.score, scoreBreakdown: p.scoreBreakdown, anomaly: p.anomaly,
+reason: reasonFor(p, p.themes),
+source: p.source,
+}));
+console.log(`Papers 前 ${shaped.length}：` + shaped.map((p) => `${p.arxivId}（评分 ${p.score}）`).join(' / '));
+return { top: shaped, snapshots, source: 'arxiv+s2', note: sourceNotes.join('；') || null};
+}
+
+// ---------- 渲染（与主站同一设计语言：灰阶行式列表，无装饰） ----------
+export function papersSignalText(p, fmtFull) {
+const parts = [];
+if (p.citationVelocityWeek!= null) parts.push(`引用增速 约 +${fmtFull(p.citationVelocityWeek)}/周`);
+if (p.citations!= null) parts.push(`引用 ${fmtFull(p.citations)}`);
+if (p.influentialCitations) parts.push(`有影响力引用 ${fmtFull(p.influentialCitations)}`);
+if (p.citedByBoard) parts.push('被当日精选/Skills 榜引用');
+if (p.themes?.length) parts.push(`主题 ${p.themes.join(' / ')}`);
+return parts.join(' · ') || '信号数据暂缺';
+}
+
+export function papersRowHtml(p, i, esc, fmtFull) {
+const authors = p.authors?.length
+? p.authors.join(', ') + (p.authorCount > p.authors.length? ' 等': ''): '';
+const meta = [
+p.publishedAt? String(p.publishedAt).slice(0, 10): null,
+p.venue, (p.categories?? []).join(' '),
+`评分 ${p.score}`,
+].filter(Boolean).join(' · ');
+const code = p.codeRepo
+? ` · 作者实现 <a href="${esc(p.codeRepo.url)}">${esc(p.codeRepo.fullName)}</a>${p.codeRepo.stars!= null? `（stars ${fmtFull(p.codeRepo.stars)}，加分项）`: '（加分项）'}`
+: '';
+return `<div class="row"><span class="rank">#${i}</span>
+<a class="name" href="${esc(p.url)}">${esc(p.title)}</a>${p.anomaly? '<span class="warn">异常量级 · 需人工核验</span>': ''}
+<span class="meta">${esc(meta)}</span>
+<span class="d">${authors? esc(authors) + ' · ': ''}arXiv:${esc(p.arxivId)}${p.doiUrl? ` · <a href="${esc(p.doiUrl)}">DOI</a>`: ''}${code}</span>
+<span class="d">信号：${esc(papersSignalText(p, fmtFull))}</span>
+<span class="d">推荐原因：${esc(p.reason)}</span></div>`;
+}
+
+export const PAPERS_NOTE = '口径：候选池为 arXiv cs.AI / cs.CL / cs.LG / cs.SE 近期新论文，加 Semantic Scholar 主题检索的引用候选（该接口未认证常限流，失败时页面标注降级）。信号以文献自身为主：引用增速（Semantic Scholar 引用数的每日快照差值，积累一天后显示）与引用总量、有影响力引用、被当日精选/Skills 榜直接引用、主题命中公共关注面（agent 运行时 / 工具治理 / 记忆 / 沙箱 / 评测 / 多智能体）；作者公开实现代码只作加分并标注为作者实现。纯综述、标题党、重复篇目排除；引用异常量级打标记请人工核验。每篇展示论文链接、命中信号数值与一句话推荐原因，评分构成透明可核。';
+
+export function papersHomeSection(papersTop, esc, fmtFull) {
+if (!papersTop?.length) return '';
+return `
+<section><h2>Papers · 文献推荐前三</h2>
+<p class="section-note">每日文献推荐，每日前五见 <a href="papers/index.html">Papers 页</a>（RSS：<a href="papers.xml">papers.xml</a>）。</p>
+${papersTop.slice(0, 3).map((p, i) => papersRowHtml(p, i + 1, esc, fmtFull)).join('')}
+</section>`;
+}
+
+export function papersPageBody(papersTop, papersNote, today, esc, fmtFull) {
+const head = `<p class="date">${today} · PAPERS</p><h1 style="margin:0 0 14px">文献推荐</h1>
+<p class="section-note">${esc(PAPERS_NOTE)}</p>`
++ (papersNote? `<p class="section-note">本期数据源说明：${esc(papersNote)}。</p>`: '');
+if (!papersTop?.length) {
+return head + '<p style="color:var(--muted)">今日文献数据暂时不可用，未编造推荐。请稍后刷新。</p>';
+}
+return head + papersTop.map((p, i) => papersRowHtml(p, i + 1, esc, fmtFull)).join('')
++ `<p class="section-note" style="margin-top:14px">订阅：<a href="../papers.xml">Papers RSS</a>，每日一条前五汇总。</p>`;
+}
+
+export function papersFeedXml(history, papersTop, today, config, esc, fmtFull, now) {
+const entries = [...history].filter((h) => h.papersTop?.length).reverse();
+if (papersTop?.length &&!entries.some((h) => h.date === today)) {
+entries.unshift({ date: today, papersTop});
+}
+const items = entries.map((h) => {
+const lines = h.papersTop.map((p, i) =>
+`#${i + 1} ${p.title}${p.anomaly? '': ''}（arXiv:${p.arxivId} · 评分 ${p.score}）\n信号：${papersSignalText(p, fmtFull)}\n推荐原因：${p.reason}\n${p.url}${p.codeRepo? `\n作者实现：${p.codeRepo.url}`: ''}`);
+return ` <item>
+<title>${esc(h.date)} 文献推荐前${h.papersTop.length} · ${esc(h.papersTop[0].title)}</title>
+<link>${esc((config.site.url || '') + 'papers/')}</link>
+<guid isPermaLink="false">rotd-${esc(h.date)}-papers</guid>
+<pubDate>${new Date(h.date + 'T01:00:00Z').toUTCString()}</pubDate>
+<description>${esc(lines.join('\n\n'))}</description>
+</item>`;
+}).join('\n');
+return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Papers 文献推荐 · ${esc(config.site.title)}</title>
+<link>${esc((config.site.url || 'https://github.com/') + 'papers/')}</link>
+<description>每日文献推荐：引用增速、被引用关系与主题命中信号，附一句话推荐原因</description>
+<language>${esc(config.site.language)}</language>
+<lastBuildDate>${now.toUTCString()}</lastBuildDate>
+${items}
+</channel></rss>
+`;
+}

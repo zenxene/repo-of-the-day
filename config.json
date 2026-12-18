@@ -42,6 +42,13 @@
     "minStars": 10,
     "perQuery": 30
   },
+  "papers": {
+    "enabled": true,
+    "topCount": 5,
+    "lookbackDays": 14,
+    "arxivCategories": ["cs.AI", "cs.CL", "cs.LG", "cs.SE"],
+    "arxivMaxResults": 200
+  },
   "blog": {
     "enabled": true,
     "perVendor": 5,

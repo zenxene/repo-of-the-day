@@ -28,11 +28,16 @@
 //    （entry.skillsSnapshots，次日起有数，首日只显示评分不编造增量）。
 //    近 historyExcludeDays 天进过 Skills 前十的排除（与主榜一致，
 //    候选不足时放宽），保证榜单轮换、持续发现新 skills。
+// D) Papers 文献推荐（独立 Tab，每日前五）——见 scripts/papers.mjs：
+//    arXiv 四类近期新论文 + Semantic Scholar 引用信号（增速靠自建
+//    每日快照差值 entry.papersSnapshots），主题命中公共关注面，
+//    作者实现代码只作加分；综述/标题党/重复排除，异常打标记。
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runBlog, blogHomeSection } from './blog.mjs';
+import { fetchPapersBoard, papersHomeSection, papersPageBody, papersFeedXml } from './papers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DAY = 86_400_000;
@@ -273,6 +278,11 @@ let skillsTop = [];       // Skills 榜前十
 let skillsSource = null;  // 'search-score' | 'fallback' | 'disabled'
 let skillsSnapshots = {};
 let skillsComputed = false;
+let papersTop = [];       // Papers 文献推荐前五
+let papersSource = null;  // 'arxiv+s2' | 'fallback' | 'disabled'
+let papersSnapshots = {};
+let papersNote = null;    // 数据源降级说明（页面明示）
+let papersComputed = false;
 
 const existingToday = history.find((h) => h.date === today);
 
@@ -286,6 +296,13 @@ if (existingToday?.todayTop?.length) {
     skillsSource = existingToday.skillsSource ?? 'search-score';
     skillsSnapshots = existingToday.skillsSnapshots ?? {};
     skillsComputed = true;
+  }
+  if (existingToday.papersTop?.length) {
+    papersTop = existingToday.papersTop;
+    papersSource = existingToday.papersSource ?? 'arxiv+s2';
+    papersSnapshots = existingToday.papersSnapshots ?? {};
+    papersNote = existingToday.papersNote ?? null;
+    papersComputed = true;
   }
   console.log(`复用今日已选前三：${todayTop.map((r) => r.fullName).join(', ')}`);
 } else {
@@ -382,6 +399,14 @@ if (existingToday?.todayTop?.length) {
   } catch (e) { skillsSource = 'fallback'; console.warn('Skills 榜生成失败：', e.message); }
   skillsComputed = true;
 
+  // Papers 文献推荐（独立候选池；失败不拖垮主榜）
+  try {
+    const citedByTexts = [...todayTop, ...skillsTop].map((r) => `${r.fullName ?? ''} ${r.description ?? ''}`);
+    const pp = await fetchPapersBoard(config, history, today, citedByTexts);
+    papersTop = pp.top; papersSource = pp.source; papersSnapshots = pp.snapshots; papersNote = pp.note;
+  } catch (e) { papersSource = 'fallback'; console.warn('Papers 生成失败：', e.message); }
+  papersComputed = true;
+
   if (todayTop.length === 0) {
     fallback = true;
     todaySource = 'fallback';
@@ -396,6 +421,7 @@ if (existingToday?.todayTop?.length) {
       candidates: historicalBoard.slice(1),
       snapshots,
       skillsTop, skillsSource, skillsSnapshots,
+      papersTop, papersSource, papersSnapshots, papersNote,
     };
     if (existingToday) Object.assign(existingToday, entry);
     else history.push(entry);
@@ -420,6 +446,24 @@ if (!skillsComputed && config.skills?.enabled !== false) {
     }
   } catch (e) { skillsSource = 'fallback'; console.warn('Skills 榜生成失败：', e.message); }
   skillsComputed = true;
+}
+
+// 当日条目已存在但尚无 Papers 数据（功能上线首日）：补算并增量写回，不动主榜
+if (!papersComputed && config.papers?.enabled !== false) {
+  try {
+    const citedByTexts = [...todayTop, ...skillsTop].map((r) => `${r.fullName ?? ''} ${r.description ?? ''}`);
+    const pp = await fetchPapersBoard(config, history, today, citedByTexts);
+    papersTop = pp.top; papersSource = pp.source; papersSnapshots = pp.snapshots; papersNote = pp.note;
+    if (papersTop.length && existingToday) {
+      existingToday.papersTop = papersTop;
+      existingToday.papersSource = papersSource;
+      existingToday.papersSnapshots = papersSnapshots;
+      existingToday.papersNote = papersNote;
+      await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
+      console.log('Papers 数据已增量写入今日 history 条目');
+    }
+  } catch (e) { papersSource = 'fallback'; console.warn('Papers 生成失败：', e.message); }
+  papersComputed = true;
 }
 
 // ---------- HTML ----------
@@ -484,7 +528,7 @@ function page(title, body, prefix = '') {
 <script>try{var t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');if(t)document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
 <style>${CSS}</style></head><body><div class="wrap">
 <header><div class="brand">Repository <span>Of The Day</span></div>
-<nav><a href="${prefix}index.html">今日精选</a><a href="${prefix}skills/index.html">Skills</a><a href="${prefix}blog/index.html">Blog 双语对照</a><a href="${prefix}archive.html">往期归档</a><a class="rss" href="${prefix}feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
+<nav><a href="${prefix}index.html">今日精选</a><a href="${prefix}skills/index.html">Skills</a><a href="${prefix}papers/index.html">Papers</a><a href="${prefix}blog/index.html">Blog 双语对照</a><a href="${prefix}archive.html">往期归档</a><a class="rss" href="${prefix}feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
 ${body}
 <footer>由 GitHub Actions 每日自动生成 · 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
 </div><script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
@@ -609,7 +653,7 @@ let blogArticles = { vendors: [], articles: [] };
 try { blogArticles = await runBlog(config); }
 catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
 
-const indexBody = todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + `
+const indexBody = todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + `
 <section><h2>历史爆款榜</h2>
 <p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p>
 ${historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p style="color:var(--muted)">今日无历史榜数据。</p>'}
@@ -669,13 +713,16 @@ ${items}
 
 // ---------- 输出 ----------
 await mkdir(join(ROOT, 'dist/skills'), { recursive: true });
+await mkdir(join(ROOT, 'dist/papers'), { recursive: true });
 await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '今日精选', indexBody));
 await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody));
 await writeFile(join(ROOT, 'dist/skills/index.html'), page('Skills 榜', skillsPageBody(), '../'));
 await writeFile(join(ROOT, 'dist/skills.xml'), skillsFeedXml());
+await writeFile(join(ROOT, 'dist/papers/index.html'), page('Papers 文献推荐', papersPageBody(papersTop, papersNote, today, esc, fmtFull), '../'));
+await writeFile(join(ROOT, 'dist/papers.xml'), papersFeedXml(history, papersTop, today, config, esc, fmtFull, now));
 await writeFile(join(ROOT, 'dist/feed.xml'), feedXml());
 await writeFile(join(ROOT, 'dist/data.json'), JSON.stringify(
-  { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsSource, crossCheck, historyCount: history.length }, null, 2) + '\n');
+  { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsSource, papersTop, papersSource, papersNote, crossCheck, historyCount: history.length }, null, 2) + '\n');
 await writeFile(join(ROOT, 'dist/404.html'), page('404',
   '<p class="date">404</p><h1>页面不存在</h1><p><a href="index.html">回到今日精选 →</a></p>'));
-console.log(`dist 生成完成：index / archive / skills / skills.xml / feed.xml / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，history=${history.length} 条）`);
+console.log(`dist 生成完成：index / archive / skills / skills.xml / papers / papers.xml / feed.xml / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，papers=${papersTop.length} 条/${papersSource}，history=${history.length} 条）`);

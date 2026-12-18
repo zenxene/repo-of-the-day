@@ -7,13 +7,15 @@
 - 首页：https://zenxene.github.io/repo-of-the-day/
 - Blog 双语对照：https://zenxene.github.io/repo-of-the-day/blog/
 - Skills：https://zenxene.github.io/repo-of-the-day/skills/
-- RSS：https://zenxene.github.io/repo-of-the-day/feed.xml · https://zenxene.github.io/repo-of-the-day/blog.xml · https://zenxene.github.io/repo-of-the-day/skills.xml
+- Papers 文献推荐：https://zenxene.github.io/repo-of-the-day/papers/
+- RSS：https://zenxene.github.io/repo-of-the-day/feed.xml · https://zenxene.github.io/repo-of-the-day/blog.xml · https://zenxene.github.io/repo-of-the-day/skills.xml · https://zenxene.github.io/repo-of-the-day/papers.xml
 
 页面分两个榜 + 一个 blog 分组，口径不同、互不冒充：
 
 1. **今日精选 REPOSITORY OF THE DAY（前三）**——真实日增量，回答「今天什么正在涨」。
 2. **历史爆款榜**——终身评分，回答「历史上什么爆过、经得起时间验证」。
-3. **Blog 双语对照**——Claude（默认）/ ChatGPT / DeepSeek / DeepMind / Qwen 五家官方 Blog 的 Tab 切换 + 段落级中英对照，另有「更多」厂商待接入列表，回答「各家又发了什么精华」。
+3. **Papers 文献推荐**——每日五篇，信号以文献自身为主（引用增速/被引用关系/主题命中），回答「今天什么论文值得读」。
+4. **Blog 双语对照**——Claude（默认）/ ChatGPT / DeepSeek / DeepMind / Qwen 五家官方 Blog 的 Tab 切换 + 段落级中英对照，另有「更多」厂商待接入列表，回答「各家又发了什么精华」。
 
 ## 为什么分两个榜
 
@@ -64,6 +66,16 @@ stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但*
 - 去重：近 `historyExcludeDays`（默认 60）天进过 Skills 前十的不重复入选（与主榜一致），候选不足时自动放宽，保证榜单每日轮换、持续发现新 skills。
 - 快照与榜单存 `history.json` 当日条目的 `skillsTop` / `skillsSource` / `skillsSnapshots` 新字段，不破坏现有结构，workflow 无需改动；Skills 查询失败不拖垮主榜与 Blog，页面明示数据暂不可用。
 
+## Papers 文献推荐（独立 Tab）
+
+顶部导航 **Papers** 页（`papers/index.html`，RSS `papers.xml`）每日推荐五篇文献，首页另有前三小节。文献不在 GitHub 建仓，信号以文献自身为主，作者实现代码只作加分：
+
+- **候选池**：arXiv `cs.AI / cs.CL / cs.LG / cs.SE` 近 `papers.lookbackDays`（默认 14）天新论文为主池；Semantic Scholar 主题检索的引用候选为可选池（未认证接口共享限流、常 429，失败时页面明示降级，不编造）。
+- **入选信号**（按强度）：引用增速（Semantic Scholar `citationCount` 的自建每日快照差值，存 `history.json` 条目 `papersSnapshots`，积累一天后显示，首日明示无快照；Semantic Scholar 对新论文收录有滞后，未收录时页面明示引用信号积累中）；被引用关系（`influentialCitationCount` 有影响力引用 + 被当日精选/Skills 榜描述以 arXiv 编号直接引用）；主题命中公共关注面（agent 运行时 / 工具治理 / 记忆 / 沙箱 / 评测 / 多智能体，标题+摘要关键词）；加分项为作者公开实现代码（摘要/注释中的 GitHub 链接，标注为作者实现并计固定加分，仓 stars 仅展示作证据强度参考、不计分；Semantic Scholar 候选设 180 天年龄上限（`papers.s2MaxAgeDays`），防老高引经典以引用总量碾压当日新论文）。
+- **评分**：主题 ≤30 + 引用总量 ≤25（log 缩放）+ 引用增速 ≤25（log 缩放）+ 有影响力引用 ≤10 + 时效 ≤10 + 作者实现代码 5，构成写入 `data.json` 的 `scoreBreakdown` 可核。
+- **排除与异常**：纯综述（标题含 survey/review/overview 等）、标题党、重复（arXiv 编号/标题去重；近 `historyExcludeDays` 天入选过不重复，候选不足时放宽）排除；引用周增速 >300 或发表一年内引用 >5 万打「异常量级 · 需人工核验」，不删除。
+- **展示三件套**：论文链接（arXiv/DOI）、命中信号及数值、一句话推荐原因（公共价值陈述：主题 + 摘要首句抽取，不绑私人项目）。数据源全失败时页面明示暂不可用，不编造推荐；快照与榜单存 `history.json` 当日条目 `papersTop` / `papersSource` / `papersSnapshots` / `papersNote`，workflow 无需改动。
+
 ## Blog 双语对照（多厂商）
 
 顶部是厂商 Tab：**Claude（默认）→ ChatGPT → DeepSeek → DeepMind → Qwen → 更多**。首页卡片区可点 Tab 切换各厂商最新 3 篇；点进 Blog 后顶部厂商 Tab 切换，下方全宽是该厂商文章列表，每厂商一个静态页 `blog/<vendor>/index.html` 可直达，文章单栏双语页 `blog/<vendor>/<slug>.html`（与首页同一设计语言：深色默认、同一 token/字体/导航，可切换浅色且偏好全站记忆；吸收双语模板的中文/双语/EN 三档切换。正文流式排版、无段落方框：双语模式中文段落后跟英文小一号弱色段落；原文的表格（含 Anthropic 的 ARIA div 表格）、列表、引用、代码、图片按原结构还原渲染）。旧 Claude 文章 URL `blog/<slug>.html` 保留重定向页兼容。
@@ -104,12 +116,13 @@ config.json            topics / 权重 / 排除名单（可调）
 scripts/generate.mjs   Trending 日榜 + 快照差值 → 今日精选前三；
                        多路 Search API → 终身评分 → 历史爆款榜；集成调用 blog
 scripts/blog.mjs       多厂商 Blog 抓取/翻译/双语页生成（可独立运行）
+scripts/papers.mjs     Papers 文献推荐：arXiv 主池 + Semantic Scholar 引用信号
 data/blog/<vendor>/<slug>.json  各厂商原文+译文缓存（Actions 回提交）
 docs/workflow-daily-v3.yml  新版 workflow 全文（手动粘贴替换）
 data/history.json      每日条目：todayTop 前三、historicalBoard、
                        snapshots 快照（Actions 每日回提交）
 dist/                  生成产物：index.html / archive.html / feed.xml / skills/index.html /
-                       skills.xml / blog.xml /
+                       skills.xml / papers/index.html / papers.xml / blog.xml /
                        blog/index.html（默认 Claude）/ blog/<vendor>/index.html /
                        blog/<vendor>/<slug>.html / blog/<vendor>/feed.xml /
                        blog/more/index.html / data.json / 404.html
