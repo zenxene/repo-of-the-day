@@ -15347,5 +15347,2049 @@
         "forks": 4265
       }
     }
+  },
+  {
+    "date": "2026-12-18",
+    "todayTop": [
+      {
+        "fullName": "obra/superpowers",
+        "owner": "obra",
+        "name": "superpowers",
+        "htmlUrl": "https://github.com/obra/superpowers",
+        "avatarUrl": "https://github.com/obra.png?size=80",
+        "description": "An agentic skills framework & software development methodology that works.",
+        "language": "Shell",
+        "stars": 339980,
+        "forks": 30270,
+        "todayStars": 571,
+        "license": "MIT",
+        "source": "trending"
+      },
+      {
+        "fullName": "gofiber/fiber",
+        "owner": "gofiber",
+        "name": "fiber",
+        "htmlUrl": "https://github.com/gofiber/fiber",
+        "avatarUrl": "https://github.com/gofiber.png?size=80",
+        "description": "⚡️ Express inspired web framework written in Go",
+        "language": "Go",
+        "stars": 41040,
+        "forks": 2253,
+        "todayStars": 385,
+        "license": "MIT",
+        "source": "trending"
+      },
+      {
+        "fullName": "aquasecurity/trivy",
+        "owner": "aquasecurity",
+        "name": "trivy",
+        "htmlUrl": "https://github.com/aquasecurity/trivy",
+        "avatarUrl": "https://github.com/aquasecurity.png?size=80",
+        "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+        "language": "Go",
+        "stars": 40904,
+        "forks": 1083,
+        "todayStars": 369,
+        "license": null,
+        "source": "trending"
+      }
+    ],
+    "todaySource": "trending",
+    "repo": {
+      "fullName": "obra/superpowers",
+      "owner": "obra",
+      "name": "superpowers",
+      "htmlUrl": "https://github.com/obra/superpowers",
+      "avatarUrl": "https://github.com/obra.png?size=80",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars": 339980,
+      "forks": 30270,
+      "todayStars": 571,
+      "license": "MIT",
+      "source": "trending",
+      "score": 571
+    },
+    "historicalBoard": [
+      {
+        "fullName": "morluto/rea",
+        "name": "rea",
+        "owner": "morluto",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/76467478?v=4",
+        "htmlUrl": "https://github.com/morluto/rea",
+        "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+        "language": "TypeScript",
+        "stars": 503229,
+        "forks": 120449,
+        "openIssues": 1064,
+        "license": "MIT",
+        "topics": [
+          "agent-skills",
+          "ai",
+          "android",
+          "claude-code",
+          "cli",
+          "cpp",
+          "dsh-plugin",
+          "html",
+          "java",
+          "javascript",
+          "linux",
+          "mcp",
+          "nodejs",
+          "python",
+          "rea",
+          "react",
+          "rust",
+          "security",
+          "touhou",
+          "typescript"
+        ],
+        "createdAt": "2026-04-14T00:51:32Z",
+        "pushedAt": "2026-12-18T07:04:45Z",
+        "score": 100,
+        "breakdown": {
+          "velocity": 35,
+          "stars": 20,
+          "forks": 10,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 2027.02,
+        "anomaly": true,
+        "reasons": [
+          "异常量级：stars 超过 25 万（全球仅个位数仓库），数据请人工核验",
+          "终身平均增速约 2027.02/天，历史上爆发过",
+          "已积累 503K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 agent-skills / ai / android 等方向",
+          "120K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "affaan-m/ECC",
+        "name": "ECC",
+        "owner": "affaan-m",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/124439313?v=4",
+        "htmlUrl": "https://github.com/affaan-m/ECC",
+        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+        "language": "JavaScript",
+        "stars": 324461,
+        "forks": 47441,
+        "openIssues": 228,
+        "license": "MIT",
+        "topics": [
+          "ai-agents",
+          "anthropic",
+          "claude",
+          "claude-code",
+          "developer-tools",
+          "llm",
+          "mcp",
+          "productivity"
+        ],
+        "createdAt": "2026-01-18T00:51:51Z",
+        "pushedAt": "2026-12-17T16:35:03Z",
+        "score": 95.7,
+        "breakdown": {
+          "velocity": 31.7,
+          "stars": 19.3,
+          "forks": 10,
+          "recency": 14.7,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 970.68,
+        "anomaly": true,
+        "reasons": [
+          "异常量级：stars 超过 25 万（全球仅个位数仓库），数据请人工核验",
+          "终身平均增速约 970.68/天，历史上爆发过",
+          "已积累 324K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 ai-agents / anthropic / claude 等方向",
+          "47K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "walidboulanouar/freefall",
+        "name": "freefall",
+        "owner": "walidboulanouar",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/72222865?v=4",
+        "htmlUrl": "https://github.com/walidboulanouar/freefall",
+        "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+        "language": "Python",
+        "stars": 27311,
+        "forks": 4810,
+        "openIssues": 1704,
+        "license": "MIT",
+        "topics": [
+          "ai-agent",
+          "claude",
+          "computer-use",
+          "desktop-agent",
+          "gemini",
+          "linux",
+          "llm",
+          "macos",
+          "mcp",
+          "open-source",
+          "openai",
+          "screen-agent",
+          "skydive-alternative",
+          "swift",
+          "swiftui",
+          "voice-assistant",
+          "voice-control",
+          "windows"
+        ],
+        "createdAt": "2026-12-15T00:03:35Z",
+        "pushedAt": "2026-12-18T06:09:59Z",
+        "score": 93.4,
+        "breakdown": {
+          "velocity": 35,
+          "stars": 15.6,
+          "forks": 7.8,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 8292.18,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 8292.18/天，历史上爆发过",
+          "已积累 27K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 ai-agent / claude / computer-use 等方向",
+          "4,810 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "storytold/photocraft",
+        "name": "photocraft",
+        "owner": "storytold",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/76897702?v=4",
+        "htmlUrl": "https://github.com/storytold/photocraft",
+        "description": "PhotoCraft: An open-source photo editor written from scratch in pure Rust",
+        "language": "Rust",
+        "stars": 84975,
+        "forks": 14750,
+        "openIssues": 6220,
+        "license": "Apache-2.0",
+        "topics": [
+          "art",
+          "image-editing",
+          "image-editing-software",
+          "image-editor",
+          "images",
+          "photo-editing",
+          "rust"
+        ],
+        "createdAt": "2026-09-30T13:37:48Z",
+        "pushedAt": "2026-12-18T07:02:15Z",
+        "score": 93.4,
+        "breakdown": {
+          "velocity": 32.2,
+          "stars": 17.3,
+          "forks": 8.9,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 1079.35,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 1079.35/天，历史上爆发过",
+          "已积累 85K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 Apache-2.0 开源协议，可放心使用",
+          "覆盖 art / image-editing / image-editing-software 等方向",
+          "15K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "DietrichGebert/ponytail",
+        "name": "ponytail",
+        "owner": "DietrichGebert",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137048761?v=4",
+        "htmlUrl": "https://github.com/DietrichGebert/ponytail",
+        "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+        "language": "JavaScript",
+        "stars": 215600,
+        "forks": 12647,
+        "openIssues": 422,
+        "license": "MIT",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "claude",
+          "claude-code",
+          "claude-code-plugin",
+          "cursor-rules",
+          "developer-tools",
+          "llm",
+          "prompt-engineering",
+          "yagni"
+        ],
+        "createdAt": "2026-06-12T00:52:37Z",
+        "pushedAt": "2026-12-14T17:44:57Z",
+        "score": 93,
+        "breakdown": {
+          "velocity": 32.4,
+          "stars": 18.7,
+          "forks": 8.7,
+          "recency": 13.2,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 1139.18,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 1139.18/天，历史上爆发过",
+          "已积累 216K stars，社区验证充分",
+          "本周内有更新，维护积极",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 agent-skills / ai-agents / claude 等方向",
+          "13K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "Graphify-Labs/graphify",
+        "name": "graphify",
+        "owner": "Graphify-Labs",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
+        "htmlUrl": "https://github.com/Graphify-Labs/graphify",
+        "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+        "language": "Python",
+        "stars": 162240,
+        "forks": 15671,
+        "openIssues": 2047,
+        "license": "Apache-2.0",
+        "topics": [
+          "ai-agents",
+          "antigravity",
+          "ast",
+          "claude-code",
+          "code-analysis",
+          "code-search",
+          "codex",
+          "cursor",
+          "developer-tools",
+          "gemini",
+          "graphify",
+          "graphrag",
+          "knowledge-graph",
+          "leiden",
+          "llm",
+          "mcp",
+          "openclaw",
+          "rag",
+          "skills",
+          "tree-sitter"
+        ],
+        "createdAt": "2026-04-03T15:49:07Z",
+        "pushedAt": "2026-12-17T20:36:33Z",
+        "score": 91.7,
+        "breakdown": {
+          "velocity": 29.7,
+          "stars": 18.3,
+          "forks": 8.9,
+          "recency": 14.8,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 627.29,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 627.29/天，历史上爆发过",
+          "已积累 162K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 Apache-2.0 开源协议，可放心使用",
+          "覆盖 ai-agents / antigravity / ast 等方向",
+          "16K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "ccch1mneyyy/dsh-Go",
+        "name": "dsh-Go",
+        "owner": "ccch1mneyyy",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/268149062?v=4",
+        "htmlUrl": "https://github.com/ccch1mneyyy/dsh-Go",
+        "description": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+        "language": "Dart",
+        "stars": 62201,
+        "forks": 2407,
+        "openIssues": 1745,
+        "license": "AGPL-3.0",
+        "topics": [
+          "ai-agent",
+          "android",
+          "android-app",
+          "coding-agent",
+          "deepseek",
+          "deepseek-harness",
+          "dsh",
+          "dsh-plugin",
+          "dsh-tui",
+          "flutter",
+          "llm"
+        ],
+        "createdAt": "2026-10-25T08:09:52Z",
+        "pushedAt": "2026-12-18T03:19:54Z",
+        "score": 91.4,
+        "breakdown": {
+          "velocity": 32.5,
+          "stars": 16.8,
+          "forks": 7.2,
+          "recency": 14.9,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 1152.81,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 1152.81/天，历史上爆发过",
+          "已积累 62K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 AGPL-3.0 开源协议，可放心使用",
+          "覆盖 ai-agent / android / android-app 等方向",
+          "2,407 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "wrong-nebula/sculta",
+        "name": "sculta",
+        "owner": "wrong-nebula",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/263823322?v=4",
+        "htmlUrl": "https://github.com/wrong-nebula/sculta",
+        "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+        "language": "Rust",
+        "stars": 31605,
+        "forks": 2416,
+        "openIssues": 287,
+        "license": "GPL-3.0",
+        "topics": [
+          "3d",
+          "3mf",
+          "ai-agents",
+          "cad",
+          "gltf",
+          "mcp",
+          "rust",
+          "step"
+        ],
+        "createdAt": "2026-12-02T18:09:07Z",
+        "pushedAt": "2026-12-14T15:15:39Z",
+        "score": 91.2,
+        "breakdown": {
+          "velocity": 35,
+          "stars": 15.8,
+          "forks": 7.2,
+          "recency": 13.2,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 2033.82,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 2033.82/天，历史上爆发过",
+          "已积累 32K stars，社区验证充分",
+          "本周内有更新，维护积极",
+          "采用 GPL-3.0 开源协议，可放心使用",
+          "覆盖 3d / 3mf / ai-agents 等方向",
+          "2,416 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "BaaRai/ARTEX",
+        "name": "ARTEX",
+        "owner": "BaaRai",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/130491490?v=4",
+        "htmlUrl": "https://github.com/BaaRai/ARTEX",
+        "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+        "language": "Go",
+        "stars": 45403,
+        "forks": 16327,
+        "openIssues": 222,
+        "license": "AGPL-3.0",
+        "topics": [
+          "ai",
+          "ai-agents",
+          "artex",
+          "autonomous-agents",
+          "bug-bounty",
+          "docker",
+          "golang",
+          "linux",
+          "llm",
+          "mcp",
+          "nextjs",
+          "penetration-testing",
+          "pentest",
+          "postgresql",
+          "rea",
+          "red-team",
+          "security",
+          "security-automation",
+          "sqlite",
+          "typescript"
+        ],
+        "createdAt": "2026-10-08T21:14:39Z",
+        "pushedAt": "2026-12-17T22:08:39Z",
+        "score": 89.9,
+        "breakdown": {
+          "velocity": 29.8,
+          "stars": 16.3,
+          "forks": 9,
+          "recency": 14.8,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 644.83,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 644.83/天，历史上爆发过",
+          "已积累 45K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 AGPL-3.0 开源协议，可放心使用",
+          "覆盖 ai / ai-agents / artex 等方向",
+          "16K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "paperclipai/paperclip",
+        "name": "paperclip",
+        "owner": "paperclipai",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/264498616?v=4",
+        "htmlUrl": "https://github.com/paperclipai/paperclip",
+        "description": "The open-source app everyone uses to manage agents at work",
+        "language": "TypeScript",
+        "stars": 122759,
+        "forks": 20512,
+        "openIssues": 6820,
+        "license": "MIT",
+        "topics": [
+          "acpx",
+          "agent-orchestration",
+          "agent-skills",
+          "agentic-ai",
+          "ai-agents",
+          "ai-engineering",
+          "ai-governance",
+          "ai-tools",
+          "autonomous-agents",
+          "claude",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "hermes",
+          "llm",
+          "mcp",
+          "multi-agent",
+          "openclaw",
+          "project-management",
+          "workflow-automation"
+        ],
+        "createdAt": "2026-03-02T15:01:51Z",
+        "pushedAt": "2026-12-18T06:36:43Z",
+        "score": 89.9,
+        "breakdown": {
+          "velocity": 27.8,
+          "stars": 17.9,
+          "forks": 9.2,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 422.33,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 422.33/天，历史上爆发过",
+          "已积累 123K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 acpx / agent-orchestration / agent-skills 等方向",
+          "21K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "tt-a1i/archify",
+        "name": "archify",
+        "owner": "tt-a1i",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/53142663?v=4",
+        "htmlUrl": "https://github.com/tt-a1i/archify",
+        "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+        "language": "JavaScript",
+        "stars": 111968,
+        "forks": 7669,
+        "openIssues": 388,
+        "license": "Apache-2.0",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "architecture-diagram",
+          "claude-code",
+          "claude-skills",
+          "code-analysis",
+          "codex",
+          "coding-agents",
+          "deepseek-harness",
+          "developer-tools",
+          "diagrams",
+          "diagrams-as-code",
+          "dsh-plugin",
+          "flowchart",
+          "llm",
+          "mermaid",
+          "opencode",
+          "software-architecture",
+          "system-design",
+          "visualization"
+        ],
+        "createdAt": "2026-04-15T05:27:37Z",
+        "pushedAt": "2026-12-18T07:04:20Z",
+        "score": 89.2,
+        "breakdown": {
+          "velocity": 28.2,
+          "stars": 17.7,
+          "forks": 8.3,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 453.19,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 453.19/天，历史上爆发过",
+          "已积累 112K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 Apache-2.0 开源协议，可放心使用",
+          "覆盖 agent-skills / ai-agents / architecture-diagram 等方向",
+          "7,669 个 fork，二次开发活跃"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "fullName": "affaan-m/ECC",
+        "name": "ECC",
+        "owner": "affaan-m",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/124439313?v=4",
+        "htmlUrl": "https://github.com/affaan-m/ECC",
+        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+        "language": "JavaScript",
+        "stars": 324461,
+        "forks": 47441,
+        "openIssues": 228,
+        "license": "MIT",
+        "topics": [
+          "ai-agents",
+          "anthropic",
+          "claude",
+          "claude-code",
+          "developer-tools",
+          "llm",
+          "mcp",
+          "productivity"
+        ],
+        "createdAt": "2026-01-18T00:51:51Z",
+        "pushedAt": "2026-12-17T16:35:03Z",
+        "score": 95.7,
+        "breakdown": {
+          "velocity": 31.7,
+          "stars": 19.3,
+          "forks": 10,
+          "recency": 14.7,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 970.68,
+        "anomaly": true,
+        "reasons": [
+          "异常量级：stars 超过 25 万（全球仅个位数仓库），数据请人工核验",
+          "终身平均增速约 970.68/天，历史上爆发过",
+          "已积累 324K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 ai-agents / anthropic / claude 等方向",
+          "47K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "walidboulanouar/freefall",
+        "name": "freefall",
+        "owner": "walidboulanouar",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/72222865?v=4",
+        "htmlUrl": "https://github.com/walidboulanouar/freefall",
+        "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+        "language": "Python",
+        "stars": 27311,
+        "forks": 4810,
+        "openIssues": 1704,
+        "license": "MIT",
+        "topics": [
+          "ai-agent",
+          "claude",
+          "computer-use",
+          "desktop-agent",
+          "gemini",
+          "linux",
+          "llm",
+          "macos",
+          "mcp",
+          "open-source",
+          "openai",
+          "screen-agent",
+          "skydive-alternative",
+          "swift",
+          "swiftui",
+          "voice-assistant",
+          "voice-control",
+          "windows"
+        ],
+        "createdAt": "2026-12-15T00:03:35Z",
+        "pushedAt": "2026-12-18T06:09:59Z",
+        "score": 93.4,
+        "breakdown": {
+          "velocity": 35,
+          "stars": 15.6,
+          "forks": 7.8,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 8292.18,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 8292.18/天，历史上爆发过",
+          "已积累 27K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 ai-agent / claude / computer-use 等方向",
+          "4,810 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "storytold/photocraft",
+        "name": "photocraft",
+        "owner": "storytold",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/76897702?v=4",
+        "htmlUrl": "https://github.com/storytold/photocraft",
+        "description": "PhotoCraft: An open-source photo editor written from scratch in pure Rust",
+        "language": "Rust",
+        "stars": 84975,
+        "forks": 14750,
+        "openIssues": 6220,
+        "license": "Apache-2.0",
+        "topics": [
+          "art",
+          "image-editing",
+          "image-editing-software",
+          "image-editor",
+          "images",
+          "photo-editing",
+          "rust"
+        ],
+        "createdAt": "2026-09-30T13:37:48Z",
+        "pushedAt": "2026-12-18T07:02:15Z",
+        "score": 93.4,
+        "breakdown": {
+          "velocity": 32.2,
+          "stars": 17.3,
+          "forks": 8.9,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 1079.35,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 1079.35/天，历史上爆发过",
+          "已积累 85K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 Apache-2.0 开源协议，可放心使用",
+          "覆盖 art / image-editing / image-editing-software 等方向",
+          "15K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "DietrichGebert/ponytail",
+        "name": "ponytail",
+        "owner": "DietrichGebert",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/137048761?v=4",
+        "htmlUrl": "https://github.com/DietrichGebert/ponytail",
+        "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+        "language": "JavaScript",
+        "stars": 215600,
+        "forks": 12647,
+        "openIssues": 422,
+        "license": "MIT",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "claude",
+          "claude-code",
+          "claude-code-plugin",
+          "cursor-rules",
+          "developer-tools",
+          "llm",
+          "prompt-engineering",
+          "yagni"
+        ],
+        "createdAt": "2026-06-12T00:52:37Z",
+        "pushedAt": "2026-12-14T17:44:57Z",
+        "score": 93,
+        "breakdown": {
+          "velocity": 32.4,
+          "stars": 18.7,
+          "forks": 8.7,
+          "recency": 13.2,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 1139.18,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 1139.18/天，历史上爆发过",
+          "已积累 216K stars，社区验证充分",
+          "本周内有更新，维护积极",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 agent-skills / ai-agents / claude 等方向",
+          "13K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "Graphify-Labs/graphify",
+        "name": "graphify",
+        "owner": "Graphify-Labs",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
+        "htmlUrl": "https://github.com/Graphify-Labs/graphify",
+        "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+        "language": "Python",
+        "stars": 162240,
+        "forks": 15671,
+        "openIssues": 2047,
+        "license": "Apache-2.0",
+        "topics": [
+          "ai-agents",
+          "antigravity",
+          "ast",
+          "claude-code",
+          "code-analysis",
+          "code-search",
+          "codex",
+          "cursor",
+          "developer-tools",
+          "gemini",
+          "graphify",
+          "graphrag",
+          "knowledge-graph",
+          "leiden",
+          "llm",
+          "mcp",
+          "openclaw",
+          "rag",
+          "skills",
+          "tree-sitter"
+        ],
+        "createdAt": "2026-04-03T15:49:07Z",
+        "pushedAt": "2026-12-17T20:36:33Z",
+        "score": 91.7,
+        "breakdown": {
+          "velocity": 29.7,
+          "stars": 18.3,
+          "forks": 8.9,
+          "recency": 14.8,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 627.29,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 627.29/天，历史上爆发过",
+          "已积累 162K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 Apache-2.0 开源协议，可放心使用",
+          "覆盖 ai-agents / antigravity / ast 等方向",
+          "16K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "ccch1mneyyy/dsh-Go",
+        "name": "dsh-Go",
+        "owner": "ccch1mneyyy",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/268149062?v=4",
+        "htmlUrl": "https://github.com/ccch1mneyyy/dsh-Go",
+        "description": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+        "language": "Dart",
+        "stars": 62201,
+        "forks": 2407,
+        "openIssues": 1745,
+        "license": "AGPL-3.0",
+        "topics": [
+          "ai-agent",
+          "android",
+          "android-app",
+          "coding-agent",
+          "deepseek",
+          "deepseek-harness",
+          "dsh",
+          "dsh-plugin",
+          "dsh-tui",
+          "flutter",
+          "llm"
+        ],
+        "createdAt": "2026-10-25T08:09:52Z",
+        "pushedAt": "2026-12-18T03:19:54Z",
+        "score": 91.4,
+        "breakdown": {
+          "velocity": 32.5,
+          "stars": 16.8,
+          "forks": 7.2,
+          "recency": 14.9,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 1152.81,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 1152.81/天，历史上爆发过",
+          "已积累 62K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 AGPL-3.0 开源协议，可放心使用",
+          "覆盖 ai-agent / android / android-app 等方向",
+          "2,407 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "wrong-nebula/sculta",
+        "name": "sculta",
+        "owner": "wrong-nebula",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/263823322?v=4",
+        "htmlUrl": "https://github.com/wrong-nebula/sculta",
+        "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+        "language": "Rust",
+        "stars": 31605,
+        "forks": 2416,
+        "openIssues": 287,
+        "license": "GPL-3.0",
+        "topics": [
+          "3d",
+          "3mf",
+          "ai-agents",
+          "cad",
+          "gltf",
+          "mcp",
+          "rust",
+          "step"
+        ],
+        "createdAt": "2026-12-02T18:09:07Z",
+        "pushedAt": "2026-12-14T15:15:39Z",
+        "score": 91.2,
+        "breakdown": {
+          "velocity": 35,
+          "stars": 15.8,
+          "forks": 7.2,
+          "recency": 13.2,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 2033.82,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 2033.82/天，历史上爆发过",
+          "已积累 32K stars，社区验证充分",
+          "本周内有更新，维护积极",
+          "采用 GPL-3.0 开源协议，可放心使用",
+          "覆盖 3d / 3mf / ai-agents 等方向",
+          "2,416 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "BaaRai/ARTEX",
+        "name": "ARTEX",
+        "owner": "BaaRai",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/130491490?v=4",
+        "htmlUrl": "https://github.com/BaaRai/ARTEX",
+        "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+        "language": "Go",
+        "stars": 45403,
+        "forks": 16327,
+        "openIssues": 222,
+        "license": "AGPL-3.0",
+        "topics": [
+          "ai",
+          "ai-agents",
+          "artex",
+          "autonomous-agents",
+          "bug-bounty",
+          "docker",
+          "golang",
+          "linux",
+          "llm",
+          "mcp",
+          "nextjs",
+          "penetration-testing",
+          "pentest",
+          "postgresql",
+          "rea",
+          "red-team",
+          "security",
+          "security-automation",
+          "sqlite",
+          "typescript"
+        ],
+        "createdAt": "2026-10-08T21:14:39Z",
+        "pushedAt": "2026-12-17T22:08:39Z",
+        "score": 89.9,
+        "breakdown": {
+          "velocity": 29.8,
+          "stars": 16.3,
+          "forks": 9,
+          "recency": 14.8,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 644.83,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 644.83/天，历史上爆发过",
+          "已积累 45K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 AGPL-3.0 开源协议，可放心使用",
+          "覆盖 ai / ai-agents / artex 等方向",
+          "16K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "paperclipai/paperclip",
+        "name": "paperclip",
+        "owner": "paperclipai",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/264498616?v=4",
+        "htmlUrl": "https://github.com/paperclipai/paperclip",
+        "description": "The open-source app everyone uses to manage agents at work",
+        "language": "TypeScript",
+        "stars": 122759,
+        "forks": 20512,
+        "openIssues": 6820,
+        "license": "MIT",
+        "topics": [
+          "acpx",
+          "agent-orchestration",
+          "agent-skills",
+          "agentic-ai",
+          "ai-agents",
+          "ai-engineering",
+          "ai-governance",
+          "ai-tools",
+          "autonomous-agents",
+          "claude",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "hermes",
+          "llm",
+          "mcp",
+          "multi-agent",
+          "openclaw",
+          "project-management",
+          "workflow-automation"
+        ],
+        "createdAt": "2026-03-02T15:01:51Z",
+        "pushedAt": "2026-12-18T06:36:43Z",
+        "score": 89.9,
+        "breakdown": {
+          "velocity": 27.8,
+          "stars": 17.9,
+          "forks": 9.2,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 422.33,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 422.33/天，历史上爆发过",
+          "已积累 123K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 acpx / agent-orchestration / agent-skills 等方向",
+          "21K 个 fork，二次开发活跃"
+        ]
+      },
+      {
+        "fullName": "tt-a1i/archify",
+        "name": "archify",
+        "owner": "tt-a1i",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/53142663?v=4",
+        "htmlUrl": "https://github.com/tt-a1i/archify",
+        "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+        "language": "JavaScript",
+        "stars": 111968,
+        "forks": 7669,
+        "openIssues": 388,
+        "license": "Apache-2.0",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "architecture-diagram",
+          "claude-code",
+          "claude-skills",
+          "code-analysis",
+          "codex",
+          "coding-agents",
+          "deepseek-harness",
+          "developer-tools",
+          "diagrams",
+          "diagrams-as-code",
+          "dsh-plugin",
+          "flowchart",
+          "llm",
+          "mermaid",
+          "opencode",
+          "software-architecture",
+          "system-design",
+          "visualization"
+        ],
+        "createdAt": "2026-04-15T05:27:37Z",
+        "pushedAt": "2026-12-18T07:04:20Z",
+        "score": 89.2,
+        "breakdown": {
+          "velocity": 28.2,
+          "stars": 17.7,
+          "forks": 8.3,
+          "recency": 15,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 453.19,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 453.19/天，历史上爆发过",
+          "已积累 112K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 Apache-2.0 开源协议，可放心使用",
+          "覆盖 agent-skills / ai-agents / architecture-diagram 等方向",
+          "7,669 个 fork，二次开发活跃"
+        ]
+      }
+    ],
+    "snapshots": {
+      "morluto/rea": {
+        "stars": 503229,
+        "forks": 120449
+      },
+      "affaan-m/ECC": {
+        "stars": 324461,
+        "forks": 47441
+      },
+      "walidboulanouar/freefall": {
+        "stars": 27311,
+        "forks": 4810
+      },
+      "storytold/photocraft": {
+        "stars": 84975,
+        "forks": 14750
+      },
+      "DietrichGebert/ponytail": {
+        "stars": 215600,
+        "forks": 12647
+      },
+      "Graphify-Labs/graphify": {
+        "stars": 162240,
+        "forks": 15671
+      },
+      "ccch1mneyyy/dsh-Go": {
+        "stars": 62201,
+        "forks": 2407
+      },
+      "wrong-nebula/sculta": {
+        "stars": 31605,
+        "forks": 2416
+      },
+      "BaaRai/ARTEX": {
+        "stars": 45403,
+        "forks": 16327
+      },
+      "paperclipai/paperclip": {
+        "stars": 122759,
+        "forks": 20512
+      },
+      "tt-a1i/archify": {
+        "stars": 111968,
+        "forks": 7669
+      },
+      "JuliusBrussee/caveman": {
+        "stars": 127345,
+        "forks": 7464
+      },
+      "yetone/magpie": {
+        "stars": 50007,
+        "forks": 4716
+      },
+      "farion1231/cc-switch": {
+        "stars": 162248,
+        "forks": 10531
+      },
+      "career-ops-hq/career-ops": {
+        "stars": 89255,
+        "forks": 16201
+      },
+      "saadkamal/opensky": {
+        "stars": 5094,
+        "forks": 711
+      },
+      "OpenMontageInc/OpenMontage": {
+        "stars": 89379,
+        "forks": 12227
+      },
+      "Ebony-Vinyl/dsh-our-free-model": {
+        "stars": 99460,
+        "forks": 2888
+      },
+      "rohitg00/ai-engineering-from-scratch": {
+        "stars": 83513,
+        "forks": 15062
+      },
+      "firecrawl/firecrawl": {
+        "stars": 221505,
+        "forks": 11656
+      },
+      "public-apis/public-apis": {
+        "stars": 505339,
+        "forks": 57442
+      },
+      "Gathin23/cleanyourtv": {
+        "stars": 65291,
+        "forks": 8686
+      },
+      "ZhuLinsen/daily_stock_analysis": {
+        "stars": 77513,
+        "forks": 60096
+      },
+      "51bodila/all-uncensored-ai": {
+        "stars": 7624,
+        "forks": 799
+      },
+      "KnifeLemon/Filee": {
+        "stars": 37358,
+        "forks": 2108
+      },
+      "Panniantong/Agent-Reach": {
+        "stars": 121792,
+        "forks": 11057
+      },
+      "NousResearch/hermes-agent": {
+        "stars": 274018,
+        "forks": 62569
+      },
+      "rtk-ai/rtk": {
+        "stars": 90231,
+        "forks": 5864
+      },
+      "anefzaoui/misterdownloadmanager": {
+        "stars": 25484,
+        "forks": 2108
+      },
+      "ollama/ollama": {
+        "stars": 190554,
+        "forks": 19682
+      },
+      "erkamyaman/rust-anything": {
+        "stars": 17330,
+        "forks": 1465
+      },
+      "headroomlabs-ai/headroom": {
+        "stars": 82246,
+        "forks": 6526
+      },
+      "LewisOrton/tailremote": {
+        "stars": 10567,
+        "forks": 890
+      },
+      "hugohe3/ppt-master": {
+        "stars": 85395,
+        "forks": 6578
+      },
+      "google-gemini/gemini-cli": {
+        "stars": 110050,
+        "forks": 15176
+      },
+      "tiann/iDroid": {
+        "stars": 15778,
+        "forks": 1788
+      },
+      "storytold/pdfcraft": {
+        "stars": 23829,
+        "forks": 8119
+      },
+      "harry0703/MoneyPrinterTurbo": {
+        "stars": 149622,
+        "forks": 24176
+      },
+      "TauricResearch/TradingAgents": {
+        "stars": 126619,
+        "forks": 24163
+      },
+      "HKUDS/Game-Anything": {
+        "stars": 8269,
+        "forks": 794
+      },
+      "JuneYaooo/rea-video": {
+        "stars": 19959,
+        "forks": 2820
+      },
+      "ersinkoc/phonebox": {
+        "stars": 17904,
+        "forks": 1772
+      },
+      "kingcharleslzy-ai/dsh-purge": {
+        "stars": 19877,
+        "forks": 6127
+      },
+      "browser-use/browser-use": {
+        "stars": 123803,
+        "forks": 13887
+      },
+      "tangency-labs/solidcraft": {
+        "stars": 22073,
+        "forks": 3210
+      },
+      "Koimsurai/Arke": {
+        "stars": 17544,
+        "forks": 736
+      },
+      "storytold/filmcraft": {
+        "stars": 20052,
+        "forks": 7913
+      },
+      "bytedance/deer-flow": {
+        "stars": 86597,
+        "forks": 12290
+      },
+      "Ray-lea/Argus": {
+        "stars": 24965,
+        "forks": 847
+      },
+      "libracoder/kiri": {
+        "stars": 18310,
+        "forks": 914
+      },
+      "openai/plugins": {
+        "stars": 11582,
+        "forks": 1356
+      },
+      "mattpocock/skills": {
+        "stars": 351200,
+        "forks": 29776
+      },
+      "shanraisshan/claude-code-best-practice": {
+        "stars": 72839,
+        "forks": 7116
+      },
+      "google-gemini/gemini-skills": {
+        "stars": 6188,
+        "forks": 657
+      },
+      "danieldaeschle/rusty-teams": {
+        "stars": 3134,
+        "forks": 333
+      },
+      "gofiber/fiber": {
+        "stars": 41040,
+        "forks": 2253
+      },
+      "commaai/openpilot": {
+        "stars": 65520,
+        "forks": 11592
+      },
+      "aquasecurity/trivy": {
+        "stars": 40904,
+        "forks": 1083
+      },
+      "Zaneris/passenger": {
+        "stars": 2224,
+        "forks": 155
+      },
+      "BitterSecurity/Decepticon": {
+        "stars": 19446,
+        "forks": 3277
+      },
+      "obra/superpowers": {
+        "stars": 339980,
+        "forks": 30270
+      }
+    },
+    "skillsTop": [
+      {
+        "fullName": "aldegad/sprite-gen",
+        "name": "sprite-gen",
+        "owner": "aldegad",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/11458183?v=4",
+        "htmlUrl": "https://github.com/aldegad/sprite-gen",
+        "description": "Generate clean 2D game sprites & animation atlases — component-row pipeline: state rows, alpha cleanup, frame extraction, runtime atlases. Codex/Claude skill.",
+        "language": "Python",
+        "stars": 4738,
+        "forks": 495,
+        "openIssues": 3,
+        "license": "Apache-2.0",
+        "topics": [
+          "2d-game",
+          "ai-tools",
+          "claude-code",
+          "codex",
+          "game-dev",
+          "gamedev",
+          "pixel-art",
+          "sprite-generation",
+          "sprite-sheet"
+        ],
+        "createdAt": "2026-05-12T06:49:09Z",
+        "pushedAt": "2026-12-18T03:13:35Z",
+        "score": 67.8,
+        "breakdown": {
+          "velocity": 14.3,
+          "stars": 12.9,
+          "forks": 5.7,
+          "recency": 14.9,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 21.54,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 21.54/天，历史上爆发过",
+          "最近两天仍有提交，项目活跃",
+          "采用 Apache-2.0 开源协议，可放心使用",
+          "覆盖 2d-game / ai-tools / claude-code 等方向"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "larksuite/cli",
+        "name": "cli",
+        "owner": "larksuite",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/54944174?v=4",
+        "htmlUrl": "https://github.com/larksuite/cli",
+        "description": "The official Lark/飞书 CLI tool, maintained by the larksuite team — built for humans and AI Agents. Covers core business domains including Messenger, Docs, Base, Sheets, Calendar, Mail, Tasks, Meetings, and more, with 200+ commands and 20+ AI Agent Skills.",
+        "language": "Go",
+        "stars": 18441,
+        "forks": 1366,
+        "openIssues": 754,
+        "license": "MIT",
+        "topics": [],
+        "createdAt": "2026-03-25T07:13:30Z",
+        "pushedAt": "2026-12-17T13:52:38Z",
+        "score": 65.8,
+        "breakdown": {
+          "velocity": 19.5,
+          "stars": 15,
+          "forks": 6.7,
+          "recency": 14.6,
+          "license": 5,
+          "description": 5,
+          "topics": 0
+        },
+        "velocity": 68.81,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 68.81/天，历史上爆发过",
+          "已积累 18K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "1,366 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "op7418/guizang-ppt-skill",
+        "name": "guizang-ppt-skill",
+        "owner": "op7418",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/13505770?v=4",
+        "htmlUrl": "https://github.com/op7418/guizang-ppt-skill",
+        "description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
+        "language": "HTML",
+        "stars": 31465,
+        "forks": 2149,
+        "openIssues": 54,
+        "license": "AGPL-3.0",
+        "topics": [
+          "ai-agent",
+          "claude-code",
+          "codex",
+          "html-deck",
+          "image-generation",
+          "ppt",
+          "presentation",
+          "skill",
+          "skills",
+          "swiss-design",
+          "web-ppt"
+        ],
+        "createdAt": "2026-04-23T13:23:07Z",
+        "pushedAt": "2026-10-30T12:45:28Z",
+        "score": 65.4,
+        "breakdown": {
+          "velocity": 22.5,
+          "stars": 15.8,
+          "forks": 7.1,
+          "recency": 0,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 131.8,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 131.8/天，历史上爆发过",
+          "已积累 31K stars，社区验证充分",
+          "采用 AGPL-3.0 开源协议，可放心使用",
+          "覆盖 ai-agent / claude-code / codex 等方向",
+          "2,149 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "Jakeschincariol/replica-skill",
+        "name": "replica-skill",
+        "owner": "Jakeschincariol",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/196724947?v=4",
+        "htmlUrl": "https://github.com/Jakeschincariol/replica-skill",
+        "description": "Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate. Free, MIT.",
+        "language": "Python",
+        "stars": 12522,
+        "forks": 2284,
+        "openIssues": 58,
+        "license": "MIT",
+        "topics": [
+          "agent",
+          "agent-skills",
+          "app-clone",
+          "claude",
+          "claude-code",
+          "claude-skills",
+          "indie-hacker",
+          "reverse-engineering",
+          "saas"
+        ],
+        "createdAt": "2026-10-03T12:07:49Z",
+        "pushedAt": "2026-10-03T12:07:53Z",
+        "score": 65,
+        "breakdown": {
+          "velocity": 23.5,
+          "stars": 14.4,
+          "forks": 7.1,
+          "recency": 0,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 165.22,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 165.22/天，历史上爆发过",
+          "已积累 13K stars，社区验证充分",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 agent / agent-skills / app-clone 等方向",
+          "2,284 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "NevaMind-AI/memU",
+        "name": "memU",
+        "owner": "NevaMind-AI",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/217726889?v=4",
+        "htmlUrl": "https://github.com/NevaMind-AI/memU",
+        "description": "Personal memory across agents",
+        "language": "Python",
+        "stars": 14683,
+        "forks": 1114,
+        "openIssues": 165,
+        "license": "NOASSERTION",
+        "topics": [
+          "agent-memory",
+          "claude-skills",
+          "harness",
+          "loop-engineering",
+          "mcp",
+          "memory",
+          "openclaw",
+          "openclaw-skills",
+          "sandbox",
+          "skills"
+        ],
+        "createdAt": "2025-07-29T01:54:40Z",
+        "pushedAt": "2026-12-18T03:47:03Z",
+        "score": 64.7,
+        "breakdown": {
+          "velocity": 15.7,
+          "stars": 14.6,
+          "forks": 6.5,
+          "recency": 14.9,
+          "license": 0,
+          "description": 3,
+          "topics": 10
+        },
+        "velocity": 28.95,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 28.95/天，历史上爆发过",
+          "已积累 15K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "覆盖 agent-memory / claude-skills / harness 等方向",
+          "1,114 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "google-labs-code/stitch-skills",
+        "name": "stitch-skills",
+        "owner": "google-labs-code",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/161364575?v=4",
+        "htmlUrl": "https://github.com/google-labs-code/stitch-skills",
+        "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+        "language": "TypeScript",
+        "stars": 18371,
+        "forks": 1804,
+        "openIssues": 22,
+        "license": "Apache-2.0",
+        "topics": [],
+        "createdAt": "2026-01-16T17:17:17Z",
+        "pushedAt": "2026-12-16T22:04:54Z",
+        "score": 64.7,
+        "breakdown": {
+          "velocity": 18.5,
+          "stars": 15,
+          "forks": 6.9,
+          "recency": 14.3,
+          "license": 5,
+          "description": 5,
+          "topics": 0
+        },
+        "velocity": 54.74,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 54.74/天，历史上爆发过",
+          "已积累 18K stars，社区验证充分",
+          "最近两天仍有提交，项目活跃",
+          "采用 Apache-2.0 开源协议，可放心使用",
+          "1,804 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "phuryn/pm-skills",
+        "name": "pm-skills",
+        "owner": "phuryn",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/7837354?v=4",
+        "htmlUrl": "https://github.com/phuryn/pm-skills",
+        "description": "PM Skills Marketplace: 100+ agentic skills, commands, and plugins — from discovery to strategy, execution, launch, and growth.",
+        "language": null,
+        "stars": 28825,
+        "forks": 2899,
+        "openIssues": 54,
+        "license": "MIT",
+        "topics": [
+          "agent-skill-repository",
+          "agent-skills",
+          "agentic-skills",
+          "claude-code-marketplace",
+          "claude-code-plugins",
+          "claude-cowork-plugin",
+          "product-management"
+        ],
+        "createdAt": "2026-03-01T23:33:44Z",
+        "pushedAt": "2026-11-08T23:10:04Z",
+        "score": 64.3,
+        "breakdown": {
+          "velocity": 21.2,
+          "stars": 15.7,
+          "forks": 7.4,
+          "recency": 0,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 98.95,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 98.95/天，历史上爆发过",
+          "已积累 29K stars，社区验证充分",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 agent-skill-repository / agent-skills / agentic-skills 等方向",
+          "2,899 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "titanwings/distilly",
+        "name": "distilly",
+        "owner": "titanwings",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/85022018?v=4",
+        "htmlUrl": "https://github.com/titanwings/distilly",
+        "description": "Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill（原同事 Skill）.",
+        "language": "Python",
+        "stars": 27234,
+        "forks": 2311,
+        "openIssues": 74,
+        "license": "MIT",
+        "topics": [
+          "agent-skills",
+          "agentic-ai",
+          "ai-agent",
+          "ai-agents",
+          "ai-assistants",
+          "ai-persona",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "codex-skills",
+          "deepseek-harness",
+          "digital-human",
+          "dsh-plugin",
+          "hermes-agent",
+          "knowledge-distillation",
+          "llm-agent",
+          "meta-skill",
+          "openclaw",
+          "personal-agent"
+        ],
+        "createdAt": "2026-03-30T05:22:23Z",
+        "pushedAt": "2026-10-13T05:57:17Z",
+        "score": 64.2,
+        "breakdown": {
+          "velocity": 21.4,
+          "stars": 15.6,
+          "forks": 7.2,
+          "recency": 0,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 103.52,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 103.52/天，历史上爆发过",
+          "已积累 27K stars，社区验证充分",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 agent-skills / agentic-ai / ai-agent 等方向",
+          "2,311 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "janestreet/agent_skills",
+        "name": "agent_skills",
+        "owner": "janestreet",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/3384712?v=4",
+        "htmlUrl": "https://github.com/janestreet/agent_skills",
+        "description": "Agent skills",
+        "language": null,
+        "stars": 20362,
+        "forks": 1408,
+        "openIssues": 5,
+        "license": "MIT",
+        "topics": [],
+        "createdAt": "2026-11-03T16:50:21Z",
+        "pushedAt": "2026-11-30T15:10:47Z",
+        "score": 64.2,
+        "breakdown": {
+          "velocity": 28.2,
+          "stars": 15.1,
+          "forks": 6.7,
+          "recency": 6.2,
+          "license": 5,
+          "description": 3,
+          "topics": 0
+        },
+        "velocity": 456.6,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 456.6/天，历史上爆发过",
+          "已积累 20K stars，社区验证充分",
+          "采用 MIT 开源协议，可放心使用",
+          "1,408 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      },
+      {
+        "fullName": "davepoon/buildwithclaude",
+        "name": "buildwithclaude",
+        "owner": "davepoon",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/138992?v=4",
+        "htmlUrl": "https://github.com/davepoon/buildwithclaude",
+        "description": "A single hub to find Claude Skills, Agents, Commands, Hooks, Plugins, and Marketplace collections to extend Claude Code, Claude Desktop, Agent SDK and OpenClaw",
+        "language": "Python",
+        "stars": 3872,
+        "forks": 908,
+        "openIssues": 17,
+        "license": "MIT",
+        "topics": [
+          "claude",
+          "claude-code",
+          "claude-code-commands",
+          "claude-skills",
+          "cli-tool",
+          "commands",
+          "mcp",
+          "mcp-server",
+          "mcp-tools",
+          "openclaw",
+          "plugin-marketplace",
+          "subagents"
+        ],
+        "createdAt": "2025-07-25T02:26:45Z",
+        "pushedAt": "2026-12-17T07:22:21Z",
+        "score": 63.3,
+        "breakdown": {
+          "velocity": 9.9,
+          "stars": 12.6,
+          "forks": 6.3,
+          "recency": 14.5,
+          "license": 5,
+          "description": 5,
+          "topics": 10
+        },
+        "velocity": 7.57,
+        "anomaly": false,
+        "reasons": [
+          "终身平均增速约 7.57/天，持续受关注",
+          "最近两天仍有提交，项目活跃",
+          "采用 MIT 开源协议，可放心使用",
+          "覆盖 claude / claude-code / claude-code-commands 等方向",
+          "908 个 fork，二次开发活跃"
+        ],
+        "todayStars": null
+      }
+    ],
+    "skillsSource": "search-score",
+    "skillsSnapshots": {
+      "morluto/rea": {
+        "stars": 503229,
+        "forks": 120449
+      },
+      "obra/superpowers": {
+        "stars": 339980,
+        "forks": 30270
+      },
+      "DietrichGebert/ponytail": {
+        "stars": 215600,
+        "forks": 12647
+      },
+      "garrytan/gstack": {
+        "stars": 144720,
+        "forks": 21464
+      },
+      "paperclipai/paperclip": {
+        "stars": 122759,
+        "forks": 20512
+      },
+      "nexu-io/open-design": {
+        "stars": 112648,
+        "forks": 12638
+      },
+      "Leonxlnx/taste-skill": {
+        "stars": 130574,
+        "forks": 8863
+      },
+      "tt-a1i/archify": {
+        "stars": 111968,
+        "forks": 7669
+      },
+      "heygen-com/hyperframes": {
+        "stars": 109774,
+        "forks": 10226
+      },
+      "career-ops-hq/career-ops": {
+        "stars": 89255,
+        "forks": 16201
+      },
+      "pbakaus/impeccable": {
+        "stars": 127878,
+        "forks": 7804
+      },
+      "KnowifyLab/Understand-Anything": {
+        "stars": 96872,
+        "forks": 8229
+      },
+      "thedotmack/claude-mem": {
+        "stars": 123271,
+        "forks": 10823
+      },
+      "mvanhorn/last30days-skill": {
+        "stars": 85467,
+        "forks": 7734
+      },
+      "cathrynlavery/diagram-design": {
+        "stars": 82760,
+        "forks": 5691
+      },
+      "alibaba/open-code-review": {
+        "stars": 59604,
+        "forks": 4719
+      },
+      "coreyhaines31/marketingskills": {
+        "stars": 66949,
+        "forks": 10014
+      },
+      "emilkowalski/skills": {
+        "stars": 66439,
+        "forks": 4031
+      },
+      "google/elephant-goldfish-model": {
+        "stars": 27525,
+        "forks": 2055
+      },
+      "Shubhamsaboo/awesome-llm-apps": {
+        "stars": 148412,
+        "forks": 21914
+      },
+      "blader/humanizer": {
+        "stars": 81937,
+        "forks": 6516
+      },
+      "sickn33/agentic-awesome-skills": {
+        "stars": 51686,
+        "forks": 7541
+      },
+      "elementalsouls/Claude-BugHunter": {
+        "stars": 39298,
+        "forks": 3629
+      },
+      "ayghri/i-have-adhd": {
+        "stars": 66947,
+        "forks": 3959
+      },
+      "addyosmani/agent-skills": {
+        "stars": 125528,
+        "forks": 13091
+      },
+      "Vincentwei1021/video-shotcraft": {
+        "stars": 27740,
+        "forks": 2512
+      },
+      "obsidianmd/obsidian-skills": {
+        "stars": 59194,
+        "forks": 4107
+      },
+      "K-Dense-AI/scientific-agent-skills": {
+        "stars": 60885,
+        "forks": 5300
+      },
+      "VoltAgent/awesome-openclaw-skills": {
+        "stars": 54308,
+        "forks": 5116
+      },
+      "virgiliojr94/book-to-skill": {
+        "stars": 40536,
+        "forks": 4358
+      },
+      "nanocoai/nanoclaw": {
+        "stars": 31310,
+        "forks": 12555
+      },
+      "NVIDIA/SkillSpector": {
+        "stars": 29980,
+        "forks": 2737
+      },
+      "github/awesome-copilot": {
+        "stars": 42237,
+        "forks": 5602
+      },
+      "code-yeongyu/oh-my-openagent": {
+        "stars": 71575,
+        "forks": 5874
+      },
+      "latent-spaces/brag": {
+        "stars": 24438,
+        "forks": 1914
+      },
+      "alchaincyf/nuwa-skill": {
+        "stars": 40711,
+        "forks": 5118
+      },
+      "cloudflare/security-audit-skill": {
+        "stars": 88638,
+        "forks": 6091
+      },
+      "VoltAgent/claude-code-skills": {
+        "stars": 38197,
+        "forks": 4518
+      },
+      "CherryHQ/cherry-studio": {
+        "stars": 54523,
+        "forks": 5408
+      },
+      "anthropics/skills": {
+        "stars": 209187,
+        "forks": 24485
+      },
+      "davila7/claude-code-templates": {
+        "stars": 35101,
+        "forks": 4405
+      },
+      "wshobson/agents": {
+        "stars": 43900,
+        "forks": 4640
+      },
+      "OthmanAdi/planning-with-files": {
+        "stars": 28656,
+        "forks": 2366
+      },
+      "alchaincyf/huashu-design": {
+        "stars": 32490,
+        "forks": 3373
+      },
+      "hesreallyhim/awesome-claude-code": {
+        "stars": 60259,
+        "forks": 5102
+      },
+      "google/skills": {
+        "stars": 26218,
+        "forks": 2172
+      },
+      "heydamir/unslop": {
+        "stars": 31378,
+        "forks": 2113
+      },
+      "teng-lin/notebooklm-py": {
+        "stars": 20612,
+        "forks": 2717
+      },
+      "reactive-resume/reactive-resume": {
+        "stars": 46695,
+        "forks": 5044
+      },
+      "yusufkaraaslan/Skill_Seekers": {
+        "stars": 15524,
+        "forks": 1606
+      }
+    }
   }
 ]
