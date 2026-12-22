@@ -3,7 +3,11 @@
 // 入选标准（公开站口径，信号以文献自身为主，代码仓只作加分）：
 // 候选池：arXiv cs.AI / cs.CL / cs.LG / cs.SE 近期新论文（主池）
 // + Semantic Scholar 主题检索的引用增量候选（可选池，未认证
-// 接口常限流，失败降级并在页面标注，不编造）。
+// 接口常限流，失败降级并在页面标注，不编造）
+// + config papers.manualInclude 人工纳入（按 arXiv 编号定向抓取，
+// 不受时效窗与主题命中限制，信号行明示「人工纳入」；expiresOn
+// 为含当日截止日，近 historyExcludeDays 天已入选过的不再置顶，
+// 保证只进一期、不连日霸榜）。
 // 信号（按强度）：
 // 1. 引用增速——Semantic Scholar citationCount 的自建每日快照差值
 // （history entry.papersSnapshots，次日起有数，首日明示无快照）；
@@ -75,6 +79,13 @@ source: 'arxiv',
 });
 }
 return out;
+}
+
+async function fetchArxivByIds(ids) {
+const url = 'https://export.arxiv.org/api/query?id_list=' + ids.map(encodeURIComponent).join(',');
+const res = await fetchTimeout(url);
+if (!res.ok) throw new Error(`arXiv id_list HTTP ${res.status}`);
+return parseArxivAtom(await res.text());
 }
 
 async function fetchArxivPool(cfg) {
@@ -208,9 +219,31 @@ const lookbackDays = cfg.lookbackDays?? 14;
 
 let pool = [];
 const sourceNotes = [];
+// 人工纳入：定向抓取并标记，抓取失败明示降级、不编造条目
+const manualEntries = (cfg.manualInclude ?? []).filter((m) =>
+m?.arxivId && (!m.expiresOn || m.expiresOn >= today));
+const manualById = new Map(manualEntries.map((m) => [String(m.arxivId), m]));
+if (manualEntries.length) {
 try {
-pool = await fetchArxivPool(cfg);
-console.log(`Papers arXiv 主池：${pool.length} 篇`);
+const manual = await fetchArxivByIds([...manualById.keys()]);
+for (const p of manual) {
+p.source = 'manual';
+p.manualReason = manualById.get(p.arxivId)?.reason ?? null;
+pool.push(p);
+}
+const missing = [...manualById.keys()].filter((id) => !manual.some((p) => p.arxivId === id));
+if (missing.length) sourceNotes.push(`人工纳入论文 arXiv:${missing.join('、')} 未能从 arXiv 取得，本期未纳入`);
+console.log(`Papers 人工纳入：${manual.length}/${manualEntries.length} 篇`);
+} catch (e) {
+sourceNotes.push(`人工纳入论文抓取暂不可用（${e.message}），本期未纳入`);
+console.warn('Papers 人工纳入失败：', e.message);
+}
+}
+try {
+const arxivPool = await fetchArxivPool(cfg);
+const seenIds = new Set(pool.map((p) => p.arxivId));
+pool.push(...arxivPool.filter((p) => !seenIds.has(p.arxivId)));
+console.log(`Papers arXiv 主池：${arxivPool.length} 篇`);
 } catch (e) { sourceNotes.push(`arXiv 主池暂不可用（${e.message}）`); console.warn('Papers arXiv 失败：', e.message);}
 
 try {
@@ -235,7 +268,7 @@ for (const p of pool) {
 const key = p.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 if (seenTitle.has(key)) continue;
 seenTitle.add(key);
-if (SURVEY_RE.test(p.title) || isClickbait(p.title)) continue;
+if (p.source !== 'manual' && (SURVEY_RE.test(p.title) || isClickbait(p.title))) continue;
 const ageDays = p.publishedAt? (now - new Date(p.publishedAt)) / DAY: null;
 if (p.source === 'arxiv' && ageDays!= null && ageDays > lookbackDays) continue;
 if (p.source === 'semantic-scholar' && ageDays!= null && ageDays > (cfg.s2MaxAgeDays?? 180)) continue;
@@ -252,8 +285,8 @@ p.preScore = themeScoreOf(p)
 + (p.codeRepo ? 5 : 0);
 }
 const toEnrich = candidates
-.filter((p) => p.themes.length || p.source === 'semantic-scholar')
-.sort((a, b) => b.preScore - a.preScore).slice(0, 40);
+.filter((p) => p.themes.length || p.source === 'semantic-scholar' || p.source === 'manual')
+.sort((a, b) => (b.source === 'manual') - (a.source === 'manual') || b.preScore - a.preScore).slice(0, 40);
 let s2 = new Map();
 try {
 s2 = await s2Batch([...new Set(toEnrich.map((p) => p.arxivId))]);
@@ -304,7 +337,7 @@ p.anomaly = (p.citationVelocityWeek?? 0) > ANOMALY_VELOCITY_WEEK
 }
 
 const ranked = candidates
-.filter((p) => p.themes.length > 0 || (p.citationVelocityWeek?? 0) > 0 || p.citedByBoard)
+.filter((p) => p.source === 'manual' || p.themes.length > 0 || (p.citationVelocityWeek?? 0) > 0 || p.citedByBoard)
 .sort((a, b) => b.score - a.score
 || (b.citations ?? 0) - (a.citations ?? 0)
 || String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')));
@@ -325,7 +358,9 @@ history.filter((h) => h.date < today && (now - new Date(h.date)) / DAY < (config
 );
 let picked = ranked.filter((p) =>!recent.has(p.arxivId));
 if (picked.length < topCount) picked = ranked;
-const top = picked.slice(0, topCount);
+// 人工纳入置顶一期：已在近期入选过的不再置顶，其余名额按评分填充
+const pinned = ranked.filter((p) => p.source === 'manual' && !recent.has(p.arxivId));
+const top = [...pinned, ...picked.filter((p) => !pinned.includes(p))].slice(0, topCount);
 
 // 作者实现代码仓 stars（加分证据，仅查入选篇，失败不阻塞）
 await Promise.all(top.map(async (p) => {
@@ -344,7 +379,8 @@ citationVelocityWeek: p.citationVelocityWeek,
 citedByBoard: p.citedByBoard,
 codeRepo: p.codeRepo? {...p.codeRepo, stars: p.codeRepo.stars?? null}: null,
 score: p.score, scoreBreakdown: p.scoreBreakdown, anomaly: p.anomaly,
-reason: reasonFor(p, p.themes),
+manual: p.source === 'manual',
+reason: p.manualReason || reasonFor(p, p.themes),
 source: p.source,
 }));
 console.log(`Papers 前 ${shaped.length}：` + shaped.map((p) => `${p.arxivId}（评分 ${p.score}）`).join(' / '));
@@ -354,6 +390,7 @@ return { top: shaped, snapshots, source: 'arxiv+s2', note: sourceNotes.join('；
 // ---------- 渲染（与主站同一设计语言：灰阶行式列表，无装饰） ----------
 export function papersSignalText(p, fmtFull) {
 const parts = [];
+if (p.manual) parts.push('人工纳入');
 if (p.citationVelocityWeek!= null) parts.push(`引用增速 约 +${fmtFull(p.citationVelocityWeek)}/周`);
 if (p.citations!= null) parts.push(`引用 ${fmtFull(p.citations)}`);
 if (p.influentialCitations) parts.push(`有影响力引用 ${fmtFull(p.influentialCitations)}`);
@@ -381,7 +418,7 @@ return `<div class="row"><span class="rank">#${i}</span>
 <span class="d">推荐原因：${esc(p.reason)}</span></div>`;
 }
 
-export const PAPERS_NOTE = '口径：候选池为 arXiv cs.AI / cs.CL / cs.LG / cs.SE 近期新论文，加 Semantic Scholar 主题检索的引用候选（该接口未认证常限流，失败时页面标注降级）。信号以文献自身为主：引用增速（Semantic Scholar 引用数的每日快照差值，积累一天后显示）与引用总量、有影响力引用、被当日精选/Skills 榜直接引用、主题命中公共关注面（agent 运行时 / 工具治理 / 记忆 / 沙箱 / 评测 / 多智能体）；作者公开实现代码只作加分并标注为作者实现。纯综述、标题党、重复篇目排除；引用异常量级打标记请人工核验。每篇展示论文链接、命中信号数值与一句话推荐原因，评分构成透明可核。';
+export const PAPERS_NOTE = '口径：候选池为 arXiv cs.AI / cs.CL / cs.LG / cs.SE 近期新论文，加 Semantic Scholar 主题检索的引用候选（该接口未认证常限流，失败时页面标注降级），以及配置中人工纳入的指定论文（信号行明示「人工纳入」，只进一期）。信号以文献自身为主：引用增速（Semantic Scholar 引用数的每日快照差值，积累一天后显示）与引用总量、有影响力引用、被当日精选/Skills 榜直接引用、主题命中公共关注面（agent 运行时 / 工具治理 / 记忆 / 沙箱 / 评测 / 多智能体）；作者公开实现代码只作加分并标注为作者实现。纯综述、标题党、重复篇目排除；引用异常量级打标记请人工核验。每篇展示论文链接、命中信号数值与一句话推荐原因，评分构成透明可核。';
 
 export function papersHomeSection(papersTop, esc, fmtFull) {
 if (!papersTop?.length) return '';

@@ -47,7 +47,14 @@
     "topCount": 5,
     "lookbackDays": 14,
     "arxivCategories": ["cs.AI", "cs.CL", "cs.LG", "cs.SE"],
-    "arxivMaxResults": 200
+    "arxivMaxResults": 200,
+    "manualInclude": [
+      {
+        "arxivId": "2601.10387",
+        "expiresOn": "2026-12-23",
+        "reason": "人工纳入：定位默认 Assistant 人格的激活方向（Assistant Axis），给出 persona drift 的可测信号与激活约束稳定化方法，对 agent 人格一致性与 persona 类越狱防护有直接参考价值。"
+      }
+    ]
   },
   "blog": {
     "enabled": true,

@@ -302,7 +302,13 @@ if (existingToday?.todayTop?.length) {
     papersSource = existingToday.papersSource ?? 'arxiv+s2';
     papersSnapshots = existingToday.papersSnapshots ?? {};
     papersNote = existingToday.papersNote ?? null;
-    papersComputed = true;
+    // 当日已生成但人工纳入论文尚未进榜：不复用，走下方增量补算刷新 Papers
+    const activeManual = (config.papers?.manualInclude ?? []).filter((m) =>
+      m?.arxivId && (!m.expiresOn || m.expiresOn >= today));
+    const manualMissing = activeManual.some((m) =>
+      !papersTop.some((p) => p.arxivId === String(m.arxivId)));
+    papersComputed = !manualMissing;
+    if (manualMissing) console.log('人工纳入论文未在今日 Papers 中，增量补算刷新');
   }
   console.log(`复用今日已选前三：${todayTop.map((r) => r.fullName).join(', ')}`);
 } else {
@@ -453,7 +459,9 @@ if (!papersComputed && config.papers?.enabled !== false) {
   try {
     const citedByTexts = [...todayTop, ...skillsTop].map((r) => `${r.fullName ?? ''} ${r.description ?? ''}`);
     const pp = await fetchPapersBoard(config, history, today, citedByTexts);
-    papersTop = pp.top; papersSource = pp.source; papersSnapshots = pp.snapshots; papersNote = pp.note;
+    if (pp.top.length || !papersTop.length) {
+      papersTop = pp.top; papersSource = pp.source; papersSnapshots = pp.snapshots; papersNote = pp.note;
+    }
     if (papersTop.length && existingToday) {
       existingToday.papersTop = papersTop;
       existingToday.papersSource = papersSource;

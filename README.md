@@ -70,7 +70,7 @@ stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但*
 
 顶部导航 **Papers** 页（`papers/index.html`，RSS `papers.xml`）每日推荐五篇文献，首页另有前三小节。文献不在 GitHub 建仓，信号以文献自身为主，作者实现代码只作加分：
 
-- **候选池**：arXiv `cs.AI / cs.CL / cs.LG / cs.SE` 近 `papers.lookbackDays`（默认 14）天新论文为主池；Semantic Scholar 主题检索的引用候选为可选池（未认证接口共享限流、常 429，失败时页面明示降级，不编造）。
+- **候选池**：arXiv `cs.AI / cs.CL / cs.LG / cs.SE` 近 `papers.lookbackDays`（默认 14）天新论文为主池；Semantic Scholar 主题检索的引用候选为可选池（未认证接口共享限流、常 429，失败时页面明示降级，不编造）；`papers.manualInclude` 可人工纳入指定 arXiv 论文（`arxivId` + `expiresOn` 截止日 + 公共价值 `reason`，不受时效窗与主题命中限制，信号行明示「人工纳入」，近期已入选过的不再置顶、只进一期）。
 - **入选信号**（按强度）：引用增速（Semantic Scholar `citationCount` 的自建每日快照差值，存 `history.json` 条目 `papersSnapshots`，积累一天后显示，首日明示无快照；Semantic Scholar 对新论文收录有滞后，未收录时页面明示引用信号积累中）；被引用关系（`influentialCitationCount` 有影响力引用 + 被当日精选/Skills 榜描述以 arXiv 编号直接引用）；主题命中公共关注面（agent 运行时 / 工具治理 / 记忆 / 沙箱 / 评测 / 多智能体，标题+摘要关键词）；加分项为作者公开实现代码（摘要/注释中的 GitHub 链接，标注为作者实现并计固定加分，仓 stars 仅展示作证据强度参考、不计分；Semantic Scholar 候选设 180 天年龄上限（`papers.s2MaxAgeDays`），防老高引经典以引用总量碾压当日新论文）。
 - **评分**：主题 ≤30 + 引用总量 ≤25（log 缩放）+ 引用增速 ≤25（log 缩放）+ 有影响力引用 ≤10 + 时效 ≤10 + 作者实现代码 5，构成写入 `data.json` 的 `scoreBreakdown` 可核。
 - **排除与异常**：纯综述（标题含 survey/review/overview 等）、标题党、重复（arXiv 编号/标题去重；近 `historyExcludeDays` 天入选过不重复，候选不足时放宽）排除；引用周增速 >300 或发表一年内引用 >5 万打「异常量级 · 需人工核验」，不删除。
