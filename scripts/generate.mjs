@@ -890,6 +890,7 @@ function skillsHomeSection() {
 <h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="mag-summary">${esc(r.description || '')}</p>
 <p class="mag-meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license && r.license !== 'NOASSERTION' ? ` · ${esc(r.license)}` : ''} · 终身评分 ${r.score}</p>
+${itemActionsHtml('repo', r.fullName, r.fullName, r.htmlUrl, r.description, true)}
 </article>`;
   return `
 <section id="skills"><div class="section-head"><h2>Skills · 今日前三</h2><a class="browse" href="skills/index.html">Skills 独立浏览 →</a>
