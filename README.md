@@ -8,6 +8,9 @@
 - Blog 双语对照：https://zenxene.github.io/repo-of-the-day/blog/
 - Skills：https://zenxene.github.io/repo-of-the-day/skills/
 - Papers 文献推荐：https://zenxene.github.io/repo-of-the-day/papers/
+- 我的收藏（浏览器本地）：https://zenxene.github.io/repo-of-the-day/collection.html
+- 项目对比：https://zenxene.github.io/repo-of-the-day/compare.html
+- 项目趋势：https://zenxene.github.io/repo-of-the-day/trends.html
 - RSS：https://zenxene.github.io/repo-of-the-day/feed.xml · https://zenxene.github.io/repo-of-the-day/blog.xml · https://zenxene.github.io/repo-of-the-day/skills.xml · https://zenxene.github.io/repo-of-the-day/papers.xml
 
 页面分两个榜 + 一个 blog 分组，口径不同、互不冒充：
@@ -153,6 +156,12 @@ dist/                  生成产物：index.html / archive.html / feed.xml / ski
 ```
 
 流程：Actions 运行生成器 → 回提交 `history.json`（v3 另含 `data/blog`，`[skip ci]` 防循环触发）→ `upload-pages-artifact` + `deploy-pages` 发布 `dist/`。快照已合并进 `history.json`。
+
+## P2：个人研究工作流
+
+- **我的收藏**：在项目/论文条目上标记「收藏」「稍后读」「已读」，记录只存当前浏览器 localStorage，不上传、不跨设备同步；清除站点数据会清除这些状态。
+- **项目对比**：最多选择 4 个仓库，比较当前 stars/forks、采样区间净增量与累计 stars 曲线。
+- **项目趋势**：按仓库查看每日 stars/forks 快照、区间净增和日均增量。趋势数据来自 `history.json`，当前覆盖 14 个 UTC 日期；每个项目的采样点数量不同，缺失日期不插值。
 
 ## 本地运行
 
