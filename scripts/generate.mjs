@@ -448,7 +448,7 @@ if (existingToday?.todayTop?.length) {
 if (!skillsComputed && config.skills?.enabled !== false) {
   try {
     const sk = await fetchSkillsBoard();
-    skillsTop = sk.top; skillsSource = sk.source; skillsSnapshots = sk.snapshots;
+    skillsTop = sk.top; skillsCatalog = sk.catalog ?? sk.top; skillsSource = sk.source; skillsSnapshots = sk.snapshots;
     if (existingToday) {
       if (!existingToday.skillsTop?.length) existingToday.skillsTop = skillsTop;
       existingToday.skillsCatalog = skillsCatalog;
@@ -485,7 +485,7 @@ if (!papersComputed && config.papers?.enabled !== false) {
     const citedByTexts = [...todayTop, ...skillsTop].map((r) => `${r.fullName ?? ''} ${r.description ?? ''}`);
     const pp = await fetchPapersBoard(config, history, today, citedByTexts);
     if (pp.top.length || !papersTop.length) {
-      papersTop = pp.top; papersSource = pp.source; papersSnapshots = pp.snapshots; papersNote = pp.note;
+      papersTop = pp.top; papersCatalog = pp.catalog ?? pp.top; papersSource = pp.source; papersSnapshots = pp.snapshots; papersNote = pp.note;
     }
     if (existingToday) {
       if (!existingToday.papersTop?.length) existingToday.papersTop = papersTop;
@@ -939,9 +939,9 @@ const archiveBody = '' +
     if (h.todayTop?.length) {
       const lines = h.todayTop.map((r, i) =>
         `#${i + 1} <a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>（今日 +${fmtFull(r.todayStars)}）`).join(' · ');
-      return `<div class="row"><span class="rank">${esc(h.date)}</span><span class="d" style="flex-basis:auto">${lines}</span></div>`;
+      return `<div class="row" id="archive-${esc(h.date)}"><span class="rank">${esc(h.date)}</span><span class="d" style="flex-basis:auto">${lines}</span></div>`;
     }
-    return `<div class="row"><span class="rank">${esc(h.date)}</span><a class="name" href="${esc(h.repo.htmlUrl)}">${esc(h.repo.fullName)}</a>
+    return `<div class="row" id="archive-${esc(h.date)}"><span class="rank">${esc(h.date)}</span><a class="name" href="${esc(h.repo.htmlUrl)}">${esc(h.repo.fullName)}</a>
 <span class="meta">stars ${fmt(h.repo.stars)} · 终身评分 ${h.repo.score}</span><span class="d">${esc(h.repo.description || '')}</span></div>`;
   }).join('') || '<p style="color:var(--muted)">暂无归档。</p>');
 
@@ -993,7 +993,7 @@ await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '�
 await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody, '', { mast: '往期精选', nav: 'archive' }));
 const historicalEntries = [...history].filter((h) => h.date !== today && (h.historicalBoard?.length || h.skillsTop?.length || h.papersTop?.length)).reverse();
 const historyBody = `<p class="section-note">终身评分口径，代表历史上爆过、经社区长期验证，不是今日热度。今日正在涨的看 <a href="index.html#today">今日精选</a>。上方为最新榜单，下方可展开任一日期，查看当日历史榜、Skills 与 Papers 快照。</p>`
-  + (historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p>今日无历史榜数据。</p>')
+  + (historicalBoard.length ? `<section id="history-${today}">${historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('')}</section>` : '<p>今日无历史榜数据。</p>')
   + (historicalEntries.length ? `<section class="history-snapshots"><div class="section-head"><h2>历史快照</h2></div>${historicalEntries.map((h, i) => `<details class="history-day" id="history-${esc(h.date)}"${i === 0 ? ' open' : ''}><summary>${esc(h.date)} · 历史榜 ${h.historicalBoard?.length ?? 0} · Skills ${h.skillsTop?.length ?? 0} · Papers ${h.papersTop?.length ?? 0}</summary>${h.historicalBoard?.length ? `<h3>历史爆款</h3>${h.historicalBoard.map((r, j) => historicalRowHtml(r, j + 1)).join('')}` : ''}${h.skillsTop?.length ? `<h3>Skills</h3>${h.skillsTop.map((r, j) => skillsRowHtml(r, j + 1)).join('')}` : ''}${h.papersTop?.length ? `<h3>Papers</h3>${h.papersTop.map((p, j) => papersRowHtml(p, j + 1, esc, fmtFull)).join('')}` : ''}</details>`).join('')}</section>` : '');
 await writeFile(join(ROOT, 'dist/history.html'), page('历史爆款榜', historyBody, '', { mast: '历史爆款', nav: 'history' }));
 const searchIndex = [
