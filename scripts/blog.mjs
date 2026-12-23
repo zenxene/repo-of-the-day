@@ -723,7 +723,7 @@ body.ws-page{font-size:16px;line-height:28px}
 `;
 function topbarHtml(rootPrefix) {
   return `<header class="topbar"><a class="brand" href="${rootPrefix}index.html">Repo of the Day</a>`
-    + `<nav class="topnav" aria-label="主导航"><a href="${rootPrefix}index.html#today">今日精选</a><a class="active" href="${rootPrefix}blog/index.html">Blog</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${rootPrefix}papers/index.html">Papers</a><a href="${rootPrefix}archive.html">往期</a></nav></header>`;
+    + `<nav class="topnav" aria-label="主导航"><a href="${rootPrefix}index.html#today">今日精选</a><a class="active" href="${rootPrefix}blog/index.html">Blog</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${rootPrefix}papers/index.html">Papers</a><a href="${rootPrefix}archive.html">往期</a><a href="${rootPrefix}collection.html">我的收藏</a><a href="${rootPrefix}compare.html">项目对比</a><a href="${rootPrefix}trends.html">趋势</a></nav></header>`;
 }
 
 // 主题/语言：默认与首页一致（深色、中文）；偏好 localStorage 跨页记忆（与首页共用 rotd-theme）。
