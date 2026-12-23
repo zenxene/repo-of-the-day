@@ -92,3 +92,5 @@ reduced-motion 缺失。检查器只报告，不改站点。
 - P1：顶栏全局搜索（静态 `search-index.json`，覆盖今日/Skills/Papers/Blog/历史/往期）；Skills 页文本+语言+topic 筛选与评分/stars/今日增量排序；各栏目独立浏览页（新增 `history.html`），首页节头直达。
 - 适配：不引入框架与后端，搜索/筛选为渐进增强，禁用 JS 时榜单内容完整。
 - P2：My Collection 为本地私有阅读状态（收藏/稍后/已读），不生成未读点、不上传状态；项目对比最多四个仓库；Trends & Archive 只绘制 history.json 中真实 stars/forks 快照，不插值、不外推。个人状态与公共趋势数据分离，图表由原生 SVG 渐进增强。
+
+- 目录口径（P1）：Skills/Papers 100 条候选目录只作浏览，首页与 RSS 仍按每日前十/前五发布；history 只保留当日目录，旧日目录滚动删除防膨胀。

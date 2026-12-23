@@ -990,7 +990,7 @@ ${a.titleZh && a.titleZh !== a.title ? `<p class="mag-title-en" lang="en">${escF
 <p class="section-note" style="margin-top:24px"><a href="blog/${escFn(v.id)}/index.html">${escFn(v.label)} 全部文章 →</a> · <a href="blog/${escFn(v.id)}/feed.xml">${escFn(v.label)} RSS</a></p></div>`;
   }).join('');
   const degradeNote = blogData?.translationEnabled ? ''
-    : '翻译服务未配置时，新文章保留原文并明确标记翻译状态；已缓存译文与官方中文摘要照常显示。';
+    : '当前未配置翻译密钥，新文章保留原文并明确标记待翻译；补配后自动补翻，已缓存译文与官方中文摘要照常显示。';
   return `<section id="blog"><div class="section-head"><h2>Blog 双语对照 <span class="tabs">${tabs}</span></h2>
 <p class="section-note">Claude / ChatGPT / DeepSeek / DeepMind / Qwen 官方 Blog，段落级中英对照（非官方翻译；Qwen 为摘要对照）。${degradeNote}<a href="blog/index.html">进入 Blog →</a> · <a href="blog.xml">Blog 总 RSS</a></p></div>
 ${panels}
