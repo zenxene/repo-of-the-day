@@ -843,9 +843,10 @@ function historicalRowHtml(r, i) {
 }
 
 function skillsRowHtml(r, i) {
-  const topics = (r.topics ?? []).slice(0, 5);
+  const allTopics = r.topics ?? [];
+  const topics = allTopics.slice(0, 5);
   const rowId = `skill-${String(r.fullName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-  const attrs = ` id="${esc(rowId)}" data-search="${esc((r.fullName + ' ' + (r.description || '') + ' ' + topics.join(' ')).toLowerCase())}" data-lang="${esc(r.language || '')}" data-topics="${esc(topics.join(' '))}" data-score="${r.score ?? 0}" data-stars="${r.stars ?? 0}" data-today="${r.todayStars ?? 0}"`;
+  const attrs = ` id="${esc(rowId)}" data-search="${esc((r.fullName + ' ' + (r.description || '') + ' ' + topics.join(' ')).toLowerCase())}" data-lang="${esc(r.language || '')}" data-topics="${esc(allTopics.join(' '))}" data-score="${r.score ?? 0}" data-stars="${r.stars ?? 0}" data-today="${r.todayStars ?? 0}"`;
   return historicalRowHtml(r, i).replace('<div class="row">', `<div class="row skill-row"${attrs}>`).replace('</span></div>',
     `${topics.length ? `<span class="chips" style="display:block;margin:8px 0 0">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>` : ''}</span></div>`);
 }
@@ -877,13 +878,13 @@ function skillsPageBody() {
   const topics = [...new Set(catalog.flatMap((r) => (r.topics ?? []).slice(0, 5)))].sort().slice(0, 16);
   const bar = `<div class="filterbar" role="search">
 <input type="search" id="skill-q" placeholder="筛选 Skills" aria-label="筛选 Skills">
-${langs.map((l) => `<button type="button" data-lang="${esc(l)}" aria-pressed="false">${esc(l)}</button>`).join('')}
+${langs.map((l) => `<button type="button" data-lang-filter="${esc(l)}" aria-pressed="false">${esc(l)}</button>`).join('')}
 ${topics.map((t) => `<button type="button" data-topic="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}
 <select id="skill-sort" aria-label="排序"><option value="score">终身评分</option><option value="stars">总 stars</option><option value="today">今日增量</option></select>
 <span class="filter-count" id="skill-count"></span></div>`;
   const script = `<script>(function(){var rows=[].slice.call(document.querySelectorAll('.skill-row')),q=document.getElementById('skill-q'),sort=document.getElementById('skill-sort'),count=document.getElementById('skill-count'),lang='',topic='';
 function apply(){var needle=q.value.trim().toLowerCase(),shown=0;rows.forEach(function(r){var ok=(!needle||r.dataset.search.indexOf(needle)>-1)&&(!lang||r.dataset.lang===lang)&&(!topic||(' '+r.dataset.topics+' ').indexOf(' '+topic+' ')>-1);r.hidden=!ok;if(ok)shown++});count.textContent=shown+' / '+rows.length+' 条'}
-document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){lang=lang===b.dataset.lang?'':b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.lang===lang)});apply()}});
+document.querySelectorAll('[data-lang-filter]').forEach(function(b){b.onclick=function(){lang=lang===b.dataset.langFilter?'':b.dataset.langFilter;document.querySelectorAll('[data-lang-filter]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.langFilter===lang)});apply()}});
 document.querySelectorAll('[data-topic]').forEach(function(b){b.onclick=function(){topic=topic===b.dataset.topic?'':b.dataset.topic;document.querySelectorAll('[data-topic]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic===topic)});apply()}});
 q.addEventListener('input',apply);
 sort.onchange=function(){var key=sort.value,parent=rows[0].parentNode;rows.sort(function(a,b){return (+b.dataset[key])-(+a.dataset[key])}).forEach(function(r){parent.appendChild(r)})};
