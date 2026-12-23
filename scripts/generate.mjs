@@ -489,8 +489,31 @@ nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .theme-ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:4px 13px;border-radius:999px;cursor:pointer}
 .theme-ctl button[aria-pressed="true"]{background:var(--active-bg);color:var(--text);font-weight:600}
 .date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:.5px}
-.hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
-.hero h1{margin:10px 0 6px;font-size:clamp(24px,4vw,34px);font-weight:600;line-height:1.2;word-break:break-word}
+/* 杂志式信息流（吸收 WepSeed 的来源行+大卡片标题，quiet 化：灰阶/字重≤600/圆角12/无渐变无阴影） */
+.masthead{margin:44px 0 30px}
+.kicker{color:var(--muted);font-size:13px;letter-spacing:1.5px;margin:0 0 10px}
+.mast-title{font-size:clamp(36px,6vw,54px);font-weight:600;letter-spacing:-1px;line-height:1.08;margin:0}
+.mast-sub{color:var(--muted);font-size:15px;margin:14px 0 0;max-width:640px}
+.source-row{display:flex;gap:22px;flex-wrap:wrap;margin:28px 0 4px}
+.source-item{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:12px;min-width:56px}
+.source-item:hover{color:var(--text);text-decoration:none}
+.source-dot{width:46px;height:46px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--text)}
+.source-item:hover .source-dot{background:var(--active-bg)}
+.src-line{color:var(--muted);font-size:12px;letter-spacing:.4px;margin:0}
+.mag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.mag-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.mag-grid{grid-template-columns:1fr}.masthead{margin-top:32px}}
+.mag-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
+.mag-card:hover{background:var(--panel2)}
+.mag-title{font-size:20px;font-weight:600;line-height:1.35;margin:0;word-break:break-word}
+.mag-title a{color:var(--text)}
+.mag-title-en{color:var(--muted);font-size:13px;line-height:1.45;margin:-6px 0 0}
+.mag-summary{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.mag-meta{color:var(--muted);font-size:12px;margin-top:auto;padding-top:4px}
+.section-head{margin-bottom:16px}
+.section-head h2{font-size:24px;margin:4px 0 8px;letter-spacing:-.3px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:40px}
+.hero h1{margin:14px 0 8px;font-size:clamp(26px,4.5vw,36px);font-weight:600;line-height:1.18;letter-spacing:-.4px;word-break:break-word}
 .hero h1 a{color:var(--text)}
 .owner{display:flex;align-items:center;gap:10px;color:var(--muted)}
 .owner img{width:28px;height:28px;border-radius:50%}
@@ -501,6 +524,7 @@ nav a{margin-left:18px;color:var(--muted);font-size:14px}
 
 .chips{margin:18px 0 4px}.chip{display:inline-block;color:var(--muted);margin:0 14px 6px 0;font-size:13px}
 .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:720px){.top-grid{grid-template-columns:1fr}.hero{padding:24px}}
+.mag-card,.source-item,.source-dot{transition:background-color .14s ease-out,color .14s ease-out}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .card h3{margin:8px 0 6px;font-size:19px;font-weight:600;word-break:break-word}.card h3 a{color:var(--text)}
 .card .desc{font-size:15px;margin:8px 0 14px}
@@ -538,7 +562,7 @@ function page(title, body, prefix = '') {
 <header><div class="brand">Repository <span>Of The Day</span></div>
 <nav><a href="${prefix}index.html">今日精选</a><a href="${prefix}skills/index.html">Skills</a><a href="${prefix}papers/index.html">Papers</a><a href="${prefix}blog/index.html">Blog 双语对照</a><a href="${prefix}archive.html">往期归档</a><a class="rss" href="${prefix}feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
 ${body}
-<footer>由 GitHub Actions 每日自动生成 · 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
+<footer>由 GitHub Actions 自动生成（workflow v3 启用后每小时查 Blog 新文章，今日精选同日复用）· 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
 </div><script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
 document.getElementById('th-dark').setAttribute('aria-pressed',t==='dark');
 document.getElementById('th-light').setAttribute('aria-pressed',t==='light');
@@ -558,28 +582,41 @@ function anomalyHtml(r) {
     ? '<span class="warn">异常量级 · 需人工核验</span>' : '';
 }
 
+// 刊头 + 来源行：杂志节奏的入口层，只做导航与层级，不承载数据口径
+function mastheadHtml() {
+  const sources = [
+    ['T', 'Trending', '#today'], ['B', 'Blog', '#blog'], ['S', 'Skills', '#skills'],
+    ['P', 'Papers', '#papers'], ['H', '历史爆款', '#history'],
+  ];
+  return `<div class="masthead">
+<p class="kicker">REPOSITORY OF THE DAY · ${today}</p>
+<h1 class="mast-title">今日信息流</h1>
+<p class="mast-sub">今日正在涨的项目、各厂商 Blog 新文章、Skills 与 Papers，按来源排成一期杂志；口径与数据源在各栏目标明，历史爆款榜保留行式表格对照。</p>
+<nav class="source-row" aria-label="本期来源">${sources.map(([initial, label, href]) =>
+    `<a class="source-item" href="${href}"><span class="source-dot" aria-hidden="true">${initial}</span><span>${label}</span></a>`).join('')}</nav>
+</div>`;
+}
+
 function todayHeroHtml() {
   if (fallback || !todayTop.length) {
-    return `<p class="date">${today} · 今日精选 REPOSITORY OF THE DAY</p>
+    return `<section id="today"><div class="section-head"><p class="kicker">GITHUB TRENDING · ${today}</p><h2>今日精选</h2></div>
 <article class="hero"><span class="badge">示例数据 · Trending 与快照均暂不可用</span>
-<p class="desc">今日真实日增量数据源暂时不可用，未编造精选结果。请稍后刷新，或查看下方历史爆款榜。</p></article>`;
+<p class="desc">今日真实日增量数据源暂时不可用，未编造精选结果。请稍后刷新，或查看下方历史爆款榜。</p></article></section>`;
   }
   const [first, ...rest] = todayTop;
   const sourceNote = todaySource === 'snapshot'
     ? '数据源：自建快照差值（Trending 暂不可用时顶替）'
     : '数据源：GitHub Trending 日榜「stars today」真实当日增量';
-  const card = (r, i) => `<article class="card">
-<div class="medal">#${i + 1} · 今日 +${fmtFull(r.todayStars)} stars</div>
-<div class="owner" style="margin-top:10px">${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="${esc(r.owner)}">` : ''}<span>${esc(r.owner)}</span></div>
-<h3><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
-<p class="desc">${esc(r.description || '（该仓库未填写描述）')}</p>
-<div class="stats"><span>总 stars <b>${fmt(r.stars)}</b></span><span>forks <b>${fmt(r.forks)}</b></span>${langHtml(r)}${r.license ? `<span>${esc(r.license)}</span>` : ''}</div>
+  const card = (r, i) => `<article class="mag-card">
+<p class="src-line">${esc(r.owner)} · #${i + 1} · 今日 +${fmtFull(r.todayStars)} stars</p>
+<h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
+<p class="mag-summary">${esc(r.description || '（该仓库未填写描述）')}</p>
+<p class="mag-meta">总 stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license ? ` · ${esc(r.license)}` : ''}</p>
 </article>`;
   return `
-<p class="date">${today} · 今日精选 REPOSITORY OF THE DAY · 前三</p>
+<section id="today" style="margin-top:8px"><div class="section-head"><p class="kicker">GITHUB TRENDING · ${today}</p><h2>今日精选 · 前三</h2></div>
 <article class="hero">
-<div class="medal">#1 · 今日 <span class="today-stars">+${fmtFull(first.todayStars)} stars</span></div>
-<div class="owner" style="margin-top:12px">${first.avatarUrl ? `<img src="${esc(first.avatarUrl)}" alt="${esc(first.owner)}">` : ''}<span>${esc(first.owner)}</span></div>
+<p class="src-line">${esc(first.owner)} · #1 · 今日 <span class="today-stars">+${fmtFull(first.todayStars)} stars</span></p>
 <h1><a href="${esc(first.htmlUrl)}">${esc(first.fullName)}</a>${anomalyHtml(first)}</h1>
 <p class="desc">${esc(first.description || '（该仓库未填写描述）')}</p>
 <div class="stats">
@@ -589,7 +626,7 @@ ${langHtml(first)}${first.license ? `<span>${esc(first.license)}</span>` : ''}
 <p style="margin-top:18px"><a href="${esc(first.htmlUrl)}">在 GitHub 查看 →</a></p>
 </article>
 <div class="top-grid">${rest.map((r, i) => card(r, i + 1)).join('')}</div>
-<p class="section-note" style="margin-top:14px">${sourceNote}；按今日新增 stars 排序，有描述为门槛，license 仅作优先项。近 ${config.historyExcludeDays} 天进过前三的不重复入选。</p>`;
+<p class="section-note" style="margin-top:14px">${sourceNote}；按今日新增 stars 排序，有描述为门槛，license 仅作优先项。近 ${config.historyExcludeDays} 天进过前三的不重复入选。</p></section>`;
 }
 
 function historicalRowHtml(r, i) {
@@ -610,10 +647,16 @@ const SKILLS_NOTE = `口径：候选池单独查询 agent skills 相关仓库（
 
 function skillsHomeSection() {
   if (!skillsTop.length) return '';
+  const card = (r, i) => `<article class="mag-card">
+<p class="src-line">${esc(r.owner)} · #${i + 1}${r.todayStars ? ` · 今日 +${fmtFull(r.todayStars)} stars` : ''}</p>
+<h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
+<p class="mag-summary">${esc(r.description || '')}</p>
+<p class="mag-meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license && r.license !== 'NOASSERTION' ? ` · ${esc(r.license)}` : ''} · 终身评分 ${r.score}</p>
+</article>`;
   return `
-<section><h2>Skills · 今日前三</h2>
-<p class="section-note">正在流行的 agent skills，每日前十见 <a href="skills/index.html">Skills 页</a>（RSS：<a href="skills.xml">skills.xml</a>）。</p>
-${skillsTop.slice(0, 3).map((r, i) => skillsRowHtml(r, i + 1)).join('')}
+<section id="skills"><div class="section-head"><p class="kicker">AGENT SKILLS</p><h2>Skills · 今日前三</h2>
+<p class="section-note">正在流行的 agent skills，每日前十见 <a href="skills/index.html">Skills 页</a>（RSS：<a href="skills.xml">skills.xml</a>）。</p></div>
+<div class="mag-grid">${skillsTop.slice(0, 3).map(card).join('')}</div>
 </section>`;
 }
 
@@ -661,9 +704,9 @@ let blogArticles = { vendors: [], articles: [] };
 try { blogArticles = await runBlog(config); }
 catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
 
-const indexBody = todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + `
-<section><h2>历史爆款榜</h2>
-<p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p>
+const indexBody = mastheadHtml() + todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + `
+<section id="history"><div class="section-head"><p class="kicker">ALL-TIME · 行式对照表</p><h2>历史爆款榜</h2>
+<p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p></div>
 ${historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p style="color:var(--muted)">今日无历史榜数据。</p>'}
 </section>`;
 

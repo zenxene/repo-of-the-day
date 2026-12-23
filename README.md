@@ -99,15 +99,37 @@ stars ≥ 250,000 的仓库打「异常量级 · 需人工核验」标记，但*
 
 本地单独跑：`node scripts/blog.mjs`（或 `npm run blog`）；`node scripts/generate.mjs` 会集成调用，blog 失败不拖垮主站。
 
-### 启用自动翻译与每小时监控（需手动两步）
+### 启用每小时监控（workflow v3，无 LLM_API_KEY 可先启用）
 
-workflow 文件由仓库维护者手动管理（GitHub App 无 workflows 写权限）。新版全文在 `docs/workflow-daily-v3.yml`，粘贴替换 `.github/workflows/daily.yml`。与旧版差异：
+workflow 文件无法由云端推送（GitHub App 无 workflows 写权限），粘贴文本已备好：
+`docs/workflow-daily-v3.yml` 全文粘贴替换 `.github/workflows/daily.yml`
+（GitHub 网页编辑或本地 git 提交），提交到 main 即生效，push 本身触发一次运行验证。
+现行远端 daily.yml 只有每日 `37 1 * * *` 一条 cron、回提交只含 `data/history.json`，
+v3 与之差异：
 
-1. cron 增加每小时 `17 * * * *`（查 blog 新文章；今日精选同日复用，不会一天内换人），保留每日 01:00 UTC。
-2. 生成步注入 `LLM_API_KEY`（Secrets）与 `LLM_BASE_URL` / `LLM_MODEL`（Variables，可留空用默认）。
-3. 回提交从只 `data/history.json` 扩为 `data/history.json data/blog`（译文缓存沉淀回仓库）。
+1. cron 增加小时级 `17 1-23 * * *`（UTC 每小时 :17 查各厂商 Blog 新文章；
+   今日精选同日复用，不会一天内换人）。不含 00 时，避免在每日选精选之前
+   抢先生成新一天榜单；每日 `37 1 * * *` 保留为精选兜底。GitHub schedule
+   可能延迟（小时级延迟可接受，整轮不触发才是故障）。
+2. 生成步注入 `LLM_API_KEY`（Secrets）与 `LLM_BASE_URL` / `LLM_MODEL`
+   （Variables，可留空用默认）。**未配置时为空字符串，生成器自动降级、不崩溃。**
+3. 回提交从只 `data/history.json` 扩为 `data/history.json data/blog`
+   （新文章原文/译文缓存沉淀回仓库，小时级运行才不会重复抓取丢失）。
 
-Secrets 配置：仓库 **Settings → Secrets and variables → Actions** → New repository secret 建 `LLM_API_KEY`；可选在 Variables 建 `LLM_BASE_URL` / `LLM_MODEL`。不配 key 也能上线，只是 blog 文章显示「待翻译」原文页。
+**无 `LLM_API_KEY` 的翻译/摘要降级方案**（可先启用小时级、后补 key）：
+
+| 环节 | 无 key 时 | 补配 key 后 |
+|---|---|---|
+| Blog 抓取与发布 | 照常每小时上站 | 不变 |
+| 新文章正文 | 原文发布，标「待翻译」，文章页默认 EN | 下一轮自动补翻为段落级双语对照 |
+| 首页卡片标题/摘要 | 回退英文原文，栏目注明显式说明降级中 | 显示中文标题/摘要，英文标题小字保留 |
+| 已缓存译文 | 照常双语显示（`data/blog` 缓存） | 不变，只翻一次 |
+| Qwen 摘要对照 | 官方中文 RSS，照常双语 | 不变，不走机器翻译 |
+| 摘要生成 | 官方摘要或正文首段抽取，不依赖 LLM，不编造中文摘要 | 摘要译文随标题一并翻译 |
+
+补配方式：仓库 **Settings → Secrets and variables → Actions** → New repository
+secret 建 `LLM_API_KEY`；可选在 Variables 建 `LLM_BASE_URL` / `LLM_MODEL`。
+补配后无需再改 workflow，pending 文章在下一轮小时级运行自动补翻。
 
 ## 架构
 
@@ -126,10 +148,11 @@ dist/                  生成产物：index.html / archive.html / feed.xml / ski
                        blog/index.html（默认 Claude）/ blog/<vendor>/index.html /
                        blog/<vendor>/<slug>.html / blog/<vendor>/feed.xml /
                        blog/more/index.html / data.json / 404.html
-.github/workflows/daily.yml   cron 每日 01:00 UTC + 手动触发 + push main
+.github/workflows/daily.yml   现行：cron 每日 01:37 UTC + 手动触发 + push main；
+                               v3 粘贴启用后增加小时级 17 1-23（见上）
 ```
 
-流程：Actions 运行生成器 → 回提交 `history.json`（`[skip ci]` 防循环触发）→ `upload-pages-artifact` + `deploy-pages` 发布 `dist/`。快照已合并进 `history.json`，workflow 无需改动。
+流程：Actions 运行生成器 → 回提交 `history.json`（v3 另含 `data/blog`，`[skip ci]` 防循环触发）→ `upload-pages-artifact` + `deploy-pages` 发布 `dist/`。快照已合并进 `history.json`。
 
 ## 本地运行
 

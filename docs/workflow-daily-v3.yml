@@ -1,9 +1,28 @@
+# Repository Of The Day — workflow v3（小时级 Blog 监控 + 每日精选）
+#
+# 启用方式（GitHub App 无 workflows 写权限，云端无法直接推送此文件）：
+#   把本文件全文粘贴替换 .github/workflows/daily.yml（GitHub 网页编辑或本地
+#   git 提交均可），提交到 main 后即生效；push 本身会触发一次运行验证。
+#
+# 无 LLM_API_KEY 也可先启用，翻译/摘要降级方案：
+#   - 小时级抓取与发布照常：各厂商 Blog 新文章每小时内上站，今日精选同日复用不换人。
+#   - 新文章以原文发布并标「待翻译」（文章页默认 EN），首页卡片标题/摘要回退英文原文。
+#   - 已缓存译文（data/blog）与 Qwen 官方中文摘要不受影响，照常双语显示。
+#   - 摘要本身来自官方摘要或正文首段抽取，不依赖 LLM，不编造中文摘要。
+#   - 之后在 Settings → Secrets and variables → Actions 建 secret LLM_API_KEY
+#     （可选 Variables：LLM_BASE_URL / LLM_MODEL，留空用默认），下一轮运行
+#     自动补翻 pending 文章，译文按段落哈希缓存、只翻一次，无需改 workflow。
+#
+# cron 说明：小时级 17 1-23（UTC）查 Blog 新文章；不含 00 时，避免在每日
+# 01:00 UTC 选今日精选之前抢先生成新一天榜单。每日 37 1 为精选兜底
+# （与现行 daily.yml 一致，避开整点调度拥堵）。GitHub schedule 可能延迟，
+# 延迟可接受、整轮不触发才是故障。
 name: Repository Of The Day
 
 on:
   schedule:
-    - cron: "17 * * * *" # 每小时检查各厂商 Blog 新文章（今日精选同日复用，不换人）
-    - cron: "0 1 * * *" # 每日 01:00 UTC（北京时间 09:00）生成今日精选
+    - cron: "17 1-23 * * *" # 每小时 :17 查各厂商 Blog 新文章（今日精选同日复用）
+    - cron: "37 1 * * *" # 每日 01:37 UTC（北京时间 09:37）生成今日精选（兜底）
   workflow_dispatch:
   push:
     branches: [main]
@@ -33,6 +52,7 @@ jobs:
       - name: 生成今日精选、历史爆款榜与 Blog 双语对照（多厂商）
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 未配置时为空字符串，生成器自动降级为原文+「待翻译」，不崩溃
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}

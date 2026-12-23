@@ -422,10 +422,17 @@ export const PAPERS_NOTE = '口径：候选池为 arXiv cs.AI / cs.CL / cs.LG / 
 
 export function papersHomeSection(papersTop, esc, fmtFull) {
 if (!papersTop?.length) return '';
+// 首页杂志卡：来源行（arXiv·日期·评分）+ 大标题 + 推荐原因；Papers 页保留行式对照表
+const card = (p, i) => `<article class="mag-card">
+<p class="src-line">arXiv:${esc(p.arxivId)}${p.publishedAt ? ` · ${esc(String(p.publishedAt).slice(0, 10))}` : ''} · #${i + 1} · 评分 ${p.score}${p.manual ? ' · 人工纳入' : ''}</p>
+<h3 class="mag-title"><a href="${esc(p.url)}">${esc(p.title)}</a>${p.anomaly ? '<span class="warn">异常量级 · 需人工核验</span>' : ''}</h3>
+<p class="mag-summary">${esc(p.reason)}</p>
+<p class="mag-meta">信号：${esc(papersSignalText(p, fmtFull))}</p>
+</article>`;
 return `
-<section><h2>Papers · 文献推荐前三</h2>
-<p class="section-note">每日文献推荐，每日前五见 <a href="papers/index.html">Papers 页</a>（RSS：<a href="papers.xml">papers.xml</a>）。</p>
-${papersTop.slice(0, 3).map((p, i) => papersRowHtml(p, i + 1, esc, fmtFull)).join('')}
+<section id="papers"><div class="section-head"><p class="kicker">ARXIV · SEMANTIC SCHOLAR</p><h2>Papers · 文献推荐前三</h2>
+<p class="section-note">每日文献推荐，每日前五见 <a href="papers/index.html">Papers 页</a>（RSS：<a href="papers.xml">papers.xml</a>）。</p></div>
+<div class="mag-grid">${papersTop.slice(0, 3).map(card).join('')}</div>
 </section>`;
 }
 

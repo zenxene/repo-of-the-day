@@ -12,7 +12,12 @@
 //
 // 缓存：data/blog/<vendor>/<slug>.json（原文+元数据+译文，段落对齐、只翻一次、
 // 原文微调按段落哈希复用译文）。旧版 Claude 缓存 data/blog/<slug>.json 仍可读作迁移兜底。
-// 翻译：OpenAI 兼容接口 env LLM_API_KEY / LLM_BASE_URL / LLM_MODEL；无 key 不崩溃，标「待翻译」。
+// 翻译：OpenAI 兼容接口 env LLM_API_KEY / LLM_BASE_URL / LLM_MODEL。
+// 无 LLM_API_KEY 时的降级（workflow v3 小时级启用可先不配 key）：
+//   抓取/发布照常每小时进行；新文章以原文发布并标「待翻译」（文章页默认 EN），
+//   首页卡片标题/摘要回退英文原文；已缓存译文与 Qwen 官方中文摘要不受影响；
+//   摘要本身为官方摘要或正文首段抽取（deriveSummary），不依赖 LLM，不编造中文摘要。
+//   之后补配 key，下一轮运行自动补翻 pending 文章（译文按段落哈希缓存，只翻一次）。
 // 页面：dist/blog/index.html（默认 Claude）+ dist/blog/<vendor>/index.html（顶部厂商 Tab，全宽列表）
 //       + dist/blog/<vendor>/<slug>.html（与首页同设计语言，单栏流式排版，中/双语/EN 切换）+ dist/blog/more/index.html
 //       + 旧 Claude 文章 URL dist/blog/<slug>.html 重定向页兼容。
@@ -772,7 +777,9 @@ function redirectPage(target, label) {
 // ---------- 主入口 ----------
 export async function runBlog(config) {
   const blogCfg = config.blog ?? {};
-  if (blogCfg.enabled === false) return { vendors: [], articles: [] };
+  if (!process.env.LLM_API_KEY)
+    console.warn('blog: 未配置 LLM_API_KEY，翻译降级为原文+「待翻译」发布（抓取/缓存译文/Qwen 官方中文摘要不受影响，补配 key 后自动补翻）');
+  if (blogCfg.enabled === false) return { vendors: [], articles: [], translationEnabled: !!process.env.LLM_API_KEY };
   const perVendor = blogCfg.perVendor ?? 5;
   const vendorCfg = blogCfg.vendors ?? {};
   const byVendor = new Map();
@@ -821,7 +828,7 @@ export async function runBlog(config) {
   await writeFile(join(ROOT, 'dist/blog.xml'),
     feedXml(config, all, `Blog 双语对照（全部厂商） · ${config.site.title}`, 'blog/'));
   console.log(`blog: 生成 ${VENDORS.length} 厂商列表 + ${all.length} 篇文章页 + 更多页 + blog.xml 总 feed + 每厂商 feed`);
-  return { vendors: VENDORS.map((v) => ({ ...v, articles: byVendor.get(v.id) })), articles: all };
+  return { vendors: VENDORS.map((v) => ({ ...v, articles: byVendor.get(v.id) })), articles: all, translationEnabled: !!process.env.LLM_API_KEY };
 }
 
 // 首页卡片（generate.mjs 调用）：标题后 Tab 按钮，JS 切换各厂商最新 3 篇，默认 Claude
@@ -832,16 +839,21 @@ export function blogHomeSection(blogData, escFn) {
     `<button type="button" class="blog-tab${i === 0 ? ' active' : ''}" data-vendor="${escFn(v.id)}">${escFn(v.label)}</button>`).join('')
     + '<a class="blog-tab" href="blog/more/index.html">更多</a>';
   const panels = vendors.map((v, i) => {
-    const rows = v.articles.slice(0, 3).map((a) => `<div class="row">
-<a class="name" href="blog/${escFn(v.id)}/${escFn(a.slug)}.html">${escFn(a.titleZh || a.title)}</a>${statusBadge(a)}
-<span class="meta">${escFn(a.publishedOn ?? '')}</span>
-<span class="d">${escFn(a.summaryZh || a.summary || '')}</span></div>`).join('')
+    const cards = v.articles.slice(0, 3).map((a) => `<article class="mag-card">
+<p class="src-line">${escFn(v.label)}${a.publishedOn ? ` · ${escFn(a.publishedOn)}` : ''} · ${a.translationStatus === 'translated' ? '已翻译' : a.translationStatus === 'summary' ? '摘要对照' : a.translationStatus === 'partial' ? `部分翻译 ${a.translatedBlocks}/${a.totalBlocks}` : '待翻译'}</p>
+<h3 class="mag-title"><a href="blog/${escFn(v.id)}/${escFn(a.slug)}.html">${escFn(a.titleZh || a.title)}</a></h3>
+${a.titleZh && a.titleZh !== a.title ? `<p class="mag-title-en" lang="en">${escFn(a.title)}</p>` : ''}
+<p class="mag-summary">${escFn(a.summaryZh || a.summary || '')}</p>
+<p class="mag-meta"><a href="blog/${escFn(v.id)}/${escFn(a.slug)}.html">双语对照阅读 →</a></p>
+</article>`).join('')
       || '<p class="section-note">暂无文章。</p>';
-    return `<div class="blog-panel" data-vendor="${escFn(v.id)}"${i === 0 ? '' : ' hidden'}>${rows}
-<p class="section-note"><a href="blog/${escFn(v.id)}/index.html">${escFn(v.label)} 全部文章 →</a> · <a href="blog/${escFn(v.id)}/feed.xml">${escFn(v.label)} RSS</a></p></div>`;
+    return `<div class="blog-panel" data-vendor="${escFn(v.id)}"${i === 0 ? '' : ' hidden'}><div class="mag-grid">${cards}</div>
+<p class="section-note" style="margin-top:14px"><a href="blog/${escFn(v.id)}/index.html">${escFn(v.label)} 全部文章 →</a> · <a href="blog/${escFn(v.id)}/feed.xml">${escFn(v.label)} RSS</a></p></div>`;
   }).join('');
-  return `<section><h2>Blog 双语对照 <span class="tabs">${tabs}</span></h2>
-<p class="section-note">Claude / ChatGPT / DeepSeek / DeepMind / Qwen 官方 Blog，段落级中英对照（非官方翻译；Qwen 为摘要对照）。<a href="blog/index.html">进入 Blog →</a> · <a href="blog.xml">Blog 总 RSS</a></p>
+  const degradeNote = blogData?.translationEnabled ? ''
+    : '当前未配置翻译密钥（LLM_API_KEY）：新文章先以原文发布并标「待翻译」，标题/摘要回退英文；已缓存译文与 Qwen 官方中文摘要照常显示，补配密钥后自动补翻。';
+  return `<section id="blog"><div class="section-head"><p class="kicker">VENDOR BLOGS · 双语对照</p><h2>Blog 双语对照 <span class="tabs">${tabs}</span></h2>
+<p class="section-note">Claude / ChatGPT / DeepSeek / DeepMind / Qwen 官方 Blog，段落级中英对照（非官方翻译；Qwen 为摘要对照）。${degradeNote}<a href="blog/index.html">进入 Blog →</a> · <a href="blog.xml">Blog 总 RSS</a></p></div>
 ${panels}
 <style>.blog-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer;font-family:inherit}
 .blog-tab:hover{background:var(--panel2);color:var(--text);text-decoration:none}
