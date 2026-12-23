@@ -550,7 +550,71 @@ nav a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 `;
 
-function page(title, body, prefix = '') {
+
+// 首页 WepSeed 复刻层（maintainer 2026-12-23 裁定：首页按 WepSeed 原版复刻，不再 quiet 化；
+// 参数取自 WepSeed Views.swift Home/Dock：浅底 0.975、New 68 heavy、头像 56+环+粉点、
+// 黑 hero 323 高右图 432 渐变、三列卡 0.945 底圆角 16、毛玻璃 Dock。内页仍走上方 quiet 法则。）
+const HOME_CSS = `
+body.ws-home{background:#f9f9f9;color:#141414}
+.ws-home .wrap{max-width:1056px;padding:0 54px 110px}
+.ws-home a{color:#141414}
+.ws-home .masthead{margin:0}
+.ws-home .ws-new{font-size:68px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:62px 0 26px}
+.ws-home .ws-feeds{display:grid;grid-template-columns:repeat(8,84px);gap:24px 28px;margin:0 0 44px -8px}
+.ws-home .ws-feed{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#141414;text-align:center}
+.ws-home .ws-feed:hover{text-decoration:none}
+.ws-home .ws-ring{position:relative;padding:5px;border:1.5px solid rgba(0,0,0,.8);border-radius:50%;line-height:0}
+.ws-home .ws-feed.read{color:#8a8a8a}
+.ws-home .ws-feed.read .ws-ring{border-color:rgba(0,0,0,.1)}
+.ws-home .ws-avatar{width:56px;height:56px;border-radius:50%;background:#2b2b2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.ws-home .ws-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ff2d55}
+.ws-home section{margin-top:52px}
+.ws-home .section-head h2{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.ws-home .kicker{color:#8a8a8a;letter-spacing:.5px}
+.ws-home .section-note{color:#8a8a8a}
+.ws-home .section-note a{color:#141414;text-decoration:underline}
+.ws-home .hero{position:relative;background:#000;color:#fff;border:0;border-radius:20px;padding:0;height:323px;overflow:hidden}
+.ws-home .ws-hero-img{position:absolute;top:0;right:0;width:432px;height:100%;object-fit:contain;padding:36px 36px 36px 0}
+.ws-home .ws-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 50%,rgba(0,0,0,0) 100%)}
+.ws-home .ws-hero-body{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:40px;max-width:600px}
+.ws-home .hero .src-line{color:#fff;opacity:.8;font-size:13px}
+.ws-home .hero h1{font-size:34px;font-weight:700;line-height:1.25;letter-spacing:0;margin:auto 0 0}
+.ws-home .hero h1 a{color:#fff}
+.ws-home .hero .desc{font-size:14px;color:#fff;opacity:.65;margin:24px 0 0;line-height:1.6}
+.ws-home .hero .stats{color:#fff;opacity:.8;font-size:13px;margin-top:16px;gap:16px}
+.ws-home .hero .stats b{color:#fff}
+.ws-home .hero .today-stars{color:#fff}
+.ws-home .hero .warn{color:#fff;opacity:.7}
+.ws-home .mag-grid{gap:26px}
+.ws-home .top-grid{gap:26px;margin-top:26px}
+.ws-home .mag-card{background:#f1f1f1;border:0;border-radius:16px;padding:25px;gap:12px;overflow:hidden}
+.ws-home .mag-card:hover{background:#ececec}
+.ws-home .mag-card.ws-img-card{padding:0}
+.ws-home .ws-card-img{width:100%;height:198px;object-fit:contain;background:#e9e9e9;padding:28px;display:block}
+.ws-home .ws-card-body{padding:25px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ws-home .src-line{color:#8a8a8a;font-size:12px}
+.ws-home .mag-title{font-size:20px;font-weight:600;line-height:1.4}
+.ws-home .mag-title a{color:#141414}
+.ws-home .mag-title-en{color:#8a8a8a}
+.ws-home .mag-summary{color:#8a8a8a;font-size:14px;line-height:1.75}
+.ws-home .mag-meta{color:#8a8a8a;font-size:12px}
+.ws-home .mag-meta a{color:#141414;text-decoration:underline}
+.ws-home .row{background:#f1f1f1;border:0;border-radius:16px;padding:20px 25px}
+.ws-home .row .name{color:#141414}
+.ws-home .blog-tab{background:#f1f1f1;border-color:transparent;color:#8a8a8a}
+.ws-home .blog-tab:hover{background:#ececec;color:#141414}
+.ws-home .blog-tab.active{background:rgba(0,0,0,.07);color:#141414}
+.ws-home footer{border-top:0;color:#8a8a8a}
+.ws-home footer a{color:#141414;text-decoration:underline}
+.ws-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:50;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(249,249,249,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.ws-dock a{font-size:13px;color:#141414;padding:0 17px;height:36px;display:flex;align-items:center;border-radius:999px}
+.ws-dock a:hover{text-decoration:none;background:rgba(0,0,0,.05)}
+.ws-dock a.active{font-weight:600;background:rgba(0,0,0,.07)}
+@media(max-width:900px){.ws-home .wrap{padding:0 20px 110px}.ws-home .ws-feeds{grid-template-columns:repeat(5,1fr);margin-left:0}.ws-home .ws-hero-img{width:60%;opacity:.45}.ws-home .hero h1{font-size:28px}}
+@media(max-width:560px){.ws-home .ws-new{font-size:52px;margin-top:40px}.ws-home .ws-feeds{grid-template-columns:repeat(4,1fr)}.ws-home .hero{height:auto;min-height:323px}.ws-home .ws-hero-body{padding:28px}}
+`;
+
+function page(title, body, prefix = '', opts = {}) {
   return `<!DOCTYPE html>
 <html lang="${esc(config.site.language)}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -558,17 +622,17 @@ function page(title, body, prefix = '') {
 <meta name="description" content="${esc(config.site.subtitle)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="${prefix}feed.xml">
 <script>try{var t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');if(t)document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
-<style>${CSS}</style></head><body><div class="wrap">
-<header><div class="brand">Repository <span>Of The Day</span></div>
-<nav><a href="${prefix}index.html">今日精选</a><a href="${prefix}skills/index.html">Skills</a><a href="${prefix}papers/index.html">Papers</a><a href="${prefix}blog/index.html">Blog 双语对照</a><a href="${prefix}archive.html">往期归档</a><a class="rss" href="${prefix}feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>
+<style>${CSS}${opts.home ? HOME_CSS : ''}</style></head><body${opts.home ? ' class="ws-home"' : ''}><div class="wrap">
+${opts.home ? '' : `<header><div class="brand">Repository <span>Of The Day</span></div>
+<nav><a href="${prefix}index.html">今日精选</a><a href="${prefix}skills/index.html">Skills</a><a href="${prefix}papers/index.html">Papers</a><a href="${prefix}blog/index.html">Blog 双语对照</a><a href="${prefix}archive.html">往期归档</a><a class="rss" href="${prefix}feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>`}
 ${body}
-<footer>由 GitHub Actions 自动生成（workflow v3 启用后每小时查 Blog 新文章，今日精选同日复用）· 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}</footer>
-</div><script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
-document.getElementById('th-dark').setAttribute('aria-pressed',t==='dark');
-document.getElementById('th-light').setAttribute('aria-pressed',t==='light');
+<footer>由 GitHub Actions 自动生成（workflow v3 启用后每小时查 Blog 新文章，今日精选同日复用）· 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}${opts.home ? `<br><a href="index.html">今日精选</a> · <a href="skills/index.html">Skills</a> · <a href="papers/index.html">Papers</a> · <a href="blog/index.html">Blog 双语对照</a> · <a href="archive.html">往期归档</a> · <a href="feed.xml">RSS 订阅</a>` : ''}</footer>
+</div>${opts.home ? `<nav class="ws-dock" aria-label="主导航"><a class="active" href="#today" title="今日精选">New</a><a href="archive.html" title="往期归档">ME</a><a href="blog/index.html" title="Blog 双语对照">Explore</a><a href="#history" title="历史爆款榜">Set</a></nav>` : ''}<script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
+var bd=document.getElementById('th-dark'),bl=document.getElementById('th-light');if(bd)bd.setAttribute('aria-pressed',t==='dark');
+if(bl)bl.setAttribute('aria-pressed',t==='light');
 try{localStorage.setItem('rotd-theme',t)}catch(e){}}
-document.getElementById('th-dark').onclick=function(){set('dark')};
-document.getElementById('th-light').onclick=function(){set('light')};
+if(bd)bd.onclick=function(){set('dark')};
+if(bl)bl.onclick=function(){set('light')};
 var t='dark';try{t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme')||'dark'}catch(e){}
 set(t==='light'?'light':'dark');})();</script></body></html>`;
 }
@@ -584,46 +648,56 @@ function anomalyHtml(r) {
 
 // 刊头 + 来源行：杂志节奏的入口层，只做导航与层级，不承载数据口径
 function mastheadHtml() {
-  const sources = [
-    ['T', 'Trending', '#today'], ['B', 'Blog', '#blog'], ['S', 'Skills', '#skills'],
-    ['P', 'Papers', '#papers'], ['H', '历史爆款', '#history'],
+  // WepSeed Home 复刻：68 heavy「New」+ 来源头像行（56 圆头像+环+粉色未读点，8 列网格）
+  const feeds = [
+    ['T', 'Trending', '#today', true], ['C', 'Claude', 'blog/claude/index.html', true],
+    ['C', 'ChatGPT', 'blog/chatgpt/index.html', true], ['D', 'DeepSeek', 'blog/deepseek/index.html', true],
+    ['D', 'DeepMind', 'blog/deepmind/index.html', true], ['Q', 'Qwen', 'blog/qwen/index.html', true],
+    ['S', 'Skills', '#skills', true], ['P', 'Papers', '#papers', true],
+    ['历', '历史爆款', '#history', false], ['往', '往期归档', 'archive.html', false],
   ];
   return `<div class="masthead">
-<p class="kicker">REPOSITORY OF THE DAY · ${today}</p>
-<h1 class="mast-title">今日信息流</h1>
-<p class="mast-sub">今日正在涨的项目、各厂商 Blog 新文章、Skills 与 Papers，按来源排成一期杂志；口径与数据源在各栏目标明，历史爆款榜保留行式表格对照。</p>
-<nav class="source-row" aria-label="本期来源">${sources.map(([initial, label, href]) =>
-    `<a class="source-item" href="${href}"><span class="source-dot" aria-hidden="true">${initial}</span><span>${label}</span></a>`).join('')}</nav>
+<h1 class="ws-new">New</h1>
+<nav class="ws-feeds" aria-label="本期来源">${feeds.map(([initial, label, href, unread]) =>
+    `<a class="ws-feed${unread ? '' : ' read'}" href="${href}"><span class="ws-ring"><span class="ws-avatar" aria-hidden="true">${initial}</span>${unread ? '<span class="ws-dot" aria-hidden="true"></span>' : ''}</span><span>${label}</span></a>`).join('')}</nav>
 </div>`;
 }
 
 function todayHeroHtml() {
   if (fallback || !todayTop.length) {
     return `<section id="today"><div class="section-head"><p class="kicker">GITHUB TRENDING · ${today}</p><h2>今日精选</h2></div>
-<article class="hero"><span class="badge">示例数据 · Trending 与快照均暂不可用</span>
-<p class="desc">今日真实日增量数据源暂时不可用，未编造精选结果。请稍后刷新，或查看下方历史爆款榜。</p></article></section>`;
+<article class="hero"><div class="ws-hero-shade"></div><div class="ws-hero-body"><p class="src-line">示例数据 · Trending 与快照均暂不可用</p>
+<h1>今日精选暂不可用</h1>
+<p class="desc">今日真实日增量数据源暂时不可用，未编造精选结果。请稍后刷新，或查看下方历史爆款榜。</p></div></article></section>`;
   }
   const [first, ...rest] = todayTop;
   const sourceNote = todaySource === 'snapshot'
     ? '数据源：自建快照差值（Trending 暂不可用时顶替）'
     : '数据源：GitHub Trending 日榜「stars today」真实当日增量';
-  const card = (r, i) => `<article class="mag-card">
+  const card = (r, i) => `<article class="mag-card ws-img-card">
+<img class="ws-card-img" src="https://github.com/${esc(r.owner)}.png?size=600" alt="" loading="lazy">
+<div class="ws-card-body">
 <p class="src-line">${esc(r.owner)} · #${i + 1} · 今日 +${fmtFull(r.todayStars)} stars</p>
 <h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="mag-summary">${esc(r.description || '（该仓库未填写描述）')}</p>
 <p class="mag-meta">总 stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license ? ` · ${esc(r.license)}` : ''}</p>
+</div>
 </article>`;
   return `
-<section id="today" style="margin-top:8px"><div class="section-head"><p class="kicker">GITHUB TRENDING · ${today}</p><h2>今日精选 · 前三</h2></div>
+<section id="today" style="margin-top:18px" aria-label="今日精选 · 前三">
 <article class="hero">
-<p class="src-line">${esc(first.owner)} · #1 · 今日 <span class="today-stars">+${fmtFull(first.todayStars)} stars</span></p>
+<img class="ws-hero-img" src="https://github.com/${esc(first.owner)}.png?size=864" alt="">
+<div class="ws-hero-shade"></div>
+<div class="ws-hero-body">
+<p class="src-line">${esc(first.owner)}&nbsp;&nbsp;&nbsp;&nbsp;今日 +${fmtFull(first.todayStars)} stars · #1</p>
 <h1><a href="${esc(first.htmlUrl)}">${esc(first.fullName)}</a>${anomalyHtml(first)}</h1>
 <p class="desc">${esc(first.description || '（该仓库未填写描述）')}</p>
 <div class="stats">
 <span>总 stars <b>${fmt(first.stars)}</b></span><span>forks <b>${fmt(first.forks)}</b></span>
 ${langHtml(first)}${first.license ? `<span>${esc(first.license)}</span>` : ''}
+<span><a href="${esc(first.htmlUrl)}" style="color:#fff;text-decoration:underline">在 GitHub 查看 →</a></span>
 </div>
-<p style="margin-top:18px"><a href="${esc(first.htmlUrl)}">在 GitHub 查看 →</a></p>
+</div>
 </article>
 <div class="top-grid">${rest.map((r, i) => card(r, i + 1)).join('')}</div>
 <p class="section-note" style="margin-top:14px">${sourceNote}；按今日新增 stars 排序，有描述为门槛，license 仅作优先项。近 ${config.historyExcludeDays} 天进过前三的不重复入选。</p></section>`;
@@ -647,11 +721,14 @@ const SKILLS_NOTE = `口径：候选池单独查询 agent skills 相关仓库（
 
 function skillsHomeSection() {
   if (!skillsTop.length) return '';
-  const card = (r, i) => `<article class="mag-card">
+  const card = (r, i) => `<article class="mag-card ws-img-card">
+<img class="ws-card-img" src="https://github.com/${esc(r.owner)}.png?size=600" alt="" loading="lazy">
+<div class="ws-card-body">
 <p class="src-line">${esc(r.owner)} · #${i + 1}${r.todayStars ? ` · 今日 +${fmtFull(r.todayStars)} stars` : ''}</p>
 <h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="mag-summary">${esc(r.description || '')}</p>
 <p class="mag-meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license && r.license !== 'NOASSERTION' ? ` · ${esc(r.license)}` : ''} · 终身评分 ${r.score}</p>
+</div>
 </article>`;
   return `
 <section id="skills"><div class="section-head"><p class="kicker">AGENT SKILLS</p><h2>Skills · 今日前三</h2>
@@ -765,7 +842,7 @@ ${items}
 // ---------- 输出 ----------
 await mkdir(join(ROOT, 'dist/skills'), { recursive: true });
 await mkdir(join(ROOT, 'dist/papers'), { recursive: true });
-await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '今日精选', indexBody));
+await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '今日精选', indexBody, '', { home: true }));
 await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody));
 await writeFile(join(ROOT, 'dist/skills/index.html'), page('Skills 榜', skillsPageBody(), '../'));
 await writeFile(join(ROOT, 'dist/skills.xml'), skillsFeedXml());

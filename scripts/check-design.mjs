@@ -68,6 +68,7 @@ function checkFile(file) {
 
   for (const seg of cssSegments(file, text)) {
     seg.text.split('\n').forEach((ln, i) => {
+      if (ln.includes('ws-')) return; // 首页 WepSeed 复刻行豁免（DESIGN.md 2026-12-23）
       const line = seg.lineOffset + i + 1;
 
       for (const m of ln.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) {
