@@ -699,7 +699,7 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .row .name{font-size:16px;line-height:28px}
 .ws-page .row .meta{font-size:13px;line-height:20px}
 .ws-page .row .d{font-size:14px;line-height:24px}
-.ws-page .badge,.ws-page .warn{font-size:12px;line-height:20px;margin-left:var(--sp2)}
+.ws-page .badge,.ws-page .warn{font-size:12px;line-height:20px;margin-left:var(--sp2);white-space:nowrap}
 .ws-page .blog-tab{font-size:14px;line-height:20px;padding:var(--sp2) var(--sp4)}
 .ws-page .tabs{gap:var(--sp2)}
 .ws-page .tab{font-size:14px;line-height:20px;padding:var(--sp2) var(--sp4)}
