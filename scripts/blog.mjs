@@ -720,10 +720,21 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page article.body table{font-size:14px;line-height:24px}
 .ws-page article.body th,.ws-page article.body td{padding:var(--sp3) var(--sp4)}
 .ws-page p.lang-en.secondary{margin-top:calc(-1*var(--sp2))}
+
+/* UI/UX 修复（2026-12-23）：与主站同一顶栏单行、去 kicker 堆叠 */
+.ws-page .wrap{max-width:1120px}
+.topbar{flex-wrap:nowrap;gap:var(--sp4);padding:var(--sp2) var(--sp4)}
+.topbar .brand{white-space:nowrap;flex:none}
+.topnav{flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{white-space:nowrap;padding:var(--sp2) 6px;flex:none;font-size:13px}
+.ws-page .controls{margin:var(--sp5) 0 0}
+.ws-page .tabs{margin:var(--sp4) 0}
+@media(max-width:860px){.topbar{flex-wrap:wrap}.topnav{order:3;flex-basis:100%}}
 `;
 function topbarHtml(rootPrefix) {
   return `<header class="topbar"><a class="brand" href="${rootPrefix}index.html">Repo of the Day</a>`
-    + `<nav class="topnav" aria-label="主导航"><a href="${rootPrefix}index.html#today">今日精选</a><a class="active" href="${rootPrefix}blog/index.html">Blog</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${rootPrefix}papers/index.html">Papers</a><a href="${rootPrefix}archive.html">往期</a><a href="${rootPrefix}collection.html">我的收藏</a><a href="${rootPrefix}compare.html">项目对比</a><a href="${rootPrefix}trends.html">趋势</a></nav></header>`;
+    + `<nav class="topnav" aria-label="主导航"><a href="${rootPrefix}index.html#today">今日精选</a><a class="active" href="${rootPrefix}blog/index.html">Blog</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${rootPrefix}papers/index.html">Papers</a><a href="${rootPrefix}history.html">历史爆款</a><a href="${rootPrefix}archive.html">往期</a><a href="${rootPrefix}collection.html">我的收藏</a><a href="${rootPrefix}compare.html">项目对比</a><a href="${rootPrefix}trends.html">趋势</a></nav></header>`;
 }
 
 // 主题/语言：默认与首页一致（深色、中文）；偏好 localStorage 跨页记忆（与首页共用 rotd-theme）。
@@ -807,8 +818,7 @@ function vendorListBody(vendor, articles) {
 <span class="meta">${esc(a.publishedOn ?? '日期未知')}${a.category ? ` · ${esc(a.category)}` : ''}</span>
 ${(a.summaryZh || a.summary) ? `<span class="d lang-zh">${esc(a.summaryZh || a.summary)}</span>` : ''}
 ${a.summary ? `<span class="d lang-en">${esc(a.summary)}</span>` : ''}</a>`).join('');
-  return `<p class="date">BLOG 双语对照</p>
-<div class="tabs" style="margin:24px 0">${vendorTabs(vendor.id, '../')}</div>
+  return `<div class="tabs">${vendorTabs(vendor.id, '../')}</div>
 <p class="meta"><b style="color:var(--text)">${esc(vendor.label)}</b>（${esc(vendor.org)}）：${esc(vendor.note)} 译文非官方，原文见每篇链接。 <a href="feed.xml">${esc(vendor.label)} RSS</a> · <a href="${esc(vendor.home)}">官方 Blog ↗</a></p>
 <div style="margin-top:24px">${rows || '<p class="meta">暂无文章（抓取失败或待接入）。</p>'}</div>`;
 }
@@ -818,8 +828,7 @@ function moreBody() {
 <span class="name">${esc(v.label)}</span><span class="badge">待接入</span>
 <span class="meta">${esc(v.org)} · <a href="${esc(v.home)}">${esc(v.home)}</a></span>
 <span class="d">${esc(v.status)}。接入前不展示任何抓取内容，避免假装有数据。</span></div>`).join('');
-  return `<p class="date">BLOG 双语对照</p>
-<div class="tabs" style="margin:24px 0">${vendorTabs('more', '../')}</div>
+  return `<div class="tabs">${vendorTabs('more', '../')}</div>
 <p class="meta">更多厂商：以下为官方 Blog 入口，尚未接入自动抓取与翻译。</p>
 <div style="margin-top:24px">${rows}</div>`;
 }
@@ -865,8 +874,7 @@ function articleBody(vendor, a) {
   const disclaimerEn = a.summaryOnly
     ? 'Summary only: this vendor renders article bodies with JS, so only the official bilingual RSS title and summary are shown here. See the original for the full text.'
     : `Unofficial translation for study purposes; the original by ${esc(vendor.org)} prevails in case of any discrepancy.`;
-  return `<p class="date">BLOG 双语对照 · ${esc(vendor.label.toUpperCase())} · ${esc(a.publishedOn ?? '')}${a.category ? ` · ${esc(a.category)}` : ''}</p>
-<div class="tabs" style="margin-bottom:16px">${vendorTabs(vendor.id, '../')}</div>
+  return `<p class="date">${esc(vendor.label)} · ${esc(a.publishedOn ?? '')}${a.category ? ` · ${esc(a.category)}` : ''}</p>
 <h1 class="lang-zh">${esc(a.titleZh || a.title)}${a.titleZh ? `<span class="en-sub lang-en">${esc(a.title)}</span>` : ''}</h1>
 <h1 class="lang-en">${esc(a.title)}</h1>
 <p class="meta lang-zh">原文：<a href="${esc(a.url)}">${esc(a.url)}</a> · 翻译状态：${esc(a.translationStatus)}${a.translator ? ` · 译者：${esc(a.translator)}` : ''} · <a href="index.html">← ${esc(vendor.label)} 文章列表</a></p>

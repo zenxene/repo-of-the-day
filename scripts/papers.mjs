@@ -445,8 +445,8 @@ return `
 }
 
 export function papersPageBody(papersTop, papersNote, today, esc, fmtFull, papersCatalog = []) {
-const head = `<p class="section-note">${esc(PAPERS_NOTE)}</p>`
-+ (papersNote? `<p class="section-note">本期数据源说明：${esc(papersNote)}。</p>`: '');
+const head = `<details class="note-fold"><summary>口径说明</summary><p class="section-note">${esc(PAPERS_NOTE)}</p>`
++ (papersNote? `<p class="section-note">本期数据源说明：${esc(papersNote)}。</p>`: '') + '</details>';
 const catalog = papersCatalog?.length ? papersCatalog : (papersTop ?? []);
 if (!catalog.length) {
 return head + '<p style="color:var(--muted)">今日文献数据暂时不可用，未编造推荐。请稍后刷新。</p>';
