@@ -31,7 +31,7 @@ import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (compatible; repository-of-the-day blog mirror)';
-const cleanCdata = (s) => String(s ?? '').replace(/<!\[CDATA\[/g, '').replace(/\]\]>/g, '').trim();
+const cleanCdata = (s) => String(s ?? '').replace(/<!\[CDATA\[/gi, '').replace(/\]\](?:>|&gt;|&#62;|&#x3e;)/gi, '').replace(/&lt;!\[CDATA\[/gi, '').trim();
 const esc = (s) => cleanCdata(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const unesc = (s) => String(s ?? '')
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<!\[CDATA\[/g,'').replace(/\]\]>/g,'')
@@ -970,7 +970,7 @@ export async function runBlog(config) {
   return { vendors: VENDORS.map((v) => ({ ...v, articles: byVendor.get(v.id) })), articles: all, translationEnabled: !!process.env.LLM_API_KEY };
 }
 
-// 首页卡片（generate.mjs 调用）：标题后 Tab 按钮，JS 切换各厂商最新 3 篇，默认 Claude
+// 首页卡片（generate.mjs 调用）：每个厂商精选最新 2 篇；完整文章进入独立 Blog 页面。
 export function blogHomeSection(blogData, escFn) {
   const vendors = blogData?.vendors ?? [];
   if (!vendors.length) return '';
@@ -978,7 +978,7 @@ export function blogHomeSection(blogData, escFn) {
     `<button type="button" class="blog-tab${i === 0 ? ' active' : ''}" data-vendor="${escFn(v.id)}">${escFn(v.label)}</button>`).join('')
     + '<a class="blog-tab" href="blog/more/index.html">更多</a>';
   const panels = vendors.map((v, i) => {
-    const cards = v.articles.slice(0, 3).map((a) => `<article class="mag-card">
+    const cards = v.articles.slice(0, 2).map((a) => `<article class="mag-card">
 <p class="src-line">${escFn(v.label)}${a.publishedOn ? ` · ${escFn(a.publishedOn)}` : ''} · ${a.translationStatus === 'translated' ? '已翻译' : a.translationStatus === 'summary' ? '摘要对照' : a.translationStatus === 'partial' ? `部分翻译 ${a.translatedBlocks}/${a.totalBlocks}` : '待翻译'}</p>
 <h3 class="mag-title"><a href="blog/${escFn(v.id)}/${escFn(a.slug)}.html">${escFn(a.titleZh || a.title)}</a></h3>
 ${a.titleZh && a.titleZh !== a.title ? `<p class="mag-title-en" lang="en">${escFn(a.title)}</p>` : ''}
@@ -990,7 +990,7 @@ ${a.titleZh && a.titleZh !== a.title ? `<p class="mag-title-en" lang="en">${escF
 <p class="section-note" style="margin-top:24px"><a href="blog/${escFn(v.id)}/index.html">${escFn(v.label)} 全部文章 →</a> · <a href="blog/${escFn(v.id)}/feed.xml">${escFn(v.label)} RSS</a></p></div>`;
   }).join('');
   const degradeNote = blogData?.translationEnabled ? ''
-    : '当前未配置翻译密钥（LLM_API_KEY）：新文章先以原文发布并标「待翻译」，标题/摘要回退英文；已缓存译文与 Qwen 官方中文摘要照常显示，补配密钥后自动补翻。';
+    : '翻译服务未配置时，新文章保留原文并明确标记翻译状态；已缓存译文与官方中文摘要照常显示。';
   return `<section id="blog"><div class="section-head"><h2>Blog 双语对照 <span class="tabs">${tabs}</span></h2>
 <p class="section-note">Claude / ChatGPT / DeepSeek / DeepMind / Qwen 官方 Blog，段落级中英对照（非官方翻译；Qwen 为摘要对照）。${degradeNote}<a href="blog/index.html">进入 Blog →</a> · <a href="blog.xml">Blog 总 RSS</a></p></div>
 ${panels}
