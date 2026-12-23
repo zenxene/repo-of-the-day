@@ -416,12 +416,13 @@ p.venue, (p.categories?? []).join(' '),
 const code = p.codeRepo
 ? ` · 作者实现 <a href="${esc(p.codeRepo.url)}">${esc(p.codeRepo.fullName)}</a>${p.codeRepo.stars!= null? `（stars ${fmtFull(p.codeRepo.stars)}，加分项）`: '（加分项）'}`
 : '';
+const actions = `<div class="item-actions" aria-label="个人阅读状态">${['saved','later','read'].map((status) => `<button type="button" data-collection-action="${status}" data-item-key="paper:${esc(p.arxivId)}" data-item-type="paper" data-item-title="${esc(p.title)}" data-item-url="${esc(p.url)}" data-item-description="${esc(p.reason || '')}" aria-pressed="false">${status === 'saved' ? '收藏' : status === 'later' ? '稍后读' : '已读'}</button>`).join('')}</div>`;
 return `<div class="row paper-row"${attrs}><span class="rank">#${i}</span>
 <a class="name" href="${esc(p.url)}">${esc(p.title)}</a>${p.anomaly? '<span class="warn">异常量级 · 需人工核验</span>': ''}
 <span class="meta">${esc(meta)}</span>
 <span class="d">${authors? esc(authors) + ' · ': ''}arXiv:${esc(p.arxivId)}${p.doiUrl? ` · <a href="${esc(p.doiUrl)}">DOI</a>`: ''}${code}</span>
 <span class="d">信号：${esc(papersSignalText(p, fmtFull))}</span>
-<span class="d">推荐原因：${esc(p.reason)}</span></div>`;
+<span class="d">推荐原因：${esc(p.reason)}</span>${actions}</div>`;
 }
 
 export const PAPERS_NOTE = '口径：候选池为 arXiv cs.AI / cs.CL / cs.LG / cs.SE 近期新论文，加 Semantic Scholar 主题检索的引用候选（该接口未认证常限流，失败时页面标注降级），以及配置中人工纳入的指定论文（信号行明示「人工纳入」，只进一期）。信号以文献自身为主：引用增速（Semantic Scholar 引用数的每日快照差值，积累一天后显示）与引用总量、有影响力引用、被当日精选/Skills 榜直接引用、主题命中公共关注面（agent 运行时 / 工具治理 / 记忆 / 沙箱 / 评测 / 多智能体）；作者公开实现代码只作加分并标注为作者实现。纯综述、标题党、重复篇目排除；引用异常量级打标记请人工核验。每篇展示论文链接、命中信号数值与一句话推荐原因，评分构成透明可核。';
@@ -434,6 +435,7 @@ const card = (p, i) => `<article class="mag-card">
 <h3 class="mag-title"><a href="${esc(p.url)}">${esc(p.title)}</a>${p.anomaly ? '<span class="warn">异常量级 · 需人工核验</span>' : ''}</h3>
 <p class="mag-summary">${esc(p.reason)}</p>
 <p class="mag-meta">信号：${esc(papersSignalText(p, fmtFull))}</p>
+<div class="item-actions" aria-label="个人阅读状态">${['saved','later','read'].map((status) => `<button type="button" data-collection-action="${status}" data-item-key="paper:${esc(p.arxivId)}" data-item-type="paper" data-item-title="${esc(p.title)}" data-item-url="${esc(p.url)}" data-item-description="${esc(p.reason || '')}" aria-pressed="false">${status === 'saved' ? '收藏' : status === 'later' ? '稍后读' : '已读'}</button>`).join('')}</div>
 </article>`;
 return `
 <section id="papers"><div class="section-head"><h2>Papers · 文献推荐前三</h2><a class="browse" href="papers/index.html">Papers 独立浏览 →</a>
