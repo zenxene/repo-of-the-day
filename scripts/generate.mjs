@@ -54,7 +54,7 @@ if (!Array.isArray(history)) history = [];
 const W = config.weights;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const logScale = (v, cap) => clamp01(Math.log10(1 + Math.max(0, v)) / Math.log10(1 + cap));
-const cleanText = (s) => String(s ?? '').replace(/<!\[CDATA\[/g, '').replace(/\]\]>/g, '').trim();
+const cleanText = (s) => String(s ?? '').replace(/<!\[CDATA\[/gi, '').replace(/\]\](?:>|&gt;|&#62;|&#x3e;)/gi, '').replace(/&lt;!\[CDATA\[/gi, '').replace(/\s+/g, ' ').trim();
 const esc = (s) => cleanText(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const unesc = (s) => String(s ?? '')
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -700,17 +700,26 @@ body.ws-page{font-size:16px;line-height:28px}
 // 不借移动应用的来源头像行/底部标签栏——本站无订阅与未读数据，借形即造假状态。
 function topbarHtml(prefix, active) {
   const item = (key, label, href) =>
-    `<a${key === active ? ' class="active"' : ''} href="${href}">${label}</a>`;
+    `<a${key === active ? ' class="active" aria-current="page"' : ''} href="${href}">${label}</a>`;
   return `<header class="topbar"><a class="brand" href="${prefix}index.html">Repo of the Day<span>${today}</span></a>`
     + `<nav class="topnav" aria-label="主导航">${item('today', '今日精选', `${prefix}index.html#today`)}${item('blog', 'Blog', `${prefix}blog/index.html`)}${item('skills', 'Skills', `${prefix}skills/index.html`)}${item('papers', 'Papers', `${prefix}papers/index.html`)}${item('history', '历史爆款', `${prefix}history.html`)}${item('archive', '往期', `${prefix}archive.html`)}</nav>`
-    + `<div class="searchbox"><input type="search" id="global-search" placeholder="搜索全站" aria-label="搜索全站" autocomplete="off"><div class="search-results" id="search-results" hidden></div></div></header>`
-    + `<script>(function(){var inp=document.getElementById('global-search'),box=document.getElementById('search-results'),idx=null;`
-    + `function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}`
-    + `inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();if(!q){box.hidden=true;return}`
-    + `function show(){var hits=idx.filter(function(x){return (x.title+' '+x.desc+' '+x.type).toLowerCase().indexOf(q)>-1}).slice(0,12);`
-    + `box.innerHTML=hits.length?hits.map(function(x){return '<a href="${prefix}'+esc(x.url)+'"><span class="m">'+esc(x.type)+'</span><br><span class="t">'+esc(x.title)+'</span><br><span class="m">'+esc(x.desc)+'</span></a>'}).join(''):'<a>无匹配结果</a>';box.hidden=false}`
-    + `if(idx)show();else fetch('${prefix}search-index.json').then(function(r){return r.json()}).then(function(d){idx=d;show()}).catch(function(){box.innerHTML='<a>搜索索引暂不可用</a>';box.hidden=false})});`
-    + `document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.hidden=true});})();</script>`;
+    + `<div class="searchbox"><input type="search" id="global-search" placeholder="搜索全站 · ⌘K" aria-label="搜索全站" aria-keyshortcuts="Control+K Meta+K" autocomplete="off" aria-expanded="false" aria-controls="search-results"><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果" aria-live="polite" hidden></div></div></header>`
+    + `<script>(function(){var inp=document.getElementById('global-search'),box=document.getElementById('search-results'),idx=null,loading=null,active=-1,hits=[];
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function close(){box.hidden=true;inp.setAttribute('aria-expanded','false');active=-1}
+function load(){if(idx)return Promise.resolve(idx);if(!loading)loading=fetch('${prefix}search-index.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){idx=Array.isArray(d)?d:[];return idx});return loading}
+function render(){var q=inp.value.trim().toLowerCase();if(!q){close();return}
+load().then(function(data){hits=data.filter(function(x){return (x.title+' '+x.desc+' '+x.type).toLowerCase().indexOf(q)>-1}).slice(0,12);
+box.innerHTML=hits.length?hits.map(function(x,i){var href=/^https?:\\/\\//i.test(x.url)?x.url:'${prefix}'+x.url;return '<a role="option" aria-selected="'+(i===active)+'" data-index="'+i+'" href="'+esc(href)+'"><span class="m">'+esc(x.type)+'</span><span class="t">'+esc(x.title)+'</span><span class="m">'+esc(x.desc)+'</span></a>'}).join(''):'<div class="search-empty">没有找到匹配内容</div>';
+box.hidden=false;inp.setAttribute('aria-expanded','true');
+}).catch(function(){box.innerHTML='<div class="search-empty">搜索索引暂不可用，请稍后重试。</div>';box.hidden=false;inp.setAttribute('aria-expanded','true')})}
+function move(delta){if(box.hidden||!hits.length)return;active=(active+delta+hits.length)%hits.length;box.querySelectorAll('[role="option"]').forEach(function(a,i){a.setAttribute('aria-selected',String(i===active))});var chosen=box.querySelector('[data-index="'+active+'"]');if(chosen)chosen.scrollIntoView({block:'nearest'})}
+inp.addEventListener('input',function(){active=-1;render()});
+inp.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}else if(e.key==='Enter'&&!box.hidden){e.preventDefault();var a=box.querySelector('[data-index="'+(active<0?0:active)+'"]');if(a)location.href=a.href}else if(e.key==='Escape'){close();inp.blur()}});
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();inp.focus();inp.select()}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)close()});
+inp.addEventListener('focus',function(){if(inp.value.trim())render()});
+})();</script>`;
 }
 function page(title, body, prefix = '', opts = {}) {
   return `<!DOCTYPE html>
