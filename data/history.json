@@ -29449,11 +29449,7 @@
       }
     ],
     "papersSource": "arxiv+s2",
-    "papersSnapshots": {
-      "2601.10387": {
-        "citations": 137
-      }
-    },
-    "papersNote": "Semantic Scholar 主题检索暂不可用（未认证接口限流），本期以 arXiv 主池 + 引用补全为准"
+    "papersSnapshots": {},
+    "papersNote": "Semantic Scholar 主题检索暂不可用（未认证接口限流），本期以 arXiv 主池 + 引用补全为准；Semantic Scholar 引用补全暂不可用，本期引用信号缺失、仅按主题与时效排序"
   }
 ]
