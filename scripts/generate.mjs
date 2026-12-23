@@ -54,7 +54,8 @@ if (!Array.isArray(history)) history = [];
 const W = config.weights;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const logScale = (v, cap) => clamp01(Math.log10(1 + Math.max(0, v)) / Math.log10(1 + cap));
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cleanText = (s) => String(s ?? '').replace(/<!\[CDATA\[/g, '').replace(/\]\]>/g, '').trim();
+const esc = (s) => cleanText(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const unesc = (s) => String(s ?? '')
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n));
@@ -666,6 +667,33 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .hero h1{font-size:32px;line-height:40px}
 .ws-page .mag-card,.ws-page .card{padding:var(--sp4)}
 }
+
+/* ===== P0/P1（2026-12-23 诊断）：层级、卡片、搜索、筛选 ===== */
+.ws-page .overview{display:flex;flex-wrap:wrap;gap:var(--sp2);margin-top:var(--sp5)}
+.ws-page .overview a{background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp4);font-size:14px;line-height:20px}
+.ws-page .overview a b{font-weight:700}
+.ws-page .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp2) var(--sp4);flex-wrap:wrap}
+.ws-page .section-head .section-note{flex-basis:100%;order:3}
+.ws-page .topnav a{padding:var(--sp2) var(--sp3)}
+@media(max-width:1100px){.topbar .brand span{display:none}}
+.ws-page .section-head .browse{font-size:14px;line-height:20px;white-space:nowrap}
+.ws-page .mag-card{background:#efefef;height:100%}
+.ws-page .mag-summary{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ws-page .hero .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ws-page .searchbox{position:relative}
+.ws-page .searchbox input{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;color:#141414;width:176px}
+.ws-page .searchbox input:focus{outline:none;background:#141414;color:#f9f9f9}
+.ws-page .search-results{position:absolute;right:0;top:calc(100% + var(--sp2));width:min(480px,90vw);max-height:70vh;overflow:auto;background:#f9f9f9;border-radius:12px;padding:var(--sp3);box-shadow:0 16px 48px rgba(20,20,20,.16);z-index:60}
+.ws-page .search-results a{display:block;padding:var(--sp3);border-radius:8px}
+.ws-page .search-results a:hover{background:#efefef}
+.ws-page .search-results .t{font-weight:600;font-size:15px;line-height:24px}
+.ws-page .search-results .m{color:rgba(20,20,20,.55);font-size:12px;line-height:20px}
+.ws-page .filterbar{display:flex;flex-wrap:wrap;gap:var(--sp2);align-items:center;margin:0 0 var(--sp5)}
+.ws-page .filterbar input,.ws-page .filterbar select{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;color:#141414}
+.ws-page .filterbar button{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;cursor:pointer}
+.ws-page .filterbar button[aria-pressed="true"]{background:#141414;color:#f9f9f9;font-weight:600}
+.ws-page .filter-count{color:rgba(20,20,20,.55);font-size:13px;line-height:20px}
+@media(max-width:640px){.ws-page .searchbox input{width:128px}}
 `;
 
 // 顶栏：本站是桌面扫读的晨报，导航用真实栏目名；玻璃只在此高频区一处。
@@ -674,7 +702,15 @@ function topbarHtml(prefix, active) {
   const item = (key, label, href) =>
     `<a${key === active ? ' class="active"' : ''} href="${href}">${label}</a>`;
   return `<header class="topbar"><a class="brand" href="${prefix}index.html">Repo of the Day<span>${today}</span></a>`
-    + `<nav class="topnav" aria-label="主导航">${item('today', '今日精选', `${prefix}index.html#today`)}${item('blog', 'Blog', `${prefix}blog/index.html`)}${item('skills', 'Skills', `${prefix}skills/index.html`)}${item('papers', 'Papers', `${prefix}papers/index.html`)}${item('archive', '往期', `${prefix}archive.html`)}</nav></header>`;
+    + `<nav class="topnav" aria-label="主导航">${item('today', '今日精选', `${prefix}index.html#today`)}${item('blog', 'Blog', `${prefix}blog/index.html`)}${item('skills', 'Skills', `${prefix}skills/index.html`)}${item('papers', 'Papers', `${prefix}papers/index.html`)}${item('history', '历史爆款', `${prefix}history.html`)}${item('archive', '往期', `${prefix}archive.html`)}</nav>`
+    + `<div class="searchbox"><input type="search" id="global-search" placeholder="搜索全站" aria-label="搜索全站" autocomplete="off"><div class="search-results" id="search-results" hidden></div></div></header>`
+    + `<script>(function(){var inp=document.getElementById('global-search'),box=document.getElementById('search-results'),idx=null;`
+    + `function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}`
+    + `inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();if(!q){box.hidden=true;return}`
+    + `function show(){var hits=idx.filter(function(x){return (x.title+' '+x.desc+' '+x.type).toLowerCase().indexOf(q)>-1}).slice(0,12);`
+    + `box.innerHTML=hits.length?hits.map(function(x){return '<a href="${prefix}'+esc(x.url)+'"><span class="m">'+esc(x.type)+'</span><br><span class="t">'+esc(x.title)+'</span><br><span class="m">'+esc(x.desc)+'</span></a>'}).join(''):'<a>无匹配结果</a>';box.hidden=false}`
+    + `if(idx)show();else fetch('${prefix}search-index.json').then(function(r){return r.json()}).then(function(d){idx=d;show()}).catch(function(){box.innerHTML='<a>搜索索引暂不可用</a>';box.hidden=false})});`
+    + `document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.hidden=true});})();</script>`;
 }
 function page(title, body, prefix = '', opts = {}) {
   return `<!DOCTYPE html>
@@ -710,7 +746,7 @@ function anomalyHtml(r) {
 
 function todayHeroHtml() {
   if (fallback || !todayTop.length) {
-    return `<section id="today"><div class="section-head"><h2>今日精选</h2></div>
+    return `<section id="today"><div class="section-head"><h2>今日精选</h2><a class="browse" href="archive.html">往期独立浏览 →</a></div>
 <article class="hero"><div><p class="src-line">示例数据 · Trending 与快照均暂不可用</p>
 <h1>今日精选暂不可用</h1>
 <p class="desc">今日真实日增量数据源暂时不可用，未编造精选结果。请稍后刷新，或查看下方历史爆款榜。</p></div></article></section>`;
@@ -726,7 +762,7 @@ function todayHeroHtml() {
 <p class="mag-meta">总 stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license ? ` · ${esc(r.license)}` : ''}</p>
 </article>`;
   return `
-<section id="today" style="margin-top:48px" aria-label="今日精选 · 前三"><div class="section-head"><h2>今日精选</h2></div>
+<section id="today" style="margin-top:48px" aria-label="今日精选 · 前三"><div class="section-head"><h2>今日精选</h2><a class="browse" href="archive.html">往期独立浏览 →</a></div>
 <article class="hero">
 <div>
 <p class="src-line">${esc(first.owner)} · #1 · <span class="delta">今日 +${fmtFull(first.todayStars)} stars</span></p>
@@ -753,7 +789,8 @@ function historicalRowHtml(r, i) {
 
 function skillsRowHtml(r, i) {
   const topics = (r.topics ?? []).slice(0, 5);
-  return historicalRowHtml(r, i).replace('</span></div>',
+  const attrs = ` data-search="${esc((r.fullName + ' ' + (r.description || '') + ' ' + topics.join(' ')).toLowerCase())}" data-lang="${esc(r.language || '')}" data-topics="${esc(topics.join(' '))}" data-score="${r.score ?? 0}" data-stars="${r.stars ?? 0}" data-today="${r.todayStars ?? 0}"`;
+  return historicalRowHtml(r, i).replace('<div class="row">', `<div class="row skill-row"${attrs}>`).replace('</span></div>',
     `${topics.length ? `<span class="chips" style="display:block;margin:8px 0 0">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>` : ''}</span></div>`);
 }
 
@@ -768,7 +805,7 @@ function skillsHomeSection() {
 <p class="mag-meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license && r.license !== 'NOASSERTION' ? ` · ${esc(r.license)}` : ''} · 终身评分 ${r.score}</p>
 </article>`;
   return `
-<section id="skills"><div class="section-head"><h2>Skills · 今日前三</h2>
+<section id="skills"><div class="section-head"><h2>Skills · 今日前三</h2><a class="browse" href="skills/index.html">Skills 独立浏览 →</a>
 <p class="section-note">正在流行的 agent skills，每日前十见 <a href="skills/index.html">Skills 页</a>（RSS：<a href="skills.xml">skills.xml</a>）。</p></div>
 <div class="mag-grid">${skillsTop.slice(0, 3).map(card).join('')}</div>
 </section>`;
@@ -779,7 +816,22 @@ function skillsPageBody() {
   if (!skillsTop.length) {
     return head + '<p style="color:var(--muted)">今日 Skills 数据暂时不可用，未编造榜单。请稍后刷新。</p>';
   }
-  return head + skillsTop.map((r, i) => skillsRowHtml(r, i + 1)).join('')
+  const langs = [...new Set(skillsTop.map((r) => r.language).filter(Boolean))];
+  const topics = [...new Set(skillsTop.flatMap((r) => (r.topics ?? []).slice(0, 3)))].slice(0, 8);
+  const bar = `<div class="filterbar" role="search">
+<input type="search" id="skill-q" placeholder="筛选 Skills" aria-label="筛选 Skills">
+${langs.map((l) => `<button type="button" data-lang="${esc(l)}" aria-pressed="false">${esc(l)}</button>`).join('')}
+${topics.map((t) => `<button type="button" data-topic="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}
+<select id="skill-sort" aria-label="排序"><option value="score">终身评分</option><option value="stars">总 stars</option><option value="today">今日增量</option></select>
+<span class="filter-count" id="skill-count"></span></div>`;
+  const script = `<script>(function(){var rows=[].slice.call(document.querySelectorAll('.skill-row')),q=document.getElementById('skill-q'),sort=document.getElementById('skill-sort'),count=document.getElementById('skill-count'),lang='',topic='';
+function apply(){var needle=q.value.trim().toLowerCase(),shown=0;rows.forEach(function(r){var ok=(!needle||r.dataset.search.indexOf(needle)>-1)&&(!lang||r.dataset.lang===lang)&&(!topic||(' '+r.dataset.topics+' ').indexOf(' '+topic+' ')>-1);r.hidden=!ok;if(ok)shown++});count.textContent=shown+' / '+rows.length+' 条'}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){lang=lang===b.dataset.lang?'':b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.lang===lang)});apply()}});
+document.querySelectorAll('[data-topic]').forEach(function(b){b.onclick=function(){topic=topic===b.dataset.topic?'':b.dataset.topic;document.querySelectorAll('[data-topic]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic===topic)});apply()}});
+q.addEventListener('input',apply);
+sort.onchange=function(){var key=sort.value,parent=rows[0].parentNode;rows.sort(function(a,b){return (+b.dataset[key])-(+a.dataset[key])}).forEach(function(r){parent.appendChild(r)})};
+apply();})();</script>`;
+  return head + bar + skillsTop.map((r, i) => skillsRowHtml(r, i + 1)).join('') + script
     + `<p class="section-note" style="margin-top:24px">订阅：<a href="../skills.xml">Skills RSS</a>，每日一条前十汇总。</p>`;
 }
 
@@ -817,8 +869,10 @@ let blogArticles = { vendors: [], articles: [] };
 try { blogArticles = await runBlog(config); }
 catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
 
-const indexBody = todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + `
-<section id="history"><div class="section-head"><h2>历史爆款榜</h2>
+const overviewHtml = `<nav class="overview" aria-label="今日总览">
+<a href="#today">今日精选 <b>${todayTop.length}</b></a><a href="#skills">Skills <b>${Math.min(3, skillsTop.length)}</b></a><a href="#papers">Papers <b>${Math.min(3, papersTop.length)}</b></a><a href="#blog">Blog <b>${blogArticles.articles?.length ?? 0}</b></a><a href="#history">历史爆款 <b>${historicalBoard.length}</b></a></nav>`;
+const indexBody = overviewHtml + todayHeroHtml() + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + blogHomeSection(blogArticles, esc) + `
+<section id="history"><div class="section-head"><h2>历史爆款榜</h2><a class="browse" href="history.html">历史爆款独立浏览 →</a>
 <p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p></div>
 ${historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p style="color:var(--muted)">今日无历史榜数据。</p>'}
 </section>`;
@@ -880,6 +934,18 @@ await mkdir(join(ROOT, 'dist/skills'), { recursive: true });
 await mkdir(join(ROOT, 'dist/papers'), { recursive: true });
 await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '今日精选', indexBody, '', { home: true }));
 await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody, '', { mast: '往期精选', nav: 'archive' }));
+const historyBody = `<p class="section-note">终身评分口径，代表历史上爆过、经社区长期验证，不是今日热度。今日正在涨的看 <a href="index.html#today">今日精选</a>。</p>`
+  + (historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p>今日无历史榜数据。</p>');
+await writeFile(join(ROOT, 'dist/history.html'), page('历史爆款榜', historyBody, '', { mast: '历史爆款', nav: 'history' }));
+const searchIndex = [
+  ...todayTop.map((r) => ({ type: '今日精选', title: r.fullName, desc: cleanText(r.description || ''), url: r.htmlUrl })),
+  ...skillsTop.map((r) => ({ type: 'Skills', title: r.fullName, desc: cleanText(r.description || ''), url: 'skills/index.html' })),
+  ...papersTop.map((p) => ({ type: 'Papers', title: p.title, desc: cleanText(p.reason || ''), url: 'papers/index.html' })),
+  ...historicalBoard.map((r) => ({ type: '历史爆款', title: r.fullName, desc: cleanText(r.description || ''), url: 'history.html' })),
+  ...(blogArticles.articles ?? []).map((a) => ({ type: 'Blog', title: cleanText(a.titleZh || a.title), desc: cleanText(a.summaryZh || a.summary || ''), url: `blog/${a.vendor}/${a.slug}.html` })),
+  ...history.flatMap((h) => (h.todayTop ?? []).map((r) => ({ type: '往期 ' + h.date, title: r.fullName, desc: cleanText(r.description || ''), url: 'archive.html' }))),
+];
+await writeFile(join(ROOT, 'dist/search-index.json'), JSON.stringify(searchIndex) + '\n');
 await writeFile(join(ROOT, 'dist/skills/index.html'), page('Skills 榜', skillsPageBody(), '../', { mast: 'Skills', nav: 'skills' }));
 await writeFile(join(ROOT, 'dist/skills.xml'), skillsFeedXml());
 await writeFile(join(ROOT, 'dist/papers/index.html'), page('Papers 文献推荐', papersPageBody(papersTop, papersNote, today, esc, fmtFull), '../', { mast: 'Papers', nav: 'papers' }));
