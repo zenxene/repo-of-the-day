@@ -846,7 +846,7 @@ function skillsRowHtml(r, i) {
   const allTopics = r.topics ?? [];
   const topics = allTopics.slice(0, 5);
   const rowId = `skill-${String(r.fullName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-  const attrs = ` id="${esc(rowId)}" data-search="${esc((r.fullName + ' ' + (r.description || '') + ' ' + topics.join(' ')).toLowerCase())}" data-lang="${esc(r.language || '')}" data-topics="${esc(allTopics.join(' '))}" data-score="${r.score ?? 0}" data-stars="${r.stars ?? 0}" data-today="${r.todayStars ?? 0}"`;
+  const attrs = ` id="${esc(rowId)}" data-search="${esc((r.fullName + ' ' + (r.description || '') + ' ' + allTopics.join(' ')).toLowerCase())}" data-lang="${esc(r.language || '')}" data-topics="${esc(allTopics.join(' '))}" data-score="${r.score ?? 0}" data-stars="${r.stars ?? 0}" data-today="${r.todayStars ?? 0}"`;
   return historicalRowHtml(r, i).replace('<div class="row">', `<div class="row skill-row"${attrs}>`).replace('</span></div>',
     `${topics.length ? `<span class="chips" style="display:block;margin:8px 0 0">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>` : ''}</span></div>`);
 }
@@ -1000,7 +1000,7 @@ await writeFile(join(ROOT, 'dist/history.html'), page('历史爆款榜', history
 const searchIndex = [
   ...todayTop.map((r) => ({ type: '今日精选', title: r.fullName, desc: cleanText(r.description || ''), url: r.htmlUrl })),
   ...(skillsCatalog.length ? skillsCatalog : skillsTop).map((r) => ({ type: 'Skills', title: r.fullName, desc: cleanText(r.description || ''), url: `skills/index.html#skill-${String(r.fullName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}` })),
-  ...(papersCatalog.length ? papersCatalog : papersTop).map((p) => ({ type: 'Papers', title: p.title, desc: cleanText(p.reason || ''), url: `papers/index.html#paper-${p.arxivId}` })),
+  ...(papersCatalog.length ? papersCatalog : papersTop).map((p) => ({ type: 'Papers', title: p.title, desc: cleanText(p.reason || ''), url: `papers/index.html#paper-${String(p.arxivId || '').replace(/[^a-zA-Z0-9-]/g, '-')}` })),
   ...historicalBoard.map((r) => ({ type: '历史爆款', title: r.fullName, desc: cleanText(r.description || ''), url: `history.html#history-${today}` })),
   ...(blogArticles.articles ?? []).map((a) => ({ type: 'Blog', title: cleanText(a.titleZh || a.title), desc: cleanText(a.summaryZh || a.summary || ''), url: `blog/${a.vendor}/${a.slug}.html` })),
   ...history.flatMap((h) => [
