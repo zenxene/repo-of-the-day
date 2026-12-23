@@ -443,7 +443,7 @@ if (!papersTop?.length) {
 return head + '<p style="color:var(--muted)">今日文献数据暂时不可用，未编造推荐。请稍后刷新。</p>';
 }
 return head + papersTop.map((p, i) => papersRowHtml(p, i + 1, esc, fmtFull)).join('')
-+ `<p class="section-note" style="margin-top:14px">订阅：<a href="../papers.xml">Papers RSS</a>，每日一条前五汇总。</p>`;
++ `<p class="section-note" style="margin-top:24px">订阅：<a href="../papers.xml">Papers RSS</a>，每日一条前五汇总。</p>`;
 }
 
 export function papersFeedXml(history, papersTop, today, config, esc, fmtFull, now) {

@@ -634,6 +634,91 @@ body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page article.body th,.ws-page article.body td{border:0}
 .ws-page article.body tbody tr:nth-child(even){background:rgba(20,20,20,.04)}
 .ws-page .lang-en.secondary{color:rgba(20,20,20,.55)}
+
+/* ===== 排版系统（2026-12-23 调研定版，依据见 .agents/docs/typography-research-20261223.md）=====
+   间距标尺（4px 基线，M3/Apple 共通）：4/8/12/16/24/32/48/64/96，只用这九档。
+   字阶（字号/行高，行高全落 4px 基线）：36/44 页题、24/32 节题、20/28 卡题、
+   16/28 正文、14/24 次文、13/20 元信息、12/20 标注。中文行高比 1.5-1.75
+   （CLREQ 行距为字号 50%-100% 即行高 1.5-2 倍，扫读取下段，长文取上段）。
+   亲密性：标题与所属说明 8-12，说明与内容 24，节与节 48，页题上距 48。
+   行长：说明/长文限 40em（中文约 40 字，CLREQ 横排不超 48 字、WCAG CJK 40 字）。 */
+.ws-page{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px}
+body.ws-page{font-size:16px;line-height:28px}
+.ws-page .wrap{max-width:1024px;padding:0 var(--sp7) var(--sp9)}
+.topbar{padding:var(--sp3) var(--sp4);gap:var(--sp5)}
+.topbar .brand{font-size:16px;line-height:24px;letter-spacing:-.01em}
+.topbar .brand span{margin-left:var(--sp3)}
+.topnav{gap:var(--sp1)}
+.topnav a{font-size:14px;line-height:20px;padding:var(--sp3)}
+.page-title{font-size:36px;line-height:44px;letter-spacing:-.02em;margin:var(--sp7) 0 0}
+.ws-page section{margin-top:var(--sp7)}
+.ws-page .section-head{margin-bottom:var(--sp5)}
+.ws-page .section-head h2{font-size:24px;line-height:32px;letter-spacing:-.01em;margin:0}
+.ws-page .section-note{font-size:14px;line-height:24px;max-width:40em;margin:var(--sp3) 0 0}
+.ws-page .section-head .section-note{margin-top:var(--sp2)}
+.ws-page .date,.ws-page .meta{font-size:13px;line-height:20px}
+.ws-page footer{margin-top:var(--sp8);padding-top:0;font-size:13px;line-height:20px}
+.ws-page .hero{padding:0}
+.ws-page .hero .src-line{font-size:12px;line-height:20px;letter-spacing:0}
+.ws-page .hero h1{font-size:40px;line-height:48px;letter-spacing:-.02em;margin:var(--sp3) 0 0}
+.ws-page .hero .desc{font-size:16px;line-height:28px;margin:var(--sp4) 0 0;max-width:40em}
+.ws-page .hero .stats{font-size:13px;line-height:20px;margin-top:var(--sp5);gap:var(--sp5)}
+.ws-page .chips{margin:var(--sp4) 0 0}
+.ws-page .chip{font-size:13px;line-height:20px;margin:0 var(--sp3) var(--sp2) 0}
+.ws-page .top-grid{gap:var(--sp4);margin-top:var(--sp6)}
+.ws-page .mag-grid{gap:var(--sp4)}
+.ws-page .mag-card{padding:var(--sp5);gap:var(--sp3)}
+.ws-page .src-line{font-size:12px;line-height:20px}
+.ws-page .mag-title{font-size:20px;line-height:28px}
+.ws-page .mag-title-en{font-size:13px;line-height:20px;margin:0}
+.ws-page .mag-summary{font-size:14px;line-height:24px}
+.ws-page .mag-meta{font-size:12px;line-height:20px;padding-top:var(--sp2)}
+.ws-page .card{padding:var(--sp5)}
+.ws-page .card h3{font-size:20px;line-height:28px;margin:var(--sp2) 0}
+.ws-page .card .desc{font-size:14px;line-height:24px;margin:var(--sp2) 0 var(--sp4)}
+.ws-page .medal{font-size:13px;line-height:20px}
+.ws-page .row{padding:var(--sp4);margin-bottom:var(--sp2);gap:var(--sp2) var(--sp4)}
+.ws-page .row .name{font-size:16px;line-height:28px}
+.ws-page .row .meta{font-size:13px;line-height:20px}
+.ws-page .row .d{font-size:14px;line-height:24px}
+.ws-page .badge,.ws-page .warn{font-size:12px;line-height:20px;margin-left:var(--sp2)}
+.ws-page .blog-tab{font-size:14px;line-height:20px;padding:var(--sp2) var(--sp4)}
+.ws-page .tabs{gap:var(--sp2)}
+.ws-page .tab{font-size:14px;line-height:20px;padding:var(--sp2) var(--sp4)}
+.ws-page .controls{margin:var(--sp5) 0 var(--sp3);gap:var(--sp2)}
+.ws-page .ctl{padding:var(--sp1);gap:var(--sp1)}
+.ws-page .ctl button{font-size:13px;line-height:20px;padding:var(--sp2) var(--sp3)}
+.ws-page .lede{font-size:18px;line-height:32px;margin:var(--sp4) 0;max-width:40em}
+.ws-page .note{font-size:14px;line-height:24px;padding:var(--sp4);margin:var(--sp5) 0}
+@media(max-width:640px){
+.ws-page .wrap{padding:0 var(--sp5) var(--sp8)}
+.page-title{font-size:32px;line-height:40px;margin-top:var(--sp6)}
+.ws-page section{margin-top:var(--sp6)}
+.topbar{margin:0 calc(-1*var(--sp3));padding:var(--sp2) var(--sp3)}
+.topnav a{padding:var(--sp2)}
+.ws-page .hero h1{font-size:32px;line-height:40px}
+.ws-page .mag-card,.ws-page .card{padding:var(--sp4)}
+}
+
+/* Blog 长文：17/32（行高比 1.88，CLREQ 1.5-2 上段）、行长 40em；
+   标题上距远大于下距（亲密性：标题属于其下内容）。 */
+.ws-page h1{font-size:32px;line-height:40px;letter-spacing:-.02em;margin:var(--sp6) 0 var(--sp3)}
+.ws-page h1 .en-sub{font-size:18px;line-height:28px;margin-top:var(--sp2)}
+.ws-page article.body{font-size:17px;line-height:32px;max-width:40em;margin-top:var(--sp6)}
+.ws-page article.body p{margin:0 0 var(--sp4)}
+.ws-page article.body h2{font-size:24px;line-height:32px;margin:var(--sp7) 0 var(--sp4)}
+.ws-page article.body h3{font-size:20px;line-height:28px;margin:var(--sp6) 0 var(--sp3)}
+.ws-page article.body h4{font-size:16px;line-height:28px;margin:var(--sp6) 0 var(--sp2)}
+.ws-page article.body ul,.ws-page article.body ol{margin:0 0 var(--sp4);padding-left:var(--sp5)}
+.ws-page article.body li{margin:var(--sp1) 0}
+.ws-page article.body blockquote{margin:0 0 var(--sp4);padding:var(--sp4)}
+.ws-page article.body pre{font-size:14px;line-height:24px;padding:var(--sp4);margin:0 0 var(--sp4)}
+.ws-page article.body figure{margin:0 0 var(--sp5)}
+.ws-page article.body figcaption{font-size:13px;line-height:20px;margin-top:var(--sp2)}
+.ws-page .table-wrap{margin:0 0 var(--sp5);padding:var(--sp2)}
+.ws-page article.body table{font-size:14px;line-height:24px}
+.ws-page article.body th,.ws-page article.body td{padding:var(--sp3) var(--sp4)}
+.ws-page p.lang-en.secondary{margin-top:calc(-1*var(--sp2))}
 `;
 function topbarHtml(rootPrefix) {
   return `<header class="topbar"><a class="brand" href="${rootPrefix}index.html">Repo of the Day</a>`
@@ -722,9 +807,9 @@ function vendorListBody(vendor, articles) {
 ${(a.summaryZh || a.summary) ? `<span class="d lang-zh">${esc(a.summaryZh || a.summary)}</span>` : ''}
 ${a.summary ? `<span class="d lang-en">${esc(a.summary)}</span>` : ''}</a>`).join('');
   return `<p class="date">BLOG 双语对照</p>
-<div class="tabs" style="margin:10px 0 18px">${vendorTabs(vendor.id, '../')}</div>
+<div class="tabs" style="margin:24px 0">${vendorTabs(vendor.id, '../')}</div>
 <p class="meta"><b style="color:var(--text)">${esc(vendor.label)}</b>（${esc(vendor.org)}）：${esc(vendor.note)} 译文非官方，原文见每篇链接。 <a href="feed.xml">${esc(vendor.label)} RSS</a> · <a href="${esc(vendor.home)}">官方 Blog ↗</a></p>
-<div style="margin-top:18px">${rows || '<p class="meta">暂无文章（抓取失败或待接入）。</p>'}</div>`;
+<div style="margin-top:24px">${rows || '<p class="meta">暂无文章（抓取失败或待接入）。</p>'}</div>`;
 }
 
 function moreBody() {
@@ -733,9 +818,9 @@ function moreBody() {
 <span class="meta">${esc(v.org)} · <a href="${esc(v.home)}">${esc(v.home)}</a></span>
 <span class="d">${esc(v.status)}。接入前不展示任何抓取内容，避免假装有数据。</span></div>`).join('');
   return `<p class="date">BLOG 双语对照</p>
-<div class="tabs" style="margin:10px 0 18px">${vendorTabs('more', '../')}</div>
+<div class="tabs" style="margin:24px 0">${vendorTabs('more', '../')}</div>
 <p class="meta">更多厂商：以下为官方 Blog 入口，尚未接入自动抓取与翻译。</p>
-<div style="margin-top:18px">${rows}</div>`;
+<div style="margin-top:24px">${rows}</div>`;
 }
 
 // 流式双语渲染：中文在前、英文小一号弱色紧随其后；单语模式靠 CSS 显隐。
@@ -780,7 +865,7 @@ function articleBody(vendor, a) {
     ? 'Summary only: this vendor renders article bodies with JS, so only the official bilingual RSS title and summary are shown here. See the original for the full text.'
     : `Unofficial translation for study purposes; the original by ${esc(vendor.org)} prevails in case of any discrepancy.`;
   return `<p class="date">BLOG 双语对照 · ${esc(vendor.label.toUpperCase())} · ${esc(a.publishedOn ?? '')}${a.category ? ` · ${esc(a.category)}` : ''}</p>
-<div class="tabs" style="margin-bottom:14px">${vendorTabs(vendor.id, '../')}</div>
+<div class="tabs" style="margin-bottom:16px">${vendorTabs(vendor.id, '../')}</div>
 <h1 class="lang-zh">${esc(a.titleZh || a.title)}${a.titleZh ? `<span class="en-sub lang-en">${esc(a.title)}</span>` : ''}</h1>
 <h1 class="lang-en">${esc(a.title)}</h1>
 <p class="meta lang-zh">原文：<a href="${esc(a.url)}">${esc(a.url)}</a> · 翻译状态：${esc(a.translationStatus)}${a.translator ? ` · 译者：${esc(a.translator)}` : ''} · <a href="index.html">← ${esc(vendor.label)} 文章列表</a></p>
@@ -901,7 +986,7 @@ ${a.titleZh && a.titleZh !== a.title ? `<p class="mag-title-en" lang="en">${escF
 </article>`).join('')
       || '<p class="section-note">暂无文章。</p>';
     return `<div class="blog-panel" data-vendor="${escFn(v.id)}"${i === 0 ? '' : ' hidden'}><div class="mag-grid">${cards}</div>
-<p class="section-note" style="margin-top:14px"><a href="blog/${escFn(v.id)}/index.html">${escFn(v.label)} 全部文章 →</a> · <a href="blog/${escFn(v.id)}/feed.xml">${escFn(v.label)} RSS</a></p></div>`;
+<p class="section-note" style="margin-top:24px"><a href="blog/${escFn(v.id)}/index.html">${escFn(v.label)} 全部文章 →</a> · <a href="blog/${escFn(v.id)}/feed.xml">${escFn(v.label)} RSS</a></p></div>`;
   }).join('');
   const degradeNote = blogData?.translationEnabled ? ''
     : '当前未配置翻译密钥（LLM_API_KEY）：新文章先以原文发布并标「待翻译」，标题/摘要回退英文；已缓存译文与 Qwen 官方中文摘要照常显示，补配密钥后自动补翻。';

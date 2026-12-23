@@ -601,6 +601,71 @@ body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page .blog-tab:hover{background:color-mix(in srgb,#efefef 92%,#141414);color:#141414}
 .ws-page .blog-tab.active{background:#141414;color:#f9f9f9}
 @media(max-width:560px){.ws-page .hero h1{font-size:32px}}
+
+/* ===== 排版系统（2026-12-23 调研定版，依据见 .agents/docs/typography-research-20261223.md）=====
+   间距标尺（4px 基线，M3/Apple 共通）：4/8/12/16/24/32/48/64/96，只用这九档。
+   字阶（字号/行高，行高全落 4px 基线）：36/44 页题、24/32 节题、20/28 卡题、
+   16/28 正文、14/24 次文、13/20 元信息、12/20 标注。中文行高比 1.5-1.75
+   （CLREQ 行距为字号 50%-100% 即行高 1.5-2 倍，扫读取下段，长文取上段）。
+   亲密性：标题与所属说明 8-12，说明与内容 24，节与节 48，页题上距 48。
+   行长：说明/长文限 40em（中文约 40 字，CLREQ 横排不超 48 字、WCAG CJK 40 字）。 */
+.ws-page{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px}
+body.ws-page{font-size:16px;line-height:28px}
+.ws-page .wrap{max-width:1024px;padding:0 var(--sp7) var(--sp9)}
+.topbar{padding:var(--sp3) var(--sp4);gap:var(--sp5)}
+.topbar .brand{font-size:16px;line-height:24px;letter-spacing:-.01em}
+.topbar .brand span{margin-left:var(--sp3)}
+.topnav{gap:var(--sp1)}
+.topnav a{font-size:14px;line-height:20px;padding:var(--sp3)}
+.page-title{font-size:36px;line-height:44px;letter-spacing:-.02em;margin:var(--sp7) 0 0}
+.ws-page section{margin-top:var(--sp7)}
+.ws-page .section-head{margin-bottom:var(--sp5)}
+.ws-page .section-head h2{font-size:24px;line-height:32px;letter-spacing:-.01em;margin:0}
+.ws-page .section-note{font-size:14px;line-height:24px;max-width:40em;margin:var(--sp3) 0 0}
+.ws-page .section-head .section-note{margin-top:var(--sp2)}
+.ws-page .date,.ws-page .meta{font-size:13px;line-height:20px}
+.ws-page footer{margin-top:var(--sp8);padding-top:0;font-size:13px;line-height:20px}
+.ws-page .hero{padding:0}
+.ws-page .hero .src-line{font-size:12px;line-height:20px;letter-spacing:0}
+.ws-page .hero h1{font-size:40px;line-height:48px;letter-spacing:-.02em;margin:var(--sp3) 0 0}
+.ws-page .hero .desc{font-size:16px;line-height:28px;margin:var(--sp4) 0 0;max-width:40em}
+.ws-page .hero .stats{font-size:13px;line-height:20px;margin-top:var(--sp5);gap:var(--sp5)}
+.ws-page .chips{margin:var(--sp4) 0 0}
+.ws-page .chip{font-size:13px;line-height:20px;margin:0 var(--sp3) var(--sp2) 0}
+.ws-page .top-grid{gap:var(--sp4);margin-top:var(--sp6)}
+.ws-page .mag-grid{gap:var(--sp4)}
+.ws-page .mag-card{padding:var(--sp5);gap:var(--sp3)}
+.ws-page .src-line{font-size:12px;line-height:20px}
+.ws-page .mag-title{font-size:20px;line-height:28px}
+.ws-page .mag-title-en{font-size:13px;line-height:20px;margin:0}
+.ws-page .mag-summary{font-size:14px;line-height:24px}
+.ws-page .mag-meta{font-size:12px;line-height:20px;padding-top:var(--sp2)}
+.ws-page .card{padding:var(--sp5)}
+.ws-page .card h3{font-size:20px;line-height:28px;margin:var(--sp2) 0}
+.ws-page .card .desc{font-size:14px;line-height:24px;margin:var(--sp2) 0 var(--sp4)}
+.ws-page .medal{font-size:13px;line-height:20px}
+.ws-page .row{padding:var(--sp4);margin-bottom:var(--sp2);gap:var(--sp2) var(--sp4)}
+.ws-page .row .name{font-size:16px;line-height:28px}
+.ws-page .row .meta{font-size:13px;line-height:20px}
+.ws-page .row .d{font-size:14px;line-height:24px}
+.ws-page .badge,.ws-page .warn{font-size:12px;line-height:20px;margin-left:var(--sp2)}
+.ws-page .blog-tab{font-size:14px;line-height:20px;padding:var(--sp2) var(--sp4)}
+.ws-page .tabs{gap:var(--sp2)}
+.ws-page .tab{font-size:14px;line-height:20px;padding:var(--sp2) var(--sp4)}
+.ws-page .controls{margin:var(--sp5) 0 var(--sp3);gap:var(--sp2)}
+.ws-page .ctl{padding:var(--sp1);gap:var(--sp1)}
+.ws-page .ctl button{font-size:13px;line-height:20px;padding:var(--sp2) var(--sp3)}
+.ws-page .lede{font-size:18px;line-height:32px;margin:var(--sp4) 0;max-width:40em}
+.ws-page .note{font-size:14px;line-height:24px;padding:var(--sp4);margin:var(--sp5) 0}
+@media(max-width:640px){
+.ws-page .wrap{padding:0 var(--sp5) var(--sp8)}
+.page-title{font-size:32px;line-height:40px;margin-top:var(--sp6)}
+.ws-page section{margin-top:var(--sp6)}
+.topbar{margin:0 calc(-1*var(--sp3));padding:var(--sp2) var(--sp3)}
+.topnav a{padding:var(--sp2)}
+.ws-page .hero h1{font-size:32px;line-height:40px}
+.ws-page .mag-card,.ws-page .card{padding:var(--sp4)}
+}
 `;
 
 // 顶栏：本站是桌面扫读的晨报，导航用真实栏目名；玻璃只在此高频区一处。
@@ -661,7 +726,7 @@ function todayHeroHtml() {
 <p class="mag-meta">总 stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license ? ` · ${esc(r.license)}` : ''}</p>
 </article>`;
   return `
-<section id="today" style="margin-top:56px" aria-label="今日精选 · 前三"><div class="section-head"><h2>今日精选</h2></div>
+<section id="today" style="margin-top:48px" aria-label="今日精选 · 前三"><div class="section-head"><h2>今日精选</h2></div>
 <article class="hero">
 <div>
 <p class="src-line">${esc(first.owner)} · #1 · <span class="delta">今日 +${fmtFull(first.todayStars)} stars</span></p>
@@ -675,7 +740,7 @@ ${langHtml(first)}${first.license ? `<span>${esc(first.license)}</span>` : ''}
 </div>
 </article>
 <div class="top-grid">${rest.map((r, i) => card(r, i + 1)).join('')}</div>
-<p class="section-note" style="margin-top:14px">${sourceNote}；按今日新增 stars 排序，有描述为门槛，license 仅作优先项。近 ${config.historyExcludeDays} 天进过前三的不重复入选。</p></section>`;
+<p class="section-note" style="margin-top:24px">${sourceNote}；按今日新增 stars 排序，有描述为门槛，license 仅作优先项。近 ${config.historyExcludeDays} 天进过前三的不重复入选。</p></section>`;
 }
 
 function historicalRowHtml(r, i) {
@@ -689,7 +754,7 @@ function historicalRowHtml(r, i) {
 function skillsRowHtml(r, i) {
   const topics = (r.topics ?? []).slice(0, 5);
   return historicalRowHtml(r, i).replace('</span></div>',
-    `${topics.length ? `<span class="chips" style="display:block;margin:6px 0 0">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>` : ''}</span></div>`);
+    `${topics.length ? `<span class="chips" style="display:block;margin:8px 0 0">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>` : ''}</span></div>`);
 }
 
 const SKILLS_NOTE = `口径：候选池单独查询 agent skills 相关仓库（topic:agent-skills / claude-skills + 关键词 "agent skills" / "claude skills"，近 ${config.skills?.activeDays ?? 90} 天活跃、有描述、stars ≥ ${config.skills?.minStars ?? 10}），按与历史爆款榜相同的终身评分排序（满分 100）。日增量来自自建快照差值，积累一天后显示；近 ${config.historyExcludeDays} 天进过前十的不重复入选，榜单每日轮换。stars ≥ 25 万打异常量级标记，请人工核验。`;
@@ -715,7 +780,7 @@ function skillsPageBody() {
     return head + '<p style="color:var(--muted)">今日 Skills 数据暂时不可用，未编造榜单。请稍后刷新。</p>';
   }
   return head + skillsTop.map((r, i) => skillsRowHtml(r, i + 1)).join('')
-    + `<p class="section-note" style="margin-top:14px">订阅：<a href="../skills.xml">Skills RSS</a>，每日一条前十汇总。</p>`;
+    + `<p class="section-note" style="margin-top:24px">订阅：<a href="../skills.xml">Skills RSS</a>，每日一条前十汇总。</p>`;
 }
 
 function skillsFeedXml() {

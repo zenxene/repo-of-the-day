@@ -161,6 +161,12 @@ function checkFile(file) {
     report(rel, 1, '过渡缺失/硬切', '未找到任何 transition/animation 声明，切换将卡切');
   if (!hasReducedMotion)
     report(rel, 1, 'reduced-motion 缺失', '未找到 prefers-reduced-motion 处理');
+  // 排版系统防回退：生成脚本必须带间距标尺 token 与页题字阶（DESIGN.md「排版系统」）
+  if (/scripts\/(generate|blog)\.mjs$/.test(rel)) {
+    if (!text.includes('--sp7:48px')) report(rel, 1, '排版标尺缺失', '未找到 --sp7:48px 间距 token');
+    if (!text.includes('.page-title{font-size:36px;line-height:44px'))
+      report(rel, 1, '页题字阶回退', 'page-title 应为 36px/44px');
+  }
 }
 
 function collectHtml(dir) {
