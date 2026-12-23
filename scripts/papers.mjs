@@ -367,7 +367,7 @@ await Promise.all(top.map(async (p) => {
 if (p.codeRepo) p.codeRepo.stars = await fetchCodeStars(p.codeRepo.fullName);
 }));
 
-const shaped = top.map((p) => ({
+const shapePaper = (p) => ({
 arxivId: p.arxivId, title: p.title, url: p.url,
 doi: p.doi?? null, doiUrl: p.doi? `https://doi.org/${p.doi}`: null,
 authors: p.authors.slice(0, 6), authorCount: p.authors.length,
@@ -382,9 +382,11 @@ score: p.score, scoreBreakdown: p.scoreBreakdown, anomaly: p.anomaly,
 manual: p.source === 'manual',
 reason: p.manualReason || reasonFor(p, p.themes),
 source: p.source,
-}));
+});
+const shaped = top.map(shapePaper);
+const catalog = ranked.slice(0, 100).map(shapePaper);
 console.log(`Papers 前 ${shaped.length}：` + shaped.map((p) => `${p.arxivId}（评分 ${p.score}）`).join(' / '));
-return { top: shaped, snapshots, source: 'arxiv+s2', note: sourceNotes.join('；') || null};
+return { top: shaped, catalog, snapshots, source: 'arxiv+s2', note: sourceNotes.join('；') || null};
 }
 
 // ---------- 渲染（与主站同一设计语言：灰阶行式列表，无装饰） ----------
@@ -402,6 +404,10 @@ return parts.join(' · ') || '信号数据暂缺';
 export function papersRowHtml(p, i, esc, fmtFull) {
 const authors = p.authors?.length
 ? p.authors.join(', ') + (p.authorCount > p.authors.length? ' 等': ''): '';
+const themes = p.themes ?? [];
+const rowId = `paper-${String(p.arxivId || '').replace(/[^a-zA-Z0-9-]/g, '-')}`;
+const searchText = `${p.title} ${authors} ${themes.join(' ')} ${(p.categories ?? []).join(' ')} ${p.arxivId}`.toLowerCase();
+const attrs = ` id="${esc(rowId)}" data-search="${esc(searchText)}" data-themes="${esc(themes.join(' '))}" data-score="${p.score ?? 0}" data-citations="${p.citations ?? 0}" data-date="${esc(String(p.publishedAt ?? '').slice(0, 10))}"`;
 const meta = [
 p.publishedAt? String(p.publishedAt).slice(0, 10): null,
 p.venue, (p.categories?? []).join(' '),
@@ -410,7 +416,7 @@ p.venue, (p.categories?? []).join(' '),
 const code = p.codeRepo
 ? ` · 作者实现 <a href="${esc(p.codeRepo.url)}">${esc(p.codeRepo.fullName)}</a>${p.codeRepo.stars!= null? `（stars ${fmtFull(p.codeRepo.stars)}，加分项）`: '（加分项）'}`
 : '';
-return `<div class="row"><span class="rank">#${i}</span>
+return `<div class="row paper-row"${attrs}><span class="rank">#${i}</span>
 <a class="name" href="${esc(p.url)}">${esc(p.title)}</a>${p.anomaly? '<span class="warn">异常量级 · 需人工核验</span>': ''}
 <span class="meta">${esc(meta)}</span>
 <span class="d">${authors? esc(authors) + ' · ': ''}arXiv:${esc(p.arxivId)}${p.doiUrl? ` · <a href="${esc(p.doiUrl)}">DOI</a>`: ''}${code}</span>
@@ -436,14 +442,23 @@ return `
 </section>`;
 }
 
-export function papersPageBody(papersTop, papersNote, today, esc, fmtFull) {
+export function papersPageBody(papersTop, papersNote, today, esc, fmtFull, papersCatalog = []) {
 const head = `<p class="section-note">${esc(PAPERS_NOTE)}</p>`
 + (papersNote? `<p class="section-note">本期数据源说明：${esc(papersNote)}。</p>`: '');
-if (!papersTop?.length) {
+const catalog = papersCatalog?.length ? papersCatalog : (papersTop ?? []);
+if (!catalog.length) {
 return head + '<p style="color:var(--muted)">今日文献数据暂时不可用，未编造推荐。请稍后刷新。</p>';
 }
-return head + papersTop.map((p, i) => papersRowHtml(p, i + 1, esc, fmtFull)).join('')
-+ `<p class="section-note" style="margin-top:24px">订阅：<a href="../papers.xml">Papers RSS</a>，每日一条前五汇总。</p>`;
+const themes = [...new Set(catalog.flatMap((p) => p.themes ?? []))].sort().slice(0, 12);
+const bar = `<div class="filterbar" role="search"><input type="search" id="paper-q" placeholder="搜索论文、作者或 arXiv ID" aria-label="筛选论文">
+${themes.map((t) => `<button type="button" data-paper-theme="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}
+<select id="paper-sort" aria-label="论文排序"><option value="score">综合评分</option><option value="citations">引用数</option><option value="date">发表日期</option></select><span class="filter-count" id="paper-count"></span></div>`;
+const script = `<script>(function(){var rows=[].slice.call(document.querySelectorAll('.paper-row')),q=document.getElementById('paper-q'),sort=document.getElementById('paper-sort'),count=document.getElementById('paper-count'),theme='';
+function apply(){var needle=q.value.trim().toLowerCase(),shown=0;rows.forEach(function(r){var ok=(!needle||r.dataset.search.indexOf(needle)>-1)&&(!theme||(' '+r.dataset.themes+' ').indexOf(' '+theme+' ')>-1);r.hidden=!ok;if(ok)shown++});count.textContent=shown+' / '+rows.length+' 篇'}
+document.querySelectorAll('[data-paper-theme]').forEach(function(b){b.onclick=function(){theme=theme===b.dataset.paperTheme?'':b.dataset.paperTheme;document.querySelectorAll('[data-paper-theme]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.paperTheme===theme))});apply()}});
+q.addEventListener('input',apply);sort.onchange=function(){var key=sort.value,parent=rows[0]&&rows[0].parentNode;if(!parent)return;rows.sort(function(a,b){if(key==='date')return b.dataset.date.localeCompare(a.dataset.date);return (+b.dataset[key])-(+a.dataset[key])}).forEach(function(r){parent.appendChild(r)})};apply();})();</script>`;
+return head + bar + catalog.map((p, i) => papersRowHtml(p, i + 1, esc, fmtFull)).join('') + script
++ `<p class="section-note" style="margin-top:24px">当前目录展示评分靠前的 ${catalog.length} 篇候选；首页与 RSS 仍按每日前五发布。订阅：<a href="../papers.xml">Papers RSS</a>。</p>`;
 }
 
 export function papersFeedXml(history, papersTop, today, config, esc, fmtFull, now) {
