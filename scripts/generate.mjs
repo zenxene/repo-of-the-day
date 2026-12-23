@@ -1014,9 +1014,71 @@ ${items}
 `;
 }
 
+
+function collectionPageBody() {
+  return `<p class="section-note">个人阅读状态仅保存在当前浏览器的 localStorage，不会上传或同步到其他设备。清除浏览器站点数据会一并清除这些记录。</p>
+<div class="filterbar"><select id="collection-filter" aria-label="筛选阅读状态"><option value="all">全部状态</option><option value="saved">收藏</option><option value="later">稍后阅读</option><option value="read">已读</option></select><button type="button" id="collection-clear">清空全部记录</button><span class="filter-count" id="collection-count"></span></div>
+<div id="collection-list"><p class="section-note">正在读取本地记录…</p></div>
+<script>(function(){var KEY='rotd-collection-v1',list=document.getElementById('collection-list'),filter=document.getElementById('collection-filter'),count=document.getElementById('collection-count');function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}function render(){var obj=read(),all=Object.keys(obj).map(function(k){return obj[k]}).filter(Boolean),items=all.filter(function(x){return filter.value==='all'||x.status===filter.value}).sort(function(a,b){return String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))});count.textContent=items.length+' / '+all.length+' 条';list.innerHTML=items.length?items.map(function(x){var label=x.status==='saved'?'收藏':x.status==='later'?'稍后阅读':'已读';return '<article class="row"><span class="rank">'+label+'</span><a class="name" href="'+esc(x.url)+'">'+esc(x.title)+'</a><span class="d">'+esc(x.description)+'</span><div class="item-actions"><button type="button" data-collection-remove="'+esc(x.key)+'">移除记录</button></div></article>'}).join(''):'<p class="section-note">这里还没有记录。浏览项目或论文时，可以使用「收藏」「稍后读」「已读」标记。</p>'}filter.addEventListener('change',render);document.getElementById('collection-clear').addEventListener('click',function(){if(!Object.keys(read()).length)return;if(!confirm('清空当前浏览器中的全部个人阅读记录？'))return;try{localStorage.removeItem(KEY)}catch(e){}render()});document.addEventListener('rotd:collection-change',render);window.addEventListener('storage',render);render()})();</script>`;
+}
+
+function comparePageBody() {
+  return `<p class="section-note">从站内已采集的仓库中选择 2–4 个项目。对比数据来自每日快照；不同项目的采样日期可能不同，缺失日期不会插值。</p>
+<div class="filterbar"><input id="compare-search" type="search" placeholder="搜索仓库名称或描述" aria-label="搜索待对比项目"><span class="filter-count" id="compare-count"></span></div>
+<div id="compare-results" class="project-picker"></div>
+<section><div class="section-head"><h2>已选项目</h2><a href="trends.html">查看单项目趋势 →</a></div><div id="compare-selected"></div><div id="compare-metrics"></div><div id="compare-chart"></div></section>
+<script>(function(){var STORE='rotd-compare-v1',data=[],search=document.getElementById('compare-search'),results=document.getElementById('compare-results'),selected=document.getElementById('compare-selected'),metrics=document.getElementById('compare-metrics'),chart=document.getElementById('compare-chart'),count=document.getElementById('compare-count');function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US')}function keys(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return[]}}function project(k){return data.find(function(x){return x.fullName===k})}function lineSvg(items){var pts=items.map(function(x){return x.points||[]}),all=pts.reduce(function(a,b){return a.concat(b.map(function(p){return p.stars}))},[]);if(!all.length)return '<p class="section-note">所选项目暂无可绘制的 stars 快照。</p>';var min=Math.min.apply(null,all),max=Math.max.apply(null,all),range=Math.max(1,max-min),dates=[].concat.apply([],pts.map(function(a){return a.map(function(p){return p.date})})).filter(function(v,i,a){return a.indexOf(v)===i}).sort(),palette=['.95','.72','.5','.3'];var lines=items.map(function(x,i){var a=x.points||[];if(a.length<2)return '';var points=a.map(function(p){var xx=40+(dates.indexOf(p.date)/Math.max(1,dates.length-1))*640,yy=180-((p.stars-min)/range)*145;return xx.toFixed(1)+','+yy.toFixed(1)}).join(' ');return '<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.5" opacity="'+palette[i]+'" stroke-linecap="round" stroke-linejoin="round"/>'}).join('');return '<div class="chart-wrap"><svg viewBox="0 0 720 220" role="img" aria-label="所选项目累计 stars 快照对比"><line x1="40" y1="180" x2="680" y2="180" stroke="currentColor" opacity=".16"/>'+lines+'<text x="40" y="205" class="chart-label">'+esc(dates[0]||'')+'</text><text x="680" y="205" text-anchor="end" class="chart-label">'+esc(dates[dates.length-1]||'')+'</text><text x="40" y="18" class="chart-label">'+fmt(max)+' stars</text><text x="40" y="174" class="chart-label">'+fmt(min)+'</text></svg></div><p class="section-note">累计 stars；曲线仅连接该项目真实存在的采样点。不同项目用线条明暗区分。</p>'}function render(){var ks=keys().slice(0,4),items=ks.map(project).filter(Boolean);selected.innerHTML=items.length?items.map(function(x){return '<span class="project-option">'+esc(x.fullName)+' <button type="button" data-compare-repo="'+esc(x.fullName)+'">移出</button></span>'}).join(''):'<p class="section-note">尚未选择项目。可从上方搜索结果加入。</p>';count.textContent=ks.length+' / 4 已选';if(!items.length){metrics.innerHTML='';chart.innerHTML='';return}metrics.innerHTML='<div class="chart-wrap"><table><thead><tr><th>项目</th><th>Stars</th><th>Forks</th><th>采样区间净增 Stars</th><th>快照数</th></tr></thead><tbody>'+items.map(function(x){var p=x.points||[],delta=p.length>1?p[p.length-1].stars-p[0].stars:null;return '<tr><td>'+esc(x.fullName)+'</td><td>'+fmt(x.stars)+'</td><td>'+fmt(x.forks)+'</td><td>'+(delta==null?'—':(delta>=0?'+':'')+fmt(delta))+'</td><td>'+p.length+'</td></tr>'}).join('')+'</tbody></table></div>';chart.innerHTML=lineSvg(items)}function renderResults(){var q=search.value.trim().toLowerCase(),matches=data.filter(function(x){return !q||(x.fullName+' '+(x.description||'')).toLowerCase().indexOf(q)>-1}).slice(0,12);results.innerHTML=matches.map(function(x){return '<div class="project-option"><span>'+esc(x.fullName)+'<br><small>'+fmt(x.stars)+' stars · '+x.points.length+' 次快照</small></span><button type="button" data-compare-repo="'+esc(x.fullName)+'">加入对比</button></div>'}).join('');if(!matches.length)results.innerHTML='<p class="section-note">没有匹配的仓库。</p>'}fetch('project-data.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){data=d.projects||[];renderResults();render()}).catch(function(){results.textContent='项目数据暂时不可用。'});search.addEventListener('input',renderResults);document.addEventListener('rotd:collection-change',render);window.addEventListener('storage',render)})();</script>`;
+}
+
+function trendsPageBody() {
+  return `<p class="section-note">项目成长曲线基于站点每日保存的 GitHub stars/forks 快照。当前历史覆盖 ${history.length} 个日期；只展示实际采样点，不外推快照之前的走势。</p>
+<div class="filterbar"><input id="trend-search" type="search" placeholder="搜索仓库" aria-label="搜索仓库"><select id="trend-project" aria-label="选择项目"></select><span class="filter-count" id="trend-count"></span></div>
+<div id="trend-summary" class="metric-grid"></div><div id="trend-chart"></div><div id="trend-points"></div>
+<script>(function(){var data=[],search=document.getElementById('trend-search'),select=document.getElementById('trend-project'),summary=document.getElementById('trend-summary'),chart=document.getElementById('trend-chart'),table=document.getElementById('trend-points'),count=document.getElementById('trend-count');function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US')}function fillOptions(){var q=search.value.trim().toLowerCase(),items=data.filter(function(x){return !q||x.fullName.toLowerCase().indexOf(q)>-1}).slice(0,100),old=select.value;select.innerHTML=items.map(function(x){return '<option value="'+esc(x.fullName)+'">'+esc(x.fullName)+'</option>'}).join('');if(items.some(function(x){return x.fullName===old}))select.value=old;count.textContent=items.length+' 个项目'}function render(){var x=data.find(function(p){return p.fullName===select.value});if(!x)return;var pts=x.points||[],first=pts[0],last=pts[pts.length-1],delta=pts.length>1?last.stars-first.stars:null,days=pts.length>1?Math.max(1,Math.round((new Date(last.date)-new Date(first.date))/86400000)):0;summary.innerHTML='<div class="metric"><span>当前 Stars</span><b>'+fmt(x.stars)+'</b></div><div class="metric"><span>采样区间净增 Stars</span><b>'+(delta==null?'—':(delta>=0?'+':'')+fmt(delta))+'</b></div><div class="metric"><span>区间日均增量</span><b>'+(delta==null?'—':fmt(Math.round(delta/days)))+'</b></div><div class="metric"><span>快照数量</span><b>'+pts.length+'</b></div>';if(pts.length<2){chart.innerHTML='<p class="section-note">该项目目前只有 '+pts.length+' 个真实快照，至少需要两个日期才能绘制趋势。后续每日采样积累后会自动形成曲线。</p>'}else{var vals=pts.map(function(p){return p.stars}),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),range=Math.max(1,max-min),coords=pts.map(function(p,i){var xx=40+(i/Math.max(1,pts.length-1))*640,yy=180-((p.stars-min)/range)*145;return xx.toFixed(1)+','+yy.toFixed(1)}).join(' ');chart.innerHTML='<div class="chart-wrap"><svg viewBox="0 0 720 220" role="img" aria-label="'+esc(x.fullName)+' 累计 stars 趋势"><line x1="40" y1="180" x2="680" y2="180" stroke="currentColor" opacity=".16"/><polyline points="'+coords+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(function(p,i){var xx=40+(i/Math.max(1,pts.length-1))*640,yy=180-((p.stars-min)/range)*145;return '<circle cx="'+xx.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="3" fill="currentColor"/>'}).join('')+'<text x="40" y="205" class="chart-label">'+esc(first.date)+'</text><text x="680" y="205" text-anchor="end" class="chart-label">'+esc(last.date)+'</text><text x="40" y="18" class="chart-label">'+fmt(max)+' stars</text><text x="40" y="174" class="chart-label">'+fmt(min)+'</text></svg></div><p class="section-note">累计 stars · '+esc(first.date)+' 至 '+esc(last.date)+' · '+pts.length+' 个真实采样点</p>'}table.innerHTML='<section><div class="section-head"><h2>每日快照</h2></div><div class="chart-wrap"><table><thead><tr><th>UTC 日期</th><th>Stars</th><th>当日净变化</th><th>Forks</th></tr></thead><tbody>'+pts.map(function(p,i){var d=i?p.stars-pts[i-1].stars:null;return '<tr><td>'+esc(p.date)+'</td><td>'+fmt(p.stars)+'</td><td>'+(d==null?'—':(d>=0?'+':'')+fmt(d))+'</td><td>'+fmt(p.forks)+'</td></tr>'}).join('')+'</tbody></table></div></section>'}fetch('project-data.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){data=d.projects||[];fillOptions();render()}).catch(function(){chart.textContent='项目快照数据暂时不可用。'});search.addEventListener('input',fillOptions);select.addEventListener('change',render)})();</script>`;
+}
+
 // ---------- 输出 ----------
 await mkdir(join(ROOT, 'dist/skills'), { recursive: true });
 await mkdir(join(ROOT, 'dist/papers'), { recursive: true });
+// P2：把历史快照与项目元数据合并为静态分析数据；不生成缺失日期、不写入个人状态。
+const projectMap = new Map();
+for (const day of history) {
+  const records = [
+    ...(day.todayTop ?? []), ...(day.historicalBoard ?? []), ...(day.candidates ?? []),
+    ...(day.skillsTop ?? []), ...(day.skillsCatalog ?? []),
+  ];
+  for (const r of records) {
+    if (!r?.fullName) continue;
+    const key = r.fullName.toLowerCase();
+    const prev = projectMap.get(key) ?? { fullName: r.fullName, points: [] };
+    Object.assign(prev, {
+      fullName: r.fullName, url: r.htmlUrl ?? `https://github.com/${r.fullName}`,
+      description: cleanText(r.description ?? prev.description ?? ''),
+      language: r.language ?? prev.language ?? null,
+      stars: r.stars ?? prev.stars ?? null, forks: r.forks ?? prev.forks ?? null,
+      score: r.score ?? prev.score ?? null, todayStars: r.todayStars ?? prev.todayStars ?? null,
+    });
+    projectMap.set(key, prev);
+  }
+  for (const [name, snap] of Object.entries(day.snapshots ?? {})) {
+    const key = name.toLowerCase();
+    const prev = projectMap.get(key) ?? { fullName: name, url: `https://github.com/${name}`, description: '', language: null, score: null, points: [] };
+    prev.points.push({ date: day.date, stars: snap.stars ?? null, forks: snap.forks ?? null });
+    if (snap.stars != null) prev.stars = snap.stars;
+    if (snap.forks != null) prev.forks = snap.forks;
+    projectMap.set(key, prev);
+  }
+}
+for (const r of [...todayTop, ...historicalBoard, ...skillsCatalog, ...skillsTop]) {
+  if (!r?.fullName) continue;
+  const key = r.fullName.toLowerCase();
+  const prev = projectMap.get(key) ?? { fullName: r.fullName, points: [] };
+  Object.assign(prev, { fullName: r.fullName, url: r.htmlUrl ?? `https://github.com/${r.fullName}`, description: cleanText(r.description ?? prev.description ?? ''), language: r.language ?? prev.language ?? null, stars: r.stars ?? prev.stars ?? null, forks: r.forks ?? prev.forks ?? null, score: r.score ?? prev.score ?? null, todayStars: r.todayStars ?? prev.todayStars ?? null });
+  projectMap.set(key, prev);
+}
+const projectData = [...projectMap.values()].map((p) => ({
+  ...p, points: p.points.sort((a, b) => a.date.localeCompare(b.date)),
+})).sort((a, b) => (b.points.length - a.points.length) || (b.stars ?? 0) - (a.stars ?? 0));
 await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '今日精选', indexBody, '', { home: true }));
 await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody, '', { mast: '往期精选', nav: 'archive' }));
 const historicalEntries = [...history].filter((h) => h.date !== today && (h.historicalBoard?.length || h.skillsTop?.length || h.papersTop?.length)).reverse();
@@ -1024,6 +1086,10 @@ const historyBody = `<p class="section-note">终身评分口径，代表历史�
   + (historicalBoard.length ? `<section id="history-${today}">${historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('')}</section>` : '<p>今日无历史榜数据。</p>')
   + (historicalEntries.length ? `<section class="history-snapshots"><div class="section-head"><h2>历史快照</h2></div>${historicalEntries.map((h, i) => `<details class="history-day" id="history-${esc(h.date)}"${i === 0 ? ' open' : ''}><summary>${esc(h.date)} · 历史榜 ${h.historicalBoard?.length ?? 0} · Skills ${h.skillsTop?.length ?? 0} · Papers ${h.papersTop?.length ?? 0}</summary>${h.historicalBoard?.length ? `<h3>历史爆款</h3>${h.historicalBoard.map((r, j) => historicalRowHtml(r, j + 1)).join('')}` : ''}${h.skillsTop?.length ? `<h3>Skills</h3>${h.skillsTop.map((r, j) => skillsRowHtml(r, j + 1)).join('')}` : ''}${h.papersTop?.length ? `<h3>Papers</h3>${h.papersTop.map((p, j) => papersRowHtml(p, j + 1, esc, fmtFull)).join('')}` : ''}</details>`).join('')}</section>` : '');
 await writeFile(join(ROOT, 'dist/history.html'), page('历史爆款榜', historyBody, '', { mast: '历史爆款', nav: 'history' }));
+await writeFile(join(ROOT, 'dist/collection.html'), page('我的收藏', collectionPageBody(), '', { mast: '我的收藏', nav: 'collection' }));
+await writeFile(join(ROOT, 'dist/compare.html'), page('项目对比', comparePageBody(), '', { mast: '项目对比', nav: 'compare' }));
+await writeFile(join(ROOT, 'dist/trends.html'), page('项目趋势', trendsPageBody(), '', { mast: '项目趋势', nav: 'trends' }));
+await writeFile(join(ROOT, 'dist/project-data.json'), JSON.stringify({ generatedAt: now.toISOString(), historyDays: history.map((h) => h.date), projects: projectData }, null, 2) + '\\n');
 const searchIndex = [
   ...todayTop.map((r) => ({ type: '今日精选', title: r.fullName, desc: cleanText(r.description || ''), url: r.htmlUrl })),
   ...(skillsCatalog.length ? skillsCatalog : skillsTop).map((r) => ({ type: 'Skills', title: r.fullName, desc: cleanText(r.description || ''), url: `skills/index.html#skill-${String(r.fullName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}` })),
@@ -1047,4 +1113,4 @@ await writeFile(join(ROOT, 'dist/data.json'), JSON.stringify(
   { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsCatalog, skillsSource, papersTop, papersCatalog, papersSource, papersNote, crossCheck, historyCount: history.length }, null, 2) + '\n');
 await writeFile(join(ROOT, 'dist/404.html'), page('404',
   '<p><a href="index.html">回到今日精选 →</a></p>', '', { mast: '页面不存在', nav: '' }));
-console.log(`dist 生成完成：index / archive / skills / skills.xml / papers / papers.xml / feed.xml / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，papers=${papersTop.length} 条/${papersSource}，history=${history.length} 条）`);
+console.log(`dist 生成完成：index / archive / history / collection / compare / trends / project-data.json / skills / papers / RSS / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，papers=${papersTop.length} 条/${papersSource}，projects=${projectData.length}，history=${history.length} 条）`);
