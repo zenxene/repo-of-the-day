@@ -455,12 +455,16 @@ const themes = [...new Set(catalog.flatMap((p) => p.themes ?? []))].sort().slice
 const bar = `<div class="filterbar" role="search"><input type="search" id="paper-q" placeholder="搜索论文、作者或 arXiv ID" aria-label="筛选论文">
 ${themes.map((t) => `<button type="button" data-paper-theme="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}
 <select id="paper-sort" aria-label="论文排序"><option value="score">综合评分</option><option value="citations">引用数</option><option value="date">发表日期</option></select><span class="filter-count" id="paper-count"></span></div>`;
-const script = `<script>(function(){var rows=[].slice.call(document.querySelectorAll('.paper-row')),q=document.getElementById('paper-q'),sort=document.getElementById('paper-sort'),count=document.getElementById('paper-count'),theme='';
-function apply(){var needle=q.value.trim().toLowerCase(),shown=0;rows.forEach(function(r){var ok=(!needle||r.dataset.search.indexOf(needle)>-1)&&(!theme||(' '+r.dataset.themes+' ').indexOf(' '+theme+' ')>-1);r.hidden=!ok;if(ok)shown++});count.textContent=shown+' / '+rows.length+' 篇'}
-document.querySelectorAll('[data-paper-theme]').forEach(function(b){b.onclick=function(){theme=theme===b.dataset.paperTheme?'':b.dataset.paperTheme;document.querySelectorAll('[data-paper-theme]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.paperTheme===theme))});apply()}});
-q.addEventListener('input',apply);sort.onchange=function(){var key=sort.value,parent=rows[0]&&rows[0].parentNode;if(!parent)return;rows.sort(function(a,b){if(key==='date')return b.dataset.date.localeCompare(a.dataset.date);return (+b.dataset[key])-(+a.dataset[key])}).forEach(function(r){parent.appendChild(r)})};apply();})();</script>`;
-return head + bar + catalog.map((p, i) => papersRowHtml(p, i + 1, esc, fmtFull)).join('') + script
-+ `<p class="section-note" style="margin-top:24px">当前目录展示评分靠前的 ${catalog.length} 篇候选；首页与 RSS 仍按每日前五发布。订阅：<a href="../papers.xml">Papers RSS</a>。</p>`;
+const script = `<script>(function(){var PAGE=20,rows=[].slice.call(document.querySelectorAll('.paper-row')),q=document.getElementById('paper-q'),sort=document.getElementById('paper-sort'),count=document.getElementById('paper-count'),empty=document.getElementById('paper-empty'),more=document.getElementById('paper-more'),theme='',limit=PAGE;
+function apply(reset){if(reset)limit=PAGE;var needle=q.value.trim().toLowerCase(),shown=0;rows.forEach(function(r){var ok=(!needle||r.dataset.search.indexOf(needle)>-1)&&(!theme||(' '+r.dataset.themes+' ').indexOf(' '+theme+' ')>-1);if(ok){shown++;r.hidden=shown>limit}else r.hidden=true});count.textContent=shown+' / '+rows.length+' 篇';empty.hidden=shown>0;more.hidden=shown<=limit;if(shown>limit)more.textContent='显示更多（已显示 '+Math.min(shown,limit)+' / '+shown+' 篇）'}
+document.querySelectorAll('[data-paper-theme]').forEach(function(b){b.onclick=function(){theme=theme===b.dataset.paperTheme?'':b.dataset.paperTheme;document.querySelectorAll('[data-paper-theme]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.paperTheme===theme))});apply(true)}});
+q.addEventListener('input',function(){apply(true)});
+more.addEventListener('click',function(){limit+=PAGE;apply(false)});
+sort.onchange=function(){var key=sort.value,parent=rows[0]&&rows[0].parentNode;if(!parent)return;rows.sort(function(a,b){if(key==='date')return b.dataset.date.localeCompare(a.dataset.date);return (+b.dataset[key])-(+a.dataset[key])}).forEach(function(r){parent.appendChild(r)});apply(true)};apply(true);})();</script>`;
+return head + bar + `<div id="paper-list">${catalog.map((p, i) => papersRowHtml(p, i + 1, esc, fmtFull)).join('')}</div>`
++ '<p class="section-note" id="paper-empty" data-empty="paper" role="status" hidden>没有匹配的论文。清空搜索词或取消主题筛选即可恢复。</p>'
++ '<button type="button" class="load-more" id="paper-more" hidden></button>' + script
++ `<p class="section-note" style="margin-top:24px">当前目录展示评分靠前的 ${catalog.length} 篇候选，默认每次显示 20 篇；首页与 RSS 仍按每日前五发布。订阅：<a href="../papers.xml">Papers RSS</a>。</p>`;
 }
 
 export function papersFeedXml(history, papersTop, today, config, esc, fmtFull, now) {

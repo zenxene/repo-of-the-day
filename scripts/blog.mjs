@@ -28,6 +28,7 @@ import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { searchBoxHtml, centerActiveNavScript } from './search-box.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (compatible; repository-of-the-day blog mirror)';
@@ -498,16 +499,16 @@ async function syncArticle(vendor, meta, blogCfg) {
 }
 
 // ---------- 页面生成 ----------
-// 视觉与首页同一设计语言（generate.mjs 的 token/字体/导航/圆角，深色为默认），
+// 视觉与首页同一设计语言（generate.mjs 的 token/字体/导航/圆角，浅色），
 // 只从用户双语模板吸收：中文/双语/EN 三档切换、明暗主题切换与偏好记忆。
 // 正文流式排版：段落就是段落，无卡片方框、无虚线分隔；双语模式中文段落后
 // 跟英文小一号弱色段落自然流动。表格/列表/引用/代码/图片按原文结构渲染。
 const CSS = `
-:root{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.55);
+:root{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.65);
 --accent2:#141414;--radius:12px;--desc:rgba(20,20,20,.72);
 --active-bg:#141414;}
 
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);
 color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:none}
@@ -589,22 +590,22 @@ main#content.fading{opacity:0}
 // Blog 正文保留流式双语排版，只换外壳与列表块。
 const WS_CSS = `
 body.ws-page{background:#f9f9f9;color:#141414}
-.ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.55);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
+.ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.65);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
 .ws-page .wrap{max-width:1024px;padding:0 48px 96px}
 .ws-page a{color:#141414;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 -16px;padding:14px 16px;border-radius:12px;background:rgba(249,249,249,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
 .topbar .brand{font-size:15px;font-weight:700;letter-spacing:-.2px}
-.topbar .brand span{color:rgba(20,20,20,.45);font-weight:400;margin-left:10px}
+.topbar .brand span{color:rgba(20,20,20,.65);font-weight:400;margin-left:10px}
 .topnav{display:flex;gap:2px;flex-wrap:wrap}
-.topnav a{font-size:14px;color:rgba(20,20,20,.6);padding:6px 12px;border-radius:8px}
+.topnav a{font-size:14px;color:rgba(20,20,20,.65);padding:6px 12px;border-radius:8px}
 .topnav a:hover{background:rgba(20,20,20,.06);color:#141414}
 .topnav a.active{background:#141414;color:#f9f9f9;font-weight:600}
 .page-title{font-size:40px;font-weight:700;letter-spacing:-1.2px;line-height:1.15;margin:56px 0 8px}
 .ws-page section{margin-top:72px}
 .ws-page .section-head h2{font-size:24px;font-weight:700;letter-spacing:-.5px;margin:0 0 6px}
-.ws-page .section-note{color:rgba(20,20,20,.55);font-size:13px;line-height:1.7}
-.ws-page .date{color:rgba(20,20,20,.45);font-size:13px;margin:0}
-.ws-page footer{border:0;color:rgba(20,20,20,.45);margin-top:88px;font-size:13px}
+.ws-page .section-note{color:rgba(20,20,20,.65);font-size:13px;line-height:1.7}
+.ws-page .date{color:rgba(20,20,20,.65);font-size:13px;margin:0}
+.ws-page footer{border:0;color:rgba(20,20,20,.65);margin-top:88px;font-size:13px}
 .ws-page footer a{color:#141414}
 .ws-page a,.ws-page button{transition:transform .22s cubic-bezier(.2,.8,.25,1.12),background-color .18s ease-out,color .18s ease-out,opacity .18s ease-out}
 .ws-page a:active,.ws-page button:active{transform:scale(.98)}
@@ -614,19 +615,19 @@ body.ws-page{background:#f9f9f9;color:#141414}
 
 .ws-page .controls{margin:28px 0 0}
 .ws-page .ctl{background:#efefef;border:0;border-radius:8px}
-.ws-page .ctl button{color:rgba(20,20,20,.55);border-radius:8px}
+.ws-page .ctl button{color:rgba(20,20,20,.65);border-radius:8px}
 .ws-page .ctl button[aria-pressed="true"]{background:#141414;color:#f9f9f9}
 .ws-page h1{font-size:34px;font-weight:700;letter-spacing:-.5px}
-.ws-page .meta{color:rgba(20,20,20,.55)}
+.ws-page .meta{color:rgba(20,20,20,.65)}
 .ws-page .lede{color:rgba(20,20,20,.72)}
 .ws-page .note{background:#efefef;border:0;border-radius:12px;padding:16px 20px;color:rgba(20,20,20,.72)}
-.ws-page .tab{background:#efefef;border:0;border-radius:8px;color:rgba(20,20,20,.55)}
+.ws-page .tab{background:#efefef;border:0;border-radius:8px;color:rgba(20,20,20,.65)}
 .ws-page .tab:hover{background:color-mix(in srgb,#efefef 92%,#141414);color:#141414}
 .ws-page .tab.active{background:#141414;color:#f9f9f9}
 .ws-page .row{background:transparent;border:0;border-radius:12px;padding:16px 20px;color:#141414;margin-bottom:4px}
 .ws-page a.row:hover{background:#efefef}
-.ws-page .row .d{color:rgba(20,20,20,.55)}
-.ws-page .badge{color:rgba(20,20,20,.55)}
+.ws-page .row .d{color:rgba(20,20,20,.65)}
+.ws-page .badge{color:rgba(20,20,20,.65)}
 .ws-page article.body{color:#141414}
 .ws-page article.body blockquote{background:#efefef;border:0;border-radius:12px;padding:16px 20px;color:rgba(20,20,20,.72)}
 .ws-page article.body pre{background:#efefef;border:0;border-radius:12px}
@@ -634,7 +635,7 @@ body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page .table-wrap{border:0;border-radius:12px;background:#efefef;padding:8px 4px}
 .ws-page article.body th,.ws-page article.body td{border:0}
 .ws-page article.body tbody tr:nth-child(even){background:rgba(20,20,20,.04)}
-.ws-page .lang-en.secondary{color:rgba(20,20,20,.55)}
+.ws-page .lang-en.secondary{color:rgba(20,20,20,.65)}
 
 /* ===== 排版系统（2026-12-23 调研定版，依据见 .agents/docs/typography-research-20261223.md）=====
    间距标尺（4px 基线，M3/Apple 共通）：4/8/12/16/24/32/48/64/96，只用这九档。
@@ -731,20 +732,36 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .controls{margin:var(--sp5) 0 0}
 .ws-page .tabs{margin:var(--sp4) 0}
 @media(max-width:860px){.topbar{flex-wrap:wrap}.topnav{order:3;flex-basis:100%}}
+
+/* 二轮修复（2026-12-23）：Blog 顶栏接入全站搜索（与主站同结构/同结果排版）；手机端行元信息允许换行 */
+.ws-page .searchbox{position:relative;flex:none}
+.ws-page .searchbox input{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;color:#141414;width:148px}
+.ws-page .searchbox input:focus{outline:none;background:#141414;color:#f9f9f9}
+.ws-page .search-results{position:absolute;right:0;top:calc(100% + var(--sp2));width:min(480px,90vw);max-height:70vh;overflow:auto;background:#f9f9f9;border-radius:12px;padding:var(--sp3);box-shadow:0 16px 48px rgba(20,20,20,.16);z-index:60}
+.ws-page .search-results a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp2);row-gap:var(--sp1);padding:var(--sp3);border-radius:8px;color:#141414}
+.ws-page .search-results a:hover{background:#efefef}
+.ws-page .search-results a[aria-selected="true"]{background:#141414;color:#f9f9f9}
+.ws-page .search-results .sr-type{font-size:12px;line-height:20px;color:rgba(20,20,20,.65);background:#efefef;border-radius:8px;padding:0 var(--sp2);white-space:nowrap;justify-self:start}
+.ws-page .search-results .sr-title{font-weight:600;font-size:14px;line-height:24px;overflow-wrap:anywhere}
+.ws-page .search-results .sr-desc{grid-column:1/-1;color:rgba(20,20,20,.65);font-size:12px;line-height:20px;overflow-wrap:anywhere}
+.ws-page .search-results a[aria-selected="true"] .sr-type{background:rgba(249,249,249,.18);color:#f9f9f9}
+.ws-page .search-results a[aria-selected="true"] .sr-desc{color:rgba(249,249,249,.78)}
+.ws-page .search-empty{color:rgba(20,20,20,.65);font-size:13px;line-height:20px;padding:var(--sp2) var(--sp3)}
+@media(max-width:860px){.ws-page .searchbox{margin-left:auto}.ws-page .searchbox input{width:132px}}
+@media(max-width:640px){.ws-page .row .meta{white-space:normal;margin-left:0}}
 `;
 function topbarHtml(rootPrefix) {
   return `<header class="topbar"><a class="brand" href="${rootPrefix}index.html">Repo of the Day</a>`
-    + `<nav class="topnav" aria-label="主导航"><a href="${rootPrefix}index.html#today">今日精选</a><a class="active" href="${rootPrefix}blog/index.html">Blog</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${rootPrefix}papers/index.html">Papers</a><a href="${rootPrefix}history.html">历史爆款</a><a href="${rootPrefix}archive.html">往期</a><a href="${rootPrefix}collection.html">我的收藏</a><a href="${rootPrefix}compare.html">项目对比</a><a href="${rootPrefix}trends.html">趋势</a></nav></header>`;
+    + `<nav class="topnav" aria-label="主导航"><a href="${rootPrefix}index.html#today">今日精选</a><a class="active" aria-current="page" href="${rootPrefix}blog/index.html">Blog</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${rootPrefix}papers/index.html">Papers</a><a href="${rootPrefix}history.html">历史爆款</a><a href="${rootPrefix}archive.html">往期</a><a href="${rootPrefix}collection.html">我的收藏</a><a href="${rootPrefix}compare.html">项目对比</a><a href="${rootPrefix}trends.html">趋势</a></nav>`
+    + searchBoxHtml(rootPrefix) + `</header>` + centerActiveNavScript();
 }
 
-// 主题/语言：默认与首页一致（深色、中文）；偏好 localStorage 跨页记忆（与首页共用 rotd-theme）。
-// pending 文章默认 EN 且不覆盖已存语言偏好。
+// 语言切换：偏好 localStorage 跨页记忆；pending 文章默认 EN 且不覆盖已存语言偏好。
+// 全站为浅色设计系统，无明暗主题切换（原先的 data-theme 死代码已移除）。
 const SCRIPT = `<script>
 (function(){
   var root=document.documentElement;
   function press(id,on){var el=document.getElementById(id);if(el)el.setAttribute('aria-pressed',on?'true':'false')}
-  function setTheme(t){root.setAttribute('data-theme',t);press('th-dark',t==='dark');press('th-light',t==='light');
-    try{localStorage.setItem('rotd-theme',t)}catch(e){}}
   function applyLang(l,save){root.setAttribute('data-lang',l);
     press('lang-zh',l==='zh');press('lang-bilingual',l==='bilingual');press('lang-en',l==='en');
     if(save!==false){try{localStorage.setItem('rotd-lang',l)}catch(e){}}}
@@ -758,18 +775,14 @@ const SCRIPT = `<script>
     setTimeout(function(){applyLang(l,save);
       requestAnimationFrame(function(){m.classList.remove('fading');langFading=false})},100);
   }
-  var _td=document.getElementById('th-dark');if(_td)_td.onclick=function(){setTheme('dark')};
-  var _tl=document.getElementById('th-light');if(_tl)_tl.onclick=function(){setTheme('light')};
   document.getElementById('lang-zh').onclick=function(){setLang('zh',true,true)};
   document.getElementById('lang-bilingual').onclick=function(){setLang('bilingual',true,true)};
   document.getElementById('lang-en').onclick=function(){setLang('en',true,true)};
-  var t='dark',l=root.getAttribute('data-default-lang')||'zh';
-  try{t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme')||'dark'}catch(e){}
+  var l=root.getAttribute('data-default-lang')||'zh';
   if(root.getAttribute('data-force-lang')!=='1'){
     try{l=localStorage.getItem('rotd-lang')||localStorage.getItem('deliverable-lang')||l}catch(e){}
     setLang(l,false);
   }else{setLang(l,false)}
-  setTheme(t==='light'?'light':'dark');
 })();
 </script>`;
 
@@ -778,16 +791,16 @@ function shell(config, title, body, prefix, rootPrefix, opts = {}) {
   const defaultLang = opts.defaultLang ?? 'zh';
   const fullTitle = title.includes('Blog 双语对照') ? title : `${title} · Blog 双语对照`;
   return `<!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="${defaultLang}" data-default-lang="${defaultLang}"${opts.forceLang ? ' data-force-lang="1"' : ''}><head><meta charset="utf-8">
+<html lang="zh-CN" data-lang="${defaultLang}" data-default-lang="${defaultLang}"${opts.forceLang ? ' data-force-lang="1"' : ''}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <link rel="alternate" type="application/rss+xml" title="Blog 双语对照 RSS（全部厂商）" href="${rootPrefix}blog.xml">
-<script>try{var r=document.documentElement,t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');
-if(t)r.setAttribute('data-theme',t==='light'?'light':'dark');
+<script>try{var r=document.documentElement;
 if(r.getAttribute('data-force-lang')!=='1'){var l=localStorage.getItem('rotd-lang')||localStorage.getItem('deliverable-lang');
 if(l)r.setAttribute('data-lang',l)}}catch(e){}</script>
 <style>${CSS}${WS_CSS}</style></head><body class="ws-page"><div class="wrap">
 ${topbarHtml(rootPrefix)}
+${opts.heading ? `<h1 class="page-title">${esc(opts.heading)}</h1>` : ''}
 <div class="controls">
 <span class="ctl" role="group" aria-label="语言切换"><button id="lang-zh" aria-pressed="${defaultLang === 'zh'}">中文</button><button id="lang-bilingual" aria-pressed="false">双语</button><button id="lang-en" aria-pressed="${defaultLang === 'en'}">EN</button></span>
 </div>
@@ -949,7 +962,7 @@ export async function runBlog(config) {
     const articles = byVendor.get(vendor.id);
     await mkdir(join(ROOT, 'dist/blog', vendor.id), { recursive: true });
     await writeFile(join(ROOT, 'dist/blog', vendor.id, 'index.html'),
-      shell(config, `${vendor.label} · Blog 双语对照`, vendorListBody(vendor, articles), '../', '../../'));
+      shell(config, `${vendor.label} · Blog 双语对照`, vendorListBody(vendor, articles), '../', '../../', { heading: 'Blog 双语对照' }));
     for (const a of articles) {
       const pending = a.translationStatus === 'pending' || !translatableUnits(a.blocks).some((u) => u.zh);
       await writeFile(join(ROOT, 'dist/blog', vendor.id, `${a.slug}.html`),
@@ -965,9 +978,9 @@ export async function runBlog(config) {
     shell(config, 'Blog 双语对照', vendorListBody(claude, byVendor.get('claude'))
       .replaceAll('href="../', 'href="')
       .replaceAll('<a class="row" href="', '<a class="row" href="claude/')
-      .replaceAll('href="feed.xml"', 'href="claude/feed.xml"'), '', '../'));
+      .replaceAll('href="feed.xml"', 'href="claude/feed.xml"'), '', '../', { heading: 'Blog 双语对照' }));
   await writeFile(join(ROOT, 'dist/blog/more/index.html'),
-    shell(config, '更多厂商 · Blog 双语对照', moreBody(), '../', '../../'));
+    shell(config, '更多厂商 · Blog 双语对照', moreBody(), '../', '../../', { heading: '更多厂商' }));
   // 旧 Claude 文章 URL 兼容：blog/<slug>.html → blog/claude/<slug>.html
   for (const a of byVendor.get('claude')) {
     await writeFile(join(ROOT, 'dist/blog', `${a.slug}.html`), redirectPage(`claude/${a.slug}.html`, a.title));

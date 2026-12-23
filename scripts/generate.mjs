@@ -37,6 +37,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runBlog, blogHomeSection } from './blog.mjs';
+import { searchBoxHtml, centerActiveNavScript } from './search-box.mjs';
 import { fetchPapersBoard, papersHomeSection, papersPageBody, papersFeedXml, papersRowHtml } from './papers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -290,6 +291,12 @@ let papersComputed = false;
 
 const existingToday = history.find((h) => h.date === today);
 
+// 旧日条目只保留榜单快照，滚掉体积大的完整候选目录（skillsCatalog / papersCatalog），防 history.json 膨胀。
+// 必须放在模块顶层：主流程与后面三处增量写回都会调用它。
+function pruneOldCatalogs() {
+  for (const h of history) if (h.date !== today) { delete h.skillsCatalog; delete h.papersCatalog; }
+}
+
 if (existingToday?.todayTop?.length) {
   // 同日重跑复用，避免一天内换人
   todayTop = existingToday.todayTop;
@@ -438,8 +445,7 @@ if (existingToday?.todayTop?.length) {
     if (existingToday) Object.assign(existingToday, entry);
     else history.push(entry);
     history.sort((a, b) => a.date.localeCompare(b.date));
-    function pruneOldCatalogs(){for(const h of history)if(h.date!==today){delete h.skillsCatalog;delete h.papersCatalog}}
-pruneOldCatalogs(); await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
+    pruneOldCatalogs(); await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
     console.log(`今日精选前三（${todaySource}）：` + todayTop.map((r) => `${r.fullName} +${fmtFull(r.todayStars)}`).join(' / '));
     if (crossCheck) console.log(crossCheck);
   }
@@ -524,18 +530,15 @@ if (existingToday && config.papers?.enabled !== false && !papersCatalog.length) 
 
 // ---------- HTML ----------
 const CSS = `
-:root{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.55);--accent2:#141414;--radius:12px;--desc:rgba(20,20,20,.72);--active-bg:#141414}
+:root{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.65);--accent2:#141414;--radius:12px;--desc:rgba(20,20,20,.72);--active-bg:#141414}
 
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:none}
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:600;font-size:20px;letter-spacing:.2px}.brand span{color:var(--muted)}
 nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .rss{border:0;border-radius:8px;padding:6px 14px;color:var(--muted)!important}
-.theme-ctl{display:inline-flex;gap:4px;background:var(--panel);padding:3px;border-radius:8px;border:0;margin-left:18px;vertical-align:middle}
-.theme-ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:4px 13px;border-radius:8px;cursor:pointer}
-.theme-ctl button[aria-pressed="true"]{background:var(--active-bg);color:var(--bg);font-weight:600}
 .date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:.5px}
 /* 来源行+内容块：主体优先，层级靠大小/字重/明暗/位置 */
 .masthead{margin:44px 0 30px}
@@ -566,7 +569,7 @@ nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .desc{font-size:18px;color:var(--desc);margin:14px 0 20px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:15px}
 .stats b{color:var(--text);font-size:16px;font-weight:600}
-.today-stars{color:var(--accent);font-weight:600}
+.today-stars{color:var(--text);font-weight:700}
 
 .chips{margin:18px 0 4px}.chip{display:inline-block;color:var(--muted);margin:0 14px 6px 0;font-size:13px}
 .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:720px){.top-grid{grid-template-columns:1fr}.hero{padding:24px}}
@@ -600,22 +603,22 @@ nav a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-
 // 全站设计层：四基色、零实线、圆角≤12、玻璃仅 Dock、阅读节奏动效。
 const WS_CSS = `
 body.ws-page{background:#f9f9f9;color:#141414}
-.ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.55);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
+.ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.65);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
 .ws-page .wrap{max-width:1024px;padding:0 48px 96px}
 .ws-page a{color:#141414;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 -16px;padding:14px 16px;border-radius:12px;background:rgba(249,249,249,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
 .topbar .brand{font-size:15px;font-weight:700;letter-spacing:-.2px}
-.topbar .brand span{color:rgba(20,20,20,.45);font-weight:400;margin-left:10px}
+.topbar .brand span{color:rgba(20,20,20,.65);font-weight:400;margin-left:10px}
 .topnav{display:flex;gap:2px;flex-wrap:wrap}
-.topnav a{font-size:14px;color:rgba(20,20,20,.6);padding:6px 12px;border-radius:8px}
+.topnav a{font-size:14px;color:rgba(20,20,20,.65);padding:6px 12px;border-radius:8px}
 .topnav a:hover{background:rgba(20,20,20,.06);color:#141414}
 .topnav a.active{background:#141414;color:#f9f9f9;font-weight:600}
 .page-title{font-size:40px;font-weight:700;letter-spacing:-1.2px;line-height:1.15;margin:56px 0 8px}
 .ws-page section{margin-top:72px}
 .ws-page .section-head h2{font-size:24px;font-weight:700;letter-spacing:-.5px;margin:0 0 6px}
-.ws-page .section-note{color:rgba(20,20,20,.55);font-size:13px;line-height:1.7}
-.ws-page .date{color:rgba(20,20,20,.45);font-size:13px;margin:0}
-.ws-page footer{border:0;color:rgba(20,20,20,.45);margin-top:88px;font-size:13px}
+.ws-page .section-note{color:rgba(20,20,20,.65);font-size:13px;line-height:1.7}
+.ws-page .date{color:rgba(20,20,20,.65);font-size:13px;margin:0}
+.ws-page footer{border:0;color:rgba(20,20,20,.65);margin-top:88px;font-size:13px}
 .ws-page footer a{color:#141414}
 .ws-page a,.ws-page button{transition:transform .22s cubic-bezier(.2,.8,.25,1.12),background-color .18s ease-out,color .18s ease-out,opacity .18s ease-out}
 .ws-page a:active,.ws-page button:active{transform:scale(.98)}
@@ -624,28 +627,28 @@ body.ws-page{background:#f9f9f9;color:#141414}
 @media(max-width:640px){.ws-page .wrap{padding:0 20px 72px}.page-title{font-size:32px;margin-top:40px}.topbar{margin:0 -8px;padding:12px 8px}}
 
 .ws-page .hero{background:transparent;border:0;border-radius:12px;padding:8px 0 0}
-.ws-page .hero .src-line{color:rgba(20,20,20,.55);font-size:13px}
-.ws-page .hero .delta{color:#ff2d55;font-weight:600}
+.ws-page .hero .src-line{color:rgba(20,20,20,.65);font-size:13px}
+.ws-page .hero .delta{background:#ff2d55;color:#141414;font-weight:700;border-radius:8px;padding:0 var(--sp2);white-space:nowrap}
 .ws-page .hero h1{font-size:44px;font-weight:700;line-height:1.15;letter-spacing:-1px;margin:14px 0 0;word-break:break-word}
 .ws-page .hero .desc{font-size:17px;color:rgba(20,20,20,.72);margin:16px 0 0;line-height:1.7;max-width:44em}
-.ws-page .hero .stats{color:rgba(20,20,20,.55);font-size:13px;margin-top:22px;gap:20px}
+.ws-page .hero .stats{color:rgba(20,20,20,.65);font-size:13px;margin-top:22px;gap:20px}
 .ws-page .hero .stats b{color:#141414}
 .ws-page .mag-grid{gap:8px}
 .ws-page .top-grid{gap:8px;margin-top:40px}
 .ws-page .mag-card{background:transparent;border:0;border-radius:12px;padding:20px;gap:10px}
 .ws-page .mag-card:hover{background:#efefef}
-.ws-page .src-line{color:rgba(20,20,20,.55);font-size:12px}
+.ws-page .src-line{color:rgba(20,20,20,.65);font-size:12px}
 .ws-page .mag-title{font-size:19px;font-weight:600;line-height:1.4}
-.ws-page .mag-title-en{color:rgba(20,20,20,.55)}
+.ws-page .mag-title-en{color:rgba(20,20,20,.65)}
 .ws-page .mag-summary{color:rgba(20,20,20,.72);font-size:14px;line-height:1.75}
-.ws-page .mag-meta{color:rgba(20,20,20,.55);font-size:12px}
+.ws-page .mag-meta{color:rgba(20,20,20,.65);font-size:12px}
 .ws-page .card{background:#efefef;border:0;border-radius:12px;padding:28px}
 .ws-page .row{background:transparent;border:0;border-radius:12px;padding:16px 20px;margin-bottom:4px}
 .ws-page .row:hover{background:#efefef}
-.ws-page .row .meta,.ws-page .row .d{color:rgba(20,20,20,.55)}
-.ws-page .rank{color:rgba(20,20,20,.45)}
-.ws-page .badge,.ws-page .warn{color:rgba(20,20,20,.55)}
-.ws-page .blog-tab{background:#efefef;border:0;border-radius:8px;color:rgba(20,20,20,.55)}
+.ws-page .row .meta,.ws-page .row .d{color:rgba(20,20,20,.65)}
+.ws-page .rank{color:rgba(20,20,20,.65)}
+.ws-page .badge,.ws-page .warn{color:rgba(20,20,20,.65)}
+.ws-page .blog-tab{background:#efefef;border:0;border-radius:8px;color:rgba(20,20,20,.65)}
 .ws-page .blog-tab:hover{background:color-mix(in srgb,#efefef 92%,#141414);color:#141414}
 .ws-page .blog-tab.active{background:#141414;color:#f9f9f9}
 @media(max-width:560px){.ws-page .hero h1{font-size:32px}}
@@ -731,32 +734,47 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .searchbox input{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;color:#141414;width:176px}
 .ws-page .searchbox input:focus{outline:none;background:#141414;color:#f9f9f9}
 .ws-page .search-results{position:absolute;right:0;top:calc(100% + var(--sp2));width:min(480px,90vw);max-height:70vh;overflow:auto;background:#f9f9f9;border-radius:12px;padding:var(--sp3);box-shadow:0 16px 48px rgba(20,20,20,.16);z-index:60}
-.ws-page .search-results a{display:block;padding:var(--sp3);border-radius:8px}
+.ws-page .search-results a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp2);row-gap:var(--sp1);padding:var(--sp3);border-radius:8px;color:#141414}
 .ws-page .search-results a:hover{background:#efefef}
-.ws-page .search-results .t{font-weight:600;font-size:15px;line-height:24px}
-.ws-page .search-results .m{color:rgba(20,20,20,.55);font-size:12px;line-height:20px}
+.ws-page .search-results a[aria-selected="true"]{background:#141414;color:#f9f9f9}
+.ws-page .search-results .sr-type{font-size:12px;line-height:20px;color:rgba(20,20,20,.65);background:#efefef;border-radius:8px;padding:0 var(--sp2);white-space:nowrap;justify-self:start}
+.ws-page .search-results .sr-title{font-weight:600;font-size:14px;line-height:24px;overflow-wrap:anywhere}
+.ws-page .search-results .sr-desc{grid-column:1/-1;color:rgba(20,20,20,.65);font-size:12px;line-height:20px;overflow-wrap:anywhere}
+.ws-page .search-results a[aria-selected="true"] .sr-type{background:rgba(249,249,249,.18);color:#f9f9f9}
+.ws-page .search-results a[aria-selected="true"] .sr-desc{color:rgba(249,249,249,.78)}
+.ws-page .search-empty{color:rgba(20,20,20,.65);font-size:13px;line-height:20px;padding:var(--sp2) var(--sp3)}
 .ws-page .filterbar{display:flex;flex-wrap:wrap;gap:var(--sp2);align-items:center;margin:0 0 var(--sp5)}
 .ws-page .filterbar input,.ws-page .filterbar select{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;color:#141414}
 .ws-page .filterbar button{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;cursor:pointer}
 .ws-page .filterbar button[aria-pressed="true"]{background:#141414;color:#f9f9f9;font-weight:600}
-.ws-page .filter-count{color:rgba(20,20,20,.55);font-size:13px;line-height:20px}
+.ws-page .filter-count{color:rgba(20,20,20,.65);font-size:13px;line-height:20px}
 .ws-page .item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.ws-page .item-actions{opacity:0;transition:opacity .18s}.row:hover .item-actions,.row:focus-within .item-actions,.mag-card:hover .item-actions,.mag-card:focus-within .item-actions{opacity:1}@media(hover:none){.ws-page .item-actions{opacity:1}}.ws-page .item-actions button{border:0;background:#efefef;border-radius:8px;padding:8px 12px;min-height:44px;font:inherit;font-size:12px;line-height:20px;cursor:pointer;color:rgba(20,20,20,.72)}
+.ws-page .item-actions{opacity:0;visibility:hidden;transition:opacity .18s ease-out,visibility .18s}.ws-page .row:hover .item-actions,.ws-page .row:focus-within .item-actions,.ws-page .mag-card:hover .item-actions,.ws-page .mag-card:focus-within .item-actions{opacity:1;visibility:visible}@media(hover:none){.ws-page .item-actions{opacity:1;visibility:visible}}.ws-page .item-actions button{border:0;background:#efefef;border-radius:8px;padding:8px 12px;min-height:44px;font:inherit;font-size:12px;line-height:20px;cursor:pointer;color:rgba(20,20,20,.72)}
 .ws-page .item-actions button[aria-pressed=true]{background:#141414;color:#f9f9f9}
-.ws-page .item-actions .compare-action{background:transparent;color:rgba(20,20,20,.55)}
+.ws-page .item-actions .compare-action{background:transparent;color:rgba(20,20,20,.72)}
 .ws-page .chart-wrap{background:#efefef;border-radius:12px;padding:16px;overflow-x:auto}
 .ws-page .chart-wrap table{width:100%;border-collapse:collapse;font-size:14px;line-height:24px}
 .ws-page .chart-wrap th,.ws-page .chart-wrap td{text-align:left;vertical-align:top;padding:8px 12px}
 .ws-page .chart-wrap th{font-weight:600}
-.ws-page .chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
-.ws-page .chart-label{font-size:12px;fill:rgba(20,20,20,.55)}
-.ws-page .project-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:16px 0}
-.ws-page .project-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#efefef;border-radius:8px}
-.ws-page .project-option button{border:0;background:#141414;color:#f9f9f9;border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer}
-.ws-page .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0}
+.ws-page .chart-wrap svg{display:block;width:100%;height:auto;min-width:640px;overflow:visible}
+.ws-page .chart-label{font-size:12px;fill:rgba(20,20,20,.65)}
+.ws-page .chart-legend{display:flex;flex-wrap:wrap;gap:var(--sp2) var(--sp4);margin-top:var(--sp3);font-size:13px;line-height:20px;color:rgba(20,20,20,.72)}
+.ws-page .chart-legend span{display:inline-flex;align-items:center;gap:var(--sp2)}
+.ws-page .chart-legend i{display:inline-block;width:var(--sp4);height:4px;border-radius:2px;background:#141414}
+.ws-page .project-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--sp2);margin:var(--sp4) 0}
+.ws-page .project-option{display:flex;align-items:center;justify-content:space-between;gap:var(--sp3);padding:var(--sp3) var(--sp4);background:#efefef;border-radius:8px;min-width:0;line-height:24px}
+.ws-page .project-option>span{min-width:0;overflow-wrap:anywhere}
+.ws-page .project-option small{color:rgba(20,20,20,.65);font-size:12px;line-height:20px}
+.ws-page .project-option button{border:0;background:#141414;color:#f9f9f9;border-radius:8px;padding:var(--sp2) var(--sp3);min-height:44px;cursor:pointer;white-space:nowrap;flex:none;font:inherit;font-size:13px;line-height:20px}
+.ws-page #compare-selected{display:flex;flex-wrap:wrap;gap:var(--sp2);margin:var(--sp4) 0}
+.ws-page #compare-selected .project-option{padding:var(--sp2) var(--sp3);gap:var(--sp2);overflow-wrap:anywhere}
+.ws-page #compare-selected .project-option button{min-height:32px;padding:var(--sp1) var(--sp3)}
+.ws-page .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp2);margin:var(--sp4) 0}
+.ws-page .trend-warn{max-width:40em}
+.ws-page .load-more{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp4);font:inherit;font-size:14px;line-height:20px;cursor:pointer;margin-top:var(--sp3)}
 .ws-page .metric{background:#efefef;border-radius:12px;padding:16px}
 .ws-page .metric b{display:block;font-size:22px;line-height:28px}
-.ws-page .metric span{color:rgba(20,20,20,.55);font-size:13px}
+.ws-page .metric span{color:rgba(20,20,20,.65);font-size:13px}
 @media(max-width:640px){.ws-page .searchbox input{width:128px}}
 
 /* ===== UI/UX 修复（2026-12-23 逐页截图核查，见 .agents/docs/uiux-repair-20261223.md）=====
@@ -780,11 +798,17 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .mag-card .item-actions{background:rgba(239,239,239,.94)}
 .ws-page .item-actions button{min-height:36px;padding:var(--sp1) var(--sp3)}
 @media(hover:none){.ws-page .item-actions{position:static;background:transparent;padding:0;margin-top:var(--sp2)}}
+/* 二轮修复（2026-12-23）：首条精选操作栏常显（hero 无悬停区）；悬停设备给行/卡留出操作条落位，隐藏态退出 Tab 顺序 */
+.ws-page .hero .item-actions{position:static;opacity:1;visibility:visible;background:transparent;padding:0;margin-top:var(--sp4)}
+@media(hover:hover) and (min-width:861px){
+.ws-page .mag-card{padding-bottom:var(--sp8)}
+.ws-page .row:not(.archive-row) .d,.ws-page .row:not(.archive-row)>.chips{flex-basis:calc(100% - 272px);max-width:calc(100% - 272px)}
+}
 .ws-page .section-head{display:grid;grid-template-columns:1fr auto;align-items:baseline}
 .ws-page .section-head .section-note{grid-column:1/-1;width:100%}
 .topbar .brand span{display:none}
 .ws-page details.note-fold{margin:var(--sp3) 0 var(--sp5);max-width:40em}
-.ws-page details.note-fold summary{cursor:pointer;color:rgba(20,20,20,.55);font-size:13px;line-height:20px;list-style:none}
+.ws-page details.note-fold summary{cursor:pointer;color:rgba(20,20,20,.65);font-size:13px;line-height:20px;list-style:none}
 .ws-page details.note-fold summary::-webkit-details-marker{display:none}
 .ws-page details.note-fold .section-note{margin-top:var(--sp2)}
 .ws-page .filterbar{margin-top:var(--sp4)}
@@ -799,6 +823,7 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .searchbox{margin-left:auto}
 .ws-page .searchbox input{width:132px}
 .ws-page .archive-row{grid-template-columns:1fr;gap:var(--sp1)}
+.ws-page .row .meta{white-space:normal;margin-left:0}
 }
 `;
 
@@ -809,23 +834,7 @@ function topbarHtml(prefix, active) {
     `<a${key === active ? ' class="active" aria-current="page"' : ''} href="${href}">${label}</a>`;
   return `<header class="topbar"><a class="brand" href="${prefix}index.html">Repo of the Day<span>${today}</span></a>`
     + `<nav class="topnav" aria-label="主导航">${item('today', '今日精选', `${prefix}index.html#today`)}${item('blog', 'Blog', `${prefix}blog/index.html`)}${item('skills', 'Skills', `${prefix}skills/index.html`)}${item('papers', 'Papers', `${prefix}papers/index.html`)}${item('history', '历史爆款', `${prefix}history.html`)}${item('archive', '往期', `${prefix}archive.html`)}${item('collection', '我的收藏', `${prefix}collection.html`)}${item('compare', '项目对比', `${prefix}compare.html`)}${item('trends', '趋势', `${prefix}trends.html`)}</nav>`
-    + `<div class="searchbox"><input type="search" id="global-search" placeholder="搜索全站 · ⌘K" aria-label="搜索全站" aria-keyshortcuts="Control+K Meta+K" autocomplete="off" aria-expanded="false" aria-controls="search-results"><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果" aria-live="polite" hidden></div></div></header>`
-    + `<script>(function(){var inp=document.getElementById('global-search'),box=document.getElementById('search-results'),idx=null,loading=null,active=-1,hits=[];
-function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function close(){box.hidden=true;inp.setAttribute('aria-expanded','false');active=-1}
-function load(){if(idx)return Promise.resolve(idx);if(!loading)loading=fetch('${prefix}search-index.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){idx=Array.isArray(d)?d:[];return idx});return loading}
-function render(){var q=inp.value.trim().toLowerCase();if(!q){close();return}
-load().then(function(data){if(inp.value.trim().toLowerCase()!==q)return;hits=data.filter(function(x){return (x.title+' '+x.desc+' '+x.type).toLowerCase().indexOf(q)>-1}).slice(0,12);
-box.innerHTML=hits.length?hits.map(function(x,i){var href=/^https?:\\/\\//i.test(x.url)?x.url:'${prefix}'+x.url;return '<a role="option" aria-selected="'+(i===active)+'" data-index="'+i+'" href="'+esc(href)+'"><span class="m">'+esc(x.type)+'</span><span class="t">'+esc(x.title)+'</span><span class="m">'+esc(x.desc)+'</span></a>'}).join(''):'<div class="search-empty">没有找到匹配内容</div>';
-box.hidden=false;inp.setAttribute('aria-expanded','true');
-}).catch(function(){box.innerHTML='<div class="search-empty">搜索索引暂不可用，请稍后重试。</div>';box.hidden=false;inp.setAttribute('aria-expanded','true')})}
-function move(delta){if(box.hidden||!hits.length)return;active=active<0?(delta>0?0:hits.length-1):(active+delta+hits.length)%hits.length;box.querySelectorAll('[role="option"]').forEach(function(a,i){a.setAttribute('aria-selected',String(i===active))});var chosen=box.querySelector('[data-index="'+active+'"]');if(chosen)chosen.scrollIntoView({block:'nearest'})}
-inp.addEventListener('input',function(){active=-1;render()});
-inp.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}else if(e.key==='Enter'&&!box.hidden){e.preventDefault();var a=box.querySelector('[data-index="'+(active<0?0:active)+'"]');if(a)location.href=a.href}else if(e.key==='Escape'){close();inp.blur()}});
-document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();inp.focus();inp.select()}});
-document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)close()});
-inp.addEventListener('focus',function(){if(inp.value.trim())render()});
-})();</script>`;
+    + searchBoxHtml(prefix) + `</header>` + centerActiveNavScript();
 }
 function page(title, body, prefix = '', opts = {}) {
   return `<!DOCTYPE html>
@@ -834,20 +843,12 @@ function page(title, body, prefix = '', opts = {}) {
 <title>${esc(title)} · ${esc(config.site.title)}</title>
 <meta name="description" content="${esc(config.site.subtitle)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="${prefix}feed.xml">
-<script>try{var t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');if(t)document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
 <style>${CSS}${WS_CSS}</style></head><body class="ws-page"><div class="wrap">
 ${topbarHtml(prefix, opts.nav ?? (opts.home ? 'today' : 'blog'))}
 ${opts.home ? '' : `<h1 class="page-title">${esc(opts.mast ?? 'Blog')}</h1>`}
 ${body}
 <footer><a href="${prefix}index.html">今日精选</a> · <a href="${prefix}skills/index.html">Skills</a> · <a href="${prefix}papers/index.html">Papers</a> · <a href="${prefix}blog/index.html">Blog</a> · <a href="${prefix}archive.html">往期归档</a> · <a href="${prefix}collection.html">我的收藏</a> · <a href="${prefix}compare.html">项目对比</a> · <a href="${prefix}trends.html">趋势</a> · <a href="${prefix}feed.xml">RSS</a><br>生成于 ${now.toISOString()}</footer>
-</div><script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
-var bd=document.getElementById('th-dark'),bl=document.getElementById('th-light');if(bd)bd.setAttribute('aria-pressed',t==='dark');
-if(bl)bl.setAttribute('aria-pressed',t==='light');
-try{localStorage.setItem('rotd-theme',t)}catch(e){}}
-if(bd)bd.onclick=function(){set('dark')};
-if(bl)bl.onclick=function(){set('light')};
-var t='dark';try{t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme')||'dark'}catch(e){}
-set(t==='light'?'light':'dark');})();</script><script>(function(){var CK='rotd-collection-v1',PK='rotd-compare-v1';function read(k,f){try{return JSON.parse(localStorage.getItem(k)||'')}catch(e){return f}}function refresh(){var c=read(CK,{}),p=read(PK,[]);document.querySelectorAll('[data-collection-action]').forEach(function(b){var v=c[b.dataset.itemKey];b.setAttribute('aria-pressed',String(!!v&&v.status===b.dataset.collectionAction))});document.querySelectorAll('[data-compare-repo]').forEach(function(b){var yes=p.indexOf(b.dataset.compareRepo)>-1;b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'已加入对比':'加入对比'})}function emit(){document.dispatchEvent(new Event('rotd:collection-change'))}document.addEventListener('click',function(e){var b=e.target.closest('[data-collection-action]');if(b){var c=read(CK,{}),k=b.dataset.itemKey,st=b.dataset.collectionAction;if(c[k]&&c[k].status===st)delete c[k];else c[k]={key:k,type:b.dataset.itemType,title:b.dataset.itemTitle,url:b.dataset.itemUrl,description:b.dataset.itemDescription,status:st,updatedAt:new Date().toISOString()};try{localStorage.setItem(CK,JSON.stringify(c))}catch(err){alert('浏览器存储不可用，请检查隐私设置或存储空间。')}refresh();emit();return}var rm=e.target.closest('[data-collection-remove]');if(rm){var c2=read(CK,{});delete c2[rm.dataset.collectionRemove];try{localStorage.setItem(CK,JSON.stringify(c2))}catch(err){}refresh();emit();return}var cmp=e.target.closest('[data-compare-repo]');if(cmp){var p2=read(PK,[]),name=cmp.dataset.compareRepo,at=p2.indexOf(name);if(at>-1)p2.splice(at,1);else if(p2.length>=4){alert('最多同时对比 4 个项目。');return}else p2.push(name);try{localStorage.setItem(PK,JSON.stringify(p2))}catch(err){alert('浏览器存储不可用，请检查隐私设置或存储空间。')}refresh();emit()}});window.addEventListener('storage',refresh);document.addEventListener('rotd:collection-change',refresh);refresh()})();</script></body></html>`;
+</div><script>(function(){var CK='rotd-collection-v1',PK='rotd-compare-v1';function read(k,f){try{return JSON.parse(localStorage.getItem(k)||'')}catch(e){return f}}function refresh(){var c=read(CK,{}),p=read(PK,[]);document.querySelectorAll('[data-collection-action]').forEach(function(b){var v=c[b.dataset.itemKey];b.setAttribute('aria-pressed',String(!!v&&v.status===b.dataset.collectionAction))});document.querySelectorAll('[data-compare-repo]').forEach(function(b){var yes=p.indexOf(b.dataset.compareRepo)>-1;b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'已加入对比':'加入对比'})}function emit(){document.dispatchEvent(new Event('rotd:collection-change'))}document.addEventListener('click',function(e){var b=e.target.closest('[data-collection-action]');if(b){var c=read(CK,{}),k=b.dataset.itemKey,st=b.dataset.collectionAction;if(c[k]&&c[k].status===st)delete c[k];else c[k]={key:k,type:b.dataset.itemType,title:b.dataset.itemTitle,url:b.dataset.itemUrl,description:b.dataset.itemDescription,status:st,updatedAt:new Date().toISOString()};try{localStorage.setItem(CK,JSON.stringify(c))}catch(err){alert('浏览器存储不可用，请检查隐私设置或存储空间。')}refresh();emit();return}var rm=e.target.closest('[data-collection-remove]');if(rm){var c2=read(CK,{});delete c2[rm.dataset.collectionRemove];try{localStorage.setItem(CK,JSON.stringify(c2))}catch(err){}refresh();emit();return}var cmp=e.target.closest('[data-compare-repo]');if(cmp){var p2=read(PK,[]),name=cmp.dataset.compareRepo,at=p2.indexOf(name);if(at>-1)p2.splice(at,1);else if(p2.length>=4){alert('最多同时对比 4 个项目。');return}else p2.push(name);try{localStorage.setItem(PK,JSON.stringify(p2))}catch(err){alert('浏览器存储不可用，请检查隐私设置或存储空间。')}refresh();emit();return}var cmpr=e.target.closest('[data-compare-remove]');if(cmpr){var p3=read(PK,[]),n3=cmpr.dataset.compareRemove,ix=p3.indexOf(n3);if(ix>-1)p3.splice(ix,1);try{localStorage.setItem(PK,JSON.stringify(p3))}catch(err){}refresh();emit()}});window.addEventListener('storage',refresh);document.addEventListener('rotd:collection-change',refresh);refresh()})();</script></body></html>`;
 }
 
 function langHtml(r) {
@@ -956,15 +957,18 @@ function skillsPageBody() {
 <select id="skill-topic" aria-label="按 topic 筛选"><option value="">全部 topic</option>${topics.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>
 <select id="skill-sort" aria-label="排序"><option value="score">终身评分</option><option value="stars">总 stars</option><option value="today">今日增量</option></select>
 <span class="filter-count" id="skill-count"></span></div>`;
-  const script = `<script>(function(){var rows=[].slice.call(document.querySelectorAll('.skill-row')),q=document.getElementById('skill-q'),sort=document.getElementById('skill-sort'),count=document.getElementById('skill-count'),lang='',topic='';
-function apply(){var needle=q.value.trim().toLowerCase(),shown=0;rows.forEach(function(r){var ok=(!needle||r.dataset.search.indexOf(needle)>-1)&&(!lang||r.dataset.lang===lang)&&(!topic||(' '+r.dataset.topics+' ').indexOf(' '+topic+' ')>-1);r.hidden=!ok;if(ok)shown++});count.textContent=shown+' / '+rows.length+' 条'}
-document.getElementById('skill-lang').onchange=function(){lang=this.value;apply()};
-document.getElementById('skill-topic').onchange=function(){topic=this.value;apply()};
-q.addEventListener('input',apply);
-sort.onchange=function(){var key=sort.value,parent=rows[0].parentNode;rows.sort(function(a,b){return (+b.dataset[key])-(+a.dataset[key])}).forEach(function(r){parent.appendChild(r)})};
-apply();})();</script>`;
-  return head + bar + catalog.map((r, i) => skillsRowHtml(r, i + 1)).join('') + script
-    + `<p class="section-note" style="margin-top:24px">当前目录展示评分靠前的 ${catalog.length} 个候选；首页与 RSS 仍按每日前十发布。订阅：<a href="../skills.xml">Skills RSS</a>。</p>`;
+  const script = `<script>(function(){var PAGE=20,rows=[].slice.call(document.querySelectorAll('.skill-row')),q=document.getElementById('skill-q'),sort=document.getElementById('skill-sort'),count=document.getElementById('skill-count'),empty=document.getElementById('skill-empty'),more=document.getElementById('skill-more'),lang='',topic='',limit=PAGE;
+function apply(reset){if(reset)limit=PAGE;var needle=q.value.trim().toLowerCase(),shown=0;rows.forEach(function(r){var ok=(!needle||r.dataset.search.indexOf(needle)>-1)&&(!lang||r.dataset.lang===lang)&&(!topic||(' '+r.dataset.topics+' ').indexOf(' '+topic+' ')>-1);if(ok){shown++;r.hidden=shown>limit}else r.hidden=true});count.textContent=shown+' / '+rows.length+' 条';empty.hidden=shown>0;more.hidden=shown<=limit;if(shown>limit)more.textContent='显示更多（已显示 '+Math.min(shown,limit)+' / '+shown+' 条）'}
+document.getElementById('skill-lang').onchange=function(){lang=this.value;apply(true)};
+document.getElementById('skill-topic').onchange=function(){topic=this.value;apply(true)};
+q.addEventListener('input',function(){apply(true)});
+more.addEventListener('click',function(){limit+=PAGE;apply(false)});
+sort.onchange=function(){var key=sort.value,parent=rows[0].parentNode;rows.sort(function(a,b){return (+b.dataset[key])-(+a.dataset[key])}).forEach(function(r){parent.appendChild(r)});apply(true)};
+apply(true);})();</script>`;
+  return head + bar + `<div id="skill-list">${catalog.map((r, i) => skillsRowHtml(r, i + 1)).join('')}</div>`
+    + '<p class="section-note" id="skill-empty" data-empty="skill" role="status" hidden>没有匹配的 Skills 条目。清空搜索词或把语言 / topic 切回「全部」即可恢复。</p>'
+    + '<button type="button" class="load-more" id="skill-more" hidden></button>' + script
+    + `<p class="section-note" style="margin-top:24px">当前目录展示评分靠前的 ${catalog.length} 个候选，默认每次显示 20 条；首页与 RSS 仍按每日前十发布。订阅：<a href="../skills.xml">Skills RSS</a>。</p>`;
 }
 
 function skillsFeedXml() {
@@ -1074,14 +1078,14 @@ function comparePageBody() {
 <div class="filterbar"><input id="compare-search" type="search" placeholder="搜索仓库名称或描述" aria-label="搜索待对比项目"><span class="filter-count" id="compare-count"></span></div>
 <div id="compare-results" class="project-picker"></div>
 <section><div class="section-head"><h2>已选项目</h2><a href="trends.html">查看单项目趋势 →</a></div><div id="compare-selected"></div><div id="compare-metrics"></div><div id="compare-chart"></div></section>
-<script>(function(){var STORE='rotd-compare-v1',data=[],search=document.getElementById('compare-search'),results=document.getElementById('compare-results'),selected=document.getElementById('compare-selected'),metrics=document.getElementById('compare-metrics'),chart=document.getElementById('compare-chart'),count=document.getElementById('compare-count');function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US')}function keys(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return[]}}function project(k){return data.find(function(x){return x.fullName===k})}function lineSvg(items){var pts=items.map(function(x){return x.points||[]}),all=pts.reduce(function(a,b){return a.concat(b.map(function(p){return p.stars}))},[]);if(!all.length)return '<p class="section-note">所选项目暂无可绘制的 stars 快照。</p>';var min=Math.min.apply(null,all),max=Math.max.apply(null,all),range=Math.max(1,max-min),dates=[].concat.apply([],pts.map(function(a){return a.map(function(p){return p.date})})).filter(function(v,i,a){return a.indexOf(v)===i}).sort(),startTime=new Date(dates[0]+'T00:00:00Z').getTime(),endTime=new Date(dates[dates.length-1]+'T00:00:00Z').getTime(),span=Math.max(1,endTime-startTime),palette=['.95','.72','.5','.3'];var lines=items.map(function(x,i){var a=x.points||[];if(a.length<2)return '';var points=a.map(function(p){var xx=40+((new Date(p.date+'T00:00:00Z').getTime()-startTime)/span)*640,yy=180-((p.stars-min)/range)*145;return xx.toFixed(1)+','+yy.toFixed(1)}).join(' ');return '<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.5" opacity="'+palette[i]+'" stroke-linecap="round" stroke-linejoin="round"/>'}).join('');return '<div class="chart-wrap"><svg viewBox="0 0 720 220" role="img" aria-label="所选项目累计 stars 快照对比"><line x1="40" y1="180" x2="680" y2="180" stroke="currentColor" opacity=".16"/>'+lines+'<text x="40" y="205" class="chart-label">'+esc(dates[0]||'')+'</text><text x="680" y="205" text-anchor="end" class="chart-label">'+esc(dates[dates.length-1]||'')+'</text><text x="40" y="18" class="chart-label">'+fmt(max)+' stars</text><text x="40" y="174" class="chart-label">'+fmt(min)+'</text></svg></div><p class="section-note">累计 stars；曲线仅连接该项目真实存在的采样点。不同项目用线条明暗区分。</p>'}function render(){var ks=keys().slice(0,4),items=ks.map(project).filter(Boolean);selected.innerHTML=items.length?items.map(function(x){return '<span class="project-option">'+esc(x.fullName)+' <button type="button" data-compare-repo="'+esc(x.fullName)+'">移出</button></span>'}).join(''):'<p class="section-note">尚未选择项目。可从上方搜索结果加入。</p>';count.textContent=ks.length+' / 4 已选';if(!items.length){metrics.innerHTML='';chart.innerHTML='';return}metrics.innerHTML='<div class="chart-wrap"><table><thead><tr><th>项目</th><th>Stars</th><th>Forks</th><th>采样区间净增 Stars</th><th>快照数</th></tr></thead><tbody>'+items.map(function(x){var p=x.points||[],delta=p.length>1?p[p.length-1].stars-p[0].stars:null;return '<tr><td>'+esc(x.fullName)+((x.anomaly||x.stars>=250000)?' <span class="warn">异常量级 · 需人工核验</span>':'')+'</td><td>'+fmt(x.stars)+'</td><td>'+fmt(x.forks)+'</td><td>'+(delta==null?'—':(delta>=0?'+':'')+fmt(delta))+'</td><td>'+p.length+'</td></tr>'}).join('')+'</tbody></table></div>';chart.innerHTML=lineSvg(items)}function renderResults(){var q=search.value.trim().toLowerCase(),matches=data.filter(function(x){return !q||(x.fullName+' '+(x.description||'')).toLowerCase().indexOf(q)>-1}).slice(0,12);results.innerHTML=matches.map(function(x){return '<div class="project-option"><span>'+esc(x.fullName)+((x.anomaly||x.stars>=250000)?' <span class="warn">异常量级 · 需人工核验</span>':'')+'<br><small>'+fmt(x.stars)+' stars · '+x.points.length+' 次快照</small></span><button type="button" data-compare-repo="'+esc(x.fullName)+'">加入对比</button></div>'}).join('');if(!matches.length)results.innerHTML='<p class="section-note">没有匹配的仓库。</p>'}fetch('project-data.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){data=d.projects||[];renderResults();render()}).catch(function(){results.textContent='项目数据暂时不可用。'});search.addEventListener('input',renderResults);document.addEventListener('rotd:collection-change',render);window.addEventListener('storage',render)})();</script>`;
+<script>(function(){var STORE='rotd-compare-v1',data=[],search=document.getElementById('compare-search'),results=document.getElementById('compare-results'),selected=document.getElementById('compare-selected'),metrics=document.getElementById('compare-metrics'),chart=document.getElementById('compare-chart'),count=document.getElementById('compare-count');function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US')}function keys(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return[]}}function project(k){return data.find(function(x){return x.fullName===k})}function lineSvg(items){var pts=items.map(function(x){return x.points||[]}),all=pts.reduce(function(a,b){return a.concat(b.map(function(p){return p.stars}))},[]);if(!all.length)return '<p class="section-note">所选项目暂无可绘制的 stars 快照。</p>';var min=Math.min.apply(null,all),max=Math.max.apply(null,all),range=Math.max(1,max-min),dates=[].concat.apply([],pts.map(function(a){return a.map(function(p){return p.date})})).filter(function(v,i,a){return a.indexOf(v)===i}).sort(),startTime=new Date(dates[0]+'T00:00:00Z').getTime(),endTime=new Date(dates[dates.length-1]+'T00:00:00Z').getTime(),span=Math.max(1,endTime-startTime),palette=['.95','.72','.5','.3'];var lines=items.map(function(x,i){var a=x.points||[];if(a.length<2)return '';var points=a.map(function(p){var xx=40+((new Date(p.date+'T00:00:00Z').getTime()-startTime)/span)*640,yy=180-((p.stars-min)/range)*145;return xx.toFixed(1)+','+yy.toFixed(1)}).join(' ');return '<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.5" opacity="'+palette[i]+'" stroke-linecap="round" stroke-linejoin="round"/>'}).join('');var legend=items.map(function(x,i){return{x:x,i:i}}).filter(function(o){return (o.x.points||[]).length>1}).map(function(o){return '<span><i style="opacity:'+palette[o.i]+'"></i>'+esc(o.x.fullName)+'</span>'}).join('');return '<div class="chart-wrap"><svg viewBox="0 0 720 220" role="img" aria-label="所选项目累计 stars 快照对比"><line x1="40" y1="180" x2="680" y2="180" stroke="currentColor" opacity=".16"/>'+lines+'<text x="40" y="205" class="chart-label">'+esc(dates[0]||'')+'</text><text x="680" y="205" text-anchor="end" class="chart-label">'+esc(dates[dates.length-1]||'')+'</text><text x="40" y="18" class="chart-label">'+fmt(max)+' stars</text><text x="40" y="174" class="chart-label">'+fmt(min)+'</text></svg></div>'+(legend?'<div class="chart-legend" aria-label="图例">'+legend+'</div>':'')+'<p class="section-note">累计 stars；曲线仅连接该项目真实存在的采样点，线条由深到浅对应上方已选项目的顺序（不足 2 个快照的项目不画线）。</p>'}function render(){var ks=keys().slice(0,4),items=ks.map(project).filter(Boolean);selected.innerHTML=items.length?items.map(function(x){return '<span class="project-option">'+esc(x.fullName)+' <button type="button" data-compare-remove="'+esc(x.fullName)+'">移出</button></span>'}).join(''):'<p class="section-note">尚未选择项目。可从上方搜索结果加入。</p>';count.textContent=ks.length+' / 4 已选';if(!items.length){metrics.innerHTML='';chart.innerHTML='';return}metrics.innerHTML='<div class="chart-wrap"><table><thead><tr><th>项目</th><th>Stars</th><th>Forks</th><th>采样区间净增 Stars</th><th>快照数</th></tr></thead><tbody>'+items.map(function(x){var p=x.points||[],delta=p.length>1?p[p.length-1].stars-p[0].stars:null;return '<tr><td>'+esc(x.fullName)+((x.anomaly||x.stars>=250000)?' <span class="warn">异常量级 · 需人工核验</span>':'')+'</td><td>'+fmt(x.stars)+'</td><td>'+fmt(x.forks)+'</td><td>'+(delta==null?'—':(delta>=0?'+':'')+fmt(delta))+'</td><td>'+p.length+'</td></tr>'}).join('')+'</tbody></table></div>';chart.innerHTML=lineSvg(items)}function renderResults(){var ks=keys(),q=search.value.trim().toLowerCase(),matches=data.filter(function(x){return !q||(x.fullName+' '+(x.description||'')).toLowerCase().indexOf(q)>-1}).slice(0,12);results.innerHTML=matches.map(function(x){var on=ks.indexOf(x.fullName)>-1;return '<div class="project-option"><span>'+esc(x.fullName)+((x.anomaly||x.stars>=250000)?' <span class="warn">异常量级 · 需人工核验</span>':'')+'<br><small>'+fmt(x.stars)+' stars · '+x.points.length+' 次快照</small></span><button type="button" data-compare-repo="'+esc(x.fullName)+'" aria-pressed="'+on+'">'+(on?'已加入对比':'加入对比')+'</button></div>'}).join('');if(!matches.length)results.innerHTML='<p class="section-note">没有匹配的仓库。</p>'}fetch('project-data.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){data=d.projects||[];renderResults();render()}).catch(function(){results.textContent='项目数据暂时不可用。'});search.addEventListener('input',renderResults);document.addEventListener('rotd:collection-change',function(){renderResults();render()});window.addEventListener('storage',function(){renderResults();render()})})();</script>`;
 }
 
 function trendsPageBody() {
   return `<p class="section-note">项目成长曲线基于站点每日保存的 GitHub stars/forks 快照。当前历史覆盖 ${history.length} 个日期；只展示实际采样点，不外推快照之前的走势。</p>
 <div class="filterbar"><input id="trend-search" type="search" placeholder="搜索仓库" aria-label="搜索仓库"><select id="trend-project" aria-label="选择项目"></select><span class="filter-count" id="trend-count"></span></div>
-<div id="trend-summary" class="metric-grid"></div><div id="trend-chart"></div><div id="trend-points"></div>
-<script>(function(){var data=[],search=document.getElementById('trend-search'),select=document.getElementById('trend-project'),summary=document.getElementById('trend-summary'),chart=document.getElementById('trend-chart'),table=document.getElementById('trend-points'),count=document.getElementById('trend-count');function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US')}function fillOptions(){var q=search.value.trim().toLowerCase(),items=data.filter(function(x){return !q||x.fullName.toLowerCase().indexOf(q)>-1}).slice(0,100),old=select.value;select.innerHTML=items.map(function(x){return '<option value="'+esc(x.fullName)+'">'+esc(x.fullName)+'</option>'}).join('');if(items.some(function(x){return x.fullName===old}))select.value=old;count.textContent=items.length+' 个项目'}function render(){var x=data.find(function(p){return p.fullName===select.value});if(!x)return;var pts=x.points||[],first=pts[0],last=pts[pts.length-1],delta=pts.length>1?last.stars-first.stars:null,days=pts.length>1?Math.max(1,Math.round((new Date(last.date)-new Date(first.date))/86400000)):0;summary.innerHTML=((x.anomaly||x.stars>=250000)?'<p class="section-note"><span class="warn">异常量级 · 需人工核验</span> stars 超过 25 万，数据请人工核验。</p>':'')+'<div class="metric"><span>当前 Stars</span><b>'+fmt(x.stars)+'</b></div><div class="metric"><span>采样区间净增 Stars</span><b>'+(delta==null?'—':(delta>=0?'+':'')+fmt(delta))+'</b></div><div class="metric"><span>区间日均增量</span><b>'+(delta==null?'—':fmt(Math.round(delta/days)))+'</b></div><div class="metric"><span>快照数量</span><b>'+pts.length+'</b></div>';if(pts.length<2){chart.innerHTML='<p class="section-note">该项目目前只有 '+pts.length+' 个真实快照，至少需要两个日期才能绘制趋势。后续每日采样积累后会自动形成曲线。</p>'}else{var vals=pts.map(function(p){return p.stars}),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),range=Math.max(1,max-min),coords=pts.map(function(p){var startTime=new Date(first.date+'T00:00:00Z').getTime(),endTime=new Date(last.date+'T00:00:00Z').getTime(),span=Math.max(1,endTime-startTime),xx=40+((new Date(p.date+'T00:00:00Z').getTime()-startTime)/span)*640,yy=180-((p.stars-min)/range)*145;return xx.toFixed(1)+','+yy.toFixed(1)}).join(' ');chart.innerHTML='<div class="chart-wrap"><svg viewBox="0 0 720 220" role="img" aria-label="'+esc(x.fullName)+' 累计 stars 趋势"><line x1="40" y1="180" x2="680" y2="180" stroke="currentColor" opacity=".16"/><polyline points="'+coords+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(function(p){var startTime=new Date(first.date+'T00:00:00Z').getTime(),endTime=new Date(last.date+'T00:00:00Z').getTime(),span=Math.max(1,endTime-startTime),xx=40+((new Date(p.date+'T00:00:00Z').getTime()-startTime)/span)*640,yy=180-((p.stars-min)/range)*145;return '<circle cx="'+xx.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="3" fill="currentColor"/>'}).join('')+'<text x="40" y="205" class="chart-label">'+esc(first.date)+'</text><text x="680" y="205" text-anchor="end" class="chart-label">'+esc(last.date)+'</text><text x="40" y="18" class="chart-label">'+fmt(max)+' stars</text><text x="40" y="174" class="chart-label">'+fmt(min)+'</text></svg></div><p class="section-note">累计 stars · '+esc(first.date)+' 至 '+esc(last.date)+' · '+pts.length+' 个真实采样点</p>'}table.innerHTML='<section><div class="section-head"><h2>每日快照</h2></div><div class="chart-wrap"><table><thead><tr><th>UTC 日期</th><th>Stars</th><th>较上一采样点净变化</th><th>间隔天数</th><th>Forks</th></tr></thead><tbody>'+pts.map(function(p,i){var d=i?p.stars-pts[i-1].stars:null,gap=i?Math.round((new Date(p.date)-new Date(pts[i-1].date))/86400000):null;return '<tr><td>'+esc(p.date)+'</td><td>'+fmt(p.stars)+'</td><td>'+(d==null?'—':(d>=0?'+':'')+fmt(d))+'</td><td>'+(gap==null?'—':gap+' 天')+'</td><td>'+fmt(p.forks)+'</td></tr>'}).join('')+'</tbody></table></div></section>'}fetch('project-data.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){data=d.projects||[];fillOptions();render()}).catch(function(){chart.textContent='项目快照数据暂时不可用。'});search.addEventListener('input',function(){fillOptions();render()});select.addEventListener('change',render)})();</script>`;
+<div class="trend-warn" id="trend-warn" hidden></div><div id="trend-summary" class="metric-grid"></div><div id="trend-chart"></div><div id="trend-points"></div>
+<script>(function(){var data=[],search=document.getElementById('trend-search'),select=document.getElementById('trend-project'),warn=document.getElementById('trend-warn'),summary=document.getElementById('trend-summary'),chart=document.getElementById('trend-chart'),table=document.getElementById('trend-points'),count=document.getElementById('trend-count');function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US')}function clearAll(msg){select.innerHTML='';warn.innerHTML='';warn.hidden=true;summary.innerHTML='';chart.innerHTML=msg?'<p class="section-note">'+msg+'</p>':'';table.innerHTML='';count.textContent='0 个项目'}function fillOptions(){var q=search.value.trim().toLowerCase(),items=data.filter(function(x){return !q||x.fullName.toLowerCase().indexOf(q)>-1}).slice(0,100),old=select.value;if(!items.length){clearAll('没有匹配的仓库。清空搜索词可恢复。');return false}select.innerHTML=items.map(function(x){return '<option value="'+esc(x.fullName)+'">'+esc(x.fullName)+'</option>'}).join('');if(items.some(function(x){return x.fullName===old}))select.value=old;count.textContent=items.length+' 个项目';return true}function render(){var x=data.find(function(p){return p.fullName===select.value});if(!x){clearAll('');return}var pts=x.points||[],first=pts[0],last=pts[pts.length-1],delta=pts.length>1?last.stars-first.stars:null,days=pts.length>1?Math.max(1,Math.round((new Date(last.date)-new Date(first.date))/86400000)):0,anom=!!(x.anomaly||x.stars>=250000);warn.innerHTML=anom?'<p class="section-note">异常量级 · 需人工核验：stars 超过 25 万，数据请人工核验。</p>':'';warn.hidden=!anom;summary.innerHTML='<div class="metric"><span>当前 Stars</span><b>'+fmt(x.stars)+'</b></div><div class="metric"><span>采样区间净增 Stars</span><b>'+(delta==null?'—':(delta>=0?'+':'')+fmt(delta))+'</b></div><div class="metric"><span>区间日均增量</span><b>'+(delta==null?'—':fmt(Math.round(delta/days)))+'</b></div><div class="metric"><span>快照数量</span><b>'+pts.length+'</b></div>';if(pts.length<2){chart.innerHTML='<p class="section-note">该项目目前只有 '+pts.length+' 个真实快照，至少需要两个日期才能绘制趋势。后续每日采样积累后会自动形成曲线。</p>'}else{var vals=pts.map(function(p){return p.stars}),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),range=Math.max(1,max-min),coords=pts.map(function(p){var startTime=new Date(first.date+'T00:00:00Z').getTime(),endTime=new Date(last.date+'T00:00:00Z').getTime(),span=Math.max(1,endTime-startTime),xx=40+((new Date(p.date+'T00:00:00Z').getTime()-startTime)/span)*640,yy=180-((p.stars-min)/range)*145;return xx.toFixed(1)+','+yy.toFixed(1)}).join(' ');chart.innerHTML='<div class="chart-wrap"><svg viewBox="0 0 720 220" role="img" aria-label="'+esc(x.fullName)+' 累计 stars 趋势"><line x1="40" y1="180" x2="680" y2="180" stroke="currentColor" opacity=".16"/><polyline points="'+coords+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(function(p){var startTime=new Date(first.date+'T00:00:00Z').getTime(),endTime=new Date(last.date+'T00:00:00Z').getTime(),span=Math.max(1,endTime-startTime),xx=40+((new Date(p.date+'T00:00:00Z').getTime()-startTime)/span)*640,yy=180-((p.stars-min)/range)*145;return '<circle cx="'+xx.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="3" fill="currentColor"/>'}).join('')+'<text x="40" y="205" class="chart-label">'+esc(first.date)+'</text><text x="680" y="205" text-anchor="end" class="chart-label">'+esc(last.date)+'</text><text x="40" y="18" class="chart-label">'+fmt(max)+' stars</text><text x="40" y="174" class="chart-label">'+fmt(min)+'</text></svg></div><p class="section-note">累计 stars · '+esc(first.date)+' 至 '+esc(last.date)+' · '+pts.length+' 个真实采样点</p>'}table.innerHTML='<section><div class="section-head"><h2>每日快照</h2></div><div class="chart-wrap"><table><thead><tr><th>UTC 日期</th><th>Stars</th><th>较上一采样点净变化</th><th>间隔天数</th><th>Forks</th></tr></thead><tbody>'+pts.map(function(p,i){var d=i?p.stars-pts[i-1].stars:null,gap=i?Math.round((new Date(p.date)-new Date(pts[i-1].date))/86400000):null;return '<tr><td>'+esc(p.date)+'</td><td>'+fmt(p.stars)+'</td><td>'+(d==null?'—':(d>=0?'+':'')+fmt(d))+'</td><td>'+(gap==null?'—':gap+' 天')+'</td><td>'+fmt(p.forks)+'</td></tr>'}).join('')+'</tbody></table></div></section>'}fetch('project-data.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){data=d.projects||[];fillOptions();render()}).catch(function(){chart.textContent='项目快照数据暂时不可用。'});search.addEventListener('input',function(){if(fillOptions())render()});select.addEventListener('change',render)})();</script>`;
 }
 
 // ---------- 输出 ----------
@@ -1131,7 +1135,7 @@ await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBod
 const historicalEntries = [...history].filter((h) => h.date !== today && (h.historicalBoard?.length || h.skillsTop?.length || h.papersTop?.length)).reverse();
 const historyBody = `<details class="note-fold"><summary>口径说明</summary><p class="section-note">终身评分口径，代表历史上爆过、经社区长期验证，不是今日热度。今日正在涨的看 <a href="index.html#today">今日精选</a>。上方为最新榜单，下方可展开任一日期，查看当日历史榜、Skills 与 Papers 快照。</p></details>`
   + (historicalBoard.length ? `<section id="history-${today}">${historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('')}</section>` : '<p>今日无历史榜数据。</p>')
-  + (historicalEntries.length ? `<section class="history-snapshots"><div class="section-head"><h2>历史快照</h2></div>${historicalEntries.map((h, i) => `<details class="history-day" id="history-${esc(h.date)}"${i === 0 ? ' open' : ''}><summary>${esc(h.date)} · 历史榜 ${h.historicalBoard?.length ?? 0} · Skills ${h.skillsTop?.length ?? 0} · Papers ${h.papersTop?.length ?? 0}</summary>${h.historicalBoard?.length ? `<h3>历史爆款</h3>${h.historicalBoard.map((r, j) => historicalRowHtml(r, j + 1)).join('')}` : ''}${h.skillsTop?.length ? `<h3>Skills</h3>${h.skillsTop.map((r, j) => skillsRowHtml(r, j + 1)).join('')}` : ''}${h.papersTop?.length ? `<h3>Papers</h3>${h.papersTop.map((p, j) => papersRowHtml(p, j + 1, esc, fmtFull)).join('')}` : ''}</details>`).join('')}</section>` : '');
+  + (historicalEntries.length ? `<section class="history-snapshots"><div class="section-head"><h2>历史快照</h2></div>${historicalEntries.map((h) => `<details class="history-day" id="history-${esc(h.date)}"><summary>${esc(h.date)} · 历史榜 ${h.historicalBoard?.length ?? 0} · Skills ${h.skillsTop?.length ?? 0} · Papers ${h.papersTop?.length ?? 0}</summary>${h.historicalBoard?.length ? `<h3>历史爆款</h3>${h.historicalBoard.map((r, j) => historicalRowHtml(r, j + 1)).join('')}` : ''}${h.skillsTop?.length ? `<h3>Skills</h3>${h.skillsTop.map((r, j) => skillsRowHtml(r, j + 1)).join('')}` : ''}${h.papersTop?.length ? `<h3>Papers</h3>${h.papersTop.map((p, j) => papersRowHtml(p, j + 1, esc, fmtFull)).join('')}` : ''}</details>`).join('')}</section>` : '');
 await writeFile(join(ROOT, 'dist/history.html'), page('历史爆款榜', historyBody, '', { mast: '历史爆款', nav: 'history' }));
 await writeFile(join(ROOT, 'dist/collection.html'), page('我的收藏', collectionPageBody(), '', { mast: '我的收藏', nav: 'collection' }));
 await writeFile(join(ROOT, 'dist/compare.html'), page('项目对比', comparePageBody(), '', { mast: '项目对比', nav: 'compare' }));
