@@ -585,6 +585,70 @@ main#content.fading{opacity:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 `;
 
+
+// 全站 WepSeed 复刻层（与 generate.mjs 同参数）：浅底、大标题、来源行、灰卡片、毛玻璃 Dock。
+// Blog 正文保留流式双语排版，只换外壳与列表卡片。
+const WS_CSS = `
+body.ws-page{background:#f9f9f9;color:#141414}
+.ws-page{--bg:#f9f9f9;--panel:#f1f1f1;--panel2:#ececec;--line:rgba(0,0,0,.06);--text:#141414;--muted:#8a8a8a;--accent:#141414;--accent2:#141414;--desc:#555555;--active-bg:rgba(0,0,0,.07)}
+.ws-page .wrap{max-width:1056px;padding:0 54px 110px}
+.ws-page a{color:#141414}
+.ws-page .ws-new{font-size:68px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:62px 0 26px}
+.ws-page .ws-feeds{display:grid;grid-template-columns:repeat(8,84px);gap:24px 28px;margin:0 0 36px -8px}
+.ws-page .ws-feed{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#141414;text-align:center}
+.ws-page .ws-feed:hover{text-decoration:none}
+.ws-page .ws-ring{position:relative;padding:5px;border:1.5px solid rgba(0,0,0,.8);border-radius:50%;line-height:0}
+.ws-page .ws-feed.read{color:#8a8a8a}
+.ws-page .ws-feed.read .ws-ring{border-color:rgba(0,0,0,.1)}
+.ws-page .ws-avatar{width:56px;height:56px;border-radius:50%;background:#2b2b2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.ws-page .ws-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ff2d55}
+.ws-page .controls{margin-top:0}
+.ws-page .ctl{background:#f1f1f1;border:0}
+.ws-page .ctl button{color:#8a8a8a}
+.ws-page .ctl button[aria-pressed="true"]{background:rgba(0,0,0,.07);color:#141414}
+.ws-page .date{color:#8a8a8a;margin:8px 0}
+.ws-page h1{font-size:36px;font-weight:700;letter-spacing:-.5px}
+.ws-page .meta{color:#8a8a8a}
+.ws-page .lede{color:#444444}
+.ws-page .note{border-left-color:rgba(0,0,0,.15);color:#8a8a8a}
+.ws-page .tab{background:#f1f1f1;border-color:transparent;color:#8a8a8a}
+.ws-page .tab:hover{background:#ececec;color:#141414}
+.ws-page .tab.active{background:rgba(0,0,0,.07);color:#141414}
+.ws-page .row{background:#f1f1f1;border:0;border-radius:16px;padding:20px 25px;color:#141414}
+.ws-page a.row:hover{background:#ececec}
+.ws-page .row .d{color:#8a8a8a}
+.ws-page .badge{color:#8a8a8a}
+.ws-page article.body{color:#141414}
+.ws-page article.body blockquote{border-left-color:rgba(0,0,0,.15);color:#555555}
+.ws-page article.body pre{background:#f1f1f1;border:0;border-radius:16px}
+.ws-page article.body figure img{border:0;border-radius:16px}
+.ws-page .table-wrap{border:0;border-radius:16px;background:#f1f1f1}
+.ws-page article.body th,.ws-page article.body td{border-bottom-color:rgba(0,0,0,.06)}
+.ws-page .lang-en.secondary{color:#8a8a8a}
+.ws-page footer{border-top:0;color:#8a8a8a}
+.ws-page footer a{color:#141414;text-decoration:underline}
+.ws-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:50;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(249,249,249,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.ws-dock a{font-size:13px;color:#141414;padding:0 17px;height:36px;display:flex;align-items:center;border-radius:999px}
+.ws-dock a:hover{text-decoration:none;background:rgba(0,0,0,.05)}
+.ws-dock a.active{font-weight:600;background:rgba(0,0,0,.07)}
+@media(max-width:900px){.ws-page .wrap{padding:0 20px 110px}.ws-page .ws-feeds{grid-template-columns:repeat(5,1fr);margin-left:0}}
+@media(max-width:560px){.ws-page .ws-new{font-size:52px;margin-top:40px}.ws-page .ws-feeds{grid-template-columns:repeat(4,1fr)}}
+`;
+function feedsHtml(prefix, rootPrefix) {
+  const feeds = [
+    ['T', 'Trending', `${rootPrefix}index.html#today`, true], ['C', 'Claude', `${prefix}claude/index.html`, true],
+    ['C', 'ChatGPT', `${prefix}chatgpt/index.html`, true], ['D', 'DeepSeek', `${prefix}deepseek/index.html`, true],
+    ['D', 'DeepMind', `${prefix}deepmind/index.html`, true], ['Q', 'Qwen', `${prefix}qwen/index.html`, true],
+    ['S', 'Skills', `${rootPrefix}skills/index.html`, true], ['P', 'Papers', `${rootPrefix}papers/index.html`, true],
+    ['历', '历史爆款', `${rootPrefix}index.html#history`, false], ['往', '往期归档', `${rootPrefix}archive.html`, false],
+  ];
+  return `<nav class="ws-feeds" aria-label="本期来源">${feeds.map(([initial, label, href, unread]) =>
+    `<a class="ws-feed${unread ? '' : ' read'}" href="${href}"><span class="ws-ring"><span class="ws-avatar" aria-hidden="true">${initial}</span>${unread ? '<span class="ws-dot" aria-hidden="true"></span>' : ''}</span><span>${label}</span></a>`).join('')}</nav>`;
+}
+function dockHtml(rootPrefix) {
+  return `<nav class="ws-dock" aria-label="主导航"><a href="${rootPrefix}index.html#today" title="今日精选">New</a><a href="${rootPrefix}archive.html" title="往期归档">ME</a><a class="active" href="${rootPrefix}blog/index.html" title="Blog 双语对照">Explore</a><a href="${rootPrefix}index.html#history" title="历史爆款榜">Set</a></nav>`;
+}
+
 // 主题/语言：默认与首页一致（深色、中文）；偏好 localStorage 跨页记忆（与首页共用 rotd-theme）。
 // pending 文章默认 EN 且不覆盖已存语言偏好。
 const SCRIPT = `<script>
@@ -606,8 +670,8 @@ const SCRIPT = `<script>
     setTimeout(function(){applyLang(l,save);
       requestAnimationFrame(function(){m.classList.remove('fading');langFading=false})},100);
   }
-  document.getElementById('th-dark').onclick=function(){setTheme('dark')};
-  document.getElementById('th-light').onclick=function(){setTheme('light')};
+  var _td=document.getElementById('th-dark');if(_td)_td.onclick=function(){setTheme('dark')};
+  var _tl=document.getElementById('th-light');if(_tl)_tl.onclick=function(){setTheme('light')};
   document.getElementById('lang-zh').onclick=function(){setLang('zh',true,true)};
   document.getElementById('lang-bilingual').onclick=function(){setLang('bilingual',true,true)};
   document.getElementById('lang-en').onclick=function(){setLang('en',true,true)};
@@ -634,18 +698,17 @@ function shell(config, title, body, prefix, rootPrefix, opts = {}) {
 if(t)r.setAttribute('data-theme',t==='light'?'light':'dark');
 if(r.getAttribute('data-force-lang')!=='1'){var l=localStorage.getItem('rotd-lang')||localStorage.getItem('deliverable-lang');
 if(l)r.setAttribute('data-lang',l)}}catch(e){}</script>
-<style>${CSS}</style></head><body><div class="wrap">
-<header class="site"><a class="brand" href="${rootPrefix}index.html">Repository <span>Of The Day</span></a>
-<nav class="main"><a href="${rootPrefix}index.html">今日精选</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${prefix}index.html">Blog 双语对照</a><a href="${rootPrefix}archive.html">往期归档</a><a class="rss" href="${rootPrefix}blog.xml">Blog RSS</a></nav></header>
+<style>${CSS}${WS_CSS}</style></head><body class="ws-page"><div class="wrap">
+<div class="masthead"><h1 class="ws-new">Explore</h1>${feedsHtml(prefix, rootPrefix)}</div>
 <div class="controls">
 <span class="ctl" role="group" aria-label="语言切换"><button id="lang-zh" aria-pressed="${defaultLang === 'zh'}">中文</button><button id="lang-bilingual" aria-pressed="false">双语</button><button id="lang-en" aria-pressed="${defaultLang === 'en'}">EN</button></span>
-<span class="ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span>
 </div>
 <main id="content">
 ${body}
 </main>
-<footer>译文为非官方学习用途翻译，原文版权归各厂商所有 · 由 GitHub Actions 自动抓取翻译 · 生成于 ${new Date().toISOString()}</footer>
+<footer>译文为非官方学习用途翻译，原文版权归各厂商所有 · 由 GitHub Actions 自动抓取翻译 · 生成于 ${new Date().toISOString()}<br><a href="${rootPrefix}index.html">今日精选</a> · <a href="${rootPrefix}skills/index.html">Skills</a> · <a href="${rootPrefix}papers/index.html">Papers</a> · <a href="${prefix}index.html">Blog 双语对照</a> · <a href="${rootPrefix}archive.html">往期归档</a> · <a href="${rootPrefix}blog.xml">Blog RSS</a></footer>
 </div>
+${dockHtml(rootPrefix)}
 ${SCRIPT}
 </body></html>`;
 }

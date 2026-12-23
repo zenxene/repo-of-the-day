@@ -551,69 +551,93 @@ nav a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-
 `;
 
 
-// 首页 WepSeed 复刻层（maintainer 2026-12-23 裁定：首页按 WepSeed 原版复刻，不再 quiet 化；
+// 全站 WepSeed 复刻层（maintainer 2026-12-23 裁定：首页先行、同日扩至全部内页，不再 quiet 化；
 // 参数取自 WepSeed Views.swift Home/Dock：浅底 0.975、New 68 heavy、头像 56+环+粉点、
-// 黑 hero 323 高右图 432 渐变、三列卡 0.945 底圆角 16、毛玻璃 Dock。内页仍走上方 quiet 法则。）
-const HOME_CSS = `
-body.ws-home{background:#f9f9f9;color:#141414}
-.ws-home .wrap{max-width:1056px;padding:0 54px 110px}
-.ws-home a{color:#141414}
-.ws-home .masthead{margin:0}
-.ws-home .ws-new{font-size:68px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:62px 0 26px}
-.ws-home .ws-feeds{display:grid;grid-template-columns:repeat(8,84px);gap:24px 28px;margin:0 0 44px -8px}
-.ws-home .ws-feed{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#141414;text-align:center}
-.ws-home .ws-feed:hover{text-decoration:none}
-.ws-home .ws-ring{position:relative;padding:5px;border:1.5px solid rgba(0,0,0,.8);border-radius:50%;line-height:0}
-.ws-home .ws-feed.read{color:#8a8a8a}
-.ws-home .ws-feed.read .ws-ring{border-color:rgba(0,0,0,.1)}
-.ws-home .ws-avatar{width:56px;height:56px;border-radius:50%;background:#2b2b2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
-.ws-home .ws-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ff2d55}
-.ws-home section{margin-top:52px}
-.ws-home .section-head h2{font-size:26px;font-weight:700;letter-spacing:-.5px}
-.ws-home .kicker{color:#8a8a8a;letter-spacing:.5px}
-.ws-home .section-note{color:#8a8a8a}
-.ws-home .section-note a{color:#141414;text-decoration:underline}
-.ws-home .hero{position:relative;background:#000;color:#fff;border:0;border-radius:20px;padding:0;height:323px;overflow:hidden}
-.ws-home .ws-hero-img{position:absolute;top:0;right:0;width:432px;height:100%;object-fit:contain;padding:36px 36px 36px 0}
-.ws-home .ws-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 50%,rgba(0,0,0,0) 100%)}
-.ws-home .ws-hero-body{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:40px;max-width:600px}
-.ws-home .hero .src-line{color:#fff;opacity:.8;font-size:13px}
-.ws-home .hero h1{font-size:34px;font-weight:700;line-height:1.25;letter-spacing:0;margin:auto 0 0}
-.ws-home .hero h1 a{color:#fff}
-.ws-home .hero .desc{font-size:14px;color:#fff;opacity:.65;margin:24px 0 0;line-height:1.6}
-.ws-home .hero .stats{color:#fff;opacity:.8;font-size:13px;margin-top:16px;gap:16px}
-.ws-home .hero .stats b{color:#fff}
-.ws-home .hero .today-stars{color:#fff}
-.ws-home .hero .warn{color:#fff;opacity:.7}
-.ws-home .mag-grid{gap:26px}
-.ws-home .top-grid{gap:26px;margin-top:26px}
-.ws-home .mag-card{background:#f1f1f1;border:0;border-radius:16px;padding:25px;gap:12px;overflow:hidden}
-.ws-home .mag-card:hover{background:#ececec}
-.ws-home .mag-card.ws-img-card{padding:0}
-.ws-home .ws-card-img{width:100%;height:198px;object-fit:contain;background:#e9e9e9;padding:28px;display:block}
-.ws-home .ws-card-body{padding:25px;display:flex;flex-direction:column;gap:12px;flex:1}
-.ws-home .src-line{color:#8a8a8a;font-size:12px}
-.ws-home .mag-title{font-size:20px;font-weight:600;line-height:1.4}
-.ws-home .mag-title a{color:#141414}
-.ws-home .mag-title-en{color:#8a8a8a}
-.ws-home .mag-summary{color:#8a8a8a;font-size:14px;line-height:1.75}
-.ws-home .mag-meta{color:#8a8a8a;font-size:12px}
-.ws-home .mag-meta a{color:#141414;text-decoration:underline}
-.ws-home .row{background:#f1f1f1;border:0;border-radius:16px;padding:20px 25px}
-.ws-home .row .name{color:#141414}
-.ws-home .blog-tab{background:#f1f1f1;border-color:transparent;color:#8a8a8a}
-.ws-home .blog-tab:hover{background:#ececec;color:#141414}
-.ws-home .blog-tab.active{background:rgba(0,0,0,.07);color:#141414}
-.ws-home footer{border-top:0;color:#8a8a8a}
-.ws-home footer a{color:#141414;text-decoration:underline}
+// 黑 hero 323 高右图 432 渐变、三列卡 0.945 底圆角 16、毛玻璃 Dock。每页大标题+来源行+Dock。）
+const WS_CSS = `
+body.ws-page{background:#f9f9f9;color:#141414}
+.ws-page{--bg:#f9f9f9;--panel:#f1f1f1;--panel2:#ececec;--line:rgba(0,0,0,.06);--text:#141414;--muted:#8a8a8a;--accent:#141414;--accent2:#141414;--desc:#555555;--active-bg:rgba(0,0,0,.07)}
+.ws-page .wrap>h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.ws-page .date{color:#8a8a8a;margin:0 0 8px}
+.ws-page .card{background:#f1f1f1;border:0;border-radius:16px;padding:25px}
+.ws-page .rank{color:#8a8a8a}
+.ws-page .row .meta,.ws-page .row .d{color:#8a8a8a}
+.ws-page .badge,.ws-page .warn{color:#8a8a8a}
+.ws-page .wrap{max-width:1056px;padding:0 54px 110px}
+.ws-page a{color:#141414}
+.ws-page .masthead{margin:0}
+.ws-page .ws-new{font-size:68px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:62px 0 26px}
+.ws-page .ws-feeds{display:grid;grid-template-columns:repeat(8,84px);gap:24px 28px;margin:0 0 44px -8px}
+.ws-page .ws-feed{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#141414;text-align:center}
+.ws-page .ws-feed:hover{text-decoration:none}
+.ws-page .ws-ring{position:relative;padding:5px;border:1.5px solid rgba(0,0,0,.8);border-radius:50%;line-height:0}
+.ws-page .ws-feed.read{color:#8a8a8a}
+.ws-page .ws-feed.read .ws-ring{border-color:rgba(0,0,0,.1)}
+.ws-page .ws-avatar{width:56px;height:56px;border-radius:50%;background:#2b2b2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.ws-page .ws-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ff2d55}
+.ws-page section{margin-top:52px}
+.ws-page .section-head h2{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.ws-page .kicker{color:#8a8a8a;letter-spacing:.5px}
+.ws-page .section-note{color:#8a8a8a}
+.ws-page .section-note a{color:#141414;text-decoration:underline}
+.ws-page .hero{position:relative;background:#000;color:#fff;border:0;border-radius:20px;padding:0;height:323px;overflow:hidden}
+.ws-page .ws-hero-img{position:absolute;top:0;right:0;width:432px;height:100%;object-fit:contain;padding:36px 36px 36px 0}
+.ws-page .ws-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 50%,rgba(0,0,0,0) 100%)}
+.ws-page .ws-hero-body{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:40px;max-width:600px}
+.ws-page .hero .src-line{color:#fff;opacity:.8;font-size:13px}
+.ws-page .hero h1{font-size:34px;font-weight:700;line-height:1.25;letter-spacing:0;margin:auto 0 0}
+.ws-page .hero h1 a{color:#fff}
+.ws-page .hero .desc{font-size:14px;color:#fff;opacity:.65;margin:24px 0 0;line-height:1.6}
+.ws-page .hero .stats{color:#fff;opacity:.8;font-size:13px;margin-top:16px;gap:16px}
+.ws-page .hero .stats b{color:#fff}
+.ws-page .hero .today-stars{color:#fff}
+.ws-page .hero .warn{color:#fff;opacity:.7}
+.ws-page .mag-grid{gap:26px}
+.ws-page .top-grid{gap:26px;margin-top:26px}
+.ws-page .mag-card{background:#f1f1f1;border:0;border-radius:16px;padding:25px;gap:12px;overflow:hidden}
+.ws-page .mag-card:hover{background:#ececec}
+.ws-page .mag-card.ws-img-card{padding:0}
+.ws-page .ws-card-img{width:100%;height:198px;object-fit:contain;background:#e9e9e9;padding:28px;display:block}
+.ws-page .ws-card-body{padding:25px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ws-page .src-line{color:#8a8a8a;font-size:12px}
+.ws-page .mag-title{font-size:20px;font-weight:600;line-height:1.4}
+.ws-page .mag-title a{color:#141414}
+.ws-page .mag-title-en{color:#8a8a8a}
+.ws-page .mag-summary{color:#8a8a8a;font-size:14px;line-height:1.75}
+.ws-page .mag-meta{color:#8a8a8a;font-size:12px}
+.ws-page .mag-meta a{color:#141414;text-decoration:underline}
+.ws-page .row{background:#f1f1f1;border:0;border-radius:16px;padding:20px 25px}
+.ws-page .row .name{color:#141414}
+.ws-page .blog-tab{background:#f1f1f1;border-color:transparent;color:#8a8a8a}
+.ws-page .blog-tab:hover{background:#ececec;color:#141414}
+.ws-page .blog-tab.active{background:rgba(0,0,0,.07);color:#141414}
+.ws-page footer{border-top:0;color:#8a8a8a}
+.ws-page footer a{color:#141414;text-decoration:underline}
 .ws-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:50;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(249,249,249,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 5px 14px rgba(0,0,0,.12)}
 .ws-dock a{font-size:13px;color:#141414;padding:0 17px;height:36px;display:flex;align-items:center;border-radius:999px}
 .ws-dock a:hover{text-decoration:none;background:rgba(0,0,0,.05)}
 .ws-dock a.active{font-weight:600;background:rgba(0,0,0,.07)}
-@media(max-width:900px){.ws-home .wrap{padding:0 20px 110px}.ws-home .ws-feeds{grid-template-columns:repeat(5,1fr);margin-left:0}.ws-home .ws-hero-img{width:60%;opacity:.45}.ws-home .hero h1{font-size:28px}}
-@media(max-width:560px){.ws-home .ws-new{font-size:52px;margin-top:40px}.ws-home .ws-feeds{grid-template-columns:repeat(4,1fr)}.ws-home .hero{height:auto;min-height:323px}.ws-home .ws-hero-body{padding:28px}}
+@media(max-width:900px){.ws-page .wrap{padding:0 20px 110px}.ws-page .ws-feeds{grid-template-columns:repeat(5,1fr);margin-left:0}.ws-page .ws-hero-img{width:60%;opacity:.45}.ws-page .hero h1{font-size:28px}}
+@media(max-width:560px){.ws-page .ws-new{font-size:52px;margin-top:40px}.ws-page .ws-feeds{grid-template-columns:repeat(4,1fr)}.ws-page .hero{height:auto;min-height:323px}.ws-page .ws-hero-body{padding:28px}}
 `;
 
+// WepSeed 来源头像行 + 毛玻璃 Dock：全站每页同一入口层（prefix 回站点根）
+function feedsHtml(prefix) {
+  const feeds = [
+    ['T', 'Trending', `${prefix}index.html#today`, true], ['C', 'Claude', `${prefix}blog/claude/index.html`, true],
+    ['C', 'ChatGPT', `${prefix}blog/chatgpt/index.html`, true], ['D', 'DeepSeek', `${prefix}blog/deepseek/index.html`, true],
+    ['D', 'DeepMind', `${prefix}blog/deepmind/index.html`, true], ['Q', 'Qwen', `${prefix}blog/qwen/index.html`, true],
+    ['S', 'Skills', `${prefix}skills/index.html`, true], ['P', 'Papers', `${prefix}papers/index.html`, true],
+    ['历', '历史爆款', `${prefix}index.html#history`, false], ['往', '往期归档', `${prefix}archive.html`, false],
+  ];
+  return `<nav class="ws-feeds" aria-label="本期来源">${feeds.map(([initial, label, href, unread]) =>
+    `<a class="ws-feed${unread ? '' : ' read'}" href="${href}"><span class="ws-ring"><span class="ws-avatar" aria-hidden="true">${initial}</span>${unread ? '<span class="ws-dot" aria-hidden="true"></span>' : ''}</span><span>${label}</span></a>`).join('')}</nav>`;
+}
+function dockHtml(prefix, active) {
+  const item = (key, label, href, title) =>
+    `<a${key === active ? ' class="active"' : ''} href="${href}" title="${title}">${label}</a>`;
+  return `<nav class="ws-dock" aria-label="主导航">${item('new', 'New', `${prefix}index.html#today`, '今日精选')}${item('me', 'ME', `${prefix}archive.html`, '往期归档')}${item('explore', 'Explore', `${prefix}blog/index.html`, 'Blog 双语对照')}${item('set', 'Set', `${prefix}index.html#history`, '历史爆款榜')}</nav>`;
+}
 function page(title, body, prefix = '', opts = {}) {
   return `<!DOCTYPE html>
 <html lang="${esc(config.site.language)}"><head><meta charset="utf-8">
@@ -622,12 +646,11 @@ function page(title, body, prefix = '', opts = {}) {
 <meta name="description" content="${esc(config.site.subtitle)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="${prefix}feed.xml">
 <script>try{var t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');if(t)document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
-<style>${CSS}${opts.home ? HOME_CSS : ''}</style></head><body${opts.home ? ' class="ws-home"' : ''}><div class="wrap">
-${opts.home ? '' : `<header><div class="brand">Repository <span>Of The Day</span></div>
-<nav><a href="${prefix}index.html">今日精选</a><a href="${prefix}skills/index.html">Skills</a><a href="${prefix}papers/index.html">Papers</a><a href="${prefix}blog/index.html">Blog 双语对照</a><a href="${prefix}archive.html">往期归档</a><a class="rss" href="${prefix}feed.xml">RSS 订阅</a><span class="theme-ctl" role="group" aria-label="主题切换"><button id="th-dark" aria-pressed="true">深色</button><button id="th-light" aria-pressed="false">浅色</button></span></nav></header>`}
+<style>${CSS}${WS_CSS}</style></head><body class="ws-page"><div class="wrap">
+${opts.home ? '' : `<div class="masthead"><h1 class="ws-new">${esc(opts.mast ?? 'Explore')}</h1>${feedsHtml(prefix)}</div>`}
 ${body}
-<footer>由 GitHub Actions 自动生成（workflow v3 启用后每小时查 Blog 新文章，今日精选同日复用）· 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}${opts.home ? `<br><a href="index.html">今日精选</a> · <a href="skills/index.html">Skills</a> · <a href="papers/index.html">Papers</a> · <a href="blog/index.html">Blog 双语对照</a> · <a href="archive.html">往期归档</a> · <a href="feed.xml">RSS 订阅</a>` : ''}</footer>
-</div>${opts.home ? `<nav class="ws-dock" aria-label="主导航"><a class="active" href="#today" title="今日精选">New</a><a href="archive.html" title="往期归档">ME</a><a href="blog/index.html" title="Blog 双语对照">Explore</a><a href="#history" title="历史爆款榜">Set</a></nav>` : ''}<script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
+<footer>由 GitHub Actions 自动生成（workflow v3 启用后每小时查 Blog 新文章，今日精选同日复用）· 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}<br><a href="${prefix}index.html">今日精选</a> · <a href="${prefix}skills/index.html">Skills</a> · <a href="${prefix}papers/index.html">Papers</a> · <a href="${prefix}blog/index.html">Blog 双语对照</a> · <a href="${prefix}archive.html">往期归档</a> · <a href="${prefix}feed.xml">RSS 订阅</a></footer>
+</div>${dockHtml(prefix, opts.dock ?? (opts.home ? 'new' : 'explore'))}<script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
 var bd=document.getElementById('th-dark'),bl=document.getElementById('th-light');if(bd)bd.setAttribute('aria-pressed',t==='dark');
 if(bl)bl.setAttribute('aria-pressed',t==='light');
 try{localStorage.setItem('rotd-theme',t)}catch(e){}}
@@ -649,17 +672,9 @@ function anomalyHtml(r) {
 // 刊头 + 来源行：杂志节奏的入口层，只做导航与层级，不承载数据口径
 function mastheadHtml() {
   // WepSeed Home 复刻：68 heavy「New」+ 来源头像行（56 圆头像+环+粉色未读点，8 列网格）
-  const feeds = [
-    ['T', 'Trending', '#today', true], ['C', 'Claude', 'blog/claude/index.html', true],
-    ['C', 'ChatGPT', 'blog/chatgpt/index.html', true], ['D', 'DeepSeek', 'blog/deepseek/index.html', true],
-    ['D', 'DeepMind', 'blog/deepmind/index.html', true], ['Q', 'Qwen', 'blog/qwen/index.html', true],
-    ['S', 'Skills', '#skills', true], ['P', 'Papers', '#papers', true],
-    ['历', '历史爆款', '#history', false], ['往', '往期归档', 'archive.html', false],
-  ];
   return `<div class="masthead">
 <h1 class="ws-new">New</h1>
-<nav class="ws-feeds" aria-label="本期来源">${feeds.map(([initial, label, href, unread]) =>
-    `<a class="ws-feed${unread ? '' : ' read'}" href="${href}"><span class="ws-ring"><span class="ws-avatar" aria-hidden="true">${initial}</span>${unread ? '<span class="ws-dot" aria-hidden="true"></span>' : ''}</span><span>${label}</span></a>`).join('')}</nav>
+${feedsHtml('')}
 </div>`;
 }
 
@@ -843,14 +858,14 @@ ${items}
 await mkdir(join(ROOT, 'dist/skills'), { recursive: true });
 await mkdir(join(ROOT, 'dist/papers'), { recursive: true });
 await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '今日精选', indexBody, '', { home: true }));
-await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody));
-await writeFile(join(ROOT, 'dist/skills/index.html'), page('Skills 榜', skillsPageBody(), '../'));
+await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody, '', { mast: 'ME', dock: 'me' }));
+await writeFile(join(ROOT, 'dist/skills/index.html'), page('Skills 榜', skillsPageBody(), '../', { mast: 'Skills', dock: 'explore' }));
 await writeFile(join(ROOT, 'dist/skills.xml'), skillsFeedXml());
-await writeFile(join(ROOT, 'dist/papers/index.html'), page('Papers 文献推荐', papersPageBody(papersTop, papersNote, today, esc, fmtFull), '../'));
+await writeFile(join(ROOT, 'dist/papers/index.html'), page('Papers 文献推荐', papersPageBody(papersTop, papersNote, today, esc, fmtFull), '../', { mast: 'Papers', dock: 'explore' }));
 await writeFile(join(ROOT, 'dist/papers.xml'), papersFeedXml(history, papersTop, today, config, esc, fmtFull, now));
 await writeFile(join(ROOT, 'dist/feed.xml'), feedXml());
 await writeFile(join(ROOT, 'dist/data.json'), JSON.stringify(
   { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsSource, papersTop, papersSource, papersNote, crossCheck, historyCount: history.length }, null, 2) + '\n');
 await writeFile(join(ROOT, 'dist/404.html'), page('404',
-  '<p class="date">404</p><h1>页面不存在</h1><p><a href="index.html">回到今日精选 →</a></p>'));
+  '<p class="date">404</p><h1>页面不存在</h1><p><a href="index.html">回到今日精选 →</a></p>', '', { mast: 'Set', dock: 'set' }));
 console.log(`dist 生成完成：index / archive / skills / skills.xml / papers / papers.xml / feed.xml / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，papers=${papersTop.length} 条/${papersSource}，history=${history.length} 条）`);
