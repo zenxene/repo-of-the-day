@@ -739,7 +739,21 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .filterbar button{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;cursor:pointer}
 .ws-page .filterbar button[aria-pressed="true"]{background:#141414;color:#f9f9f9;font-weight:600}
 .ws-page .filter-count{color:rgba(20,20,20,.55);font-size:13px;line-height:20px}
-@media(max-width:640px){.ws-page .searchbox input{width:128px}}
+.ws-page .item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ws-page .item-actions button{border:0;background:#efefef;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;line-height:20px;cursor:pointer;color:rgba(20,20,20,.72)}
+.ws-page .item-actions button[aria-pressed=true]{background:#141414;color:#f9f9f9}
+.ws-page .item-actions .compare-action{background:transparent;color:rgba(20,20,20,.55)}
+.ws-page .chart-wrap{background:#efefef;border-radius:12px;padding:16px;overflow:hidden}
+.ws-page .chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+.ws-page .chart-label{font-size:12px;fill:rgba(20,20,20,.55)}
+.ws-page .project-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:16px 0}
+.ws-page .project-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#efefef;border-radius:8px}
+.ws-page .project-option button{border:0;background:#141414;color:#f9f9f9;border-radius:8px;padding:6px 10px;cursor:pointer}
+.ws-page .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0}
+.ws-page .metric{background:#efefef;border-radius:12px;padding:16px}
+.ws-page .metric b{display:block;font-size:22px;line-height:28px}
+.ws-page .metric span{color:rgba(20,20,20,.55);font-size:13px}
+@media(max-width:640px){.ws-page .searchbox input{width:128px}.ws-page .item-actions button{min-height:36px}}
 `;
 
 // 顶栏：本站是桌面扫读的晨报，导航用真实栏目名；玻璃只在此高频区一处。
@@ -748,7 +762,7 @@ function topbarHtml(prefix, active) {
   const item = (key, label, href) =>
     `<a${key === active ? ' class="active" aria-current="page"' : ''} href="${href}">${label}</a>`;
   return `<header class="topbar"><a class="brand" href="${prefix}index.html">Repo of the Day<span>${today}</span></a>`
-    + `<nav class="topnav" aria-label="主导航">${item('today', '今日精选', `${prefix}index.html#today`)}${item('blog', 'Blog', `${prefix}blog/index.html`)}${item('skills', 'Skills', `${prefix}skills/index.html`)}${item('papers', 'Papers', `${prefix}papers/index.html`)}${item('history', '历史爆款', `${prefix}history.html`)}${item('archive', '往期', `${prefix}archive.html`)}</nav>`
+    + `<nav class="topnav" aria-label="主导航">${item('today', '今日精选', `${prefix}index.html#today`)}${item('blog', 'Blog', `${prefix}blog/index.html`)}${item('skills', 'Skills', `${prefix}skills/index.html`)}${item('papers', 'Papers', `${prefix}papers/index.html`)}${item('history', '历史爆款', `${prefix}history.html`)}${item('archive', '往期', `${prefix}archive.html`)}${item('collection', '我的收藏', `${prefix}collection.html`)}${item('compare', '项目对比', `${prefix}compare.html`)}${item('trends', '趋势', `${prefix}trends.html`)}</nav>`
     + `<div class="searchbox"><input type="search" id="global-search" placeholder="搜索全站 · ⌘K" aria-label="搜索全站" aria-keyshortcuts="Control+K Meta+K" autocomplete="off" aria-expanded="false" aria-controls="search-results"><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果" aria-live="polite" hidden></div></div></header>`
     + `<script>(function(){var inp=document.getElementById('global-search'),box=document.getElementById('search-results'),idx=null,loading=null,active=-1,hits=[];
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -779,7 +793,7 @@ function page(title, body, prefix = '', opts = {}) {
 ${topbarHtml(prefix, opts.nav ?? (opts.home ? 'today' : 'blog'))}
 ${opts.home ? '' : `<h1 class="page-title">${esc(opts.mast ?? 'Blog')}</h1>`}
 ${body}
-<footer><a href="${prefix}index.html">今日精选</a> · <a href="${prefix}skills/index.html">Skills</a> · <a href="${prefix}papers/index.html">Papers</a> · <a href="${prefix}blog/index.html">Blog</a> · <a href="${prefix}archive.html">往期归档</a> · <a href="${prefix}feed.xml">RSS</a><br>生成于 ${now.toISOString()}</footer>
+<footer><a href="${prefix}index.html">今日精选</a> · <a href="${prefix}skills/index.html">Skills</a> · <a href="${prefix}papers/index.html">Papers</a> · <a href="${prefix}blog/index.html">Blog</a> · <a href="${prefix}archive.html">往期归档</a> · <a href="${prefix}collection.html">我的收藏</a> · <a href="${prefix}compare.html">项目对比</a> · <a href="${prefix}trends.html">趋势</a> · <a href="${prefix}feed.xml">RSS</a><br>生成于 ${now.toISOString()}</footer>
 </div><script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
 var bd=document.getElementById('th-dark'),bl=document.getElementById('th-light');if(bd)bd.setAttribute('aria-pressed',t==='dark');
 if(bl)bl.setAttribute('aria-pressed',t==='light');
@@ -787,7 +801,7 @@ try{localStorage.setItem('rotd-theme',t)}catch(e){}}
 if(bd)bd.onclick=function(){set('dark')};
 if(bl)bl.onclick=function(){set('light')};
 var t='dark';try{t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme')||'dark'}catch(e){}
-set(t==='light'?'light':'dark');})();</script></body></html>`;
+set(t==='light'?'light':'dark');})();</script><script>(function(){var CK='rotd-collection-v1',PK='rotd-compare-v1';function read(k,f){try{return JSON.parse(localStorage.getItem(k)||'')}catch(e){return f}}function refresh(){var c=read(CK,{}),p=read(PK,[]);document.querySelectorAll('[data-collection-action]').forEach(function(b){var v=c[b.dataset.itemKey];b.setAttribute('aria-pressed',String(!!v&&v.status===b.dataset.collectionAction))});document.querySelectorAll('[data-compare-repo]').forEach(function(b){var yes=p.indexOf(b.dataset.compareRepo)>-1;b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'已加入对比':'加入对比'})}function emit(){document.dispatchEvent(new Event('rotd:collection-change'))}document.addEventListener('click',function(e){var b=e.target.closest('[data-collection-action]');if(b){var c=read(CK,{}),k=b.dataset.itemKey,st=b.dataset.collectionAction;if(c[k]&&c[k].status===st)delete c[k];else c[k]={key:k,type:b.dataset.itemType,title:b.dataset.itemTitle,url:b.dataset.itemUrl,description:b.dataset.itemDescription,status:st,updatedAt:new Date().toISOString()};try{localStorage.setItem(CK,JSON.stringify(c))}catch(err){alert('浏览器存储不可用，请检查隐私设置或存储空间。')}refresh();emit();return}var rm=e.target.closest('[data-collection-remove]');if(rm){var c2=read(CK,{});delete c2[rm.dataset.collectionRemove];try{localStorage.setItem(CK,JSON.stringify(c2))}catch(err){}refresh();emit();return}var cmp=e.target.closest('[data-compare-repo]');if(cmp){var p2=read(PK,[]),name=cmp.dataset.compareRepo,at=p2.indexOf(name);if(at>-1)p2.splice(at,1);else if(p2.length>=4){alert('最多同时对比 4 个项目。');return}else p2.push(name);try{localStorage.setItem(PK,JSON.stringify(p2))}catch(err){alert('浏览器存储不可用，请检查隐私设置或存储空间。')}refresh();emit()}});window.addEventListener('storage',refresh);document.addEventListener('rotd:collection-change',refresh);refresh()})();</script></body></html>`;
 }
 
 function langHtml(r) {
@@ -815,6 +829,7 @@ function todayHeroHtml() {
 <h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="mag-summary">${esc(r.description || '（该仓库未填写描述）')}</p>
 <p class="mag-meta">总 stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license ? ` · ${esc(r.license)}` : ''}</p>
+${itemActionsHtml('repo', r.fullName, r.fullName, r.htmlUrl, r.description, true)}
 </article>`;
   return `
 <section id="today" style="margin-top:48px" aria-label="今日精选 · 前三"><div class="section-head"><h2>今日精选</h2><a class="browse" href="archive.html">往期独立浏览 →</a></div>
@@ -828,10 +843,22 @@ function todayHeroHtml() {
 ${langHtml(first)}${first.license ? `<span>${esc(first.license)}</span>` : ''}
 <span><a href="${esc(first.htmlUrl)}">在 GitHub 查看 →</a></span>
 </div>
+${itemActionsHtml('repo', first.fullName, first.fullName, first.htmlUrl, first.description, true)}
 </div>
 </article>
 <div class="top-grid">${rest.map((r, i) => card(r, i + 1)).join('')}</div>
 <p class="section-note" style="margin-top:24px">${sourceNote}；按今日新增 stars 排序，有描述为门槛，license 仅作优先项。近 ${config.historyExcludeDays} 天进过前三的不重复入选。</p></section>`;
+}
+
+function itemActionsHtml(type, id, title, url, description, compare = false) {
+  const key = `${type}:${id}`;
+  const attrs = `data-item-key="${esc(key)}" data-item-type="${esc(type)}" data-item-title="${esc(title)}" data-item-url="${esc(url)}" data-item-description="${esc(description || '')}"`;
+  return `<div class="item-actions" aria-label="个人阅读状态">
+<button type="button" data-collection-action="saved" ${attrs} aria-pressed="false">收藏</button>
+<button type="button" data-collection-action="later" ${attrs} aria-pressed="false">稍后读</button>
+<button type="button" data-collection-action="read" ${attrs} aria-pressed="false">已读</button>
+${compare && type === 'repo' ? `<button type="button" class="compare-action" data-compare-repo="${esc(id)}" aria-pressed="false">加入对比</button>` : ''}
+</div>`;
 }
 
 function historicalRowHtml(r, i) {
@@ -839,7 +866,7 @@ function historicalRowHtml(r, i) {
   return `<div class="row"><span class="rank">#${i}</span>
 <a class="name" href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomaly ? '<span class="warn">异常量级 · 需人工核验</span>' : ''}
 <span class="meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license && r.license !== 'NOASSERTION' ? ` · ${esc(r.license)}` : ''} · 终身评分 ${r.score}${r.todayStars ? ` · 今日 +${fmtFull(r.todayStars)}` : ''}</span>
-<span class="d">${esc(r.description || '')}${r.velocity != null ? `（终身平均增速约 ${r.velocity} stars/天）` : ''}</span></div>`;
+<span class="d">${esc(r.description || '')}${r.velocity != null ? `（终身平均增速约 ${r.velocity} stars/天）` : ''}</span>${itemActionsHtml('repo', r.fullName, r.fullName, r.htmlUrl, r.description, true)}</div>`;
 }
 
 function skillsRowHtml(r, i) {
