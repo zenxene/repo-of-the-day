@@ -709,11 +709,11 @@ function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&
 function close(){box.hidden=true;inp.setAttribute('aria-expanded','false');active=-1}
 function load(){if(idx)return Promise.resolve(idx);if(!loading)loading=fetch('${prefix}search-index.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){idx=Array.isArray(d)?d:[];return idx});return loading}
 function render(){var q=inp.value.trim().toLowerCase();if(!q){close();return}
-load().then(function(data){hits=data.filter(function(x){return (x.title+' '+x.desc+' '+x.type).toLowerCase().indexOf(q)>-1}).slice(0,12);
+load().then(function(data){if(inp.value.trim().toLowerCase()!==q)return;hits=data.filter(function(x){return (x.title+' '+x.desc+' '+x.type).toLowerCase().indexOf(q)>-1}).slice(0,12);
 box.innerHTML=hits.length?hits.map(function(x,i){var href=/^https?:\\/\\//i.test(x.url)?x.url:'${prefix}'+x.url;return '<a role="option" aria-selected="'+(i===active)+'" data-index="'+i+'" href="'+esc(href)+'"><span class="m">'+esc(x.type)+'</span><span class="t">'+esc(x.title)+'</span><span class="m">'+esc(x.desc)+'</span></a>'}).join(''):'<div class="search-empty">没有找到匹配内容</div>';
 box.hidden=false;inp.setAttribute('aria-expanded','true');
 }).catch(function(){box.innerHTML='<div class="search-empty">搜索索引暂不可用，请稍后重试。</div>';box.hidden=false;inp.setAttribute('aria-expanded','true')})}
-function move(delta){if(box.hidden||!hits.length)return;active=(active+delta+hits.length)%hits.length;box.querySelectorAll('[role="option"]').forEach(function(a,i){a.setAttribute('aria-selected',String(i===active))});var chosen=box.querySelector('[data-index="'+active+'"]');if(chosen)chosen.scrollIntoView({block:'nearest'})}
+function move(delta){if(box.hidden||!hits.length)return;active=active<0?(delta>0?0:hits.length-1):(active+delta+hits.length)%hits.length;box.querySelectorAll('[role="option"]').forEach(function(a,i){a.setAttribute('aria-selected',String(i===active))});var chosen=box.querySelector('[data-index="'+active+'"]');if(chosen)chosen.scrollIntoView({block:'nearest'})}
 inp.addEventListener('input',function(){active=-1;render()});
 inp.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}else if(e.key==='Enter'&&!box.hidden){e.preventDefault();var a=box.querySelector('[data-index="'+(active<0?0:active)+'"]');if(a)location.href=a.href}else if(e.key==='Escape'){close();inp.blur()}});
 document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();inp.focus();inp.select()}});
