@@ -1089,7 +1089,7 @@ await writeFile(join(ROOT, 'dist/history.html'), page('历史爆款榜', history
 await writeFile(join(ROOT, 'dist/collection.html'), page('我的收藏', collectionPageBody(), '', { mast: '我的收藏', nav: 'collection' }));
 await writeFile(join(ROOT, 'dist/compare.html'), page('项目对比', comparePageBody(), '', { mast: '项目对比', nav: 'compare' }));
 await writeFile(join(ROOT, 'dist/trends.html'), page('项目趋势', trendsPageBody(), '', { mast: '项目趋势', nav: 'trends' }));
-await writeFile(join(ROOT, 'dist/project-data.json'), JSON.stringify({ generatedAt: now.toISOString(), historyDays: history.map((h) => h.date), projects: projectData }, null, 2) + '\\n');
+await writeFile(join(ROOT, 'dist/project-data.json'), JSON.stringify({ generatedAt: now.toISOString(), historyDays: history.map((h) => h.date), projects: projectData }, null, 2) + '\n');
 const searchIndex = [
   ...todayTop.map((r) => ({ type: '今日精选', title: r.fullName, desc: cleanText(r.description || ''), url: r.htmlUrl })),
   ...(skillsCatalog.length ? skillsCatalog : skillsTop).map((r) => ({ type: 'Skills', title: r.fullName, desc: cleanText(r.description || ''), url: `skills/index.html#skill-${String(r.fullName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}` })),
