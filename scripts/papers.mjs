@@ -437,8 +437,7 @@ return `
 }
 
 export function papersPageBody(papersTop, papersNote, today, esc, fmtFull) {
-const head = `<p class="date">${today} · PAPERS</p><h1 style="margin:0 0 14px">文献推荐</h1>
-<p class="section-note">${esc(PAPERS_NOTE)}</p>`
+const head = `<p class="section-note">${esc(PAPERS_NOTE)}</p>`
 + (papersNote? `<p class="section-note">本期数据源说明：${esc(papersNote)}。</p>`: '');
 if (!papersTop?.length) {
 return head + '<p style="color:var(--muted)">今日文献数据暂时不可用，未编造推荐。请稍后刷新。</p>';

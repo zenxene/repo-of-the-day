@@ -589,31 +589,41 @@ main#content.fading{opacity:0}
 const WS_CSS = `
 body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.55);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
-.ws-page .wrap{max-width:1056px;padding:0 54px 120px}
+.ws-page .wrap{max-width:1024px;padding:0 48px 96px}
 .ws-page a{color:#141414;text-decoration:none}
-.ws-page a:hover{text-decoration:none}
-.ws-page .ws-new{font-size:44px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;margin:56px 0 28px}
-.ws-page .ws-feeds{display:grid;grid-template-columns:repeat(8,84px);gap:24px 28px;margin:0 0 48px -8px}
-.ws-page .ws-feed{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#141414;text-align:center}
-.ws-page .ws-ring{position:relative;line-height:0}
-.ws-page .ws-feed.read{color:rgba(20,20,20,.45)}
-.ws-page .ws-feed.read .ws-avatar{background:rgba(20,20,20,.35)}
-.ws-page .ws-avatar{width:48px;height:48px;border-radius:12px;background:#141414;color:#f9f9f9;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
-.ws-page .ws-dot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:5px;background:#ff2d55}
-.ws-page .controls{margin-top:0}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 -16px;padding:14px 16px;border-radius:12px;background:rgba(249,249,249,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.topbar .brand{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.topbar .brand span{color:rgba(20,20,20,.45);font-weight:400;margin-left:10px}
+.topnav{display:flex;gap:2px;flex-wrap:wrap}
+.topnav a{font-size:14px;color:rgba(20,20,20,.6);padding:6px 12px;border-radius:8px}
+.topnav a:hover{background:rgba(20,20,20,.06);color:#141414}
+.topnav a.active{background:#141414;color:#f9f9f9;font-weight:600}
+.page-title{font-size:40px;font-weight:700;letter-spacing:-1.2px;line-height:1.15;margin:56px 0 8px}
+.ws-page section{margin-top:72px}
+.ws-page .section-head h2{font-size:24px;font-weight:700;letter-spacing:-.5px;margin:0 0 6px}
+.ws-page .section-note{color:rgba(20,20,20,.55);font-size:13px;line-height:1.7}
+.ws-page .date{color:rgba(20,20,20,.45);font-size:13px;margin:0}
+.ws-page footer{border:0;color:rgba(20,20,20,.45);margin-top:88px;font-size:13px}
+.ws-page footer a{color:#141414}
+.ws-page a,.ws-page button{transition:transform .22s cubic-bezier(.2,.8,.25,1.12),background-color .18s ease-out,color .18s ease-out,opacity .18s ease-out}
+.ws-page a:active,.ws-page button:active{transform:scale(.98)}
+.ws-page a:focus-visible,.ws-page button:focus-visible{outline:none;background:#141414;color:#f9f9f9;border-radius:8px}
+@media(prefers-reduced-transparency:reduce){.topbar{background:#f9f9f9;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:640px){.ws-page .wrap{padding:0 20px 72px}.page-title{font-size:32px;margin-top:40px}.topbar{margin:0 -8px;padding:12px 8px}}
+
+.ws-page .controls{margin:28px 0 0}
 .ws-page .ctl{background:#efefef;border:0;border-radius:8px}
 .ws-page .ctl button{color:rgba(20,20,20,.55);border-radius:8px}
 .ws-page .ctl button[aria-pressed="true"]{background:#141414;color:#f9f9f9}
-.ws-page .date{color:rgba(20,20,20,.55);margin:8px 0}
-.ws-page h1{font-size:36px;font-weight:700;letter-spacing:-.5px}
+.ws-page h1{font-size:34px;font-weight:700;letter-spacing:-.5px}
 .ws-page .meta{color:rgba(20,20,20,.55)}
 .ws-page .lede{color:rgba(20,20,20,.72)}
 .ws-page .note{background:#efefef;border:0;border-radius:12px;padding:16px 20px;color:rgba(20,20,20,.72)}
 .ws-page .tab{background:#efefef;border:0;border-radius:8px;color:rgba(20,20,20,.55)}
 .ws-page .tab:hover{background:color-mix(in srgb,#efefef 92%,#141414);color:#141414}
 .ws-page .tab.active{background:#141414;color:#f9f9f9}
-.ws-page .row{background:#efefef;border:0;border-radius:12px;padding:20px 24px;color:#141414;margin-bottom:12px}
-.ws-page a.row:hover{background:color-mix(in srgb,#efefef 92%,#141414)}
+.ws-page .row{background:transparent;border:0;border-radius:12px;padding:16px 20px;color:#141414;margin-bottom:4px}
+.ws-page a.row:hover{background:#efefef}
 .ws-page .row .d{color:rgba(20,20,20,.55)}
 .ws-page .badge{color:rgba(20,20,20,.55)}
 .ws-page article.body{color:#141414}
@@ -624,33 +634,10 @@ body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page article.body th,.ws-page article.body td{border:0}
 .ws-page article.body tbody tr:nth-child(even){background:rgba(20,20,20,.04)}
 .ws-page .lang-en.secondary{color:rgba(20,20,20,.55)}
-.ws-page footer{border:0;color:rgba(20,20,20,.45);margin-top:80px}
-.ws-page footer a{color:#141414}
-.ws-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:50;display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(249,249,249,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(20,20,20,.14)}
-.ws-dock a{font-size:13px;color:#141414;padding:0 16px;height:36px;display:flex;align-items:center;border-radius:8px;text-decoration:none}
-.ws-dock a:hover{background:rgba(20,20,20,.06);text-decoration:none}
-.ws-dock a.active{font-weight:600;background:#141414;color:#f9f9f9}
-.ws-page a,.ws-page button,.ws-page .row,.ws-page .ws-feed{transition:transform .22s cubic-bezier(.2,.8,.25,1.12),background-color .18s ease-out,color .18s ease-out,opacity .18s ease-out}
-.ws-page .row:hover,.ws-page .ws-feed:hover{transform:translateY(-2px)}
-.ws-page a:active,.ws-page button:active{transform:scale(.98)}
-.ws-page a:focus-visible,.ws-page button:focus-visible{outline:none;background:#141414;color:#f9f9f9;border-radius:8px}
-@media(prefers-reduced-transparency:reduce){.ws-dock{background:#f9f9f9;backdrop-filter:none;-webkit-backdrop-filter:none}}
-@media(max-width:900px){.ws-page .wrap{padding:0 20px 120px}.ws-page .ws-feeds{grid-template-columns:repeat(5,1fr);margin-left:0}}
-@media(max-width:560px){.ws-page .ws-new{font-size:36px;margin-top:40px}.ws-page .ws-feeds{grid-template-columns:repeat(4,1fr)}}
 `;
-function feedsHtml(prefix, rootPrefix) {
-  const feeds = [
-    ['T', 'Trending', `${rootPrefix}index.html#today`, true], ['C', 'Claude', `${prefix}claude/index.html`, true],
-    ['C', 'ChatGPT', `${prefix}chatgpt/index.html`, true], ['D', 'DeepSeek', `${prefix}deepseek/index.html`, true],
-    ['D', 'DeepMind', `${prefix}deepmind/index.html`, true], ['Q', 'Qwen', `${prefix}qwen/index.html`, true],
-    ['S', 'Skills', `${rootPrefix}skills/index.html`, true], ['P', 'Papers', `${rootPrefix}papers/index.html`, true],
-    ['历', '历史爆款', `${rootPrefix}index.html#history`, false], ['往', '往期归档', `${rootPrefix}archive.html`, false],
-  ];
-  return `<nav class="ws-feeds" aria-label="本期来源">${feeds.map(([initial, label, href, unread]) =>
-    `<a class="ws-feed${unread ? '' : ' read'}" href="${href}"><span class="ws-ring"><span class="ws-avatar" aria-hidden="true">${initial}</span>${unread ? '<span class="ws-dot" aria-hidden="true"></span>' : ''}</span><span>${label}</span></a>`).join('')}</nav>`;
-}
-function dockHtml(rootPrefix) {
-  return `<nav class="ws-dock" aria-label="主导航"><a href="${rootPrefix}index.html#today" title="今日精选">New</a><a href="${rootPrefix}archive.html" title="往期归档">ME</a><a class="active" href="${rootPrefix}blog/index.html" title="Blog 双语对照">Explore</a><a href="${rootPrefix}index.html#history" title="历史爆款榜">Set</a></nav>`;
+function topbarHtml(rootPrefix) {
+  return `<header class="topbar"><a class="brand" href="${rootPrefix}index.html">Repo of the Day</a>`
+    + `<nav class="topnav" aria-label="主导航"><a href="${rootPrefix}index.html#today">今日精选</a><a class="active" href="${rootPrefix}blog/index.html">Blog</a><a href="${rootPrefix}skills/index.html">Skills</a><a href="${rootPrefix}papers/index.html">Papers</a><a href="${rootPrefix}archive.html">往期</a></nav></header>`;
 }
 
 // 主题/语言：默认与首页一致（深色、中文）；偏好 localStorage 跨页记忆（与首页共用 rotd-theme）。
@@ -703,7 +690,7 @@ if(t)r.setAttribute('data-theme',t==='light'?'light':'dark');
 if(r.getAttribute('data-force-lang')!=='1'){var l=localStorage.getItem('rotd-lang')||localStorage.getItem('deliverable-lang');
 if(l)r.setAttribute('data-lang',l)}}catch(e){}</script>
 <style>${CSS}${WS_CSS}</style></head><body class="ws-page"><div class="wrap">
-<div class="masthead"><h1 class="ws-new">Explore</h1>${feedsHtml(prefix, rootPrefix)}</div>
+${topbarHtml(rootPrefix)}
 <div class="controls">
 <span class="ctl" role="group" aria-label="语言切换"><button id="lang-zh" aria-pressed="${defaultLang === 'zh'}">中文</button><button id="lang-bilingual" aria-pressed="false">双语</button><button id="lang-en" aria-pressed="${defaultLang === 'en'}">EN</button></span>
 </div>
@@ -712,7 +699,6 @@ ${body}
 </main>
 <footer>译文为非官方学习用途翻译，原文版权归各厂商所有 · 由 GitHub Actions 自动抓取翻译 · 生成于 ${new Date().toISOString()}<br><a href="${rootPrefix}index.html">今日精选</a> · <a href="${rootPrefix}skills/index.html">Skills</a> · <a href="${rootPrefix}papers/index.html">Papers</a> · <a href="${prefix}index.html">Blog 双语对照</a> · <a href="${rootPrefix}archive.html">往期归档</a> · <a href="${rootPrefix}blog.xml">Blog RSS</a></footer>
 </div>
-${dockHtml(rootPrefix)}
 ${SCRIPT}
 </body></html>`;
 }

@@ -551,85 +551,65 @@ nav a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-
 
 // 全站设计层：四基色、零实线、圆角≤12、玻璃仅 Dock、阅读节奏动效。
 const WS_CSS = `
-/* 四基色：墨/纸/块/强调；弱色皆墨的透明度派生，不新增基色 */
 body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.55);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
-.ws-page .wrap{max-width:1056px;padding:0 54px 120px}
+.ws-page .wrap{max-width:1024px;padding:0 48px 96px}
 .ws-page a{color:#141414;text-decoration:none}
-.ws-page a:hover{text-decoration:none}
-.ws-page .ws-new{font-size:44px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;margin:56px 0 28px}
-.ws-page .ws-feeds{display:grid;grid-template-columns:repeat(8,84px);gap:24px 28px;margin:0 0 56px -8px}
-.ws-page .ws-feed{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#141414;text-align:center}
-.ws-page .ws-ring{position:relative;line-height:0}
-.ws-page .ws-feed.read{color:rgba(20,20,20,.45)}
-.ws-page .ws-feed.read .ws-avatar{background:rgba(20,20,20,.35)}
-.ws-page .ws-avatar{width:48px;height:48px;border-radius:12px;background:#141414;color:#f9f9f9;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
-.ws-page .ws-dot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:5px;background:#ff2d55}
-.ws-page section{margin-top:64px}
-.ws-page .section-head h2{font-size:26px;font-weight:700;letter-spacing:-.5px;margin:0 0 20px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 -16px;padding:14px 16px;border-radius:12px;background:rgba(249,249,249,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.topbar .brand{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.topbar .brand span{color:rgba(20,20,20,.45);font-weight:400;margin-left:10px}
+.topnav{display:flex;gap:2px;flex-wrap:wrap}
+.topnav a{font-size:14px;color:rgba(20,20,20,.6);padding:6px 12px;border-radius:8px}
+.topnav a:hover{background:rgba(20,20,20,.06);color:#141414}
+.topnav a.active{background:#141414;color:#f9f9f9;font-weight:600}
+.page-title{font-size:40px;font-weight:700;letter-spacing:-1.2px;line-height:1.15;margin:56px 0 8px}
+.ws-page section{margin-top:72px}
+.ws-page .section-head h2{font-size:24px;font-weight:700;letter-spacing:-.5px;margin:0 0 6px}
 .ws-page .section-note{color:rgba(20,20,20,.55);font-size:13px;line-height:1.7}
-.ws-page .hero{background:#141414;color:#f9f9f9;border:0;border-radius:12px;padding:44px}
-.ws-page .hero .src-line{color:rgba(249,249,249,.65);font-size:13px}
-.ws-page .hero h1{font-size:36px;font-weight:700;line-height:1.25;letter-spacing:-.5px;margin:18px 0 0}
-.ws-page .hero h1 a{color:#f9f9f9}
-.ws-page .hero .desc{font-size:16px;color:rgba(249,249,249,.72);margin:18px 0 0;line-height:1.65}
-.ws-page .hero .stats{color:rgba(249,249,249,.65);font-size:13px;margin-top:26px;gap:20px}
-.ws-page .hero .stats b{color:#f9f9f9}
-.ws-page .hero .today-stars{color:#ff2d55}
-.ws-page .hero .warn{color:rgba(249,249,249,.65)}
-.ws-page .mag-grid{gap:20px}
-.ws-page .top-grid{gap:20px;margin-top:20px}
-.ws-page .mag-card{background:#efefef;border:0;border-radius:12px;padding:28px;gap:12px}
-.ws-page .mag-card:hover{background:color-mix(in srgb,#efefef 92%,#141414)}
+.ws-page .date{color:rgba(20,20,20,.45);font-size:13px;margin:0}
+.ws-page footer{border:0;color:rgba(20,20,20,.45);margin-top:88px;font-size:13px}
+.ws-page footer a{color:#141414}
+.ws-page a,.ws-page button{transition:transform .22s cubic-bezier(.2,.8,.25,1.12),background-color .18s ease-out,color .18s ease-out,opacity .18s ease-out}
+.ws-page a:active,.ws-page button:active{transform:scale(.98)}
+.ws-page a:focus-visible,.ws-page button:focus-visible{outline:none;background:#141414;color:#f9f9f9;border-radius:8px}
+@media(prefers-reduced-transparency:reduce){.topbar{background:#f9f9f9;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:640px){.ws-page .wrap{padding:0 20px 72px}.page-title{font-size:32px;margin-top:40px}.topbar{margin:0 -8px;padding:12px 8px}}
+
+.ws-page .hero{background:transparent;border:0;border-radius:12px;padding:8px 0 0}
+.ws-page .hero .src-line{color:rgba(20,20,20,.55);font-size:13px}
+.ws-page .hero .delta{color:#ff2d55;font-weight:600}
+.ws-page .hero h1{font-size:44px;font-weight:700;line-height:1.15;letter-spacing:-1px;margin:14px 0 0;word-break:break-word}
+.ws-page .hero .desc{font-size:17px;color:rgba(20,20,20,.72);margin:16px 0 0;line-height:1.7;max-width:44em}
+.ws-page .hero .stats{color:rgba(20,20,20,.55);font-size:13px;margin-top:22px;gap:20px}
+.ws-page .hero .stats b{color:#141414}
+.ws-page .mag-grid{gap:8px}
+.ws-page .top-grid{gap:8px;margin-top:40px}
+.ws-page .mag-card{background:transparent;border:0;border-radius:12px;padding:20px;gap:10px}
+.ws-page .mag-card:hover{background:#efefef}
 .ws-page .src-line{color:rgba(20,20,20,.55);font-size:12px}
-.ws-page .mag-title{font-size:20px;font-weight:600;line-height:1.4}
-.ws-page .mag-title a{color:#141414}
+.ws-page .mag-title{font-size:19px;font-weight:600;line-height:1.4}
 .ws-page .mag-title-en{color:rgba(20,20,20,.55)}
 .ws-page .mag-summary{color:rgba(20,20,20,.72);font-size:14px;line-height:1.75}
 .ws-page .mag-meta{color:rgba(20,20,20,.55);font-size:12px}
 .ws-page .card{background:#efefef;border:0;border-radius:12px;padding:28px}
-.ws-page .row{background:#efefef;border:0;border-radius:12px;padding:20px 24px;margin-bottom:12px}
-.ws-page .row:hover{background:color-mix(in srgb,#efefef 92%,#141414)}
+.ws-page .row{background:transparent;border:0;border-radius:12px;padding:16px 20px;margin-bottom:4px}
+.ws-page .row:hover{background:#efefef}
 .ws-page .row .meta,.ws-page .row .d{color:rgba(20,20,20,.55)}
 .ws-page .rank{color:rgba(20,20,20,.45)}
 .ws-page .badge,.ws-page .warn{color:rgba(20,20,20,.55)}
-.ws-page .date{color:rgba(20,20,20,.55);margin:0 0 8px}
 .ws-page .blog-tab{background:#efefef;border:0;border-radius:8px;color:rgba(20,20,20,.55)}
 .ws-page .blog-tab:hover{background:color-mix(in srgb,#efefef 92%,#141414);color:#141414}
 .ws-page .blog-tab.active{background:#141414;color:#f9f9f9}
-.ws-page footer{border:0;color:rgba(20,20,20,.45);margin-top:80px}
-.ws-page footer a{color:#141414}
-.ws-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:50;display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(249,249,249,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(20,20,20,.14)}
-.ws-dock a{font-size:13px;color:#141414;padding:0 16px;height:36px;display:flex;align-items:center;border-radius:8px;text-decoration:none}
-.ws-dock a:hover{background:rgba(20,20,20,.06);text-decoration:none}
-.ws-dock a.active{font-weight:600;background:#141414;color:#f9f9f9}
-/* 阅读节奏：静止安静，悬停/按下/焦点立即回应，位移轻弹一次 */
-.ws-page a,.ws-page button,.ws-page .mag-card,.ws-page .row,.ws-page .ws-feed{transition:transform .22s cubic-bezier(.2,.8,.25,1.12),background-color .18s ease-out,color .18s ease-out,opacity .18s ease-out}
-.ws-page .mag-card:hover,.ws-page .row:hover,.ws-page .ws-feed:hover{transform:translateY(-2px)}
-.ws-page a:active,.ws-page button:active{transform:scale(.98)}
-.ws-page a:focus-visible,.ws-page button:focus-visible{outline:none;background:#141414;color:#f9f9f9;border-radius:8px}
-.ws-page .hero a:focus-visible{background:#f9f9f9;color:#141414}
-@media(prefers-reduced-transparency:reduce){.ws-dock{background:#f9f9f9;backdrop-filter:none;-webkit-backdrop-filter:none}}
-@media(max-width:900px){.ws-page .wrap{padding:0 20px 120px}.ws-page .ws-feeds{grid-template-columns:repeat(5,1fr);margin-left:0}}
-@media(max-width:560px){.ws-page .ws-new{font-size:36px;margin-top:40px}.ws-page .ws-feeds{grid-template-columns:repeat(4,1fr)}.ws-page .hero{padding:28px}.ws-page .hero h1{font-size:28px}}
+@media(max-width:560px){.ws-page .hero h1{font-size:32px}}
 `;
 
-// 来源行 + Dock：高频入口，全站同一层（prefix 回站点根）
-function feedsHtml(prefix) {
-  const feeds = [
-    ['T', 'Trending', `${prefix}index.html#today`, true], ['C', 'Claude', `${prefix}blog/claude/index.html`, true],
-    ['C', 'ChatGPT', `${prefix}blog/chatgpt/index.html`, true], ['D', 'DeepSeek', `${prefix}blog/deepseek/index.html`, true],
-    ['D', 'DeepMind', `${prefix}blog/deepmind/index.html`, true], ['Q', 'Qwen', `${prefix}blog/qwen/index.html`, true],
-    ['S', 'Skills', `${prefix}skills/index.html`, true], ['P', 'Papers', `${prefix}papers/index.html`, true],
-    ['历', '历史爆款', `${prefix}index.html#history`, false], ['往', '往期归档', `${prefix}archive.html`, false],
-  ];
-  return `<nav class="ws-feeds" aria-label="本期来源">${feeds.map(([initial, label, href, unread]) =>
-    `<a class="ws-feed${unread ? '' : ' read'}" href="${href}"><span class="ws-ring"><span class="ws-avatar" aria-hidden="true">${initial}</span>${unread ? '<span class="ws-dot" aria-hidden="true"></span>' : ''}</span><span>${label}</span></a>`).join('')}</nav>`;
-}
-function dockHtml(prefix, active) {
-  const item = (key, label, href, title) =>
-    `<a${key === active ? ' class="active"' : ''} href="${href}" title="${title}">${label}</a>`;
-  return `<nav class="ws-dock" aria-label="主导航">${item('new', 'New', `${prefix}index.html#today`, '今日精选')}${item('me', 'ME', `${prefix}archive.html`, '往期归档')}${item('explore', 'Explore', `${prefix}blog/index.html`, 'Blog 双语对照')}${item('set', 'Set', `${prefix}index.html#history`, '历史爆款榜')}</nav>`;
+// 顶栏：本站是桌面扫读的晨报，导航用真实栏目名；玻璃只在此高频区一处。
+// 不借移动应用的来源头像行/底部标签栏——本站无订阅与未读数据，借形即造假状态。
+function topbarHtml(prefix, active) {
+  const item = (key, label, href) =>
+    `<a${key === active ? ' class="active"' : ''} href="${href}">${label}</a>`;
+  return `<header class="topbar"><a class="brand" href="${prefix}index.html">Repo of the Day<span>${today}</span></a>`
+    + `<nav class="topnav" aria-label="主导航">${item('today', '今日精选', `${prefix}index.html#today`)}${item('blog', 'Blog', `${prefix}blog/index.html`)}${item('skills', 'Skills', `${prefix}skills/index.html`)}${item('papers', 'Papers', `${prefix}papers/index.html`)}${item('archive', '往期', `${prefix}archive.html`)}</nav></header>`;
 }
 function page(title, body, prefix = '', opts = {}) {
   return `<!DOCTYPE html>
@@ -640,10 +620,11 @@ function page(title, body, prefix = '', opts = {}) {
 <link rel="alternate" type="application/rss+xml" title="${esc(config.site.title)} RSS" href="${prefix}feed.xml">
 <script>try{var t=localStorage.getItem('rotd-theme')||localStorage.getItem('deliverable-theme');if(t)document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
 <style>${CSS}${WS_CSS}</style></head><body class="ws-page"><div class="wrap">
-${opts.home ? '' : `<div class="masthead"><h1 class="ws-new">${esc(opts.mast ?? 'Explore')}</h1>${feedsHtml(prefix)}</div>`}
+${topbarHtml(prefix, opts.nav ?? (opts.home ? 'today' : 'blog'))}
+${opts.home ? '' : `<h1 class="page-title">${esc(opts.mast ?? 'Blog')}</h1>`}
 ${body}
 <footer><a href="${prefix}index.html">今日精选</a> · <a href="${prefix}skills/index.html">Skills</a> · <a href="${prefix}papers/index.html">Papers</a> · <a href="${prefix}blog/index.html">Blog</a> · <a href="${prefix}archive.html">往期归档</a> · <a href="${prefix}feed.xml">RSS</a><br>生成于 ${now.toISOString()}</footer>
-</div>${dockHtml(prefix, opts.dock ?? (opts.home ? 'new' : 'explore'))}<script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
+</div><script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
 var bd=document.getElementById('th-dark'),bl=document.getElementById('th-light');if(bd)bd.setAttribute('aria-pressed',t==='dark');
 if(bl)bl.setAttribute('aria-pressed',t==='light');
 try{localStorage.setItem('rotd-theme',t)}catch(e){}}
@@ -662,18 +643,10 @@ function anomalyHtml(r) {
     ? '<span class="warn">异常量级 · 需人工核验</span>' : '';
 }
 
-// 刊头 + 来源行：杂志节奏的入口层，只做导航与层级，不承载数据口径
-function mastheadHtml() {
-  return `<div class="masthead">
-<h1 class="ws-new">New</h1>
-${feedsHtml('')}
-</div>`;
-}
-
 function todayHeroHtml() {
   if (fallback || !todayTop.length) {
     return `<section id="today"><div class="section-head"><h2>今日精选</h2></div>
-<article class="hero"><div class="ws-hero-body"><p class="src-line">示例数据 · Trending 与快照均暂不可用</p>
+<article class="hero"><div><p class="src-line">示例数据 · Trending 与快照均暂不可用</p>
 <h1>今日精选暂不可用</h1>
 <p class="desc">今日真实日增量数据源暂时不可用，未编造精选结果。请稍后刷新，或查看下方历史爆款榜。</p></div></article></section>`;
   }
@@ -686,19 +659,18 @@ function todayHeroHtml() {
 <h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="mag-summary">${esc(r.description || '（该仓库未填写描述）')}</p>
 <p class="mag-meta">总 stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license ? ` · ${esc(r.license)}` : ''}</p>
-</div>
 </article>`;
   return `
-<section id="today" style="margin-top:18px" aria-label="今日精选 · 前三">
+<section id="today" style="margin-top:56px" aria-label="今日精选 · 前三"><div class="section-head"><h2>今日精选</h2></div>
 <article class="hero">
-<div class="ws-hero-body">
-<p class="src-line">${esc(first.owner)}&nbsp;&nbsp;&nbsp;&nbsp;今日 +${fmtFull(first.todayStars)} stars · #1</p>
+<div>
+<p class="src-line">${esc(first.owner)} · #1 · <span class="delta">今日 +${fmtFull(first.todayStars)} stars</span></p>
 <h1><a href="${esc(first.htmlUrl)}">${esc(first.fullName)}</a>${anomalyHtml(first)}</h1>
 <p class="desc">${esc(first.description || '（该仓库未填写描述）')}</p>
 <div class="stats">
 <span>总 stars <b>${fmt(first.stars)}</b></span><span>forks <b>${fmt(first.forks)}</b></span>
 ${langHtml(first)}${first.license ? `<span>${esc(first.license)}</span>` : ''}
-<span><a href="${esc(first.htmlUrl)}" style="color:#f9f9f9">在 GitHub 查看 →</a></span>
+<span><a href="${esc(first.htmlUrl)}">在 GitHub 查看 →</a></span>
 </div>
 </div>
 </article>
@@ -729,7 +701,6 @@ function skillsHomeSection() {
 <h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="mag-summary">${esc(r.description || '')}</p>
 <p class="mag-meta">stars ${fmt(r.stars)} · forks ${fmt(r.forks)}${r.language ? ` · ${esc(r.language)}` : ''}${r.license && r.license !== 'NOASSERTION' ? ` · ${esc(r.license)}` : ''} · 终身评分 ${r.score}</p>
-</div>
 </article>`;
   return `
 <section id="skills"><div class="section-head"><h2>Skills · 今日前三</h2>
@@ -739,8 +710,7 @@ function skillsHomeSection() {
 }
 
 function skillsPageBody() {
-  const head = `<p class="date">${today} · SKILLS</p><h1 style="margin:0 0 14px">Skills 榜</h1>
-<p class="section-note">${SKILLS_NOTE}</p>`;
+  const head = `<p class="section-note">${SKILLS_NOTE}</p>`;
   if (!skillsTop.length) {
     return head + '<p style="color:var(--muted)">今日 Skills 数据暂时不可用，未编造榜单。请稍后刷新。</p>';
   }
@@ -782,13 +752,13 @@ let blogArticles = { vendors: [], articles: [] };
 try { blogArticles = await runBlog(config); }
 catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
 
-const indexBody = mastheadHtml() + todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + `
+const indexBody = todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + `
 <section id="history"><div class="section-head"><h2>历史爆款榜</h2>
 <p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p></div>
 ${historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p style="color:var(--muted)">今日无历史榜数据。</p>'}
 </section>`;
 
-const archiveBody = `<p class="date">ARCHIVE</p><h1 style="margin:0 0 22px">往期精选</h1>` +
+const archiveBody = '' +
   ([...history].reverse().map((h) => {
     if (h.todayTop?.length) {
       const lines = h.todayTop.map((r, i) =>
@@ -844,14 +814,14 @@ ${items}
 await mkdir(join(ROOT, 'dist/skills'), { recursive: true });
 await mkdir(join(ROOT, 'dist/papers'), { recursive: true });
 await writeFile(join(ROOT, 'dist/index.html'), page(todayTop[0]?.fullName ?? '今日精选', indexBody, '', { home: true }));
-await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody, '', { mast: 'ME', dock: 'me' }));
-await writeFile(join(ROOT, 'dist/skills/index.html'), page('Skills 榜', skillsPageBody(), '../', { mast: 'Skills', dock: 'explore' }));
+await writeFile(join(ROOT, 'dist/archive.html'), page('往期归档', archiveBody, '', { mast: '往期精选', nav: 'archive' }));
+await writeFile(join(ROOT, 'dist/skills/index.html'), page('Skills 榜', skillsPageBody(), '../', { mast: 'Skills', nav: 'skills' }));
 await writeFile(join(ROOT, 'dist/skills.xml'), skillsFeedXml());
-await writeFile(join(ROOT, 'dist/papers/index.html'), page('Papers 文献推荐', papersPageBody(papersTop, papersNote, today, esc, fmtFull), '../', { mast: 'Papers', dock: 'explore' }));
+await writeFile(join(ROOT, 'dist/papers/index.html'), page('Papers 文献推荐', papersPageBody(papersTop, papersNote, today, esc, fmtFull), '../', { mast: 'Papers', nav: 'papers' }));
 await writeFile(join(ROOT, 'dist/papers.xml'), papersFeedXml(history, papersTop, today, config, esc, fmtFull, now));
 await writeFile(join(ROOT, 'dist/feed.xml'), feedXml());
 await writeFile(join(ROOT, 'dist/data.json'), JSON.stringify(
   { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsSource, papersTop, papersSource, papersNote, crossCheck, historyCount: history.length }, null, 2) + '\n');
 await writeFile(join(ROOT, 'dist/404.html'), page('404',
-  '<p class="date">404</p><h1>页面不存在</h1><p><a href="index.html">回到今日精选 →</a></p>', '', { mast: 'Set', dock: 'set' }));
+  '<p><a href="index.html">回到今日精选 →</a></p>', '', { mast: '页面不存在', nav: '' }));
 console.log(`dist 生成完成：index / archive / skills / skills.xml / papers / papers.xml / feed.xml / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，papers=${papersTop.length} 条/${papersSource}，history=${history.length} 条）`);
