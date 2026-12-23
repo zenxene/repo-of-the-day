@@ -37,7 +37,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runBlog, blogHomeSection } from './blog.mjs';
-import { fetchPapersBoard, papersHomeSection, papersPageBody, papersFeedXml } from './papers.mjs';
+import { fetchPapersBoard, papersHomeSection, papersPageBody, papersFeedXml, papersRowHtml } from './papers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DAY = 86_400_000;
@@ -461,6 +461,24 @@ if (!skillsComputed && config.skills?.enabled !== false) {
   skillsComputed = true;
 }
 
+// P1：旧 history 条目没有 Skills 完整目录时，补抓候选池并写回；不改动已发布的前十
+if (existingToday && config.skills?.enabled !== false && !skillsCatalog.length) {
+  try {
+    const sk = await fetchSkillsBoard();
+    skillsCatalog = sk.catalog ?? sk.top ?? [];
+    skillsSnapshots = existingToday.skillsSnapshots ?? sk.snapshots ?? {};
+    if (!existingToday.skillsTop?.length) {
+      skillsTop = sk.top;
+      existingToday.skillsTop = skillsTop;
+      existingToday.skillsSource = sk.source;
+    }
+    existingToday.skillsCatalog = skillsCatalog;
+    existingToday.skillsSnapshots = skillsSnapshots;
+    await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
+    console.log(`Skills 浏览目录已补齐：${skillsCatalog.length} 个候选`);
+  } catch (e) { console.warn('Skills 浏览目录补齐失败：', e.message); }
+}
+
 // 当日条目已存在但尚无 Papers 数据（功能上线首日）：补算并增量写回，不动主榜
 if (!papersComputed && config.papers?.enabled !== false) {
   try {
@@ -480,6 +498,27 @@ if (!papersComputed && config.papers?.enabled !== false) {
     }
   } catch (e) { papersSource = 'fallback'; console.warn('Papers 生成失败：', e.message); }
   papersComputed = true;
+}
+
+// P1：旧 history 条目没有 Papers 完整目录时，补抓候选池并写回；不改动已发布的前五
+if (existingToday && config.papers?.enabled !== false && !papersCatalog.length) {
+  try {
+    const citedByTexts = [...todayTop, ...skillsTop].map((r) => `${r.fullName ?? ''} ${r.description ?? ''}`);
+    const pp = await fetchPapersBoard(config, history, today, citedByTexts);
+    papersCatalog = pp.catalog ?? pp.top ?? [];
+    papersSnapshots = existingToday.papersSnapshots ?? pp.snapshots ?? {};
+    papersNote = pp.note ?? papersNote;
+    if (!existingToday.papersTop?.length) {
+      papersTop = pp.top;
+      existingToday.papersTop = papersTop;
+      existingToday.papersSource = pp.source;
+    }
+    existingToday.papersCatalog = papersCatalog;
+    existingToday.papersSnapshots = papersSnapshots;
+    existingToday.papersNote = papersNote;
+    await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
+    console.log(`Papers 浏览目录已补齐：${papersCatalog.length} 篇候选`);
+  } catch (e) { console.warn('Papers 浏览目录补齐失败：', e.message); }
 }
 
 // ---------- HTML ----------
