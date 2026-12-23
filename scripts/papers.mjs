@@ -430,7 +430,7 @@ const card = (p, i) => `<article class="mag-card">
 <p class="mag-meta">信号：${esc(papersSignalText(p, fmtFull))}</p>
 </article>`;
 return `
-<section id="papers"><div class="section-head"><p class="kicker">ARXIV · SEMANTIC SCHOLAR</p><h2>Papers · 文献推荐前三</h2>
+<section id="papers"><div class="section-head"><h2>Papers · 文献推荐前三</h2>
 <p class="section-note">每日文献推荐，每日前五见 <a href="papers/index.html">Papers 页</a>（RSS：<a href="papers.xml">papers.xml</a>）。</p></div>
 <div class="mag-grid">${papersTop.slice(0, 3).map(card).join('')}</div>
 </section>`;

@@ -476,34 +476,32 @@ if (!papersComputed && config.papers?.enabled !== false) {
 
 // ---------- HTML ----------
 const CSS = `
-:root{--bg:#0b0e14;--panel:#12161f;--panel2:#171c28;--line:rgba(255,255,255,.06);--text:#e6eaf2;--muted:#94a0b4;--accent:#7d9fc4;--accent2:#7d9fc4;--radius:12px;--desc:#c9d2e0;--active-bg:#262c38}
-html[data-theme="light"]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f8;--line:rgba(0,0,0,.06);--text:#17202e;--muted:#5b6a7f;--accent:#3d6396;--accent2:#3d6396;--desc:#33415c;--active-bg:#dde3ec}
+:root{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.55);--accent2:#141414;--radius:12px;--desc:rgba(20,20,20,.72);--active-bg:#141414}
+
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:none}
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:600;font-size:20px;letter-spacing:.2px}.brand span{color:var(--muted)}
 nav a{margin-left:18px;color:var(--muted);font-size:14px}
-.rss{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)!important}
-.theme-ctl{display:inline-flex;gap:4px;background:var(--panel);padding:3px;border-radius:999px;border:1px solid var(--line);margin-left:18px;vertical-align:middle}
-.theme-ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:4px 13px;border-radius:999px;cursor:pointer}
-.theme-ctl button[aria-pressed="true"]{background:var(--active-bg);color:var(--text);font-weight:600}
+.rss{border:0;border-radius:8px;padding:6px 14px;color:var(--muted)!important}
+.theme-ctl{display:inline-flex;gap:4px;background:var(--panel);padding:3px;border-radius:8px;border:0;margin-left:18px;vertical-align:middle}
+.theme-ctl button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:4px 13px;border-radius:8px;cursor:pointer}
+.theme-ctl button[aria-pressed="true"]{background:var(--active-bg);color:var(--bg);font-weight:600}
 .date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:.5px}
-/* 杂志式信息流（吸收 WepSeed 的来源行+大卡片标题，quiet 化：灰阶/字重≤600/圆角12/无渐变无阴影） */
+/* 来源行+内容块：主体优先，层级靠大小/字重/明暗/位置 */
 .masthead{margin:44px 0 30px}
-.kicker{color:var(--muted);font-size:13px;letter-spacing:1.5px;margin:0 0 10px}
 .mast-title{font-size:clamp(36px,6vw,54px);font-weight:600;letter-spacing:-1px;line-height:1.08;margin:0}
-.mast-sub{color:var(--muted);font-size:15px;margin:14px 0 0;max-width:640px}
 .source-row{display:flex;gap:22px;flex-wrap:wrap;margin:28px 0 4px}
 .source-item{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:12px;min-width:56px}
 .source-item:hover{color:var(--text);text-decoration:none}
-.source-dot{width:46px;height:46px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--text)}
+.source-dot{width:46px;height:46px;border-radius:12px;background:var(--panel2);border:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--text)}
 .source-item:hover .source-dot{background:var(--active-bg)}
 .src-line{color:var(--muted);font-size:12px;letter-spacing:.4px;margin:0}
 .mag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:860px){.mag-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.mag-grid{grid-template-columns:1fr}.masthead{margin-top:32px}}
-.mag-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
+.mag-card{background:var(--panel);border:0;border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
 .mag-card:hover{background:var(--panel2)}
 .mag-title{font-size:20px;font-weight:600;line-height:1.35;margin:0;word-break:break-word}
 .mag-title a{color:var(--text)}
@@ -512,11 +510,11 @@ nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .mag-meta{color:var(--muted);font-size:12px;margin-top:auto;padding-top:4px}
 .section-head{margin-bottom:16px}
 .section-head h2{font-size:24px;margin:4px 0 8px;letter-spacing:-.3px}
-.hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:40px}
+.hero{background:var(--panel);border:0;border-radius:var(--radius);padding:40px}
 .hero h1{margin:14px 0 8px;font-size:clamp(26px,4.5vw,36px);font-weight:600;line-height:1.18;letter-spacing:-.4px;word-break:break-word}
 .hero h1 a{color:var(--text)}
 .owner{display:flex;align-items:center;gap:10px;color:var(--muted)}
-.owner img{width:28px;height:28px;border-radius:50%}
+.owner img{width:28px;height:28px;border-radius:12px}
 .desc{font-size:18px;color:var(--desc);margin:14px 0 20px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:15px}
 .stats b{color:var(--text);font-size:16px;font-weight:600}
@@ -525,18 +523,18 @@ nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .chips{margin:18px 0 4px}.chip{display:inline-block;color:var(--muted);margin:0 14px 6px 0;font-size:13px}
 .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:720px){.top-grid{grid-template-columns:1fr}.hero{padding:24px}}
 .mag-card,.source-item,.source-dot{transition:background-color .14s ease-out,color .14s ease-out}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card{background:var(--panel);border:0;border-radius:var(--radius);padding:22px}
 .card h3{margin:8px 0 6px;font-size:19px;font-weight:600;word-break:break-word}.card h3 a{color:var(--text)}
 .card .desc{font-size:15px;margin:8px 0 14px}
 .medal{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
 h2{font-size:17px;font-weight:600;margin:0 0 14px}
 section{margin-top:44px}
 .section-note{color:var(--muted);font-size:14px;margin:-6px 0 16px}
-.row{display:flex;gap:16px;align-items:baseline;padding:15px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap}
+.row{display:flex;gap:16px;align-items:baseline;padding:15px 18px;background:var(--panel);border:0;border-radius:12px;margin-bottom:10px;flex-wrap:wrap}
 .rank{color:var(--muted);font-weight:600;min-width:30px}
 .row .name{font-weight:600}.row .meta{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
 .row .d{flex-basis:100%;color:var(--muted);font-size:14px}
-footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+footer{margin-top:56px;color:var(--muted);font-size:13px;border:0;padding-top:18px}
 .badge{color:var(--muted);font-size:12px;margin-left:8px;white-space:nowrap}.hero .badge{display:block;margin:0 0 10px}
 .warn{color:var(--muted);font-size:12px;margin-left:8px}
 /* 克制过渡：仅颜色类属性，120-250ms ease-out，无位移/缩放/弹跳 */
@@ -551,77 +549,72 @@ nav a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-
 `;
 
 
-// 全站 WepSeed 复刻层（maintainer 2026-12-23 裁定：首页先行、同日扩至全部内页，不再 quiet 化；
-// 参数取自 WepSeed Views.swift Home/Dock：浅底 0.975、New 68 heavy、头像 56+环+粉点、
-// 黑 hero 323 高右图 432 渐变、三列卡 0.945 底圆角 16、毛玻璃 Dock。每页大标题+来源行+Dock。）
+// 全站设计层：四基色、零实线、圆角≤12、玻璃仅 Dock、阅读节奏动效。
 const WS_CSS = `
+/* 四基色：墨/纸/块/强调；弱色皆墨的透明度派生，不新增基色 */
 body.ws-page{background:#f9f9f9;color:#141414}
-.ws-page{--bg:#f9f9f9;--panel:#f1f1f1;--panel2:#ececec;--line:rgba(0,0,0,.06);--text:#141414;--muted:#8a8a8a;--accent:#141414;--accent2:#141414;--desc:#555555;--active-bg:rgba(0,0,0,.07)}
-.ws-page .wrap>h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
-.ws-page .date{color:#8a8a8a;margin:0 0 8px}
-.ws-page .card{background:#f1f1f1;border:0;border-radius:16px;padding:25px}
-.ws-page .rank{color:#8a8a8a}
-.ws-page .row .meta,.ws-page .row .d{color:#8a8a8a}
-.ws-page .badge,.ws-page .warn{color:#8a8a8a}
-.ws-page .wrap{max-width:1056px;padding:0 54px 110px}
-.ws-page a{color:#141414}
-.ws-page .masthead{margin:0}
-.ws-page .ws-new{font-size:68px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:62px 0 26px}
-.ws-page .ws-feeds{display:grid;grid-template-columns:repeat(8,84px);gap:24px 28px;margin:0 0 44px -8px}
+.ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.55);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
+.ws-page .wrap{max-width:1056px;padding:0 54px 120px}
+.ws-page a{color:#141414;text-decoration:none}
+.ws-page a:hover{text-decoration:none}
+.ws-page .ws-new{font-size:44px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;margin:56px 0 28px}
+.ws-page .ws-feeds{display:grid;grid-template-columns:repeat(8,84px);gap:24px 28px;margin:0 0 56px -8px}
 .ws-page .ws-feed{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#141414;text-align:center}
-.ws-page .ws-feed:hover{text-decoration:none}
-.ws-page .ws-ring{position:relative;padding:5px;border:1.5px solid rgba(0,0,0,.8);border-radius:50%;line-height:0}
-.ws-page .ws-feed.read{color:#8a8a8a}
-.ws-page .ws-feed.read .ws-ring{border-color:rgba(0,0,0,.1)}
-.ws-page .ws-avatar{width:56px;height:56px;border-radius:50%;background:#2b2b2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
-.ws-page .ws-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ff2d55}
-.ws-page section{margin-top:52px}
-.ws-page .section-head h2{font-size:26px;font-weight:700;letter-spacing:-.5px}
-.ws-page .kicker{color:#8a8a8a;letter-spacing:.5px}
-.ws-page .section-note{color:#8a8a8a}
-.ws-page .section-note a{color:#141414;text-decoration:underline}
-.ws-page .hero{position:relative;background:#000;color:#fff;border:0;border-radius:20px;padding:0;height:323px;overflow:hidden}
-.ws-page .ws-hero-img{position:absolute;top:0;right:0;width:432px;height:100%;object-fit:contain;padding:36px 36px 36px 0}
-.ws-page .ws-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 50%,rgba(0,0,0,0) 100%)}
-.ws-page .ws-hero-body{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:40px;max-width:600px}
-.ws-page .hero .src-line{color:#fff;opacity:.8;font-size:13px}
-.ws-page .hero h1{font-size:34px;font-weight:700;line-height:1.25;letter-spacing:0;margin:auto 0 0}
-.ws-page .hero h1 a{color:#fff}
-.ws-page .hero .desc{font-size:14px;color:#fff;opacity:.65;margin:24px 0 0;line-height:1.6}
-.ws-page .hero .stats{color:#fff;opacity:.8;font-size:13px;margin-top:16px;gap:16px}
-.ws-page .hero .stats b{color:#fff}
-.ws-page .hero .today-stars{color:#fff}
-.ws-page .hero .warn{color:#fff;opacity:.7}
-.ws-page .mag-grid{gap:26px}
-.ws-page .top-grid{gap:26px;margin-top:26px}
-.ws-page .mag-card{background:#f1f1f1;border:0;border-radius:16px;padding:25px;gap:12px;overflow:hidden}
-.ws-page .mag-card:hover{background:#ececec}
-.ws-page .mag-card.ws-img-card{padding:0}
-.ws-page .ws-card-img{width:100%;height:198px;object-fit:contain;background:#e9e9e9;padding:28px;display:block}
-.ws-page .ws-card-body{padding:25px;display:flex;flex-direction:column;gap:12px;flex:1}
-.ws-page .src-line{color:#8a8a8a;font-size:12px}
+.ws-page .ws-ring{position:relative;line-height:0}
+.ws-page .ws-feed.read{color:rgba(20,20,20,.45)}
+.ws-page .ws-feed.read .ws-avatar{background:rgba(20,20,20,.35)}
+.ws-page .ws-avatar{width:48px;height:48px;border-radius:12px;background:#141414;color:#f9f9f9;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.ws-page .ws-dot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:5px;background:#ff2d55}
+.ws-page section{margin-top:64px}
+.ws-page .section-head h2{font-size:26px;font-weight:700;letter-spacing:-.5px;margin:0 0 20px}
+.ws-page .section-note{color:rgba(20,20,20,.55);font-size:13px;line-height:1.7}
+.ws-page .hero{background:#141414;color:#f9f9f9;border:0;border-radius:12px;padding:44px}
+.ws-page .hero .src-line{color:rgba(249,249,249,.65);font-size:13px}
+.ws-page .hero h1{font-size:36px;font-weight:700;line-height:1.25;letter-spacing:-.5px;margin:18px 0 0}
+.ws-page .hero h1 a{color:#f9f9f9}
+.ws-page .hero .desc{font-size:16px;color:rgba(249,249,249,.72);margin:18px 0 0;line-height:1.65}
+.ws-page .hero .stats{color:rgba(249,249,249,.65);font-size:13px;margin-top:26px;gap:20px}
+.ws-page .hero .stats b{color:#f9f9f9}
+.ws-page .hero .today-stars{color:#ff2d55}
+.ws-page .hero .warn{color:rgba(249,249,249,.65)}
+.ws-page .mag-grid{gap:20px}
+.ws-page .top-grid{gap:20px;margin-top:20px}
+.ws-page .mag-card{background:#efefef;border:0;border-radius:12px;padding:28px;gap:12px}
+.ws-page .mag-card:hover{background:color-mix(in srgb,#efefef 92%,#141414)}
+.ws-page .src-line{color:rgba(20,20,20,.55);font-size:12px}
 .ws-page .mag-title{font-size:20px;font-weight:600;line-height:1.4}
 .ws-page .mag-title a{color:#141414}
-.ws-page .mag-title-en{color:#8a8a8a}
-.ws-page .mag-summary{color:#8a8a8a;font-size:14px;line-height:1.75}
-.ws-page .mag-meta{color:#8a8a8a;font-size:12px}
-.ws-page .mag-meta a{color:#141414;text-decoration:underline}
-.ws-page .row{background:#f1f1f1;border:0;border-radius:16px;padding:20px 25px}
-.ws-page .row .name{color:#141414}
-.ws-page .blog-tab{background:#f1f1f1;border-color:transparent;color:#8a8a8a}
-.ws-page .blog-tab:hover{background:#ececec;color:#141414}
-.ws-page .blog-tab.active{background:rgba(0,0,0,.07);color:#141414}
-.ws-page footer{border-top:0;color:#8a8a8a}
-.ws-page footer a{color:#141414;text-decoration:underline}
-.ws-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:50;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(249,249,249,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 5px 14px rgba(0,0,0,.12)}
-.ws-dock a{font-size:13px;color:#141414;padding:0 17px;height:36px;display:flex;align-items:center;border-radius:999px}
-.ws-dock a:hover{text-decoration:none;background:rgba(0,0,0,.05)}
-.ws-dock a.active{font-weight:600;background:rgba(0,0,0,.07)}
-@media(max-width:900px){.ws-page .wrap{padding:0 20px 110px}.ws-page .ws-feeds{grid-template-columns:repeat(5,1fr);margin-left:0}.ws-page .ws-hero-img{width:60%;opacity:.45}.ws-page .hero h1{font-size:28px}}
-@media(max-width:560px){.ws-page .ws-new{font-size:52px;margin-top:40px}.ws-page .ws-feeds{grid-template-columns:repeat(4,1fr)}.ws-page .hero{height:auto;min-height:323px}.ws-page .ws-hero-body{padding:28px}}
+.ws-page .mag-title-en{color:rgba(20,20,20,.55)}
+.ws-page .mag-summary{color:rgba(20,20,20,.72);font-size:14px;line-height:1.75}
+.ws-page .mag-meta{color:rgba(20,20,20,.55);font-size:12px}
+.ws-page .card{background:#efefef;border:0;border-radius:12px;padding:28px}
+.ws-page .row{background:#efefef;border:0;border-radius:12px;padding:20px 24px;margin-bottom:12px}
+.ws-page .row:hover{background:color-mix(in srgb,#efefef 92%,#141414)}
+.ws-page .row .meta,.ws-page .row .d{color:rgba(20,20,20,.55)}
+.ws-page .rank{color:rgba(20,20,20,.45)}
+.ws-page .badge,.ws-page .warn{color:rgba(20,20,20,.55)}
+.ws-page .date{color:rgba(20,20,20,.55);margin:0 0 8px}
+.ws-page .blog-tab{background:#efefef;border:0;border-radius:8px;color:rgba(20,20,20,.55)}
+.ws-page .blog-tab:hover{background:color-mix(in srgb,#efefef 92%,#141414);color:#141414}
+.ws-page .blog-tab.active{background:#141414;color:#f9f9f9}
+.ws-page footer{border:0;color:rgba(20,20,20,.45);margin-top:80px}
+.ws-page footer a{color:#141414}
+.ws-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:50;display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(249,249,249,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(20,20,20,.14)}
+.ws-dock a{font-size:13px;color:#141414;padding:0 16px;height:36px;display:flex;align-items:center;border-radius:8px;text-decoration:none}
+.ws-dock a:hover{background:rgba(20,20,20,.06);text-decoration:none}
+.ws-dock a.active{font-weight:600;background:#141414;color:#f9f9f9}
+/* 阅读节奏：静止安静，悬停/按下/焦点立即回应，位移轻弹一次 */
+.ws-page a,.ws-page button,.ws-page .mag-card,.ws-page .row,.ws-page .ws-feed{transition:transform .22s cubic-bezier(.2,.8,.25,1.12),background-color .18s ease-out,color .18s ease-out,opacity .18s ease-out}
+.ws-page .mag-card:hover,.ws-page .row:hover,.ws-page .ws-feed:hover{transform:translateY(-2px)}
+.ws-page a:active,.ws-page button:active{transform:scale(.98)}
+.ws-page a:focus-visible,.ws-page button:focus-visible{outline:none;background:#141414;color:#f9f9f9;border-radius:8px}
+.ws-page .hero a:focus-visible{background:#f9f9f9;color:#141414}
+@media(prefers-reduced-transparency:reduce){.ws-dock{background:#f9f9f9;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:900px){.ws-page .wrap{padding:0 20px 120px}.ws-page .ws-feeds{grid-template-columns:repeat(5,1fr);margin-left:0}}
+@media(max-width:560px){.ws-page .ws-new{font-size:36px;margin-top:40px}.ws-page .ws-feeds{grid-template-columns:repeat(4,1fr)}.ws-page .hero{padding:28px}.ws-page .hero h1{font-size:28px}}
 `;
 
-// WepSeed 来源头像行 + 毛玻璃 Dock：全站每页同一入口层（prefix 回站点根）
+// 来源行 + Dock：高频入口，全站同一层（prefix 回站点根）
 function feedsHtml(prefix) {
   const feeds = [
     ['T', 'Trending', `${prefix}index.html#today`, true], ['C', 'Claude', `${prefix}blog/claude/index.html`, true],
@@ -649,7 +642,7 @@ function page(title, body, prefix = '', opts = {}) {
 <style>${CSS}${WS_CSS}</style></head><body class="ws-page"><div class="wrap">
 ${opts.home ? '' : `<div class="masthead"><h1 class="ws-new">${esc(opts.mast ?? 'Explore')}</h1>${feedsHtml(prefix)}</div>`}
 ${body}
-<footer>由 GitHub Actions 自动生成（workflow v3 启用后每小时查 Blog 新文章，今日精选同日复用）· 今日精选来自 GitHub Trending 日榜真实日增量，历史爆款榜为终身评分 · 算法见仓库 README · 生成于 ${now.toISOString()}<br><a href="${prefix}index.html">今日精选</a> · <a href="${prefix}skills/index.html">Skills</a> · <a href="${prefix}papers/index.html">Papers</a> · <a href="${prefix}blog/index.html">Blog 双语对照</a> · <a href="${prefix}archive.html">往期归档</a> · <a href="${prefix}feed.xml">RSS 订阅</a></footer>
+<footer><a href="${prefix}index.html">今日精选</a> · <a href="${prefix}skills/index.html">Skills</a> · <a href="${prefix}papers/index.html">Papers</a> · <a href="${prefix}blog/index.html">Blog</a> · <a href="${prefix}archive.html">往期归档</a> · <a href="${prefix}feed.xml">RSS</a><br>生成于 ${now.toISOString()}</footer>
 </div>${dockHtml(prefix, opts.dock ?? (opts.home ? 'new' : 'explore'))}<script>(function(){var r=document.documentElement;function set(t){r.setAttribute('data-theme',t);
 var bd=document.getElementById('th-dark'),bl=document.getElementById('th-light');if(bd)bd.setAttribute('aria-pressed',t==='dark');
 if(bl)bl.setAttribute('aria-pressed',t==='light');
@@ -671,7 +664,6 @@ function anomalyHtml(r) {
 
 // 刊头 + 来源行：杂志节奏的入口层，只做导航与层级，不承载数据口径
 function mastheadHtml() {
-  // WepSeed Home 复刻：68 heavy「New」+ 来源头像行（56 圆头像+环+粉色未读点，8 列网格）
   return `<div class="masthead">
 <h1 class="ws-new">New</h1>
 ${feedsHtml('')}
@@ -680,8 +672,8 @@ ${feedsHtml('')}
 
 function todayHeroHtml() {
   if (fallback || !todayTop.length) {
-    return `<section id="today"><div class="section-head"><p class="kicker">GITHUB TRENDING · ${today}</p><h2>今日精选</h2></div>
-<article class="hero"><div class="ws-hero-shade"></div><div class="ws-hero-body"><p class="src-line">示例数据 · Trending 与快照均暂不可用</p>
+    return `<section id="today"><div class="section-head"><h2>今日精选</h2></div>
+<article class="hero"><div class="ws-hero-body"><p class="src-line">示例数据 · Trending 与快照均暂不可用</p>
 <h1>今日精选暂不可用</h1>
 <p class="desc">今日真实日增量数据源暂时不可用，未编造精选结果。请稍后刷新，或查看下方历史爆款榜。</p></div></article></section>`;
   }
@@ -689,9 +681,7 @@ function todayHeroHtml() {
   const sourceNote = todaySource === 'snapshot'
     ? '数据源：自建快照差值（Trending 暂不可用时顶替）'
     : '数据源：GitHub Trending 日榜「stars today」真实当日增量';
-  const card = (r, i) => `<article class="mag-card ws-img-card">
-<img class="ws-card-img" src="https://github.com/${esc(r.owner)}.png?size=600" alt="" loading="lazy">
-<div class="ws-card-body">
+  const card = (r, i) => `<article class="mag-card">
 <p class="src-line">${esc(r.owner)} · #${i + 1} · 今日 +${fmtFull(r.todayStars)} stars</p>
 <h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="mag-summary">${esc(r.description || '（该仓库未填写描述）')}</p>
@@ -701,8 +691,6 @@ function todayHeroHtml() {
   return `
 <section id="today" style="margin-top:18px" aria-label="今日精选 · 前三">
 <article class="hero">
-<img class="ws-hero-img" src="https://github.com/${esc(first.owner)}.png?size=864" alt="">
-<div class="ws-hero-shade"></div>
 <div class="ws-hero-body">
 <p class="src-line">${esc(first.owner)}&nbsp;&nbsp;&nbsp;&nbsp;今日 +${fmtFull(first.todayStars)} stars · #1</p>
 <h1><a href="${esc(first.htmlUrl)}">${esc(first.fullName)}</a>${anomalyHtml(first)}</h1>
@@ -710,7 +698,7 @@ function todayHeroHtml() {
 <div class="stats">
 <span>总 stars <b>${fmt(first.stars)}</b></span><span>forks <b>${fmt(first.forks)}</b></span>
 ${langHtml(first)}${first.license ? `<span>${esc(first.license)}</span>` : ''}
-<span><a href="${esc(first.htmlUrl)}" style="color:#fff;text-decoration:underline">在 GitHub 查看 →</a></span>
+<span><a href="${esc(first.htmlUrl)}" style="color:#f9f9f9">在 GitHub 查看 →</a></span>
 </div>
 </div>
 </article>
@@ -736,9 +724,7 @@ const SKILLS_NOTE = `口径：候选池单独查询 agent skills 相关仓库（
 
 function skillsHomeSection() {
   if (!skillsTop.length) return '';
-  const card = (r, i) => `<article class="mag-card ws-img-card">
-<img class="ws-card-img" src="https://github.com/${esc(r.owner)}.png?size=600" alt="" loading="lazy">
-<div class="ws-card-body">
+  const card = (r, i) => `<article class="mag-card">
 <p class="src-line">${esc(r.owner)} · #${i + 1}${r.todayStars ? ` · 今日 +${fmtFull(r.todayStars)} stars` : ''}</p>
 <h3 class="mag-title"><a href="${esc(r.htmlUrl)}">${esc(r.fullName)}</a>${anomalyHtml(r)}</h3>
 <p class="mag-summary">${esc(r.description || '')}</p>
@@ -746,7 +732,7 @@ function skillsHomeSection() {
 </div>
 </article>`;
   return `
-<section id="skills"><div class="section-head"><p class="kicker">AGENT SKILLS</p><h2>Skills · 今日前三</h2>
+<section id="skills"><div class="section-head"><h2>Skills · 今日前三</h2>
 <p class="section-note">正在流行的 agent skills，每日前十见 <a href="skills/index.html">Skills 页</a>（RSS：<a href="skills.xml">skills.xml</a>）。</p></div>
 <div class="mag-grid">${skillsTop.slice(0, 3).map(card).join('')}</div>
 </section>`;
@@ -797,7 +783,7 @@ try { blogArticles = await runBlog(config); }
 catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
 
 const indexBody = mastheadHtml() + todayHeroHtml() + blogHomeSection(blogArticles, esc) + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + `
-<section id="history"><div class="section-head"><p class="kicker">ALL-TIME · 行式对照表</p><h2>历史爆款榜</h2>
+<section id="history"><div class="section-head"><h2>历史爆款榜</h2>
 <p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p></div>
 ${historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p style="color:var(--muted)">今日无历史榜数据。</p>'}
 </section>`;

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-design.mjs — 安静设计法则检查器（见 DESIGN.md）
+// check-design.mjs — 设计法则检查器（见 DESIGN.md）：四基色/零实线/圆角≤12/玻璃稀少/阅读节奏
 // 用法：node scripts/check-design.mjs [文件...]
 //   无参数：扫描 scripts/generate.mjs、scripts/blog.mjs 与 dist/ 下全部 .html（存在时）
 //   有参数：只扫描给定文件（.html 只查 <style> 块，避免误报文章正文）
@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // 唯一允许的强调色：低饱和灰蓝（深/浅主题）
-const ALLOWED_ACCENTS = new Set(['#7d9fc4', '#3d6396']);
+const ALLOWED_ACCENTS = new Set(['#ff2d55']);
+const BASE_COLORS = new Set(['#141414', '#f9f9f9', '#efefef', '#ff2d55']);
 // chroma = max(R,G,B)-min(R,G,B)；灰蓝为 71/89，黄色系与高饱和色远超此
 const CHROMA_LIMIT = 95;
 const DECORATIVE_SYMBOLS = ['★', '☆', '⑂', '⚖', '✦', '✧'];
@@ -68,7 +69,6 @@ function checkFile(file) {
 
   for (const seg of cssSegments(file, text)) {
     seg.text.split('\n').forEach((ln, i) => {
-      if (ln.includes('ws-')) return; // 全站 WepSeed 复刻行豁免（DESIGN.md 2026-12-23）
       const line = seg.lineOffset + i + 1;
 
       for (const m of ln.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) {
@@ -82,14 +82,18 @@ function checkFile(file) {
 
       if (/(linear|radial|conic)-gradient\s*\(/.test(ln))
         report(rel, line, '渐变/glow', ln.trim().slice(0, 80));
-      for (const m of ln.matchAll(/(box-shadow|text-shadow)\s*:\s*([^;}]+)/g))
-        if (m[2].trim() !== 'none')
-          report(rel, line, '阴影/glow', `${m[1]}:${m[2].trim().slice(0, 60)}`);
+      for (const m of ln.matchAll(/(box-shadow|text-shadow)\s*:\s*([^;}]+)/g)) {
+        const v = m[2].trim();
+        if (v === 'none') continue;
+        if (m[1] === 'text-shadow') report(rel, line, '阴影/glow', `text-shadow:${v.slice(0, 60)}`);
+        else { const px = [...v.matchAll(/(-?[\d.]+)px/g)].map(x => parseFloat(x[1]));
+          if (px.length >= 3 && px[2] < 8) report(rel, line, '仿线硬阴影', `box-shadow:${v.slice(0, 60)}（模糊 <8px）`); }
+      }
       if (/drop-shadow\s*\(/.test(ln))
         report(rel, line, '阴影/glow', 'filter drop-shadow');
 
       // 强调边框：border/outline 声明里出现强调色变量、彩色 hex 或不透明 rgba
-      for (const m of ln.matchAll(/(border(?:-[a-z]+)?|outline)\s*:\s*([^;}]+)/g)) {
+      for (const m of ln.matchAll(/(border(?:-(?:top|bottom|left|right))?|outline)\s*:\s*([^;}]+)/g)) {
         const v = m[2];
         if (/var\(--accent/.test(v))
           report(rel, line, '强调边框', `${m[1]}:${v.trim().slice(0, 60)}`);
@@ -110,7 +114,24 @@ function checkFile(file) {
       if (/background(?:-color)?\s*:\s*(#fff(?:fff)?\b|white\b|var\(--text\))/.test(ln))
         report(rel, line, '亮反色块', ln.trim().slice(0, 80));
 
-      // 过渡：时长须 120–250ms，缓动须克制（无弹跳）
+      // 零实线：border/outline 只允许 0/none/transparent
+      for (const m of ln.matchAll(/(border(?:-(?:top|bottom|left|right))?|outline)\s*:\s*([^;}]+)/g)) {
+        const v = m[2].trim();
+        if (!/^(0|none|transparent)\b/.test(v) && !/transparent/.test(v))
+          report(rel, line, '实线', `${m[1]}:${v.slice(0, 60)}（零实线，用留白/色块/柔和投影）`);
+      }
+      if (/text-decoration\s*:\s*underline/.test(ln))
+        report(rel, line, '下划线', ln.trim().slice(0, 80));
+      for (const m of ln.matchAll(/border-radius\s*:\s*([^;}]+)/g))
+        for (const r of m[1].matchAll(/([\d.]+)(px|%)/g))
+          if ((r[2] === 'px' && parseFloat(r[1]) > 12) || (r[2] === '%' && parseFloat(r[1]) > 12))
+            report(rel, line, '圆角超限', `border-radius:${m[1].trim()} > 12px`);
+      // 四基色：hex 只允许墨/纸/块/强调（媒体原色不在样式层）
+      for (const m of ln.matchAll(/#([0-9a-fA-F]{6})\b/g))
+        if (!BASE_COLORS.has('#' + m[1].toLowerCase()))
+          report(rel, line, '基色超限', `#${m[1].toLowerCase()} 不在四基色内（弱色用墨的透明度派生）`);
+
+      // 过渡：120–250ms；位移/缩放可轻弹一次（cubic-bezier y≤1.2）
       for (const m of ln.matchAll(/(transition|animation)\s*:\s*([^;}]+)/g)) {
         const v = m[2].trim();
         if (v === 'none' || v.startsWith('none')) continue;
@@ -124,7 +145,7 @@ function checkFile(file) {
         }
         if (/cubic-bezier\(([^)]+)\)/.test(v)) {
           const nums = v.match(/cubic-bezier\(([^)]+)\)/)[1].split(',').map(Number);
-          if (nums.some(n => n < 0 || n > 1))
+          if (nums.some((n, i) => n < 0 || n > (i % 2 ? 1.2 : 1)))
             report(rel, line, '弹跳缓动', `${m[1]} cubic-bezier(${nums.join(',')})`);
         }
         if (/\b(bounce|elastic)\b/.test(v))
