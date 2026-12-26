@@ -120,5 +120,20 @@
     "enabled": true,
     "topCount": 10,
     "perSourceQuota": 6
+  },
+  "catalog": {
+    "enabled": true,
+    "registryUrl": "https://raw.githubusercontent.com/zenxene/liushu-plugin/main/plugins/rss/data/feeds.json",
+    "pack": "top200",
+    "kind": "article",
+    "totalLimit": 30,
+    "boostLimit": 20,
+    "perSourceQuota": { "weighted": 2, "default": 1 },
+    "weightedCategories": ["Artificial Intelligence", "Engineering & Technology"],
+    "maxAgeDays": 4,
+    "concurrency": 12,
+    "timeoutMs": 8000,
+    "boostKeywords": ["agent", "llm", "rust", "gpui", "开源", "大模型", "模型发布", "智能体", "mcp", "推理模型"],
+    "blockKeywords": ["广告", "推广", "抽奖", "带货", "优惠券", "限时秒杀", "点击领取"]
   }
 }

@@ -138,6 +138,10 @@ secret 建 `LLM_API_KEY`；可选在 Variables 建 `LLM_BASE_URL` / `LLM_MODEL`�
 
 每日从 linux.do `latest.rss` 与 `top.rss` 两条 RSS 筛选宝藏帖：AI 工具与模型、开源项目、开发效率、免费资源与福利、避坑与安全五类命中才入选，每条标注入选理由，每源配额封顶、总数上限 10、宁缺毋滥，灌水闲聊剔除，两源重叠按链接去重。栏目在首页，条目并入本站 `feed.xml` 一条订阅（标注来源 linux.do 与入选理由），不另开 feed。云端机房 IP 可能被 Cloudflare 挡（403）：源不可达时页面栏目与 RSS 具名显示「源不可达（HTTP 403）已跳过」，不静默消失、不编造帖子；源恢复可达后自动出帖。配置：`config.json` 的 `linuxdo`（enabled/topCount/perSourceQuota）。
 
+## 源目录精选
+
+每日从源目录（liushu-plugin 注册表 `plugins/rss/data/feeds.json`，生成时拉取、不复制）取 top200 文章源聚合：视频/播客不进主 feed；每源限量（AI/工程分类 2 条、其余 1 条）、链接归一去重、总量上限 30 条、只收近 4 天条目，逐篇并入本站 `feed.xml` 一条订阅，条目标注来源名、分类与命中关键词，只带标题、摘要与回链，不搬全文。关键词两类筛选由 `config.json` 的 `catalog.boostKeywords` / `catalog.blockKeywords` 驱动，改词表不改代码：boost 命中增权排序优先，block 命中直接剔除不显示，词表逐步优化。失败源具名进生成日志与首页栏目状态，不静默、不编造、不重试。配置：`config.json` 的 `catalog`（pack/kind/totalLimit/perSourceQuota/weightedCategories/maxAgeDays/boostKeywords/blockKeywords）。
+
 ## 架构
 
 ```
