@@ -134,6 +134,10 @@ v3 与之差异：
 secret 建 `LLM_API_KEY`；可选在 Variables 建 `LLM_BASE_URL` / `LLM_MODEL`。
 补配后无需再改 workflow，pending 文章在下一轮小时级运行自动补翻。
 
+## 宝藏帖 · linux.do
+
+每日从 linux.do `latest.rss` 与 `top.rss` 两条 RSS 筛选宝藏帖：AI 工具与模型、开源项目、开发效率、免费资源与福利、避坑与安全五类命中才入选，每条标注入选理由，每源配额封顶、总数上限 10、宁缺毋滥，灌水闲聊剔除，两源重叠按链接去重。栏目在首页，条目并入本站 `feed.xml` 一条订阅（标注来源 linux.do 与入选理由），不另开 feed。云端机房 IP 可能被 Cloudflare 挡（403）：源不可达时页面栏目与 RSS 具名显示「源不可达（HTTP 403）已跳过」，不静默消失、不编造帖子；源恢复可达后自动出帖。配置：`config.json` 的 `linuxdo`（enabled/topCount/perSourceQuota）。
+
 ## 架构
 
 ```

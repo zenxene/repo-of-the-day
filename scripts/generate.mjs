@@ -39,6 +39,7 @@ import { fileURLToPath } from 'node:url';
 import { runBlog, blogHomeSection } from './blog.mjs';
 import { searchBoxHtml, centerActiveNavScript } from './search-box.mjs';
 import { fetchPapersBoard, papersHomeSection, papersPageBody, papersFeedXml, papersRowHtml } from './papers.mjs';
+import { fetchLinuxdoBoard, linuxdoHomeSection, linuxdoFeedItems } from './linuxdo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DAY = 86_400_000;
@@ -1005,9 +1006,14 @@ let blogArticles = { vendors: [], articles: [] };
 try { blogArticles = await runBlog(config); }
 catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
 
+// linux.do 宝藏帖（latest+top RSS，源不可达具名降级，不拖垮主站）
+let linuxdoBoard = { top: [], statuses: [], note: 'linux.do 宝藏帖未运行。' };
+try { linuxdoBoard = await fetchLinuxdoBoard(config); }
+catch (e) { linuxdoBoard.note = `linux.do 宝藏帖生成失败（${e.message}），已跳过，不编造。`; console.warn(linuxdoBoard.note); }
+
 const overviewHtml = `<nav class="overview" aria-label="今日总览">
-<a href="#today">今日精选 <b>${todayTop.length}</b></a><a href="#skills">Skills <b>${Math.min(3, skillsTop.length)}</b></a><a href="#papers">Papers <b>${Math.min(3, papersTop.length)}</b></a><a href="#blog">Blog <b>${blogArticles.articles?.length ?? 0}</b></a><a href="#history">历史爆款 <b>${historicalBoard.length}</b></a></nav>`;
-const indexBody = overviewHtml + todayHeroHtml() + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + blogHomeSection(blogArticles, esc) + `
+<a href="#today">今日精选 <b>${todayTop.length}</b></a><a href="#skills">Skills <b>${Math.min(3, skillsTop.length)}</b></a><a href="#papers">Papers <b>${Math.min(3, papersTop.length)}</b></a><a href="#blog">Blog <b>${blogArticles.articles?.length ?? 0}</b></a><a href="#linuxdo">宝藏帖 <b>${linuxdoBoard.top.length}</b></a><a href="#history">历史爆款 <b>${historicalBoard.length}</b></a></nav>`;
+const indexBody = overviewHtml + todayHeroHtml() + skillsHomeSection() + papersHomeSection(papersTop, esc, fmtFull) + blogHomeSection(blogArticles, esc) + linuxdoHomeSection(linuxdoBoard, esc) + `
 <section id="history"><div class="section-head"><h2>历史爆款榜</h2><a class="browse" href="history.html">历史爆款独立浏览 →</a>
 <p class="section-note">终身评分口径：增长速度（stars ÷ 仓库年龄，即终身平均增速）35 + star 总量 20 + 近期活跃 15 + fork 10 + topics 10 + license 5 + 描述 5，满分 100。它代表「历史上爆过、经社区长期验证」的项目，<b>不是今日热度</b>；今日正在涨的看上方今日精选。stars ≥ 25 万的异常量级仓库会打标记，请人工核验。</p></div>
 ${historicalBoard.length ? historicalBoard.map((c, i) => historicalRowHtml(c, i + 1)).join('') : '<p style="color:var(--muted)">今日无历史榜数据。</p>'}
@@ -1026,7 +1032,8 @@ const archiveBody = '' +
 
 // ---------- RSS 2.0：每日一条 = 今日精选前三汇总 ----------
 function feedXml() {
-  const items = [...history].reverse().map((h) => {
+  const linuxdoItems = linuxdoFeedItems(linuxdoBoard, today, esc);
+  const items = linuxdoItems + '\n' + [...history].reverse().map((h) => {
     if (h.todayTop?.length) {
       const first = h.todayTop[0];
       const lines = h.todayTop.map((r, i) =>
@@ -1161,7 +1168,7 @@ await writeFile(join(ROOT, 'dist/papers/index.html'), page('Papers 文献推荐'
 await writeFile(join(ROOT, 'dist/papers.xml'), papersFeedXml(history, papersTop, today, config, esc, fmtFull, now));
 await writeFile(join(ROOT, 'dist/feed.xml'), feedXml());
 await writeFile(join(ROOT, 'dist/data.json'), JSON.stringify(
-  { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsCatalog, skillsSource, papersTop, papersCatalog, papersSource, papersNote, crossCheck, historyCount: history.length }, null, 2) + '\n');
+  { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsCatalog, skillsSource, papersTop, papersCatalog, papersSource, papersNote, linuxdoBoard, crossCheck, historyCount: history.length }, null, 2) + '\n');
 await writeFile(join(ROOT, 'dist/404.html'), page('404',
   '<p><a href="index.html">回到今日精选 →</a></p>', '', { mast: '页面不存在', nav: '' }));
-console.log(`dist 生成完成：index / archive / history / collection / compare / trends / project-data.json / skills / papers / RSS / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，papers=${papersTop.length} 条/${papersSource}，projects=${projectData.length}，history=${history.length} 条）`);
+console.log(`dist 生成完成：index / archive / history / collection / compare / trends / project-data.json / skills / papers / RSS / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，papers=${papersTop.length} 条/${papersSource}，linuxdo=${linuxdoBoard.top.length} 条，projects=${projectData.length}，history=${history.length} 条）`);

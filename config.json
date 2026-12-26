@@ -115,5 +115,10 @@
       "fingerprint": "指纹（fingerprint）",
       "checkpointing": "检查点（checkpointing）"
     }
+  },
+  "linuxdo": {
+    "enabled": true,
+    "topCount": 10,
+    "perSourceQuota": 6
   }
 }
