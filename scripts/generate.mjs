@@ -227,6 +227,10 @@ async function fetchSkillsBoard() {
     `"agent skills" in:name,description stars:>${cfg.minStars ?? 10} pushed:>${since} fork:false archived:false`,
     `"claude skills" in:name,description stars:>${cfg.minStars ?? 10} pushed:>${since} fork:false archived:false`,
   ];
+  // 人工纳入：config.skills.manualInclude 指定仓库必进目录数据源，
+  // 按 repo: 精确查询并入候选池，绕过活跃期与星数门槛，理由随条目保留。
+  const manual = new Map((cfg.manualInclude ?? []).map((m) => [m.repo.toLowerCase(), m.reason ?? '人工纳入']));
+  for (const repo of manual.keys()) queries.push(`repo:${repo}`);
   const byName = new Map();
   let failures = 0;
   for (const q of queries) {
@@ -237,10 +241,15 @@ async function fetchSkillsBoard() {
     } catch (e) { failures++; console.warn('Skills 查询失败：', e.message); }
   }
   const ranked = [...byName.values()]
-    .filter((r) => !r.fork && !r.archived && r.description
-      && (r.stargazers_count ?? 0) >= (cfg.minStars ?? 10)
-      && !isExcluded(r.full_name) && isSkillRepo(r))
-    .map((r) => snapshot(r, scoreRepo(r)))
+    .filter((r) => manual.has(r.full_name.toLowerCase())
+      || (!r.fork && !r.archived && r.description
+        && (r.stargazers_count ?? 0) >= (cfg.minStars ?? 10)
+        && !isExcluded(r.full_name) && isSkillRepo(r)))
+    .map((r) => {
+      const s = snapshot(r, scoreRepo(r));
+      const reason = manual.get(r.full_name.toLowerCase());
+      return reason ? { ...s, manualInclude: true, manualReason: reason } : s;
+    })
     .sort((a, b) => b.score - a.score);
   console.log(`Skills 候选池：${byName.size} 个仓库，相关且达标 ${ranked.length} 个（${failures} 路查询失败）`);
   if (!ranked.length) return { top: [], snapshots: {}, source: 'fallback' };
@@ -270,6 +279,11 @@ async function fetchSkillsBoard() {
   const top = picked.slice(0, topCount).map((r) => ({ ...r, todayStars: deltaOf(r) }));
   console.log(`Skills 前 ${top.length}：` + top.map((r) => `${r.fullName}（评分 ${r.score}）`).join(' / '));
   const catalog = ranked.slice(0, 100).map((r) => ({ ...r, todayStars: deltaOf(r) }));
+  for (const r of ranked) {
+    if (r.manualInclude && !catalog.some((c) => c.fullName === r.fullName)) {
+      catalog.push({ ...r, todayStars: deltaOf(r) });
+    }
+  }
   return { top, catalog, snapshots, source: 'search-score' };
 }
 
