@@ -323,7 +323,13 @@ if (existingToday?.todayTop?.length) {
     skillsCatalog = existingToday.skillsCatalog ?? [];
     skillsSource = existingToday.skillsSource ?? 'search-score';
     skillsSnapshots = existingToday.skillsSnapshots ?? {};
-    skillsComputed = true;
+    // 当日已生成但人工纳入 Skills 尚未带标记进目录：不复用，走下方增量补算刷新目录
+    // （与 Papers 人工纳入同口径；已发布前十不换人，只补人工标记）
+    const manualSkills = config.skills?.manualInclude ?? [];
+    const manualMissing = manualSkills.some((m) =>
+      !skillsCatalog.some((r) => r.fullName?.toLowerCase() === String(m.repo).toLowerCase() && r.manualInclude));
+    skillsComputed = !manualMissing;
+    if (manualMissing) console.log('人工纳入 Skills 未带标记在今日目录中，增量补算刷新目录');
   }
   if (existingToday.papersTop?.length) {
     papersTop = existingToday.papersTop;
@@ -471,7 +477,18 @@ if (existingToday?.todayTop?.length) {
 if (!skillsComputed && config.skills?.enabled !== false) {
   try {
     const sk = await fetchSkillsBoard();
-    skillsTop = sk.top; skillsCatalog = sk.catalog ?? sk.top; skillsSource = sk.source; skillsSnapshots = sk.snapshots;
+    skillsCatalog = sk.catalog ?? sk.top; skillsSource = sk.source; skillsSnapshots = sk.snapshots;
+    if (existingToday?.skillsTop?.length) {
+      // 已发布前十不换人：只给其中人工纳入条目补标记，目录整体刷新
+      const manual = new Map((config.skills?.manualInclude ?? []).map((m) => [String(m.repo).toLowerCase(), m.reason ?? '人工纳入']));
+      skillsTop = existingToday.skillsTop.map((r) => {
+        const reason = manual.get(r.fullName?.toLowerCase());
+        return reason ? { ...r, manualInclude: true, manualReason: reason } : r;
+      });
+      existingToday.skillsTop = skillsTop;
+    } else {
+      skillsTop = sk.top;
+    }
     if (existingToday) {
       if (!existingToday.skillsTop?.length) existingToday.skillsTop = skillsTop;
       existingToday.skillsCatalog = skillsCatalog;
@@ -938,7 +955,7 @@ function skillsRowHtml(r, i) {
   const rowId = `skill-${String(r.fullName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   const attrs = ` id="${esc(rowId)}" data-search="${esc((r.fullName + ' ' + (r.description || '') + ' ' + allTopics.join(' ')).toLowerCase())}" data-lang="${esc(r.language || '')}" data-topics="${esc(allTopics.join(' '))}" data-score="${r.score ?? 0}" data-stars="${r.stars ?? 0}" data-today="${r.todayStars ?? 0}"`;
   return historicalRowHtml(r, i).replace('<div class="row">', `<div class="row skill-row"${attrs}>`).replace('</span><div class="item-actions"',
-    `</span>${topics.length ? `<span class="chips" style="display:block;margin:8px 0 0">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>` : ''}<div class="item-actions"`);
+    `</span>${r.manualInclude ? `<span class="d manual-reason">${esc(r.manualReason ?? '人工纳入')}</span>` : ''}${topics.length ? `<span class="chips" style="display:block;margin:8px 0 0">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>` : ''}<div class="item-actions"`);
 }
 
 const SKILLS_NOTE = `口径：候选池单独查询 agent skills 相关仓库（topic:agent-skills / claude-skills + 关键词 "agent skills" / "claude skills"，近 ${config.skills?.activeDays ?? 90} 天活跃、有描述、stars ≥ ${config.skills?.minStars ?? 10}），按与历史爆款榜相同的终身评分排序（满分 100）。日增量来自自建快照差值，积累一天后显示；近 ${config.historyExcludeDays} 天进过前十的不重复入选，榜单每日轮换。stars ≥ 25 万打异常量级标记，请人工核验。`;
