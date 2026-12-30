@@ -1,37 +1,37 @@
-// Repository Of The Day — 零依赖生成器 v2（Node 20+，仅内置 fetch/fs）
+// Repository Of The Day — zero-dependency generator v2 (Node 20+, built-in fetch/fs only)
 //
-// 两套口径，互不冒充：
-// A) 今日精选 REPOSITORY OF THE DAY（前三）——真实日增量。
-//    数据源优先级：
-//    1. GitHub Trending 日榜 https://github.com/trending?since=daily
-//       页面自带「N stars today」，是真实当日增量；正则解析，失败降级。
-//    2. 自建快照差值：每日把候选池 + Trending 仓库的 stars/forks 快照
-//       合并存进 data/history.json 的 entry.snapshots（不新增文件，
-//       现有 workflow 只回提交 history.json 即可，零用户操作）；
-//       次日起用差值算日增量，与 Trending 交叉验证 / 在其失败时顶替。
-//    3. 两者都失败 → fallback 明确标注，不写 history、不编造数据。
-//    排序：今日新增 stars 为主；质量门槛=有描述、非排除名单；
-//    license 仅作同增量时的优先项，不硬卡。近 historyExcludeDays 天
-//    进过前三的仓库排除（防同一项目连日霸榜；候选不足 3 个时自动放宽）。
-// B) 历史爆款榜——终身评分（满分 = config.weights 之和，默认 100）：
-//    velocity 35  stars/仓库年龄(天) 即终身平均增速，log 缩放 2,000/天封顶
-//    stars 20 / forks 10  log 缩放，500k / 50k 封顶
+// Two standards, never impersonating each other:
+// A) Today's picks, REPOSITORY OF THE DAY (top three) — real daily growth.
+//    Source priority:
+//    1. GitHub Trending daily board https://github.com/trending?since=daily
+//       The page carries its own "N stars today", the real same-day growth; regex-parsed, degrades on failure.
+//    2. Self-built snapshot diffs: daily stars/forks snapshots of the candidate pool + Trending repos
+//       merge into data/history.json entry.snapshots (no new file;
+//       the existing workflow only recommits history.json, zero user action);
+//       from day two, diffs compute daily growth, cross-checking Trending / substituting when it fails.
+//    3. Both failing -> fallback, explicitly labeled; no history written, no fabricated data.
+//    Ranking: today's new stars first; quality bar = has a description, not on the exclusion list;
+//    license is only a tie-break preference at equal growth, never a hard gate. Repos in the top three within the last historyExcludeDays days
+//    are excluded (no same project topping consecutive days; relaxed automatically when fewer than 3 candidates).
+// B) Historical hits board — lifetime score (full marks = sum of config.weights, default 100):
+//    velocity 35  stars/repo age (days), i.e. lifetime average growth, log-scaled, capped at 2,000/day
+//    stars 20 / forks 10  log-scaled, capped at 500k / 50k
 //    recency 15 / license 5 / description 5 / topics 10
-//    它代表「历史上爆过、经得起时间验证」，不是今日热度，页面文案明示。
-//    异常量级（stars ≥ 250k，全球仅个位数仓库）不删除、不降权到消失，
-//    但打「异常量级·需人工核验」标记：log 封顶已限制其刷分上限，
-//    是否可信交给读者判断（理由见 README）。
-// C) Skills 榜（独立 Tab，每日前十）——与历史爆款榜同一终身评分排序，
-//    候选池单独查询 agent skills 相关仓库（topic:agent-skills /
-//    claude-skills + 关键词 "agent skills" / "claude skills"，
-//    近 config.skills.activeDays 天活跃）。日增量来自自建快照差值
-//    （entry.skillsSnapshots，次日起有数，首日只显示评分不编造增量）。
-//    近 historyExcludeDays 天进过 Skills 前十的排除（与主榜一致，
-//    候选不足时放宽），保证榜单轮换、持续发现新 skills。
-// D) Papers 文献推荐（独立 Tab，每日前五）——见 scripts/papers.mjs：
-//    arXiv 四类近期新论文 + Semantic Scholar 引用信号（增速靠自建
-//    每日快照差值 entry.papersSnapshots），主题命中公共关注面，
-//    作者实现代码只作加分；综述/标题党/重复排除，异常打标记。
+//    It means "blew up historically and stood the test of time", not today's heat; page copy says so explicitly.
+//    Anomalous magnitude (stars >= 250k, only single-digit repos worldwide) is not deleted or down-weighted into invisibility,
+//    but flagged as anomalous/needs manual verification: the log cap already bounds its score farming;
+//    credibility is left to the reader (rationale in README).
+// C) Skills board (standalone tab, daily top ten) — same lifetime-score ranking as the historical board;
+//    its candidate pool queries agent-skills repos separately (topic:agent-skills /
+//    claude-skills + keywords "agent skills" / "claude skills",
+//    active within config.skills.activeDays days). Daily growth comes from self-built snapshot diffs
+//    (entry.skillsSnapshots; numbers from day two, day one shows score only, no fabricated growth).
+//    Repos in the Skills top ten within the last historyExcludeDays days are excluded (same as the main board;
+//    relaxed when candidates run short), keeping the board rotating and surfacing new skills.
+// D) Papers recommendations (standalone tab, daily top five) — see scripts/papers.mjs:
+//    recent arXiv papers in four categories + Semantic Scholar citation signals (velocity from self-built
+//    daily snapshot diffs, entry.papersSnapshots), topic hits on the public-attention surface,
+//    author implementation code as bonus only; surveys/clickbait/duplicates excluded, anomalies flagged.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -45,7 +45,7 @@ import { fetchCatalogBoard, catalogHomeSection, catalogFeedItems } from './catal
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DAY = 86_400_000;
 const now = new Date();
-const today = now.toISOString().slice(0, 10); // UTC 日期
+const today = now.toISOString().slice(0, 10); // UTC date
 const TOP_N = 3;
 const ANOMALY_STARS = 250_000;
 
@@ -108,7 +108,7 @@ function buildQueries() {
   return qs;
 }
 
-// ---------- 历史爆款榜：终身评分 ----------
+// ---------- historical hits board: lifetime score ----------
 function scoreRepo(r) {
   const ageDays = Math.max(1, (now - new Date(r.created_at)) / DAY);
   const velocity = (r.stargazers_count ?? 0) / ageDays;
@@ -155,7 +155,7 @@ function snapshot(r, s) {
   };
 }
 
-// ---------- 今日精选：Trending 日榜解析 ----------
+// ---------- today's picks: Trending daily-board parsing ----------
 async function fetchTrending() {
   const res = await fetch('https://github.com/trending?since=daily', {
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; repository-of-the-day)', Accept: 'text/html' },
@@ -185,12 +185,12 @@ async function fetchTrending() {
       license: null, source: 'trending',
     });
   }
-  if (out.length < TOP_N) throw new Error(`Trending 解析仅得到 ${out.length} 条，疑似页面结构变化`);
+  if (out.length < TOP_N) throw new Error(`Trending parsing yielded only ${out.length} items; page structure may have changed`);
   return out;
 }
 
-// ---------- 今日精选：快照差值（交叉验证 / 降级顶替） ----------
-// 历史快照合并在 history entry.snapshots：{ "owner/repo": {stars, forks} }
+// ---------- today's picks: snapshot diffs (cross-check / fallback substitute) ----------
+// Historical snapshots merge into history entry.snapshots: { "owner/repo": {stars, forks} }
 function previousSnapshot() {
   const prev = [...history].filter((h) => h.date < today && h.snapshots)
     .sort((a, b) => b.date.localeCompare(a.date))[0];
@@ -210,7 +210,7 @@ function snapshotDeltas(currentMap) {
   return out.sort((a, b) => b.todayStars - a.todayStars);
 }
 
-// ---------- Skills 榜：单独候选池 + 同一终身评分 ----------
+// ---------- Skills board: separate candidate pool + same lifetime score ----------
 const SKILL_TOPICS = new Set(['agent-skills', 'claude-skills', 'ai-skills', 'agent-skill', 'claude-skill']);
 function isSkillRepo(r) {
   if ((r.topics ?? []).some((t) => SKILL_TOPICS.has(t))) return true;
@@ -227,8 +227,8 @@ async function fetchSkillsBoard() {
     `"agent skills" in:name,description stars:>${cfg.minStars ?? 10} pushed:>${since} fork:false archived:false`,
     `"claude skills" in:name,description stars:>${cfg.minStars ?? 10} pushed:>${since} fork:false archived:false`,
   ];
-  // 人工纳入：config.skills.manualInclude 指定仓库必进目录数据源，
-  // 按 repo: 精确查询并入候选池，绕过活跃期与星数门槛，理由随条目保留。
+  // Manual inclusions: repos named in config.skills.manualInclude must enter the catalog data source;
+  // queried precisely by repo: and merged into the candidate pool, bypassing the activity window and star bar; the reason travels with the item.
   const manual = new Map((cfg.manualInclude ?? []).map((m) => [m.repo.toLowerCase(), m.reason ?? '人工纳入']));
   for (const repo of manual.keys()) queries.push(`repo:${repo}`);
   const byName = new Map();
@@ -238,7 +238,7 @@ async function fetchSkillsBoard() {
       for (const r of await search(q, cfg.perQuery ?? 30)) {
         if (!byName.has(r.full_name)) byName.set(r.full_name, r);
       }
-    } catch (e) { failures++; console.warn('Skills 查询失败：', e.message); }
+    } catch (e) { failures++; console.warn('Skills query failed:', e.message); }
   }
   const ranked = [...byName.values()]
     .filter((r) => manual.has(r.full_name.toLowerCase())
@@ -251,13 +251,13 @@ async function fetchSkillsBoard() {
       return reason ? { ...s, manualInclude: true, manualReason: reason } : s;
     })
     .sort((a, b) => b.score - a.score);
-  console.log(`Skills 候选池：${byName.size} 个仓库，相关且达标 ${ranked.length} 个（${failures} 路查询失败）`);
+  console.log(`Skills candidate pool: ${byName.size} repos, ${ranked.length} relevant and qualifying (${failures} query routes failed)`);
   if (!ranked.length) return { top: [], snapshots: {}, source: 'fallback' };
 
   const snapshots = {};
   for (const r of ranked.slice(0, 50)) snapshots[r.fullName] = { stars: r.stars, forks: r.forks };
 
-  // 日增量：与最近一次 skillsSnapshots 差值归一到天；首日无快照则为 null
+  // Daily growth: diff against the latest skillsSnapshots, normalized per day; null with no snapshot on day one
   const prev = [...history].filter((h) => h.date < today && h.skillsSnapshots)
     .sort((a, b) => b.date.localeCompare(a.date))[0];
   const deltaOf = (r) => {
@@ -268,7 +268,7 @@ async function fetchSkillsBoard() {
     return d > 0 ? d : null;
   };
 
-  // 近 historyExcludeDays 天进过 Skills 前十的排除（与主榜一致）；不足时放宽
+  // No repeats of Skills top-ten entries from the last historyExcludeDays days (same as the main board); relaxed when short
   const topCount = cfg.topCount ?? 10;
   const recent = new Set(
     history.filter((h) => h.date < today && (now - new Date(h.date)) / DAY < config.historyExcludeDays)
@@ -277,7 +277,7 @@ async function fetchSkillsBoard() {
   let picked = ranked.filter((r) => !recent.has(r.fullName.toLowerCase()));
   if (picked.length < topCount) picked = ranked;
   const top = picked.slice(0, topCount).map((r) => ({ ...r, todayStars: deltaOf(r) }));
-  console.log(`Skills 前 ${top.length}：` + top.map((r) => `${r.fullName}（评分 ${r.score}）`).join(' / '));
+  console.log(`Skills top ${top.length}: ` + top.map((r) => `${r.fullName} (score ${r.score})`).join(' / '));
   const catalog = ranked.slice(0, 100).map((r) => ({ ...r, todayStars: deltaOf(r) }));
   for (const r of ranked) {
     if (r.manualInclude && !catalog.some((c) => c.fullName === r.fullName)) {
@@ -287,34 +287,34 @@ async function fetchSkillsBoard() {
   return { top, catalog, snapshots, source: 'search-score' };
 }
 
-// ---------- 主流程 ----------
+// ---------- main flow ----------
 let fallback = false;
-let todayTop = [];        // 今日精选前三
+let todayTop = [];        // today's picks, top three
 let todaySource = null;   // 'trending' | 'snapshot' | 'fallback'
-let historicalBoard = []; // 历史爆款榜（终身评分）
-let crossCheck = null;    // 快照差值与 Trending 的对照说明
-let skillsTop = [];       // Skills 榜前十
-let skillsCatalog = [];   // Skills 浏览目录（最多 100 个候选）
+let historicalBoard = []; // historical hits board (lifetime score)
+let crossCheck = null;    // snapshot-diff vs Trending comparison note
+let skillsTop = [];       // Skills board top ten
+let skillsCatalog = [];   // Skills browse catalog (up to 100 candidates)
 let skillsSource = null;  // 'search-score' | 'fallback' | 'disabled'
 let skillsSnapshots = {};
 let skillsComputed = false;
-let papersTop = [];       // Papers 文献推荐前五
-let papersCatalog = [];   // Papers 浏览目录（最多 100 篇候选）
+let papersTop = [];       // Papers recommendations top five
+let papersCatalog = [];   // Papers browse catalog (up to 100 candidates)
 let papersSource = null;  // 'arxiv+s2' | 'fallback' | 'disabled'
 let papersSnapshots = {};
-let papersNote = null;    // 数据源降级说明（页面明示）
+let papersNote = null;    // data-source degradation note (shown on page)
 let papersComputed = false;
 
 const existingToday = history.find((h) => h.date === today);
 
-// 旧日条目只保留榜单快照，滚掉体积大的完整候选目录（skillsCatalog / papersCatalog），防 history.json 膨胀。
-// 必须放在模块顶层：主流程与后面三处增量写回都会调用它。
+// Old entries keep only board snapshots; the bulky full candidate catalogs (skillsCatalog / papersCatalog) roll off to stop history.json bloating.
+// Must live at module top level: the main flow and the three incremental write-backs below all call it.
 function pruneOldCatalogs() {
   for (const h of history) if (h.date !== today) { delete h.skillsCatalog; delete h.papersCatalog; }
 }
 
 if (existingToday?.todayTop?.length) {
-  // 同日重跑复用，避免一天内换人
+  // Same-day reruns reuse, so the picks do not change mid-day
   todayTop = existingToday.todayTop;
   todaySource = existingToday.todaySource ?? 'trending';
   historicalBoard = existingToday.historicalBoard ?? [existingToday.repo, ...(existingToday.candidates ?? [])].filter(Boolean);
@@ -323,13 +323,13 @@ if (existingToday?.todayTop?.length) {
     skillsCatalog = existingToday.skillsCatalog ?? [];
     skillsSource = existingToday.skillsSource ?? 'search-score';
     skillsSnapshots = existingToday.skillsSnapshots ?? {};
-    // 当日已生成但人工纳入 Skills 尚未带标记进目录：不复用，走下方增量补算刷新目录
-    // （与 Papers 人工纳入同口径；已发布前十不换人，只补人工标记）
+    // Generated today but a manually included Skill is not yet flagged in the catalog: do not reuse; refresh the catalog via the incremental path below
+    // (same standard as Papers manual inclusions; the published top ten does not change people, only manual flags are added)
     const manualSkills = config.skills?.manualInclude ?? [];
     const manualMissing = manualSkills.some((m) =>
       !skillsCatalog.some((r) => r.fullName?.toLowerCase() === String(m.repo).toLowerCase() && r.manualInclude));
     skillsComputed = !manualMissing;
-    if (manualMissing) console.log('人工纳入 Skills 未带标记在今日目录中，增量补算刷新目录');
+    if (manualMissing) console.log('manually included Skill not flagged in today\'s catalog; refreshing catalog via incremental recompute');
   }
   if (existingToday.papersTop?.length) {
     papersTop = existingToday.papersTop;
@@ -337,25 +337,25 @@ if (existingToday?.todayTop?.length) {
     papersSource = existingToday.papersSource ?? 'arxiv+s2';
     papersSnapshots = existingToday.papersSnapshots ?? {};
     papersNote = existingToday.papersNote ?? null;
-    // 当日已生成但人工纳入论文尚未进榜：不复用，走下方增量补算刷新 Papers
+    // Generated today but a manually included paper is not yet on the board: do not reuse; refresh Papers via the incremental path below
     const activeManual = (config.papers?.manualInclude ?? []).filter((m) =>
       m?.arxivId && (!m.expiresOn || m.expiresOn >= today));
     const manualMissing = activeManual.some((m) =>
       !papersTop.some((p) => p.arxivId === String(m.arxivId)));
     papersComputed = !manualMissing;
-    if (manualMissing) console.log('人工纳入论文未在今日 Papers 中，增量补算刷新');
+    if (manualMissing) console.log('manually included paper not in today\'s Papers; refreshing via incremental recompute');
   }
-  console.log(`复用今日已选前三：${todayTop.map((r) => r.fullName).join(', ')}`);
+  console.log(`reusing today's selected top three: ${todayTop.map((r) => r.fullName).join(', ')}`);
 } else {
-  // 1) 历史爆款榜候选池（Search API 多路查询）
+  // 1) Historical-board candidate pool (multi-route Search API queries)
   const byName = new Map();
   const errors = [];
   for (const q of buildQueries()) {
     try {
       for (const r of await search(q)) if (!byName.has(r.full_name)) byName.set(r.full_name, r);
-    } catch (e) { errors.push(e.message); console.warn('查询失败：', e.message); }
+    } catch (e) { errors.push(e.message); console.warn('query failed:', e.message); }
   }
-  console.log(`历史榜候选池：${byName.size} 个仓库（${errors.length} 路查询失败）`);
+  console.log(`historical-board candidate pool: ${byName.size} repos (${errors.length} query routes failed)`);
 
   const rankedAll = [...byName.values()]
     .filter((r) => !r.fork && !r.archived && !isExcluded(r.full_name))
@@ -365,24 +365,24 @@ if (existingToday?.todayTop?.length) {
   if (rankedAll.length) {
     historicalBoard = rankedAll.slice(0, 1 + config.candidateCount);
   } else if (existingToday) {
-    // 旧格式当日条目（v1）：其 winner+candidates 即历史榜
+    // Legacy same-day entry (v1): its winner+candidates are the historical board
     historicalBoard = [existingToday.repo, ...(existingToday.candidates ?? [])].filter(Boolean);
-    console.warn('Search API 无结果，历史榜沿用当日已有条目');
+    console.warn('Search API returned nothing; historical board reuses today\'s existing entry');
   }
 
-  // 2) 今日精选：Trending 优先
+  // 2) Today's picks: Trending first
   let trending = [];
   try {
     trending = await fetchTrending();
-    console.log(`Trending 日榜解析：${trending.length} 条`);
-  } catch (e) { console.warn('Trending 获取失败：', e.message); }
+    console.log(`Trending daily board parsed: ${trending.length} items`);
+  } catch (e) { console.warn('Trending fetch failed:', e.message); }
 
-  // 今日快照（候选池前 50 + Trending 全部），合并进 history 条目
+  // Today's snapshot (candidate-pool top 50 + all of Trending), merged into the history entry
   const snapshots = {};
   for (const r of rankedAll.slice(0, 50)) snapshots[r.fullName] = { stars: r.stars, forks: r.forks };
   for (const r of trending) snapshots[r.fullName] = { stars: r.stars, forks: r.forks };
 
-  // 快照差值：交叉验证 Trending，或在其失败时顶替
+  // Snapshot diffs: cross-check Trending, or substitute when it fails
   const deltas = snapshotDeltas(snapshots);
   if (trending.length && deltas.length) {
     const dMap = new Map(deltas.map((d) => [d.fullName.toLowerCase(), d.todayStars]));
@@ -393,7 +393,7 @@ if (existingToday?.todayTop?.length) {
       : null;
   }
 
-  // 近 N 天进过前三的排除（防连日霸榜）；不足 3 个时放宽
+  // Exclude top-three entries from the last N days (no consecutive-day topping); relaxed when fewer than 3
   const recentTop = new Set(
     history.filter((h) => h.date < today && (now - new Date(h.date)) / DAY < config.historyExcludeDays)
       .flatMap((h) => (h.todayTop ?? []).map((r) => r.fullName.toLowerCase())),
@@ -401,7 +401,7 @@ if (existingToday?.todayTop?.length) {
   const pickTop = (list) => {
     const eligible = list.filter((r) => r.description && !isExcluded(r.fullName));
     let picked = eligible.filter((r) => !recentTop.has(r.fullName.toLowerCase()));
-    if (picked.length < TOP_N) picked = eligible; // 放宽防重复，保证有前三
+    if (picked.length < TOP_N) picked = eligible; // relax the no-repeat rule to guarantee a top three
     return picked
       .sort((a, b) => (b.todayStars - a.todayStars)
         || ((b.license ? 1 : 0) - (a.license ? 1 : 0))
@@ -410,14 +410,14 @@ if (existingToday?.todayTop?.length) {
   };
 
   if (trending.length) {
-    // 给靠前候选补 license（优先项 + 页面展示），失败不阻塞
+    // Backfill license for leading candidates (tie-break preference + page display); failure does not block
     const sorted = [...trending].sort((a, b) => b.todayStars - a.todayStars);
     await Promise.all(sorted.slice(0, 8).map(async (r) => { r.license = await fetchLicense(r.fullName); }));
     todayTop = pickTop(trending);
     todaySource = 'trending';
   }
   if (todayTop.length < TOP_N && deltas.length) {
-    // Trending 失败/不足：快照差值顶替，元数据从候选池补
+    // Trending failed/short: snapshot diffs substitute, metadata backfilled from the candidate pool
     const meta = new Map(rankedAll.map((r) => [r.fullName.toLowerCase(), r]));
     const enriched = deltas.map((d) => {
       const m = meta.get(d.fullName.toLowerCase());
@@ -433,30 +433,30 @@ if (existingToday?.todayTop?.length) {
     if (picked.length > todayTop.length) { todayTop = picked; todaySource = 'snapshot'; }
   }
 
-  // Skills 榜（独立候选池；失败不拖垮主榜）
+  // Skills board (separate candidate pool; failure does not take down the main board)
   try {
     const sk = await fetchSkillsBoard();
     skillsTop = sk.top; skillsCatalog = sk.catalog ?? sk.top; skillsSource = sk.source; skillsSnapshots = sk.snapshots;
-  } catch (e) { skillsSource = 'fallback'; console.warn('Skills 榜生成失败：', e.message); }
+  } catch (e) { skillsSource = 'fallback'; console.warn('Skills board generation failed:', e.message); }
   skillsComputed = true;
 
-  // Papers 文献推荐（独立候选池；失败不拖垮主榜）
+  // Papers recommendations (separate candidate pool; failure does not take down the main board)
   try {
     const citedByTexts = [...todayTop, ...skillsTop].map((r) => `${r.fullName ?? ''} ${r.description ?? ''}`);
     const pp = await fetchPapersBoard(config, history, today, citedByTexts);
     papersTop = pp.top; papersCatalog = pp.catalog ?? pp.top; papersSource = pp.source; papersSnapshots = pp.snapshots; papersNote = pp.note;
-  } catch (e) { papersSource = 'fallback'; console.warn('Papers 生成失败：', e.message); }
+  } catch (e) { papersSource = 'fallback'; console.warn('Papers generation failed:', e.message); }
   papersComputed = true;
 
   if (todayTop.length === 0) {
     fallback = true;
     todaySource = 'fallback';
-    console.warn('今日精选数据源全部失败，使用 fallback 标注（不写 history）');
+    console.warn('all today\'s-picks data sources failed; using fallback labeling (history not written)');
   } else {
     const entry = {
       date: today,
       todayTop, todaySource,
-      // repo 保留为今日第 1 名，兼容旧归档/阅读器逻辑
+      // repo stays today's No. 1, compatible with legacy archive/reader logic
       repo: { ...todayTop[0], score: todayTop[0].todayStars },
       historicalBoard,
       candidates: historicalBoard.slice(1),
@@ -468,18 +468,18 @@ if (existingToday?.todayTop?.length) {
     else history.push(entry);
     history.sort((a, b) => a.date.localeCompare(b.date));
     pruneOldCatalogs(); await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
-    console.log(`今日精选前三（${todaySource}）：` + todayTop.map((r) => `${r.fullName} +${fmtFull(r.todayStars)}`).join(' / '));
+    console.log(`today's picks top three (${todaySource}): ` + todayTop.map((r) => `${r.fullName} +${fmtFull(r.todayStars)}`).join(' / '));
     if (crossCheck) console.log(crossCheck);
   }
 }
 
-// 当日条目已存在但尚无 Skills 数据（功能上线首日）：补算并增量写回，不动主榜
+// Today's entry exists but has no Skills data yet (feature launch day): compute and write back incrementally, main board untouched
 if (!skillsComputed && config.skills?.enabled !== false) {
   try {
     const sk = await fetchSkillsBoard();
     skillsCatalog = sk.catalog ?? sk.top; skillsSource = sk.source; skillsSnapshots = sk.snapshots;
     if (existingToday?.skillsTop?.length) {
-      // 已发布前十不换人：只给其中人工纳入条目补标记，目录整体刷新
+      // The published top ten does not change people: only add manual flags to included items in it; refresh the whole catalog
       const manual = new Map((config.skills?.manualInclude ?? []).map((m) => [String(m.repo).toLowerCase(), m.reason ?? '人工纳入']));
       skillsTop = existingToday.skillsTop.map((r) => {
         const reason = manual.get(r.fullName?.toLowerCase());
@@ -495,13 +495,13 @@ if (!skillsComputed && config.skills?.enabled !== false) {
       existingToday.skillsSource = skillsSource;
       existingToday.skillsSnapshots = skillsSnapshots;
       pruneOldCatalogs(); await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
-      console.log('Skills 数据已增量写入今日 history 条目');
+      console.log('Skills data written incrementally into today\'s history entry');
     }
-  } catch (e) { skillsSource = 'fallback'; console.warn('Skills 榜生成失败：', e.message); }
+  } catch (e) { skillsSource = 'fallback'; console.warn('Skills board generation failed:', e.message); }
   skillsComputed = true;
 }
 
-// P1：旧 history 条目没有 Skills 完整目录时，补抓候选池并写回；不改动已发布的前十
+// P1: when an old history entry lacks the full Skills catalog, refetch the candidate pool and write it back; the published top ten is unchanged
 if (existingToday && config.skills?.enabled !== false && !skillsCatalog.length) {
   try {
     const sk = await fetchSkillsBoard();
@@ -515,11 +515,11 @@ if (existingToday && config.skills?.enabled !== false && !skillsCatalog.length) 
     existingToday.skillsCatalog = skillsCatalog;
     existingToday.skillsSnapshots = skillsSnapshots;
     pruneOldCatalogs(); await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
-    console.log(`Skills 浏览目录已补齐：${skillsCatalog.length} 个候选`);
-  } catch (e) { console.warn('Skills 浏览目录补齐失败：', e.message); }
+    console.log(`Skills browse catalog backfilled: ${skillsCatalog.length} candidates`);
+  } catch (e) { console.warn('Skills browse catalog backfill failed:', e.message); }
 }
 
-// 当日条目已存在但尚无 Papers 数据（功能上线首日）：补算并增量写回，不动主榜
+// Today's entry exists but has no Papers data yet (feature launch day): compute and write back incrementally, main board untouched
 if (!papersComputed && config.papers?.enabled !== false) {
   try {
     const citedByTexts = [...todayTop, ...skillsTop].map((r) => `${r.fullName ?? ''} ${r.description ?? ''}`);
@@ -534,13 +534,13 @@ if (!papersComputed && config.papers?.enabled !== false) {
       existingToday.papersSnapshots = papersSnapshots;
       existingToday.papersNote = papersNote;
       pruneOldCatalogs(); await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
-      console.log('Papers 数据已增量写入今日 history 条目');
+      console.log('Papers data written incrementally into today\'s history entry');
     }
-  } catch (e) { papersSource = 'fallback'; console.warn('Papers 生成失败：', e.message); }
+  } catch (e) { papersSource = 'fallback'; console.warn('Papers generation failed:', e.message); }
   papersComputed = true;
 }
 
-// P1：旧 history 条目没有 Papers 完整目录时，补抓候选池并写回；不改动已发布的前五
+// P1: when an old history entry lacks the full Papers catalog, refetch the candidate pool and write it back; the published top five is unchanged
 if (existingToday && config.papers?.enabled !== false && !papersCatalog.length) {
   try {
     const citedByTexts = [...todayTop, ...skillsTop].map((r) => `${r.fullName ?? ''} ${r.description ?? ''}`);
@@ -557,8 +557,8 @@ if (existingToday && config.papers?.enabled !== false && !papersCatalog.length) 
     existingToday.papersSnapshots = papersSnapshots;
     existingToday.papersNote = papersNote;
     pruneOldCatalogs(); await writeFile(join(ROOT, 'data/history.json'), JSON.stringify(history, null, 2) + '\n');
-    console.log(`Papers 浏览目录已补齐：${papersCatalog.length} 篇候选`);
-  } catch (e) { console.warn('Papers 浏览目录补齐失败：', e.message); }
+    console.log(`Papers browse catalog backfilled: ${papersCatalog.length} candidates`);
+  } catch (e) { console.warn('Papers browse catalog backfill failed:', e.message); }
 }
 
 // ---------- HTML ----------
@@ -573,7 +573,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;fl
 nav a{margin-left:18px;color:var(--muted);font-size:14px}
 .rss{border:0;border-radius:8px;padding:6px 14px;color:var(--muted)!important}
 .date{color:var(--muted);margin:34px 0 8px;font-size:14px;letter-spacing:.5px}
-/* 来源行+内容块：主体优先，层级靠大小/字重/明暗/位置 */
+/* Source line + content blocks: subject first, hierarchy by size/weight/lightness/position */
 .masthead{margin:44px 0 30px}
 .mast-title{font-size:clamp(36px,6vw,54px);font-weight:600;letter-spacing:-1px;line-height:1.08;margin:0}
 .source-row{display:flex;gap:22px;flex-wrap:wrap;margin:28px 0 4px}
@@ -621,7 +621,7 @@ section{margin-top:44px}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border:0;padding-top:18px}
 .badge{color:var(--muted);font-size:12px;margin-left:8px;white-space:nowrap}.hero .badge{display:block;margin:0 0 10px}
 .warn{color:var(--muted);font-size:12px;margin-left:8px}
-/* 克制过渡：仅颜色类属性，120-250ms ease-out，无位移/缩放/弹跳 */
+/* Restrained transitions: color properties only, 120-250ms ease-out, no translate/scale/bounce */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:rotd-vt-out .18s ease-out both}
 ::view-transition-new(root){animation:rotd-vt-in .18s ease-out both}
@@ -633,7 +633,7 @@ nav a,.rss{transition:background-color .14s ease-out,color .14s ease-out,border-
 `;
 
 
-// 全站设计层：四基色、零实线、圆角≤12、玻璃仅 Dock、阅读节奏动效。
+// Site-wide design layer: four base colors, zero solid lines, radius <= 12, glass only on the Dock, reading-rhythm motion.
 const WS_CSS = `
 body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.65);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
@@ -686,13 +686,13 @@ body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page .blog-tab.active{background:#141414;color:#f9f9f9}
 @media(max-width:560px){.ws-page .hero h1{font-size:32px}}
 
-/* ===== 排版系统（2026-12-23 调研定版，依据见 .agents/docs/typography-research-20261223.md）=====
-   间距标尺（4px 基线，M3/Apple 共通）：4/8/12/16/24/32/48/64/96，只用这九档。
-   字阶（字号/行高，行高全落 4px 基线）：36/44 页题、24/32 节题、20/28 卡题、
-   16/28 正文、14/24 次文、13/20 元信息、12/20 标注。中文行高比 1.5-1.75
-   （CLREQ 行距为字号 50%-100% 即行高 1.5-2 倍，扫读取下段，长文取上段）。
-   亲密性：标题与所属说明 8-12，说明与内容 24，节与节 48，页题上距 48。
-   行长：说明/长文限 40em（中文约 40 字，CLREQ 横排不超 48 字、WCAG CJK 40 字）。 */
+/* ===== Typography system (finalized from 2026-12-23 research; basis in .agents/docs/typography-research-20261223.md) =====
+   Spacing scale (4px baseline, shared by M3/Apple): 4/8/12/16/24/32/48/64/96, only these nine steps.
+   Type steps (size/line-height, line-heights all on the 4px baseline): 36/44 page title, 24/32 section title, 20/28 card title,
+   16/28 body, 14/24 secondary, 13/20 meta, 12/20 annotation. Chinese line-height ratio 1.5-1.75
+   (CLREQ line spacing is 50%-100% of font size, i.e. line-height 1.5-2x; scanning takes the lower end, long-form the upper).
+   Proximity: title to its description 8-12, description to content 24, section to section 48, page title top margin 48.
+   Line length: descriptions/long-form capped at 40em (about 40 Chinese characters; CLREQ horizontal max 48 chars, WCAG CJK 40 chars). */
 .ws-page{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px}
 body.ws-page{font-size:16px;line-height:28px}
 .ws-page .wrap{max-width:1024px;padding:0 var(--sp7) var(--sp9)}
@@ -751,7 +751,7 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .mag-card,.ws-page .card{padding:var(--sp4)}
 }
 
-/* ===== P0/P1（2026-12-23 诊断）：层级、卡片、搜索、筛选 ===== */
+/* ===== P0/P1 (2026-12-23 diagnosis): hierarchy, cards, search, filters ===== */
 .ws-page .overview{display:flex;flex-wrap:wrap;gap:var(--sp2);margin-top:var(--sp5)}
 .ws-page .overview a{background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp4);font-size:14px;line-height:20px}
 .ws-page .overview a b{font-weight:700}
@@ -810,9 +810,9 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .metric span{color:rgba(20,20,20,.65);font-size:13px}
 @media(max-width:640px){.ws-page .searchbox input{width:128px}}
 
-/* ===== UI/UX 修复（2026-12-23 逐页截图核查，见 .agents/docs/uiux-repair-20261223.md）=====
-   改坏处：顶栏三行粘性占屏、总览条与导航重复、卡片等高空洞、隐藏操作按钮
-   占位撑高每行、筛选按钮墙、口径长文压主体。修复只动呈现层，不动口径。 */
+/* ===== UI/UX fix (2026-12-23 per-page screenshot check; see .agents/docs/uiux-repair-20261223.md) =====
+   What broke: three-row sticky top bar eating the screen, overview strip duplicating nav, equal-height card voids, hidden action buttons
+   reserving space that stretched every row, filter-button wall, standards long-form pressing on the subject. The fix touches presentation only, not the standards. */
 .ws-page .wrap{max-width:1120px}
 .topbar{flex-wrap:nowrap;gap:var(--sp4);padding:var(--sp2) var(--sp4)}
 .topbar .brand{white-space:nowrap;flex:none}
@@ -831,7 +831,7 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .mag-card .item-actions{background:rgba(239,239,239,.94)}
 .ws-page .item-actions button{min-height:36px;padding:var(--sp1) var(--sp3)}
 @media(hover:none){.ws-page .item-actions{position:static;background:transparent;padding:0;margin-top:var(--sp2)}}
-/* 二轮修复（2026-12-23）：首条精选操作栏常显（hero 无悬停区）；悬停设备给行/卡留出操作条落位，隐藏态退出 Tab 顺序 */
+/* Round-two fix (2026-12-23): first pick's action bar always visible (hero has no hover zone); hover devices reserve action-bar space in rows/cards, hidden state leaves the Tab order */
 .ws-page .hero .item-actions{position:static;opacity:1;visibility:visible;background:transparent;padding:0;margin-top:var(--sp4)}
 @media(hover:hover) and (min-width:861px){
 .ws-page .mag-card{padding-bottom:var(--sp8)}
@@ -860,8 +860,8 @@ body.ws-page{font-size:16px;line-height:28px}
 }
 `;
 
-// 顶栏：本站是桌面扫读的晨报，导航用真实栏目名；玻璃只在此高频区一处。
-// 不借移动应用的来源头像行/底部标签栏——本站无订阅与未读数据，借形即造假状态。
+// Top bar: this site is a desktop scanning morning paper, so nav uses real section names; glass lives only in this one high-frequency zone.
+// No borrowing mobile apps' source-avatar rows/bottom tab bars — this site has no subscription or unread data; borrowing the form would fabricate state.
 function topbarHtml(prefix, active) {
   const item = (key, label, href) =>
     `<a${key === active ? ' class="active" aria-current="page"' : ''} href="${href}">${label}</a>`;
@@ -1033,17 +1033,17 @@ ${items}
 `;
 }
 
-// Blog 双语对照（多厂商，失败不拖垮主站）
+// Blog bilingual side-by-side (multi-vendor; failure does not take down the main site)
 let blogArticles = { vendors: [], articles: [] };
 try { blogArticles = await runBlog(config); }
-catch (e) { console.warn('blog 生成失败，主站继续：', e.message); }
+catch (e) { console.warn('blog generation failed, main site continues:', e.message); }
 
-// linux.do 宝藏帖（latest+top RSS，源不可达具名降级，不拖垮主站）
+// linux.do treasure posts (latest+top RSS; unreachable sources degrade by name, main site unaffected)
 let linuxdoBoard = { top: [], statuses: [], note: 'linux.do 宝藏帖未运行。' };
 try { linuxdoBoard = await fetchLinuxdoBoard(config); }
 catch (e) { linuxdoBoard.note = `linux.do 宝藏帖生成失败（${e.message}），已跳过，不编造。`; console.warn(linuxdoBoard.note); }
 
-// 源目录精选（liushu-plugin 注册表 top200 文章源聚合，失败具名降级，不拖垮主站）
+// Catalog picks (liushu-plugin registry top200 article sources aggregated; failures degrade by name, main site unaffected)
 let catalogBoard = { top: [], failed: [], blocked: 0, sourceCount: 0, okCount: 0, note: '源目录精选未运行。' };
 try { catalogBoard = await fetchCatalogBoard(config); }
 catch (e) { catalogBoard.note = `源目录精选生成失败（${e.message}），已跳过，不编造。`; console.warn(catalogBoard.note); }
@@ -1067,7 +1067,7 @@ const archiveBody = '' +
 <span class="meta">stars ${fmt(h.repo.stars)} · 终身评分 ${h.repo.score}</span><span class="d">${esc(h.repo.description || '')}</span></div>`;
   }).join('') || '<p style="color:var(--muted)">暂无归档。</p>');
 
-// ---------- RSS 2.0：每日一条 = 今日精选前三汇总 ----------
+// ---------- RSS 2.0: one item per day = today's top-three summary ----------
 function feedXml() {
   const linuxdoItems = linuxdoFeedItems(linuxdoBoard, today, esc);
   const catalogItems = catalogFeedItems(catalogBoard, today, esc);
@@ -1087,7 +1087,7 @@ function feedXml() {
     <description>${esc(desc)}</description>
   </item>`;
     }
-    // v1 旧条目兼容
+    // v1 legacy-entry compatibility
     const r = h.repo;
     const desc = `${r.description || ''}（★ ${fmt(r.stars)} · ⑂ ${fmt(r.forks)}${r.language ? ' · ' + r.language : ''} · 终身评分 ${r.score}）`;
     return `  <item>
@@ -1133,10 +1133,10 @@ function trendsPageBody() {
 <script>(function(){var data=[],search=document.getElementById('trend-search'),select=document.getElementById('trend-project'),warn=document.getElementById('trend-warn'),summary=document.getElementById('trend-summary'),chart=document.getElementById('trend-chart'),table=document.getElementById('trend-points'),count=document.getElementById('trend-count');function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US')}function clearAll(msg){select.innerHTML='';warn.innerHTML='';warn.hidden=true;summary.innerHTML='';chart.innerHTML=msg?'<p class="section-note">'+msg+'</p>':'';table.innerHTML='';count.textContent='0 个项目'}function fillOptions(){var q=search.value.trim().toLowerCase(),items=data.filter(function(x){return !q||x.fullName.toLowerCase().indexOf(q)>-1}).slice(0,100),old=select.value;if(!items.length){clearAll('没有匹配的仓库。清空搜索词可恢复。');return false}select.innerHTML=items.map(function(x){return '<option value="'+esc(x.fullName)+'">'+esc(x.fullName)+'</option>'}).join('');if(items.some(function(x){return x.fullName===old}))select.value=old;count.textContent=items.length+' 个项目';return true}function render(){var x=data.find(function(p){return p.fullName===select.value});if(!x){clearAll('');return}var pts=x.points||[],first=pts[0],last=pts[pts.length-1],delta=pts.length>1?last.stars-first.stars:null,days=pts.length>1?Math.max(1,Math.round((new Date(last.date)-new Date(first.date))/86400000)):0,anom=!!(x.anomaly||x.stars>=250000);warn.innerHTML=anom?'<p class="section-note">异常量级 · 需人工核验：stars 超过 25 万，数据请人工核验。</p>':'';warn.hidden=!anom;summary.innerHTML='<div class="metric"><span>当前 Stars</span><b>'+fmt(x.stars)+'</b></div><div class="metric"><span>采样区间净增 Stars</span><b>'+(delta==null?'—':(delta>=0?'+':'')+fmt(delta))+'</b></div><div class="metric"><span>区间日均增量</span><b>'+(delta==null?'—':fmt(Math.round(delta/days)))+'</b></div><div class="metric"><span>快照数量</span><b>'+pts.length+'</b></div>';if(pts.length<2){chart.innerHTML='<p class="section-note">该项目目前只有 '+pts.length+' 个真实快照，至少需要两个日期才能绘制趋势。后续每日采样积累后会自动形成曲线。</p>'}else{var vals=pts.map(function(p){return p.stars}),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),range=Math.max(1,max-min),coords=pts.map(function(p){var startTime=new Date(first.date+'T00:00:00Z').getTime(),endTime=new Date(last.date+'T00:00:00Z').getTime(),span=Math.max(1,endTime-startTime),xx=40+((new Date(p.date+'T00:00:00Z').getTime()-startTime)/span)*640,yy=180-((p.stars-min)/range)*145;return xx.toFixed(1)+','+yy.toFixed(1)}).join(' ');chart.innerHTML='<div class="chart-wrap"><svg viewBox="0 0 720 220" role="img" aria-label="'+esc(x.fullName)+' 累计 stars 趋势"><line x1="40" y1="180" x2="680" y2="180" stroke="currentColor" opacity=".16"/><polyline points="'+coords+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(function(p){var startTime=new Date(first.date+'T00:00:00Z').getTime(),endTime=new Date(last.date+'T00:00:00Z').getTime(),span=Math.max(1,endTime-startTime),xx=40+((new Date(p.date+'T00:00:00Z').getTime()-startTime)/span)*640,yy=180-((p.stars-min)/range)*145;return '<circle cx="'+xx.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="3" fill="currentColor"/>'}).join('')+'<text x="40" y="205" class="chart-label">'+esc(first.date)+'</text><text x="680" y="205" text-anchor="end" class="chart-label">'+esc(last.date)+'</text><text x="40" y="18" class="chart-label">'+fmt(max)+' stars</text><text x="40" y="174" class="chart-label">'+fmt(min)+'</text></svg></div><p class="section-note">累计 stars · '+esc(first.date)+' 至 '+esc(last.date)+' · '+pts.length+' 个真实采样点</p>'}table.innerHTML='<section><div class="section-head"><h2>每日快照</h2></div><div class="chart-wrap"><table><thead><tr><th>UTC 日期</th><th>Stars</th><th>较上一采样点净变化</th><th>间隔天数</th><th>Forks</th></tr></thead><tbody>'+pts.map(function(p,i){var d=i?p.stars-pts[i-1].stars:null,gap=i?Math.round((new Date(p.date)-new Date(pts[i-1].date))/86400000):null;return '<tr><td>'+esc(p.date)+'</td><td>'+fmt(p.stars)+'</td><td>'+(d==null?'—':(d>=0?'+':'')+fmt(d))+'</td><td>'+(gap==null?'—':gap+' 天')+'</td><td>'+fmt(p.forks)+'</td></tr>'}).join('')+'</tbody></table></div></section>'}fetch('project-data.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){data=d.projects||[];fillOptions();render()}).catch(function(){chart.textContent='项目快照数据暂时不可用。'});search.addEventListener('input',function(){if(fillOptions())render()});select.addEventListener('change',render)})();</script>`;
 }
 
-// ---------- 输出 ----------
+// ---------- output ----------
 await mkdir(join(ROOT, 'dist/skills'), { recursive: true });
 await mkdir(join(ROOT, 'dist/papers'), { recursive: true });
-// P2：把历史快照与项目元数据合并为静态分析数据；不生成缺失日期、不写入个人状态。
+// P2: merge historical snapshots with project metadata into static analysis data; no missing dates generated, no personal state written.
 const projectMap = new Map();
 for (const day of history) {
   const records = [
@@ -1209,4 +1209,4 @@ await writeFile(join(ROOT, 'dist/data.json'), JSON.stringify(
   { generatedAt: now.toISOString(), date: today, fallback, todaySource, todayTop, historicalBoard, skillsTop, skillsCatalog, skillsSource, papersTop, papersCatalog, papersSource, papersNote, linuxdoBoard, catalogBoard: { top: catalogBoard.top, failed: catalogBoard.failed, blocked: catalogBoard.blocked, sourceCount: catalogBoard.sourceCount, okCount: catalogBoard.okCount, note: catalogBoard.note }, crossCheck, historyCount: history.length }, null, 2) + '\n');
 await writeFile(join(ROOT, 'dist/404.html'), page('404',
   '<p><a href="index.html">回到今日精选 →</a></p>', '', { mast: '页面不存在', nav: '' }));
-console.log(`dist 生成完成：index / archive / history / collection / compare / trends / project-data.json / skills / papers / RSS / data.json / 404（fallback=${fallback}，todaySource=${todaySource}，skills=${skillsTop.length} 条/${skillsSource}，papers=${papersTop.length} 条/${papersSource}，linuxdo=${linuxdoBoard.top.length} 条，catalog=${catalogBoard.top.length} 条/${catalogBoard.okCount}/${catalogBoard.sourceCount} 源，projects=${projectData.length}，history=${history.length} 条）`);
+console.log(`dist generated: index / archive / history / collection / compare / trends / project-data.json / skills / papers / RSS / data.json / 404 (fallback=${fallback}, todaySource=${todaySource}, skills=${skillsTop.length} items/${skillsSource}, papers=${papersTop.length} items/${papersSource}, linuxdo=${linuxdoBoard.top.length} items, catalog=${catalogBoard.top.length} items/${catalogBoard.okCount}/${catalogBoard.sourceCount} sources, projects=${projectData.length}, history=${history.length} entries)`);

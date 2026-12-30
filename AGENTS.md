@@ -1,337 +1,323 @@
 # AGENTS.md
 
-## 多 agent 共享锁协议（2026-12-23）
+## Multi-agent shared-lock protocol (2026-12-23)
 
-锁文件不在本 public 仓内：占位声明（谁正在改哪些文件）存私有记忆仓，本仓不放内部上下文。这是协作约定，不是操作系统级强制锁：不查锁的 agent 仍能覆盖文件。
+The lock file does not live in this public repository: placeholder declarations (who is currently changing which files) are stored in a private memory repository; this repository carries no internal context. This is a collaboration convention, not an operating-system-level enforced lock: an agent that does not check the lock can still overwrite files.
 
-1. 动手前先读锁文件；要改的文件已被占 → 停下通知占用方，不绕过、不抢跑。
-2. 未被占 → 先写占位再改文件，顺序不反。占位一行一个，格式 `agent: <名> | files: <文件，逗号分隔> | since: <时间> | task: <一句话>`；写到文件级不写整仓，不重叠可并行。
-3. 扩大改动范围先更新占位；发现与自己重叠的新占位，停下通知。
-4. 改完且提交/推送确认后，只清自己的占位；未落盘/未提交不得清锁。
-5. 提交信息加作者前缀 `[agent:<名>]`，标明出自哪个 agent。
-6. 占用方无响应：先通知并等待；确认已结束/崩溃后才清它的锁，并在私有记忆仓 handoff 记录中记明清锁原因，不静默夺锁。
+1. Read the lock file before starting; if a file you need to change is already claimed, stop and notify the holder — do not work around it or jump ahead.
+2. If unclaimed, write your placeholder first, then change files; never the reverse order. One placeholder per line, in the format `agent: <name> | files: <files, comma-separated> | since: <time> | task: <one sentence>`; claim at file level, not whole-repository level; non-overlapping claims may proceed in parallel.
+3. Update your placeholder before expanding your change scope; if a new placeholder overlapping yours appears, stop and notify.
+4. After changes are complete and the commit/push is confirmed, clear only your own placeholder; never clear a lock before the work is saved/committed.
+5. Prefix commit messages with the author tag `[agent:<name>]`, identifying which agent produced them.
+6. If a holder is unresponsive: notify and wait first; clear its lock only after confirming it has finished or crashed, and record the reason for clearing in the handoff record in the private memory repository — never silently seize a lock.
 
-## 复刻铁律（2026-12-23）
+## Replication iron rule (2026-12-23)
 
-绝对禁止机械复刻。任何复刻/借鉴先分析调研再改造：参考对象的结构
-（任务与数据语义）、理念（审美法则）、适配（可迁移与形态专属之分），
-结论写入私有记忆仓后才动手。借形必须有本站数据语义支撑；
-无数据支撑的状态装饰（未读点、借用标签词）禁止。参数对齐
-（颜色/圆角/尺寸）不等于践行理念，验收看核心任务是否更顺。
+Mechanical replication is absolutely prohibited. Any replication or borrowing is analyzed and researched first, then adapted: the reference's structure (task and data semantics), its philosophy (aesthetic principles), and its adaptation (what transfers vs. what is form-specific); conclusions are written into the private memory repository before any work begins. Borrowed form must be supported by this site's own data semantics; state decoration without data support (unread dots, borrowed label words) is prohibited. Parameter alignment (colors/radii/sizes) does not equal practicing the philosophy; acceptance judges whether the core task got smoother.
 
-## 全量交付强制验收合同 V2.1（2026-12-24，取代 V2.0/旧简版）
+## Full-delivery mandatory acceptance contract V2.0 (2026-12-24, supersedes the old short version)
 
-# 全量交付强制验收合同 V2.1
-## 五道硬门 · 深度优先 · 证据闭环 · 可见层改变 · 结果断言 · 不得虚报完成
+# Full-Delivery Mandatory Acceptance Contract V2.0
+## Five hard gates · depth first · evidence closed loop · no false completion claims
 
-### 一、最高执行原则
+### 1. Highest execution principle
 
-交付不是代码写完，不是模块创建，不是测试通过，也不是功能看起来已经实现。
+Delivery is not code written, not modules created, not tests passing, and not a feature that merely looks implemented.
 
-**交付完成 = 功能真实存在 + 界面真实接线 + 用户路径真实可走 + 证据真实可核验 + 原有功能未被破坏。**
+**Delivery complete = the feature truly exists + the interface is truly wired + the user path is truly walkable + the evidence is truly verifiable + existing functionality is unbroken.**
 
-所有交付必须按照本合同验收。
+All deliveries must be accepted against this contract.
 
-不接受：
-- 以代码存在代替功能可用。
-- 以模块创建代替模块接线。
-- 以测试通过代替界面可用。
-- 以模拟界面代替真实运行界面。
-- 以计划完成代替实际完成。
-- 以部分实现代替全量交付。
-- 以开发者主观判断代替客观证据。
+Not accepted:
+- Code existence in place of feature usability.
+- Module creation in place of module wiring.
+- Tests passing in place of interface usability.
+- A simulated interface in place of the real running interface.
+- A plan completed in place of actual completion.
+- Partial implementation in place of full delivery.
+- Developer subjective judgment in place of objective evidence.
 
-任何一项未通过验收，均不得标记为完成。
+Any item that fails acceptance must not be marked complete.
 
-### 二、交付前五道硬门
+### 2. The five hard gates before delivery
 
-五道门必须逐项通过，缺一不可。
+All five gates must pass item by item; none may be skipped.
 
-#### 第一门：入口验收
+#### Gate 1: entry acceptance
 
-每项功能必须具有用户可实际使用的界面入口。
+Every feature must have a user-operable interface entry.
 
-允许的入口：
-- 菜单项
-- 按钮
-- 工具栏
-- 快捷键
-- 命令入口
-- 其他明确、可操作的交互入口
+Allowed entries:
+- Menu item
+- Button
+- Toolbar
+- Keyboard shortcut
+- Command entry
+- Other explicit, operable interaction entries
 
-必须提供：
-1. 功能名称。
-2. 所属页面或模块。
-3. 入口所在位置。
-4. 用户如何触发。
-5. 触发后的实际结果。
+Must provide:
+1. Feature name.
+2. Page or module it belongs to.
+3. Entry location.
+4. How the user triggers it.
+5. The actual result after triggering.
 
-验收标准：
+Acceptance standard:
 
-用户能够找到入口，并通过入口启动对应功能。
+The user can find the entry and start the corresponding feature through it.
 
-只有代码、没有入口，判定未完成。
+Code only, no entry: judged incomplete.
 
-入口不可见、不可点击、无法触发，同样判定未完成。
+An entry that is invisible, unclickable, or untriggerable is likewise judged incomplete.
 
-#### 第二门：真实调用验收
+#### Gate 2: real-call acceptance
 
-每个新建模块必须被实际业务代码调用。
+Every newly built module must be called by real business code.
 
-必须提供：
-1. 模块名称。
-2. 文件路径。
-3. 调用方文件路径。
-4. 具体调用函数或方法。
-5. 调用位置及代码引用。
-6. 实际运行结果。
+Must provide:
+1. Module name.
+2. File path.
+3. Caller file path.
+4. The specific function or method called.
+5. Call location and code reference.
+6. Actual run result.
 
-必须建立模块调用引用表。
+A module call-reference table must be established.
 
-仅有 import、注册、声明或文件引用，不代表功能已经接线。
+Import, registration, declaration, or file reference alone does not mean the feature is wired.
 
-必须证明模块进入真实业务执行路径。
+The module must be proven to enter the real business execution path.
 
-零有效调用，判定未完成。
+Zero effective calls: judged incomplete.
 
-#### 第三门：完整用户路径验收
+#### Gate 3: complete user-path acceptance
 
-每项功能必须提供完整的端到端操作路径。
+Every feature must provide a complete end-to-end operation path.
 
-统一按照以下格式：
+Uniformly in this format:
 
-开始状态 → 打开页面 → 找到入口 → 执行操作 → 输入数据 → 提交操作 → 界面反馈 → 数据保存 → 退出程序 → 重新启动 → 数据恢复验证。
+Start state -> open page -> find entry -> perform operation -> enter data -> submit operation -> interface feedback -> data saved -> exit program -> restart program -> data recovery verification.
 
-必须说明：
-1. 用户从哪里开始。
-2. 打开什么页面。
-3. 点击哪个入口。
-4. 执行什么操作。
-5. 界面出现什么反馈。
-6. 数据写入什么文件、数据库或存储位置。
-7. 保存成功如何确认。
-8. 重启后如何重新读取。
-9. 数据是否保持一致。
-10. 失败时如何提示及恢复。
+Must explain:
+1. Where the user starts.
+2. Which page is opened.
+3. Which entry is clicked.
+4. What operation is performed.
+5. What feedback the interface shows.
+6. Which file, database, or storage location the data is written to.
+7. How successful saving is confirmed.
+8. How data is re-read after restart.
+9. Whether the data remains consistent.
+10. How failures prompt and recover.
 
-涉及持久化的功能，必须验证真实保存与重启恢复。
+Features involving persistence must verify real saving and restart recovery.
 
-涉及无持久化需求的功能，必须明确说明其数据生命周期及设计理由。
+Features with no persistence requirement must explicitly state their data lifecycle and design rationale.
 
-操作路径写不完整、无法实际走通、数据丢失或状态不一致，判定未完成。
+An operation path that cannot be written completely, cannot actually be walked, loses data, or has inconsistent state is judged incomplete.
 
-#### 第四门：真实证据验收
+#### Gate 4: real-evidence acceptance
 
-每项功能必须提供与实际运行状态对应的证据。
+Every feature must provide evidence corresponding to its actual running state.
 
-优先证据：
-- 真机运行截图。
-- 真实界面录屏。
-- UI Automation（UIA）控件树原文。
-- 实际操作日志。
-- 数据库或文件持久化验证结果。
-- 重启前后状态对照。
+Preferred evidence:
+- Real-device run screenshots.
+- Real-interface screen recordings.
+- UI Automation (UIA) control-tree originals.
+- Actual operation logs.
+- Database or file persistence verification results.
+- Before/after restart state comparisons.
 
-证据必须能够对应到具体功能、具体入口和具体操作结果。
+Evidence must correspond to a specific feature, a specific entry, and a specific operation result.
 
-禁止：
-- 使用设计稿冒充运行截图。
-- 使用模拟数据冒充真实数据。
-- 使用代码截图冒充功能证据。
-- 使用云端渲染结果冒充本地真机结果。
-- 使用无法对应实际操作的孤立截图。
+Prohibited:
+- Design mockups passed off as run screenshots.
+- Simulated data passed off as real data.
+- Code screenshots passed off as feature evidence.
+- Cloud rendering results passed off as local real-device results.
+- Isolated screenshots that cannot correspond to an actual operation.
 
-如果当前执行环境无法访问真机：
+If the current execution environment cannot access a real device:
 
-必须提交：
-1. 本地复验 Prompt。
-2. 完整复验步骤。
-3. 待验证功能清单。
-4. 预期界面及结果。
-5. 所需运行环境。
-6. 验收证据采集要求。
+Must submit:
+1. A local re-verification prompt.
+2. Complete re-verification steps.
+3. The list of features awaiting verification.
+4. Expected interface and results.
+5. Required runtime environment.
+6. Acceptance-evidence collection requirements.
 
-该项只能标记为「已接线待真机」。
+Such an item may only be marked "wired, awaiting real device".
 
-不得标记为「已完成」或「已验收」。
+It must not be marked "complete" or "accepted".
 
-#### 第五门：旧功能回归验收
+#### Gate 5: existing-feature regression acceptance
 
-新功能交付不得破坏旧功能。
+New-feature delivery must not break existing features.
 
-必须：
-1. 梳理本次改动影响范围。
-2. 检查相关旧功能。
-3. 执行原有功能的关键操作。
-4. 检查界面入口是否仍然正常。
-5. 检查数据读取、保存及兼容性。
-6. 检查异常处理。
-7. 记录测试结果。
+Must:
+1. Map the impact scope of this change.
+2. Check the related existing features.
+3. Execute the key operations of the original features.
+4. Check that interface entries still work.
+5. Check data reading, saving, and compatibility.
+6. Check exception handling.
+7. Record test results.
 
-自动化测试全绿只是回归门的辅助证据。
+All-green automated tests are only auxiliary evidence for the regression gate.
 
-测试全绿不等于五门全部通过。
+All-green tests do not equal all five gates passing.
 
-如果旧功能出现退化、入口失效、数据异常或兼容性问题，相关交付不得通过。
+If an existing feature regresses, an entry fails, data is anomalous, or compatibility problems appear, the corresponding delivery must not pass.
 
-### 三、执行顺序：深度优先，禁止广度冒充全量
+### 3. Execution order: depth first; breadth must not impersonate full delivery
 
-采用单项穿透式交付。
+Adopt single-item penetrating delivery.
 
-每次只推进一项功能。
+Advance only one feature at a time.
 
-必须按照以下顺序：
+In this order:
 
-1. 明确功能验收范围。
-2. 建立用户入口。
-3. 完成真实模块调用。
-4. 打通完整用户操作路径。
-5. 验证数据及状态。
-6. 获取真实界面证据。
-7. 完成旧功能回归。
-8. 五门全部通过后，才进入下一项。
+1. Define the feature acceptance scope.
+2. Establish the user entry.
+3. Complete the real module calls.
+4. Open the complete user operation path.
+5. Verify data and state.
+6. Obtain real-interface evidence.
+7. Complete existing-feature regression.
+8. Only after all five gates pass, move to the next item.
 
-**禁止同时铺开大量半成品，再将代码数量、文件数量或模块数量包装成完成进度。**
+**Laying out large amounts of half-finished work at once, then packaging code volume, file count, or module count as completion progress, is prohibited.**
 
-未完成当前项目的五门验收，不得将其转入完成清单。
+A current item that has not passed five-gate acceptance must not be moved into the completed list.
 
-### 四、范围管理：不得自行裁剪
+### 4. Scope management: no self-trimming
 
-开始执行前，必须建立完整功能清单。
+Before execution begins, a complete feature list must be established.
 
-每项功能必须有唯一编号，避免漏项、重复和偷换范围。
+Every feature must have a unique number, avoiding omissions, duplicates, and scope substitution.
 
-当任务范围超出当前时间、环境、资源或技术条件时：
+When the task scope exceeds current time, environment, resource, or technical conditions:
 
-必须先提交裁剪申请。
+A trimming request must be submitted first.
 
-裁剪申请至少包括：
-- 原始功能范围。
-- 当前无法完成的具体项目。
-- 无法完成的客观原因。
-- 对用户使用的影响。
-- 技术依赖及风险。
-- 建议保留的核心范围。
-- 建议延期或裁剪的范围。
+A trimming request includes at least:
+- The original feature scope.
+- The specific items currently impossible to complete.
+- The objective reasons they cannot be completed.
+- The impact on user use.
+- Technical dependencies and risks.
+- The recommended core scope to keep.
+- The recommended scope to defer or trim.
 
-由用户决定是否裁剪。
+The user decides whether to trim.
 
-未经用户明确批准，不得自行缩小交付范围。
+Without the user's explicit approval, the delivery scope must not be reduced unilaterally.
 
-**未经批准的删减、跳过、替代方案，不构成全量交付。**
+**Unapproved deletions, skips, or substitute solutions do not constitute full delivery.**
 
-### 五、固定三栏交付汇报
+### 5. Fixed three-column delivery report
 
-每次汇报必须采用以下结构。
+Every report must use this structure.
 
-未做栏必须放在首段，优先披露缺口。
+The not-done column must come first, disclosing gaps with priority.
 
-#### 第一栏：未做
+#### Column 1: not done
 
-列出：
-- 尚未实现的功能。
-- 尚未建立的入口。
-- 尚未接线的模块。
-- 操作路径未打通的项目。
-- 尚未完成的证据采集。
-- 未通过的回归项目。
-- 当前阻塞原因。
-- 下一步处理措施。
+List:
+- Features not yet implemented.
+- Entries not yet established.
+- Modules not yet wired.
+- Items whose operation paths are not yet open.
+- Evidence collection not yet completed.
+- Regression items not yet passed.
+- Current blocking reasons.
+- Next handling measures.
 
-不能隐瞒未做事项。
+Not-done items must not be concealed.
 
-#### 第二栏：已接线待真机
+#### Column 2: wired, awaiting real device
 
-列出：
-- 已有实际界面入口。
-- 已有真实代码调用。
-- 已完成云端可执行路径。
-- 尚未获得真机截图或 UIA 证据。
-- 本地复验 Prompt。
-- 待真机验证的具体内容。
+List:
+- Items with an actual interface entry.
+- Items with real code calls.
+- Items whose cloud-executable paths are complete.
+- Items still lacking real-device screenshots or UIA evidence.
+- The local re-verification prompt.
+- The specific content awaiting real-device verification.
 
-该栏不计入已验收完成数量。
+This column does not count toward the accepted-completion count.
 
-#### 第三栏：已接线且真机可见
+#### Column 3: wired and visible on a real device
 
-只有五道硬门全部通过的功能，才允许进入此栏。
+Only features that have passed all five hard gates may enter this column.
 
-每项附：
-- 功能编号。
-- 入口位置。
-- 调用引用。
-- 完整用户路径。
-- 数据保存及重启验证。
-- 真机证据。
-- 回归结果。
+Each item attaches:
+- Feature number.
+- Entry location.
+- Call references.
+- Complete user path.
+- Data saving and restart verification.
+- Real-device evidence.
+- Regression results.
 
-任何证据缺失，不得进入此栏。
+Any missing evidence bars entry into this column.
 
-### 六、状态定义与完成判定
+### 6. State definitions and completion judgment
 
-| 状态 | 定义 | 是否算完成 |
+| State | Definition | Counts as complete |
 |---|---|---|
-| 未做 | 尚未实现或尚未接线 | 否 |
-| 已接线待真机 | 云端实现和路径已验证，缺少真机证据 | 否 |
-| 已接线且真机可见 | 五道硬门全部通过 | 是 |
+| Not done | Not yet implemented or not yet wired | No |
+| Wired, awaiting real device | Cloud implementation and path verified; real-device evidence missing | No |
+| Wired and visible on a real device | All five hard gates passed | Yes |
 
-总完成率只按第三栏计算。
+The overall completion rate is calculated from column 3 only.
 
-不得将第二栏计入完成率。
+Column 2 must not be counted into the completion rate.
 
-不得以代码提交率、模块创建率、测试通过率代替交付完成率。
+Code commit rate, module creation rate, or test pass rate must not substitute for the delivery completion rate.
 
-### 七、标题与汇报纪律
+### 7. Title and reporting discipline
 
-标题必须如实反映实际交付状态。
+Titles must truthfully reflect the actual delivery state.
 
-只有同时满足以下条件，才允许使用「全量完成」：
+"Full completion" may be used only when all of the following hold:
 
-1. 原定范围全部覆盖。
-2. 未做栏为空。
-3. 已接线待真机栏为空。
-4. 所有功能均通过五道硬门。
-5. 没有未经批准的裁剪或遗漏。
+1. The original scope is fully covered.
+2. The not-done column is empty.
+3. The wired-awaiting-real-device column is empty.
+4. All features have passed the five hard gates.
+5. There is no unapproved trimming or omission.
 
-否则必须使用：
-- 阶段性交付。
-- 部分交付。
-- 待真机验收。
-- 未完成。
-- 存在阻塞项。
+Otherwise use:
+- Stage delivery.
+- Partial delivery.
+- Awaiting real-device acceptance.
+- Incomplete.
+- Blocked items exist.
 
-不得使用模糊措辞掩盖未完成状态。
+Vague wording must not mask an incomplete state.
 
-### 八、最终执行指令
+### 8. Final execution instruction
 
-从现在起，所有软件开发、模块补接线、功能扩展、界面改造及系统交付，默认执行本合同。
+From now on, all software development, module wiring completion, feature expansion, interface rework, and system delivery execute this contract by default.
 
-无需用户重复提醒。
+No repeated user reminders are needed.
 
-用户可以直接使用：
+The user may directly use:
 
-「按五道硬门交付，未过门报未完成。」
+"Deliver by the five hard gates; if a gate is not passed, report incomplete."
 
-收到该指令后：
-- 不降低验收标准。
-- 不擅自缩小任务范围。
-- 不以广度代替深度。
-- 不以测试代替真实界面。
-- 不以代码存在代替真实调用。
-- 不以云端结果冒充真机验收。
-- 不隐瞒未完成事项。
-- 不提前宣布完成。
+On receiving that instruction:
+- Do not lower the acceptance standard.
+- Do not trim the task scope unilaterally.
+- Do not substitute breadth for depth.
+- Do not substitute tests for the real interface.
+- Do not substitute code existence for real calls.
+- Do not substitute cloud results for real-device acceptance.
+- Do not conceal not-done items.
+- Do not declare completion early.
 
-**最终原则：宁可明确报告未完成，也不允许虚报完成。**
+**Final principle: better to explicitly report incomplete than to falsely report complete.**
 
-交付的唯一标准不是做了多少，而是有多少项真正通过验收。
-
-### 九、界面与结果硬条款（V2.1 新增）
-
-调研、spec 与全量执行后界面默认层未改、跳转失败却报成功，属于虚假交付。以下五条为硬条款，与五道硬门同级，任一不过判定未完成：
-
-1. **默认可见层必须改变**：界面类交付，默认可见层（拉起软件第一眼所见的布局、入口、层级）必须可辨地改变。只加快捷键、命令注册、状态行文字、隐藏面板，不算界面交付；默认骨架未动，判定未做。
-2. **spec/调研条款逐条映射**：每条 spec/调研条款必须给出「条款原文 → 改动代码位置 → 截图验收编号」映射。任一条无像素落点（界面上看不见对应改变），该条判定未做；写成纯判定函数加单测、界面绘制代码不调用，不构成条款执行。
-3. **结果断言**：每项功能验收必须断言实际结果（如跳转后落点文本包含目标标题、保存后重启读回同一数据），路径走通、命令分发、模块被调用不算通过。状态行与汇报只报实际结果，禁止报意图；禁止默认回退冒充成功（如锚点解析失败回退默认节仍报跳转成功）；失败必须具名。
-4. **真实数据形态验收**：合成样本必须按真实数据的锚点与结构形态造（如真实书目录条目锚点形态、真实文件结构）。规整合成样本通过，不算验收；真实形态未覆盖的，验收结论标注未覆盖并计入未做。
-5. **改前→改后对照清单**：界面与功能交付必须随附改前→改后对照清单，逐项对应截图编号。截图核不过，自动重做，不得汇报完成；无对照清单的交付不予验收。
+The sole standard of delivery is not how much was done, but how many items truly passed acceptance.

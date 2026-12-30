@@ -1,17 +1,17 @@
-// 源目录精选 — 零依赖（Node 20+ 内置 fetch）
+// Catalog picks — zero dependencies (Node 20+ built-in fetch)
 //
-// 源注册表唯一事实源在 liushu-plugin（plugins/rss/data/feeds.json），
-// 本模块生成时拉取 raw 注册表，不复制一份，避免双份漂移。
-// 子集：packs 含 top200 且 kind=article（视频/播客不进主 feed）。
-// 每源每日限量（AI/工程分类 2 条、其余 1 条），链接归一去重，
-// 总量封顶 30，逐篇条目并入本站 feed.xml 一条订阅。
-// 关键词两类筛选（config.json 的 catalog.boostKeywords / blockKeywords，
-// 改词表不改代码，逐步优化）：
-//   boost 命中 → 增权（排序优先，命中词写入条目标注便于调词）；
-//   block 命中 → 不显示，直接剔除。
-// 只带标题 + 摘要 + 回链，不搬全文（社区/微信转载类同此）。
-// 失败源具名进生成日志与栏目状态，不静默、不编造、不重试；
-// 403/429 具名跳过。注册表拉取失败时整栏具名降级，不拖垮主站。
+// The source registry's single source of truth lives in liushu-plugin (plugins/rss/data/feeds.json);
+// this module fetches the raw registry at generation time instead of copying it, avoiding dual-copy drift.
+// Subset: packs contains top200 and kind=article (video/podcasts stay out of the main feed).
+// Per-source daily cap (2 items for AI/engineering categories, 1 for the rest), links normalized and deduplicated,
+// total cap 30; per-article items merge into this site's feed.xml as one subscription.
+// Two keyword filters (config.json catalog.boostKeywords / blockKeywords;
+// edit the word lists, not the code, and refine gradually):
+//   boost hit -> weighted up (sorts first; the matched word is written into the item annotation for word-list tuning);
+//   block hit -> not shown, dropped outright.
+// Title + summary + backlink only, never full text (same for community/WeChat repost sources).
+// Failed sources are named in the generation log and the section status; never silent, never fabricated, no retries;
+// 403/429 are skipped by name. If the registry fetch fails, the whole section degrades by name without taking down the main site.
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; repository-of-the-day; daily static generation)', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml' };
 
@@ -22,8 +22,8 @@ const unesc = (s) => String(s ?? '')
   .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
   .replace(/&amp;/g, '&');
-// 先拆 CDATA、解实体再剥标签：顺序反了会把 <![CDATA[标题]]> 整段当标签
-// 删掉，或把 &lt;p&gt; 解成残留标签文本。
+// Unwrap CDATA and decode entities before stripping tags: reversing the order would treat a whole <![CDATA[title]]>
+// as a tag and delete it, or decode &lt;p&gt; into leftover tag text.
 const stripTags = (s) => clean(
   unesc(String(s ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'))
     .replace(/<[^>]+>/g, ' '),
@@ -40,7 +40,7 @@ export function normalizeCatalogLink(link) {
   } catch { return clean(link).toLowerCase(); }
 }
 
-// RSS <item> 与 Atom <entry> 通用解析：标题/链接/时间/摘要，摘要截断。
+// Shared RSS <item> / Atom <entry> parsing: title/link/time/summary, summary truncated.
 export function parseFeedItems(xml) {
   const blocks = String(xml ?? '').match(/<(?:item|entry)[\s>][\s\S]*?<\/(?:item|entry)>/g) ?? [];
   const out = [];
@@ -65,7 +65,7 @@ export function keywordHits(text, keywords) {
   return (keywords ?? []).filter((k) => k && t.includes(String(k).toLowerCase()));
 }
 
-// 纯函数筛选：block 剔除 → 时效过滤 → 每源限量 → 去重 → boost 增权排序 → 总量封顶。
+// Pure-function selection: block-drop -> freshness filter -> per-source cap -> dedupe -> boost-weighted sort -> total cap.
 // entries: [{ sourceTitle, category, items: [{title,link,summary,pubTs}] }]
 export function selectCatalogEntries(entries, cfg = {}, now = Date.now()) {
   const totalLimit = cfg.totalLimit ?? 30;
@@ -74,14 +74,14 @@ export function selectCatalogEntries(entries, cfg = {}, now = Date.now()) {
   const quotaDefault = cfg.perSourceQuota?.default ?? 1;
   const maxAgeMs = (cfg.maxAgeDays ?? 4) * 86_400_000;
   let blocked = 0;
-  const picked = new Map(); // 归一链接 -> 条目
+  const picked = new Map(); // normalized link -> item
   for (const e of entries) {
     const quota = weighted.has(e.category) ? quotaWeighted : quotaDefault;
     const candidates = [];
     for (const it of e.items) {
       const text = `${it.title} ${it.summary}`;
       if (keywordHits(text, cfg.blockKeywords).length) { blocked += 1; continue; }
-      if (it.pubTs != null && now - it.pubTs > maxAgeMs) continue; // 过期不进当日精选
+      if (it.pubTs != null && now - it.pubTs > maxAgeMs) continue; // expired items stay out of today's picks
       const boost = keywordHits(text, cfg.boostKeywords);
       candidates.push({
         ...it,
@@ -99,8 +99,8 @@ export function selectCatalogEntries(entries, cfg = {}, now = Date.now()) {
       if (!prev || c.score > prev.score) picked.set(key, { ...c, guid: key });
     }
   }
-  // boost 是增权不是过滤：命中条目占位封顶（默认 20/30），
-  // 其余名额按分类权重与时效填，避免非命中条目永远进不来。
+  // boost is a weight, not a filter: hit items get a capped share of slots (default 20/30),
+  // the rest fill by category weight and freshness, so non-hit items are not shut out forever.
   const boostLimit = cfg.boostLimit ?? 20;
   const sorted = [...picked.values()]
     .sort((a, b) => b.score - a.score || (b.pubTs ?? 0) - (a.pubTs ?? 0));
@@ -124,7 +124,7 @@ async function fetchText(url, fetchFn, timeoutMs) {
   } finally { clearTimeout(t); }
 }
 
-// 返回 { top, statuses, failed, blocked, note, sourceCount, okCount }
+// Returns { top, statuses, failed, blocked, note, sourceCount, okCount }
 export async function fetchCatalogBoard(config, fetchFn = fetch) {
   const cfg = config.catalog ?? {};
   if (cfg.enabled === false) {
@@ -135,14 +135,14 @@ export async function fetchCatalogBoard(config, fetchFn = fetch) {
   const reg = await fetchText(registryUrl, fetchFn, 20_000);
   if (!reg.ok) {
     const note = `源注册表拉取失败（${reg.note}），源目录精选已跳过，不编造。`;
-    console.warn(`源目录精选：${note}`);
+    console.warn(`catalog picks: ${note}`);
     return { top: [], statuses: [], failed: [{ title: '源注册表', note: reg.note }], blocked: 0, sourceCount: 0, okCount: 0, note };
   }
   let feeds;
   try { feeds = JSON.parse(reg.text).feeds ?? []; }
   catch {
     const note = '源注册表解析失败，源目录精选已跳过，不编造。';
-    console.warn(`源目录精选：${note}`);
+    console.warn(`catalog picks: ${note}`);
     return { top: [], statuses: [], failed: [{ title: '源注册表', note: '解析失败' }], blocked: 0, sourceCount: 0, okCount: 0, note };
   }
   const pack = cfg.pack ?? 'top200';
@@ -173,8 +173,8 @@ export async function fetchCatalogBoard(config, fetchFn = fetch) {
   const note = `源目录 ${pack} 文章源 ${sources.length} 个，可达 ${okCount} 个`
     + (failed.length ? `，失败 ${failed.length} 个具名跳过（${failed.slice(0, 8).map((s) => `${s.title}：${s.note}`).join('；')}${failed.length > 8 ? '；…' : ''}）` : '')
     + `；关键词屏蔽剔除 ${blocked} 条，入选 ${top.length} 条。`;
-  console.log(`源目录精选：${note}`);
-  for (const s of failed) console.log(`源目录精选失败源：${s.title}（${s.note}）`);
+  console.log(`catalog picks: ${note}`);
+  for (const s of failed) console.log(`catalog picks failed source: ${s.title} (${s.note})`);
   return { top, statuses: results.map((r) => ({ title: r.f.title, ok: r.ok, note: r.ok ? `已拉取 ${r.items.length} 条` : r.note })), failed, blocked, sourceCount: sources.length, okCount, note };
 }
 

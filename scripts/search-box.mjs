@@ -1,6 +1,6 @@
-// 全站搜索框（顶栏右侧）：主站 generate.mjs 与 Blog blog.mjs 共用，索引为站点根 search-index.json。
-// prefix：相对站点根的路径前缀（首页 ''、一级栏目 '../'、Blog 厂商页 '../../'）。
-// 结果条目结构：类型徽标 + 标题 + 摘要（sr-type / sr-title / sr-desc），选中项用 aria-selected 高亮。
+// Site-wide search box (right side of the top bar): shared by the main site (generate.mjs) and Blog (blog.mjs); index is search-index.json at the site root.
+// prefix: path prefix relative to the site root (home '', first-level section '../', Blog vendor page '../../').
+// Result item structure: type badge + title + summary (sr-type / sr-title / sr-desc); the selected item is highlighted with aria-selected.
 export function searchBoxHtml(prefix) {
   return `<div class="searchbox"><input type="search" id="global-search" placeholder="搜索全站 · ⌘K" aria-label="搜索全站" aria-keyshortcuts="Control+K Meta+K" autocomplete="off" aria-expanded="false" aria-controls="search-results"><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果" aria-live="polite" hidden></div></div>`
     + `<script>(function(){var inp=document.getElementById('global-search'),box=document.getElementById('search-results'),idx=null,loading=null,active=-1,hits=[];
@@ -21,7 +21,7 @@ inp.addEventListener('focus',function(){if(inp.value.trim())render()});
 })();</script>`;
 }
 
-// 顶栏横向滚动时把当前栏目居中（手机端导航超宽，默认停在最左会看不到高亮项）。
+// Center the current section when the top bar scrolls horizontally (on phones the nav is wider than the screen; resting at the far left would hide the highlighted item).
 export function centerActiveNavScript() {
   return `<script>(function(){var a=document.querySelector('.topnav a.active');if(!a)return;var n=a.parentNode;if(n.scrollWidth>n.clientWidth){var r=a.getBoundingClientRect(),nr=n.getBoundingClientRect();n.scrollLeft+=Math.round((r.left+r.width/2)-(nr.left+nr.width/2))}})();</script>`;
 }

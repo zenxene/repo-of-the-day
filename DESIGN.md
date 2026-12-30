@@ -1,103 +1,80 @@
-# DESIGN.md — repo-of-the-day 设计法则
+# DESIGN.md — repo-of-the-day design principles
 
-> 本站是每天打开扫读的阅读型站点：主体是今日仓库、Skills、Papers 与
-> Blog 标题本身。界面信息压到极少，层级靠大小、字重、明暗、位置建立；
-> 高频入口（顶栏真实栏目导航）触手可及，低频说明只在需要处出现。
-> 参考只传递审美，不照搬构图；本站有自己的面貌。
+> This site is a reading site opened daily for scanning: the subject is today's
+> repositories, Skills, Papers, and Blog headlines themselves. Interface
+> information is compressed to the minimum; hierarchy is built from size,
+> weight, lightness, and position. High-frequency entries (the top bar's real
+> section navigation) are within easy reach; low-frequency explanation appears
+> only where needed. References convey aesthetics only and never copy
+> composition; this site has its own face.
 
-## 主体与留白
+## Subject and whitespace
 
-- 大片连续空白：页边距 48px、节距 48px、块内距 24px（标尺见「排版系统」）。
-- 禁止导游式小字与装饰性副标（kicker、刊头副题、页脚说明段已删）；
-  必要标签保留：数据口径（今日精选/历史爆款的排序依据）、异常标记、
-  订阅入口——这些是判断依据，不是装饰。
-- 内容块以文字为主体，不用大图头图抢标题；媒体保留原色。
+- Large continuous blank areas: page margins 48px, section spacing 48px, block inner spacing 24px (scale in "Typography system").
+- Tour-guide small print and decorative subtitles are prohibited (kickers, masthead subtitles, and footer explanation paragraphs have been removed); necessary labels are kept: data basis (the ranking basis of Repository Of The Day / Historical Hits), anomalous flags, subscription entries — these are judgment basis, not decoration.
+- Content blocks take text as the subject; no large hero images compete with headlines; media keeps its original colors.
 
-## 四基色
+## Four base colors
 
-全局最多四个 UI 基色，灰阶计入，强调色占一个名额：
+At most four UI base colors globally, grayscale included, with the accent color occupying one slot:
 
-| 基色 | 值 | 用途 |
+| Base color | Value | Use |
 |---|---|---|
-| 墨 | `#141414` | 正文、来源块、选中填充 |
-| 纸 | `#f9f9f9` | 页面底、反色文字 |
-| 块 | `#efefef` | 内容块、控件底 |
-| 强调 | `#ff2d55` | 今日新增量（仅此一处语义） |
+| Ink | `#141414` | Body text, source blocks, selected fill |
+| Paper | `#f9f9f9` | Page background, reversed text |
+| Block | `#efefef` | Content blocks, control backgrounds |
+| Accent | `#ff2d55` | Stars gained today (this one semantic only) |
 
-弱色一律由墨/纸的透明度派生（如 `rgba(20,20,20,.55)`），不新增基色；
-hover 块色由块与墨 `color-mix` 派生。玻璃合成的过渡色不计。
+Muted colors are always derived from ink/paper opacity (e.g. `rgba(20,20,20,.55)`), never new base colors; hover block color is derived from block and ink via `color-mix`. Glass-composited transitional colors do not count.
 
-## 层次：零实线、圆角、玻璃
+## Layering: zero solid lines, radii, glass
 
-- 零实线：不用描边、分隔线、网格线、下划线指示器或仿线硬阴影
-  （模糊 <8px 的阴影即仿线）。模块靠留白、色块与柔和投影区分；
-  表格用块底+隔行墨色透明度，引用/注记用块底，链接不用下划线。
-- 选中与键盘焦点用填充/反色：顶栏、Tab、语言控件选中为墨底纸字；
-  `:focus-visible` 同样反色填充，不用描边框。
-- 圆角不超过 12px：块 12，控件/导航项 8。按钮、导航、弹窗的组件默认值逐项检查，不留 999px pill。
-- 玻璃稀少：全站只有顶栏一处毛玻璃（高频导航区），覆盖远低于视口 10%；
-  主体保持不透明。`prefers-reduced-transparency` 时顶栏转实底。
+- Zero solid lines: no strokes, divider lines, grid lines, underline indicators, or line-imitating hard shadows (a shadow with blur < 8px counts as line imitation). Modules are distinguished by whitespace, color blocks, and soft shadows; tables use block backgrounds plus alternating-row ink opacity, quotes/notes use block backgrounds, links use no underline.
+- Selection and keyboard focus use fill/reversal: top bar, tabs, and language controls select as ink background with paper text; `:focus-visible` likewise uses reversed fill, never a stroke outline.
+- Corner radius never exceeds 12px: blocks 12, controls/navigation items 8. Component defaults for buttons, navigation, and dialogs are checked item by item; no 999px pills remain.
+- Glass is rare: the whole site has exactly one frosted-glass area, the top bar (the high-frequency navigation zone), covering far less than 10% of the viewport; the body stays opaque. Under `prefers-reduced-transparency`, the top bar turns solid.
 
-## 回应：阅读节奏
+## Response: reading rhythm
 
-静止时极度安静，交互时处处有回应。阅读型节奏偏舒展：
+Extremely quiet at rest, responsive everywhere on interaction. The reading rhythm leans spacious:
 
-- 页面进退交叉淡入 180ms；语言/Tab 切换淡入淡出零位移。
-- 悬停：块上移 2px + 底色微深，220ms，位移轻弹一次
-  （`cubic-bezier(.2,.8,.25,1.12)`）；按下缩放 .98 立即响应；
-  焦点反色填充。输入与光标不等待动画。
-- `prefers-reduced-motion: reduce` 时全部过渡与动画关闭，
-  状态反馈（选中/焦点填充）保留可辨识。
+- Page enter/exit cross-fade 180ms; language/tab switching fades in and out with zero displacement.
+- Hover: block rises 2px + background deepens slightly, 220ms, displacement springs once (`cubic-bezier(.2,.8,.25,1.12)`); press scales to .98 with immediate response; focus uses reversed fill. Input and cursor never wait for animation.
+- Under `prefers-reduced-motion: reduce`, all transitions and animations turn off; state feedback (selection/focus fill) remains distinguishable.
 
-## 双语与内容结构
+## Bilingual and content structure
 
-- 双语单栏流式：中文段落后跟英文小一号弱色段落；禁止表格对照与段落方框。
-- 原文结构保留：表格、列表、代码、引用、图片图注按原文块渲染。
-- Blog 与首页同一设计语言，禁止全站风格割裂。
+- Bilingual single-column flow: each Chinese paragraph is followed by a smaller, muted English paragraph; table-style comparison and paragraph boxes are prohibited.
+- Original structure is preserved: tables, lists, code, quotes, and image captions render as original blocks.
+- Blog shares the home page's design language; site-wide style fragmentation is prohibited.
 
-## 检查
+## Checking
 
-推送前运行 `node scripts/check-design.mjs`：扫描生成脚本与 `dist/` 页面，
-报告基色超限（四基色外 hex）、实线（border/outline 非 0）、下划线、
-圆角 >12px、渐变、仿线硬阴影、装饰符号、过渡超时长/过弹、
-reduced-motion 缺失。检查器只报告，不改站点。
+Before pushing, run `node scripts/check-design.mjs`: it scans the generator scripts and `dist/` pages and reports base-color overruns (hex outside the four base colors), solid lines (non-zero border/outline), underlines, corner radius > 12px, gradients, line-imitating hard shadows, decorative symbols, over-long/over-sprung transitions, and missing reduced-motion handling. The checker only reports; it never modifies the site.
 
-## 排版系统（2026-12-23 调研定版）
+## Typography system (researched and finalized 2026-12-23)
 
-依据：Material 3 字阶与 4dp 基线、Apple HIG 字阶（大标题 34/41、正文
-17/22、最小 11）、W3C CLREQ（中文行距为字号 50%–100%，即行高
-1.5–2 倍；横排行长不超 48 字）、WCAG 2.2（行长 CJK 约 40 字、行高
-至少 1.5 倍才不丢内容）。调研记录：`.agents/docs/typography-research-20261223.md`。
+Basis: Material 3 type scale and 4dp baseline, Apple HIG type scale (large title 34/41, body 17/22, minimum 11), W3C CLREQ (Chinese line spacing is 50%-100% of font size, i.e. line height 1.5-2x; horizontal line length at most 48 characters), WCAG 2.2 (CJK line length about 40 characters; line height at least 1.5x to avoid losing content). Research record: `.agents/docs/typography-research-20261223.md`.
 
-- 间距标尺只用九档：4/8/12/16/24/32/48/64/96px（`--sp1`–`--sp9`）。
-  禁止 14/18/22/56/72 等标尺外值；内联 style 同样受此约束。
-- 字阶（字号/行高，行高全落 4px 基线）：页题 36/44、节题 24/32、
-  卡题 20/28、正文 16/28、次文 14/24、元信息 13/20、标注 12/20；
-  Blog 长文 17/32。标题字距 -0.01 至 -0.02em，正文不加字距。
-- 亲密性：标题与所属说明距 8–12，说明与内容距 24，节与节距 48，
-  页题上距 48；标题上距远大于下距，标题属于其下内容。
-- 行长：口径说明与长文限宽 40em（中文约 40 字），不横贯全栏。
-- 导航可点区高 44px（Apple 最小触控），移动端 36px。
+- The spacing scale uses only nine steps: 4/8/12/16/24/32/48/64/96px (`--sp1`-`--sp9`). Off-scale values such as 14/18/22/56/72 are prohibited; inline styles are bound by the same constraint.
+- Type scale (font size/line height, line heights all on the 4px baseline): page title 36/44, section title 24/32, card title 20/28, body 16/28, secondary text 14/24, metadata 13/20, annotation 12/20; Blog long-form 17/32. Title letter-spacing -0.01 to -0.02em; body text has no letter-spacing.
+- Proximity: title to its description 8-12, description to content 24, section to section 48, page-title top spacing 48; a title's top spacing is far larger than its bottom spacing — the title belongs to the content below it.
+- Line length: basis explanations and long-form text are capped at 40em wide (about 40 Chinese characters) and never span the full column.
+- Navigation tap targets are 44px high (Apple minimum touch target), 36px on mobile.
 
-## 复刻方法（2026-12-23 铁律）
+## Replication method (2026-12-23 iron rule)
 
-禁止机械复刻。先分析参考的结构（任务/数据语义）、理念（审美法则）、
-适配（可迁移 vs 形态专属），再改造；分析记录在 `.agents/docs/`。
-本站适配结论：借理念不借形——无订阅/未读数据故无来源头像行与未读点，
-桌面扫读故无底部标签栏，栏目用真实名称，榜单用排版行不用卡片墙。
+Mechanical replication is prohibited. First analyze the reference's structure (task/data semantics), philosophy (aesthetic principles), and adaptation (transferable vs. form-specific), then adapt; analysis records live in `.agents/docs/`. This site's adaptation conclusion: borrow the philosophy, not the form — with no subscription/unread data there is no source-avatar row and no unread dots; desktop scanning means no bottom tab bar; sections use their real names; boards use typographic rows, not card walls.
 
-## 诊断重构（2026-12-23）
+## Diagnostic restructuring (2026-12-23)
 
-- P0：首页先总览条（各栏目计数与锚点），顺序今日精选→Skills→Papers→Blog→历史爆款；卡片同高、摘要三行截断、元信息沉底；外部文本渲染前清洗 CDATA 残留（`]]>`/` <![CDATA[`），解析层同样清洗。
-- P1：顶栏全局搜索（静态 `search-index.json`，覆盖今日/Skills/Papers/Blog/历史/往期）；Skills 页文本+语言+topic 筛选与评分/stars/今日增量排序；各栏目独立浏览页（新增 `history.html`），首页节头直达。
-- 适配：不引入框架与后端，搜索/筛选为渐进增强，禁用 JS 时榜单内容完整。
-- P2：My Collection 为本地私有阅读状态（收藏/稍后/已读），不生成未读点、不上传状态；项目对比最多四个仓库；Trends & Archive 只绘制 history.json 中真实 stars/forks 快照，不插值、不外推。个人状态与公共趋势数据分离，图表由原生 SVG 渐进增强。
+- P0: the home page opens with an overview strip (per-section counts and anchors), in the order Repository Of The Day -> Skills -> Papers -> Blog -> Historical Hits; cards equal height, summaries truncated to three lines, metadata sunk to the bottom; external text is cleaned of CDATA residue (`]]>` / ` <![CDATA[`) before rendering, and the parsing layer cleans the same way.
+- P1: top-bar global search (static `search-index.json`, covering Today/Skills/Papers/Blog/History/past issues); Skills page filtering by text + language + topic and sorting by score/stars/today's increment; independent browse pages per section (new `history.html`), with home-page section headers linking straight through.
+- Adaptation: no framework or backend is introduced; search/filtering is progressive enhancement, and board content is complete with JS disabled.
+- P2: My Collection is local private reading state (collected / read later / read), generating no unread dots and uploading no state; project comparison covers at most four repositories; Trends & Archive draw only the real stars/forks snapshots in history.json, with no interpolation and no extrapolation. Personal state and public trend data are separated; charts are progressively enhanced with native SVG.
 
-- 目录口径（P1）：Skills/Papers 100 条候选目录只作浏览，首页与 RSS 仍按每日前十/前五发布；history 只保留当日目录，旧日目录滚动删除防膨胀。
+- Catalog basis (P1): the 100-entry Skills/Papers candidate catalogs are for browsing only; the home page and RSS still publish by daily top ten / top five; history keeps only the current day's catalog, with older catalogs rolled off to prevent bloat.
 
-## UI/UX 修复（2026-12-23）
+## UI/UX fixes (2026-12-23)
 
-顶栏单行（站名|导航|搜索，移动端导航横滚）；总览条不与导航重复；
-卡片自然高度不强制等高；隐藏操作不占位（悬浮显形，触屏常驻）；
-筛选控件收拢为下拉，不铺按钮墙；口径长文折叠，主体先行。
-核查记录：`.agents/docs/uiux-repair-20261223.md`。
+Top bar on a single line (site name | navigation | search; navigation scrolls horizontally on mobile); the overview strip does not duplicate the navigation; cards take natural height rather than forced equal height; hidden actions occupy no space (revealed on hover, persistent on touch); filter controls collapse into dropdowns instead of a wall of buttons; long basis text folds away, subject first. Audit record: `.agents/docs/uiux-repair-20261223.md`.

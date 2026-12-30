@@ -1,28 +1,28 @@
-// Blog 双语对照（多厂商）— 零依赖（Node 20+ 内置 fetch/fs）
+// Blog bilingual side-by-side (multi-vendor) — zero dependencies (Node 20+ built-in fetch/fs)
 //
-// 厂商 Tab：Claude（默认）/ ChatGPT / DeepSeek / DeepMind / Qwen + 更多（待接入列表）。
-// 数据源（均为真实官方源，2026-12-10 实测）：
-// - Claude：anthropic.com 无官方 RSS，解析 Next.js RSC payload 列表 + 文章页正文。
-// - ChatGPT：OpenAI 官方 RSS https://openai.com/news/rss.xml（仅标题/摘要）+ 文章页正文。
-// - DeepSeek：deepseek.com/news 列表链接 + 英文版文章页正文（/en/news/<slug>/）。
-// - DeepMind：官方 RSS https://deepmind.google/blog/rss.xml（仅标题）+ 文章页正文。
-// - Qwen：官方 RSS https://qwen.ai/research/rss 有英文版与中文版（?language=zh-CN），
-//   但文章页为 JS 渲染、正文抓不到；只做标题+摘要双语对照并明确标注「摘要对照」，不编造正文。
-// - 更多：Meta AI / Kimi / xAI / Mistral / Cohere 仅列官方链接与待接入状态，无内容不假装有。
+// Vendor tabs: Claude (default) / ChatGPT / DeepSeek / DeepMind / Qwen + More (not-yet-integrated list).
+// Sources (all real official sources, verified 2026-12-10):
+// - Claude: anthropic.com has no official RSS; parse the Next.js RSC payload list + article-page body.
+// - ChatGPT: OpenAI official RSS https://openai.com/news/rss.xml (title/summary only) + article-page body.
+// - DeepSeek: deepseek.com/news list links + English article-page body (/en/news/<slug>/).
+// - DeepMind: official RSS https://deepmind.google/blog/rss.xml (titles only) + article-page body.
+// - Qwen: official RSS https://qwen.ai/research/rss has English and Chinese editions (?language=zh-CN),
+//   but article pages are JS-rendered and the body cannot be fetched; title+summary bilingual comparison only, explicitly labeled as summary comparison, no fabricated body.
+// - More: Meta AI / Kimi / xAI / Mistral / Cohere list only official links and not-yet-integrated status; no content, no pretending otherwise.
 //
-// 缓存：data/blog/<vendor>/<slug>.json（原文+元数据+译文，段落对齐、只翻一次、
-// 原文微调按段落哈希复用译文）。旧版 Claude 缓存 data/blog/<slug>.json 仍可读作迁移兜底。
-// 翻译：OpenAI 兼容接口 env LLM_API_KEY / LLM_BASE_URL / LLM_MODEL。
-// 无 LLM_API_KEY 时的降级（workflow v3 小时级启用可先不配 key）：
-//   抓取/发布照常每小时进行；新文章以原文发布并标「待翻译」（文章页默认 EN），
-//   首页卡片标题/摘要回退英文原文；已缓存译文与 Qwen 官方中文摘要不受影响；
-//   摘要本身为官方摘要或正文首段抽取（deriveSummary），不依赖 LLM，不编造中文摘要。
-//   之后补配 key，下一轮运行自动补翻 pending 文章（译文按段落哈希缓存，只翻一次）。
-// 页面：dist/blog/index.html（默认 Claude）+ dist/blog/<vendor>/index.html（顶部厂商 Tab，全宽列表）
-//       + dist/blog/<vendor>/<slug>.html（与首页同设计语言，单栏流式排版，中/双语/EN 切换）+ dist/blog/more/index.html
-//       + 旧 Claude 文章 URL dist/blog/<slug>.html 重定向页兼容。
-// RSS：dist/blog.xml 汇总全部厂商 + dist/blog/<vendor>/feed.xml 每厂商一条。
-// 版权：非官方学习用途翻译，页面显著标注原文链接；原文版权归各厂商所有。
+// Cache: data/blog/<vendor>/<slug>.json (original + metadata + translation, paragraph-aligned, translated once;
+// minor original edits reuse translations by paragraph hash). Legacy Claude cache data/blog/<slug>.json stays readable as a migration fallback.
+// Translation: OpenAI-compatible API via env LLM_API_KEY / LLM_BASE_URL / LLM_MODEL.
+// Degradation without LLM_API_KEY (workflow v3 hourly enablement can start without a key):
+//   fetching/publishing still run hourly; new articles publish in the original, marked pending translation (article page defaults to EN),
+//   home-card titles/summaries fall back to the English original; cached translations and Qwen official Chinese summaries are unaffected;
+//   the summary itself is the official summary or an extracted first body paragraph (deriveSummary), independent of the LLM; no fabricated Chinese summary.
+//   Once a key is added, the next run back-translates pending articles automatically (translations cached by paragraph hash, translated once).
+// Pages: dist/blog/index.html (Claude by default) + dist/blog/<vendor>/index.html (vendor tabs on top, full-width list)
+//       + dist/blog/<vendor>/<slug>.html (same design language as home, single-column flowing layout, ZH/bilingual/EN switch) + dist/blog/more/index.html
+//       + legacy Claude article URL dist/blog/<slug>.html redirect pages for compatibility.
+// RSS: dist/blog.xml aggregates all vendors + dist/blog/<vendor>/feed.xml one per vendor.
+// Copyright: unofficial translation for learning; pages prominently link the original; copyright belongs to each vendor.
 
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -52,7 +52,7 @@ async function fetchText(url) {
   return res.text();
 }
 
-// ---------- 厂商定义 ----------
+// ---------- vendor definitions ----------
 export const VENDORS = [
   { id: 'claude', label: 'Claude', org: 'Anthropic', home: 'https://www.anthropic.com/engineering', note: 'engineering / research 文章，段落级中英对照。Anthropic 无官方 RSS，这里自动监控、翻译、沉淀。' },
   { id: 'chatgpt', label: 'ChatGPT', org: 'OpenAI', home: 'https://openai.com/news', note: 'OpenAI 官方 RSS 监控 + 文章页正文抓取，段落级中英对照。' },
@@ -69,7 +69,7 @@ export const MORE_VENDORS = [
 ];
 const vendorById = (id) => VENDORS.find((v) => v.id === id);
 
-// ---------- 通用 RSS 解析 ----------
+// ---------- generic RSS parsing ----------
 function parseRss(xml) {
   const items = [];
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
@@ -97,20 +97,20 @@ const slugFromUrl = (url) => {
   } catch { return slugify(url); }
 };
 
-// ---------- Claude（Anthropic RSC）列表 ----------
+// ---------- Claude (Anthropic RSC) list ----------
 function parseRscArticles(html) {
   const chunks = html.match(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g) ?? [];
   let text = '';
   for (const c of chunks) {
     const m = c.match(/push\(\[1,("(?:[^"\\]|\\.)*")\]\)/);
     if (!m) continue;
-    try { text += JSON.parse(m[1]) + '\n'; } catch { /* 单块损坏不影响其余 */ }
+    try { text += JSON.parse(m[1]) + '\n'; } catch { /* one damaged chunk does not affect the rest */ }
   }
   const pat = /"title":"((?:[^"\\]|\\.)*)","slug":\{"current":"([^"]+)"\},"articleType":"([^"]+)","publishedOn":"([^"]+)"(?:,"category":"([^"]*)")?/g;
   const bySlug = new Map();
   for (const m of text.matchAll(pat)) {
     let title = m[1];
-    try { title = JSON.parse(`"${m[1]}"`); } catch { /* 保留原文 */ }
+    try { title = JSON.parse(`"${m[1]}"`); } catch { /* keep the original */ }
     if (!bySlug.has(m[2])) bySlug.set(m[2], { title, slug: m[2], articleType: m[3], publishedOn: m[4], category: m[5] ?? null });
   }
   return [...bySlug.values()];
@@ -136,8 +136,8 @@ async function fetchClaudeList(blogCfg, perVendor) {
     try {
       const html = await fetchText(`https://www.anthropic.com${def.path}`);
       articles = parseRscArticles(html).filter(def.keep);
-      if (!articles.length) { articles = parseClaudeLinkArticles(html); console.warn(`blog[claude]: ${source} RSC 解析为空，降级链接提取 ${articles.length} 条`); }
-    } catch (e) { console.warn(`blog[claude]: ${source} 列表抓取失败：${e.message}`); continue; }
+      if (!articles.length) { articles = parseClaudeLinkArticles(html); console.warn(`blog[claude]: ${source} RSC parsed empty, fell back to link extraction, ${articles.length} items`); }
+    } catch (e) { console.warn(`blog[claude]: ${source} list fetch failed: ${e.message}`); continue; }
     articles.sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? ''));
     for (const a of articles.slice(0, blogCfg.perSource ?? 5)) {
       const prev = merged.get(a.slug);
@@ -148,7 +148,7 @@ async function fetchClaudeList(blogCfg, perVendor) {
   return [...merged.values()].sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? '')).slice(0, Math.max(perVendor, 10));
 }
 
-// ---------- 各厂商列表 ----------
+// ---------- per-vendor lists ----------
 async function fetchVendorList(vendor, blogCfg, perVendor) {
   if (vendor.id === 'claude') return fetchClaudeList(blogCfg, perVendor);
   if (vendor.id === 'chatgpt') {
@@ -162,7 +162,7 @@ async function fetchVendorList(vendor, blogCfg, perVendor) {
   if (vendor.id === 'deepseek') {
     const html = await fetchText('https://www.deepseek.com/news/');
     const slugs = [...new Set([...html.matchAll(/href="\/news\/([a-z0-9][a-z0-9-]*)\/"/g)].map((m) => m[1]))];
-    // 列表页顺序即新到旧（实测首条为最新发布）；标题/日期在文章页补齐
+    // List-page order is newest to oldest (verified: first item is the latest); title/date are filled in from the article page
     return slugs.slice(0, perVendor).map((slug) => ({
       slug, title: slug.replace(/-/g, ' '), publishedOn: null, category: 'News',
       articleType: 'news', sources: ['news'], url: `https://www.deepseek.com/en/news/${slug}/`,
@@ -186,9 +186,9 @@ async function fetchVendorList(vendor, blogCfg, perVendor) {
   return [];
 }
 
-// ---------- 正文提取（通用） ----------
-// 结构化正文提取：保留原文的块级结构（段落/标题/列表/表格/引用/代码/图片），
-// 不把表格单元格、列表项拆成散段。缓存 block 结构：
+// ---------- body extraction (generic) ----------
+// Structured body extraction: preserve the original block structure (paragraphs/headings/lists/tables/quotes/code/images);
+// do not split table cells or list items into loose paragraphs. Cached block structure:
 // {type:'p'|'h2'|'h3'|'h4'|'quote', text, zh} / {type:'list', ordered, items:[{text,zh}]}
 // {type:'table', rows:[[{text,zh,header}]]} / {type:'code', text} / {type:'image', src, alt, caption, captionZh}
 const VOID_TAGS = new Set(['br','img','hr','input','meta','link','source','wbr','col']);
@@ -210,7 +210,7 @@ function parseHtml(html) {
     if (!open) continue;
     const tag = open[1].toLowerCase();
     if (['script', 'style', 'noscript', 'svg', 'iframe', 'form', 'button', 'select', 'textarea'].includes(tag)) {
-      // 跳过其内容：压入哨兵，闭合时弹出（内容节点挂在哨兵下，后续遍历忽略）
+      // Skip its content: push a sentinel, pop on close (content nodes hang under the sentinel; later traversal ignores them)
       const node = { tag: '#skip', attrs: {}, children: [], closeTag: tag };
       stack[stack.length - 1].children.push(node);
       if (!open[3]) stack.push(node);
@@ -250,7 +250,7 @@ function blocksFromNode(root, baseUrl) {
         const text = inlineText(child);
         if (text) blocks.push({ type: t, text, zh: null });
       } else if (t === 'p') {
-        // p 内若含 img 且文字很少，按图片处理
+        // A p containing an img with very little text is treated as an image
         const img = findAll(child, ['img'])[0];
         const text = inlineText(child);
         if (img?.attrs.src && text.length < 20) {
@@ -261,7 +261,7 @@ function blocksFromNode(root, baseUrl) {
           .map((li) => ({ text: inlineText(li), zh: null })).filter((i) => i.text);
         if (items.length) blocks.push({ type: 'list', ordered: t === 'ol', items });
       } else if (t === 'table' || child.attrs.role === 'table' || child.attrs['data-type'] === 'table') {
-        // 真 <table> 与 ARIA 表格（Anthropic 用 div role=table/row/cell/columnheader）统一还原
+        // Real <table> and ARIA tables (Anthropic uses div role=table/row/cell/columnheader) are restored uniformly
         const rowNodes = t === 'table' ? findAll(child, ['tr'])
           : findAll(child, ['div']).filter((d) => d.attrs.role === 'row');
         const rows = rowNodes.map((tr) =>
@@ -324,7 +324,7 @@ function extractBlocks(html, baseUrl = '') {
   }
   return blocks;
 }
-// 可翻译单元：段落/标题/引用 text、列表项、表格单元格、图注。code 与图片本身不译。
+// Translatable units: paragraph/heading/quote text, list items, table cells, captions. Code and images themselves are not translated.
 function translatableUnits(blocks) {
   const units = [];
   for (const b of blocks) {
@@ -336,9 +336,9 @@ function translatableUnits(blocks) {
   return units.filter((u) => u.text);
 }
 const MONTHS = { january: '01', february: '02', march: '03', april: '04', may: '05', june: '06', july: '07', august: '08', september: '09', october: '10', november: '11', december: '12' };
-// 站点级模板摘要（非文章摘要）：anthropic.com 部分文章的 meta description 是公司介绍，
-// 直接采用会让列表/文章页摘要与正文无关（如 harness-design 一文）。识别后置空，
-// 由 syncArticle 从正文首段派生。
+// Site-level template summary (not an article summary): some anthropic.com articles carry a company-intro meta description;
+// using it directly would disconnect list/article summaries from the body (e.g. the harness-design piece). Detected and blanked,
+// then syncArticle derives one from the first body paragraph.
 const BOILERPLATE_SUMMARIES = [
   /^Anthropic is an AI safety and research company/i,
 ];
@@ -367,7 +367,7 @@ function extractMeta(html, fallback) {
   return { title, summary, publishedOn: date };
 }
 
-// ---------- 翻译（OpenAI 兼容，段落对齐，缓存只翻一次） ----------
+// ---------- translation (OpenAI-compatible, paragraph-aligned, cached, translated once) ----------
 async function translateBatch(texts, blogCfg) {
   const key = process.env.LLM_API_KEY;
   if (!key) return null;
@@ -390,7 +390,7 @@ async function translateBatch(texts, blogCfg) {
   const content = data.choices?.[0]?.message?.content ?? '';
   const jsonText = content.match(/\[[\s\S]*\]/)?.[0];
   const arr = jsonText ? JSON.parse(jsonText) : null;
-  if (!Array.isArray(arr) || arr.length !== texts.length) throw new Error(`译文段落数不匹配：期望 ${texts.length}，得到 ${Array.isArray(arr) ? arr.length : '非数组'}`);
+  if (!Array.isArray(arr) || arr.length !== texts.length) throw new Error(`translation paragraph count mismatch: expected ${texts.length}, got ${Array.isArray(arr) ? arr.length : 'non-array'}`);
   return arr.map(String);
 }
 async function translateArticle(article, blogCfg) {
@@ -406,14 +406,14 @@ async function translateArticle(article, blogCfg) {
       if (!zh) break;
       idx.forEach((bi, k) => { units[bi].zh = zh[k]; });
       changed = true;
-    } catch (e) { console.warn(`blog[${article.vendor}]: ${article.slug} 翻译批次失败（保留 pending）：${e.message}`); break; }
+    } catch (e) { console.warn(`blog[${article.vendor}]: ${article.slug} translation batch failed (kept pending): ${e.message}`); break; }
   }
   if (!article.titleZh || !article.summaryZh) {
     try {
       const [t, s] = await translateBatch([article.title, article.summary || article.title], blogCfg);
       article.titleZh = t; if (article.summary) article.summaryZh = s;
       changed = true;
-    } catch (e) { console.warn(`blog[${article.vendor}]: ${article.slug} 标题翻译失败：${e.message}`); }
+    } catch (e) { console.warn(`blog[${article.vendor}]: ${article.slug} title translation failed: ${e.message}`); }
   }
   if (changed) { article.translator = `machine:${process.env.LLM_MODEL || blogCfg.model || 'gpt-4o-mini'}`; article.translatedAt = new Date().toISOString(); }
   return changed;
@@ -432,10 +432,10 @@ function refreshStatus(article) {
   article.totalBlocks = translatable.length;
 }
 
-// ---------- 缓存读写（按厂商分目录，Claude 旧路径兜底） ----------
+// ---------- cache read/write (per-vendor directories, legacy Claude path fallback) ----------
 const cachePath = (vendor, slug) => join(ROOT, 'data/blog', vendor, `${slug}.json`);
 async function loadCached(vendor, slug) {
-  try { return JSON.parse(await readFile(cachePath(vendor, slug), 'utf8')); } catch { /* 继续兜底 */ }
+  try { return JSON.parse(await readFile(cachePath(vendor, slug), 'utf8')); } catch { /* continue to fallback */ }
   if (vendor === 'claude') {
     try { return JSON.parse(await readFile(join(ROOT, 'data/blog', `${slug}.json`), 'utf8')); } catch { return null; }
   }
@@ -446,7 +446,7 @@ async function loadVendorCached(vendor) {
     const files = (await readdir(join(ROOT, 'data/blog', vendor))).filter((f) => f.endsWith('.json'));
     const out = [];
     for (const f of files) {
-      try { const a = JSON.parse(await readFile(join(ROOT, 'data/blog', vendor, f), 'utf8')); a.vendor = vendor; out.push(a); } catch { /* 跳过坏文件 */ }
+      try { const a = JSON.parse(await readFile(join(ROOT, 'data/blog', vendor, f), 'utf8')); a.vendor = vendor; out.push(a); } catch { /* skip bad files */ }
     }
     return out.sort((a, b) => (b.publishedOn ?? '').localeCompare(a.publishedOn ?? ''));
   } catch { return []; }
@@ -458,14 +458,14 @@ async function syncArticle(vendor, meta, blogCfg) {
   try {
     let blocks, m;
     if (meta.summaryOnly) {
-      // Qwen：正文 JS 渲染抓不到，只做官方中英摘要对照，不编造正文
+      // Qwen: body is JS-rendered and unfetchable; official Chinese/English summary comparison only, no fabricated body
       blocks = [{ type: 'p', text: meta.summary, zh: meta.summaryZh ?? null }];
       m = { title: meta.title, summary: meta.summary, publishedOn: meta.publishedOn };
     } else {
       const html = await fetchText(meta.url);
       m = extractMeta(html, meta);
       blocks = extractBlocks(html, meta.url);
-      if (blocks.length < 3) throw new Error(`正文段落过少（${blocks.length}），疑似页面结构变化`);
+      if (blocks.length < 3) throw new Error(`too few body paragraphs (${blocks.length}); page structure may have changed`);
       if (!m.summary) m.summary = deriveSummary(blocks);
       const zhByHash = new Map(translatableUnits(cached?.blocks ?? []).filter((u) => u.zh).map((u) => [hash(u.text), u.zh]));
       for (const u of translatableUnits(blocks)) u.zh = zhByHash.get(hash(u.text)) ?? null;
@@ -473,7 +473,7 @@ async function syncArticle(vendor, meta, blogCfg) {
     article = {
       vendor: vendor.id, slug: meta.slug, title: m.title,
       titleZh: meta.titleZh ?? cached?.titleZh ?? null,
-      // 摘要原文变了就丢弃旧译文待重译，避免中英摘要对不上（如模板摘要被派生摘要替换时）
+      // If the original summary changed, drop the old translation for re-translation so the Chinese/English summaries cannot mismatch (e.g. template summary replaced by a derived one)
       summary: m.summary, summaryZh: meta.summaryZh ?? (cached?.summary === m.summary ? cached?.summaryZh ?? null : null),
       category: meta.category ?? null, articleType: meta.articleType ?? null, sources: meta.sources ?? [],
       publishedOn: m.publishedOn, url: meta.url, summaryOnly: !!meta.summaryOnly,
@@ -482,8 +482,8 @@ async function syncArticle(vendor, meta, blogCfg) {
       translatedAt: cached?.translatedAt ?? null, blocks,
     };
   } catch (e) {
-    if (!cached) { console.warn(`blog[${vendor.id}]: ${meta.slug} 抓取失败且无缓存，跳过：${e.message}`); return null; }
-    console.warn(`blog[${vendor.id}]: ${meta.slug} 抓取失败，沿用缓存：${e.message}`);
+    if (!cached) { console.warn(`blog[${vendor.id}]: ${meta.slug} fetch failed with no cache, skipped: ${e.message}`); return null; }
+    console.warn(`blog[${vendor.id}]: ${meta.slug} fetch failed, using cache: ${e.message}`);
     article = { ...cached, vendor: vendor.id };
   }
   await translateArticle(article, blogCfg);
@@ -494,15 +494,15 @@ async function syncArticle(vendor, meta, blogCfg) {
     await mkdir(join(ROOT, 'data/blog', vendor.id), { recursive: true });
     await writeFile(cachePath(vendor.id, article.slug), JSON.stringify(article, null, 2) + '\n');
   }
-  console.log(`blog[${vendor.id}]: ${article.slug}《${article.title}》${article.publishedOn ?? '日期未知'} 段落 ${article.blocks.length} 译文 ${article.translatedBlocks}/${article.totalBlocks}（${article.translationStatus}）`);
+  console.log(`blog[${vendor.id}]: ${article.slug} "${article.title}" ${article.publishedOn ?? 'date unknown'} blocks ${article.blocks.length} translated ${article.translatedBlocks}/${article.totalBlocks} (${article.translationStatus})`);
   return article;
 }
 
-// ---------- 页面生成 ----------
-// 视觉与首页同一设计语言（generate.mjs 的 token/字体/导航/圆角，浅色），
-// 只从用户双语模板吸收：中文/双语/EN 三档切换、明暗主题切换与偏好记忆。
-// 正文流式排版：段落就是段落，无卡片方框、无虚线分隔；双语模式中文段落后
-// 跟英文小一号弱色段落自然流动。表格/列表/引用/代码/图片按原文结构渲染。
+// ---------- page generation ----------
+// Visuals share the home design language (generate.mjs tokens/fonts/nav/radius, light theme);
+// only the user bilingual template is absorbed: ZH/bilingual/EN three-way switch, light/dark theme switch and preference memory.
+// Body in flowing layout: paragraphs are paragraphs, no card boxes, no dashed separators; in bilingual mode the Chinese paragraph is
+// followed by a smaller, weaker English paragraph flowing naturally. Tables/lists/quotes/code/images render in their original structure.
 const CSS = `
 :root{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.65);
 --accent2:#141414;--radius:12px;--desc:rgba(20,20,20,.72);
@@ -572,7 +572,7 @@ html[data-lang="en"] .lang-zh{display:none}
 html[data-lang="bilingual"] h1.lang-en,html[data-lang="bilingual"] .lede.lang-en,html[data-lang="bilingual"] .note.lang-en,html[data-lang="bilingual"] .meta.lang-en{display:none}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border:0;padding-top:18px}
 @media(max-width:820px){nav.main a{margin-left:12px}}
-/* 克制过渡：仅颜色类属性，120-250ms ease-out，无位移/缩放/弹跳 */
+/* Restrained transitions: color properties only, 120-250ms ease-out, no translate/scale/bounce */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:rotd-vt-out .18s ease-out both}
 ::view-transition-new(root){animation:rotd-vt-in .18s ease-out both}
@@ -586,8 +586,8 @@ main#content.fading{opacity:0}
 `;
 
 
-// 全站设计层（与 generate.mjs 同 token）：四基色、零实线、圆角≤12、玻璃仅 Dock。
-// Blog 正文保留流式双语排版，只换外壳与列表块。
+// Site-wide design layer (same tokens as generate.mjs): four base colors, zero solid lines, radius <= 12, glass only on the Dock.
+// Blog body keeps the flowing bilingual layout; only the shell and list blocks change.
 const WS_CSS = `
 body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page{--ink:#141414;--paper:#f9f9f9;--block:#efefef;--accent:#ff2d55;--bg:#f9f9f9;--panel:#efefef;--panel2:#efefef;--line:transparent;--text:#141414;--muted:rgba(20,20,20,.65);--accent2:#141414;--desc:rgba(20,20,20,.72);--active-bg:#141414}
@@ -637,13 +637,13 @@ body.ws-page{background:#f9f9f9;color:#141414}
 .ws-page article.body tbody tr:nth-child(even){background:rgba(20,20,20,.04)}
 .ws-page .lang-en.secondary{color:rgba(20,20,20,.65)}
 
-/* ===== 排版系统（2026-12-23 调研定版，依据见 .agents/docs/typography-research-20261223.md）=====
-   间距标尺（4px 基线，M3/Apple 共通）：4/8/12/16/24/32/48/64/96，只用这九档。
-   字阶（字号/行高，行高全落 4px 基线）：36/44 页题、24/32 节题、20/28 卡题、
-   16/28 正文、14/24 次文、13/20 元信息、12/20 标注。中文行高比 1.5-1.75
-   （CLREQ 行距为字号 50%-100% 即行高 1.5-2 倍，扫读取下段，长文取上段）。
-   亲密性：标题与所属说明 8-12，说明与内容 24，节与节 48，页题上距 48。
-   行长：说明/长文限 40em（中文约 40 字，CLREQ 横排不超 48 字、WCAG CJK 40 字）。 */
+/* ===== Typography system (finalized from 2026-12-23 research; basis in .agents/docs/typography-research-20261223.md) =====
+   Spacing scale (4px baseline, shared by M3/Apple): 4/8/12/16/24/32/48/64/96, only these nine steps.
+   Type steps (size/line-height, line-heights all on the 4px baseline): 36/44 page title, 24/32 section title, 20/28 card title,
+   16/28 body, 14/24 secondary, 13/20 meta, 12/20 annotation. Chinese line-height ratio 1.5-1.75
+   (CLREQ line spacing is 50%-100% of font size, i.e. line-height 1.5-2x; scanning takes the lower end, long-form the upper).
+   Proximity: title to its description 8-12, description to content 24, section to section 48, page title top margin 48.
+   Line length: descriptions/long-form capped at 40em (about 40 Chinese characters; CLREQ horizontal max 48 chars, WCAG CJK 40 chars). */
 .ws-page{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px}
 body.ws-page{font-size:16px;line-height:28px}
 .ws-page .wrap{max-width:1024px;padding:0 var(--sp7) var(--sp9)}
@@ -702,8 +702,8 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .mag-card,.ws-page .card{padding:var(--sp4)}
 }
 
-/* Blog 长文：17/32（行高比 1.88，CLREQ 1.5-2 上段）、行长 40em；
-   标题上距远大于下距（亲密性：标题属于其下内容）。 */
+/* Blog long-form: 17/32 (line-height ratio 1.88, CLREQ 1.5-2 upper end), line length 40em;
+   title top margin far exceeds bottom margin (proximity: the title belongs to the content below it). */
 .ws-page h1{font-size:32px;line-height:40px;letter-spacing:-.02em;margin:var(--sp6) 0 var(--sp3)}
 .ws-page h1 .en-sub{font-size:18px;line-height:28px;margin-top:var(--sp2)}
 .ws-page article.body{font-size:17px;line-height:32px;max-width:40em;margin-top:var(--sp6)}
@@ -722,7 +722,7 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page article.body th,.ws-page article.body td{padding:var(--sp3) var(--sp4)}
 .ws-page p.lang-en.secondary{margin-top:calc(-1*var(--sp2))}
 
-/* UI/UX 修复（2026-12-23）：与主站同一顶栏单行、去 kicker 堆叠 */
+/* UI/UX fix (2026-12-23): same single-row top bar as the main site, kicker stacking removed */
 .ws-page .wrap{max-width:1120px}
 .topbar{flex-wrap:nowrap;gap:var(--sp4);padding:var(--sp2) var(--sp4)}
 .topbar .brand{white-space:nowrap;flex:none}
@@ -733,7 +733,7 @@ body.ws-page{font-size:16px;line-height:28px}
 .ws-page .tabs{margin:var(--sp4) 0}
 @media(max-width:860px){.topbar{flex-wrap:wrap}.topnav{order:3;flex-basis:100%}}
 
-/* 二轮修复（2026-12-23）：Blog 顶栏接入全站搜索（与主站同结构/同结果排版）；手机端行元信息允许换行 */
+/* Round-two fix (2026-12-23): Blog top bar joins site-wide search (same structure/result layout as the main site); row meta may wrap on phones */
 .ws-page .searchbox{position:relative;flex:none}
 .ws-page .searchbox input{border:0;background:#efefef;border-radius:8px;padding:var(--sp2) var(--sp3);font:inherit;font-size:14px;line-height:20px;color:#141414;width:148px}
 .ws-page .searchbox input:focus{outline:none;background:#141414;color:#f9f9f9}
@@ -756,8 +756,8 @@ function topbarHtml(rootPrefix) {
     + searchBoxHtml(rootPrefix) + `</header>` + centerActiveNavScript();
 }
 
-// 语言切换：偏好 localStorage 跨页记忆；pending 文章默认 EN 且不覆盖已存语言偏好。
-// 全站为浅色设计系统，无明暗主题切换（原先的 data-theme 死代码已移除）。
+// Language switch: preference remembered across pages via localStorage; pending articles default to EN without overwriting the stored language preference.
+// The whole site uses the light design system; no light/dark theme switch (the old data-theme dead code was removed).
 const SCRIPT = `<script>
 (function(){
   var root=document.documentElement;
@@ -765,7 +765,7 @@ const SCRIPT = `<script>
   function applyLang(l,save){root.setAttribute('data-lang',l);
     press('lang-zh',l==='zh');press('lang-bilingual',l==='bilingual');press('lang-en',l==='en');
     if(save!==false){try{localStorage.setItem('rotd-lang',l)}catch(e){}}}
-  // 语言切换：内容先淡出 90ms 再换语言淡入，无位移；reduced-motion 或初始化时直接切换
+  // Language switch: content fades out 90ms, then language swaps and fades in, no translate; direct switch under reduced-motion or at init
   var langFading=false;
   function setLang(l,save,animate){
     var m=document.getElementById('content');
@@ -786,7 +786,7 @@ const SCRIPT = `<script>
 })();
 </script>`;
 
-// prefix: 回到 blog/ 根；rootPrefix: 回到站点根。opts.defaultLang/forceLang：pending 文章默认 EN。
+// prefix: back to the blog/ root; rootPrefix: back to the site root. opts.defaultLang/forceLang: pending articles default to EN.
 function shell(config, title, body, prefix, rootPrefix, opts = {}) {
   const defaultLang = opts.defaultLang ?? 'zh';
   const fullTitle = title.includes('Blog 双语对照') ? title : `${title} · Blog 双语对照`;
@@ -846,8 +846,8 @@ function moreBody() {
 <div style="margin-top:24px">${rows}</div>`;
 }
 
-// 流式双语渲染：中文在前、英文小一号弱色紧随其后；单语模式靠 CSS 显隐。
-// pending（无译文）只渲染英文，中文视图由文首提示说明；partial 缺译处中文回退原文。
+// Flowing bilingual rendering: Chinese first, smaller weaker English right after; single-language modes show/hide via CSS.
+// Pending (no translation) renders English only, with a notice at the top of the Chinese view; partial gaps fall back to the original in the Chinese view.
 function pair(tag, zh, en, hasZh, attrs = '') {
   if (!hasZh) return `<${tag} class="lang-en" ${attrs}>${esc(en)}</${tag}>`;
   return `<${tag} class="lang-zh" ${attrs}>${esc(zh || en)}</${tag}><${tag} class="lang-en secondary" ${attrs}>${esc(en)}</${tag}>`;
@@ -934,11 +934,11 @@ function redirectPage(target, label) {
 <script>location.replace(${JSON.stringify(target)})</script></body></html>`;
 }
 
-// ---------- 主入口 ----------
+// ---------- main entry ----------
 export async function runBlog(config) {
   const blogCfg = config.blog ?? {};
   if (!process.env.LLM_API_KEY)
-    console.warn('blog: 未配置 LLM_API_KEY，翻译降级为原文+「待翻译」发布（抓取/缓存译文/Qwen 官方中文摘要不受影响，补配 key 后自动补翻）');
+    console.warn('blog: LLM_API_KEY not configured; translation degrades to original + pending-translation publishing (fetching/cached translations/Qwen official Chinese summaries unaffected; back-translates automatically once a key is added)');
   if (blogCfg.enabled === false) return { vendors: [], articles: [], translationEnabled: !!process.env.LLM_API_KEY };
   const perVendor = blogCfg.perVendor ?? 5;
   const vendorCfg = blogCfg.vendors ?? {};
@@ -947,10 +947,10 @@ export async function runBlog(config) {
     if (vendorCfg[vendor.id]?.enabled === false) { byVendor.set(vendor.id, await loadVendorCached(vendor.id)); continue; }
     try {
       const list = await fetchVendorList(vendor, blogCfg, vendorCfg[vendor.id]?.perVendor ?? perVendor);
-      console.log(`blog[${vendor.id}]: 列表 ${list.length} 篇`);
+      console.log(`blog[${vendor.id}]: list ${list.length} articles`);
       for (const meta of list) await syncArticle(vendor, meta, blogCfg);
     } catch (e) {
-      console.warn(`blog[${vendor.id}]: 同步失败，沿用缓存生成页面：${e.message}`);
+      console.warn(`blog[${vendor.id}]: sync failed, generating pages from cache: ${e.message}`);
     }
     byVendor.set(vendor.id, await loadVendorCached(vendor.id));
   }
@@ -972,7 +972,7 @@ export async function runBlog(config) {
     await writeFile(join(ROOT, 'dist/blog', vendor.id, 'feed.xml'),
       feedXml(config, articles, `${vendor.label} Blog 双语对照 · ${config.site.title}`, `blog/${vendor.id}/`));
   }
-  // 默认 Claude：blog/index.html 即 Claude 列表（Tab 高亮 Claude）
+  // Default Claude: blog/index.html is the Claude list (Claude tab highlighted)
   const claude = vendorById('claude');
   await writeFile(join(ROOT, 'dist/blog/index.html'),
     shell(config, 'Blog 双语对照', vendorListBody(claude, byVendor.get('claude'))
@@ -981,17 +981,17 @@ export async function runBlog(config) {
       .replaceAll('href="feed.xml"', 'href="claude/feed.xml"'), '', '../', { heading: 'Blog 双语对照' }));
   await writeFile(join(ROOT, 'dist/blog/more/index.html'),
     shell(config, '更多厂商 · Blog 双语对照', moreBody(), '../', '../../', { heading: '更多厂商' }));
-  // 旧 Claude 文章 URL 兼容：blog/<slug>.html → blog/claude/<slug>.html
+  // Legacy Claude article URL compatibility: blog/<slug>.html -> blog/claude/<slug>.html
   for (const a of byVendor.get('claude')) {
     await writeFile(join(ROOT, 'dist/blog', `${a.slug}.html`), redirectPage(`claude/${a.slug}.html`, a.title));
   }
   await writeFile(join(ROOT, 'dist/blog.xml'),
     feedXml(config, all, `Blog 双语对照（全部厂商） · ${config.site.title}`, 'blog/'));
-  console.log(`blog: 生成 ${VENDORS.length} 厂商列表 + ${all.length} 篇文章页 + 更多页 + blog.xml 总 feed + 每厂商 feed`);
+  console.log(`blog: generated ${VENDORS.length} vendor lists + ${all.length} article pages + more page + blog.xml aggregate feed + per-vendor feeds`);
   return { vendors: VENDORS.map((v) => ({ ...v, articles: byVendor.get(v.id) })), articles: all, translationEnabled: !!process.env.LLM_API_KEY };
 }
 
-// 首页卡片（generate.mjs 调用）：每个厂商精选最新 2 篇；完整文章进入独立 Blog 页面。
+// Home cards (called by generate.mjs): latest 2 per vendor; full articles live on the standalone Blog pages.
 export function blogHomeSection(blogData, escFn) {
   const vendors = blogData?.vendors ?? [];
   if (!vendors.length) return '';

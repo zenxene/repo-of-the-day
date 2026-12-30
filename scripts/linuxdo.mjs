@@ -1,14 +1,14 @@
-// linux.do 宝藏帖 — 零依赖（Node 20+ 内置 fetch）
+// linux.do treasure posts — zero dependencies (Node 20+ built-in fetch)
 //
-// 数据源：https://linux.do/latest.rss 与 https://linux.do/top.rss 两条
-// RSS（结构化：标题/分类/发布时间/回复数/首帖摘要/链接）。
-// 云端机房 IP 可能被 Cloudflare 挡（403）或连接失败：任一源不可达时
-// 具名降级（状态行进页面栏目与生成日志），绝不静默消失、绝不编造帖子、
-// 不重试不绕。另一源可达时照常出帖并标注缺失源。
-// 筛选：AI 工具与模型 / 开源项目 / 开发效率 / 免费资源与福利 /
-// 避坑与安全五类关键词命中才入选，每条价值理由必填（命中类别+回复数），
-// 每源配额封顶、总数上限 10、宁缺毋滥；灌水/闲聊/求助类标题剔除；
-// latest 与 top 重叠按链接归一去重，保留回复数高者。
+// Sources: the two feeds https://linux.do/latest.rss and https://linux.do/top.rss
+// RSS (structured: title / category / publish time / reply count / first-post summary / link).
+// Cloud datacenter IPs may be blocked by Cloudflare (403) or fail to connect: when either source is unreachable,
+// degrade with a named status (the status line goes into the page section and the generation log); never silently disappear, never fabricate posts,
+// no retries, no bypassing. When the other source is reachable, posts still ship with the missing source named.
+// Selection: only keyword hits in five categories — AI tools and models / open-source projects / dev efficiency /
+// free resources and perks / pitfalls and safety — are eligible; every item must carry a value reason (matched categories + reply count);
+// per-source quota cap, total cap 10, quality over quantity; filler/chat/help-seeking titles are excluded;
+// latest/top overlaps are deduplicated by normalized link, keeping the one with more replies.
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; repository-of-the-day; daily static generation)', Accept: 'application/rss+xml, application/xml, text/xml' };
 
@@ -43,8 +43,8 @@ export function normalizeLink(link) {
   } catch { return clean(link).toLowerCase(); }
 }
 
-// Discourse RSS item：title/link/pubDate/category/description（首帖摘要，
-// 常含回复数等元信息文本）。回复数从摘要文本尽力提取，提取不到为 null 不编造。
+// Discourse RSS item: title/link/pubDate/category/description (first-post summary,
+// often containing meta text such as the reply count). Reply count is extracted from the summary text on a best-effort basis; null when not found, never fabricated.
 export function parseLinuxdoRss(xml, sourceId) {
   const items = String(xml ?? '').match(/<item>[\s\S]*?<\/item>/g) ?? [];
   const out = [];
@@ -77,7 +77,7 @@ export function scorePost(p) {
 }
 
 export function selectPosts(bySource, { topCount = 10, perSourceQuota = 6 } = {}) {
-  const picked = new Map(); // normalizeLink -> post（保留回复数高者）
+  const picked = new Map(); // normalizeLink -> post (keep the one with more replies)
   for (const posts of Object.values(bySource)) {
     const scored = posts.map(scorePost).filter(Boolean)
       .sort((a, b) => b.score - a.score).slice(0, perSourceQuota);
@@ -105,7 +105,7 @@ async function fetchSource(src, fetchFn) {
   } finally { clearTimeout(t); }
 }
 
-// 返回 { top, statuses, note }；statuses 逐源具名，note 为页面状态行。
+// Returns { top, statuses, note }; statuses name each source, note is the page status line.
 export async function fetchLinuxdoBoard(config, fetchFn = fetch) {
   const cfg = config.linuxdo ?? {};
   if (cfg.enabled === false) return { top: [], statuses: [], note: 'linux.do 宝藏帖已在配置中关闭。' };
@@ -121,7 +121,7 @@ export async function fetchLinuxdoBoard(config, fetchFn = fetch) {
       + (top.length ? '其余源照常筛选。' : '当日无宝藏帖数据，不编造。')
     : `linux.do latest + top 两源已拉取，筛选入选 ${top.length} 条。`;
   for (const s of statuses) console.log(`linux.do ${s.id}：${s.note}`);
-  console.log(`linux.do 宝藏帖入选 ${top.length} 条`);
+  console.log(`linux.do treasure posts selected: ${top.length}`);
   return { top, statuses, note };
 }
 

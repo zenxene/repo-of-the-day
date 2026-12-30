@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// check-design.mjs — 设计法则检查器（见 DESIGN.md）：四基色/零实线/圆角≤12/玻璃稀少/阅读节奏
-// 用法：node scripts/check-design.mjs [文件...]
-//   无参数：扫描 scripts/generate.mjs、scripts/blog.mjs 与 dist/ 下全部 .html（存在时）
-//   有参数：只扫描给定文件（.html 只查 <style> 块，避免误报文章正文）
-// 只报告违规，不修改任何文件。违规 exit 1，干净 exit 0。
+// check-design.mjs — design-law checker (see DESIGN.md): four base colors / zero solid lines / radius <= 12 / sparing glass / reading rhythm
+// Usage: node scripts/check-design.mjs [files...]
+//   No args: scan scripts/generate.mjs, scripts/blog.mjs and every .html under dist/ (when present)
+//   With args: scan only the given files (.html checks only <style> blocks, to avoid flagging article body text)
+// Reports violations only; modifies nothing. Violations exit 1, clean exits 0.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-// 唯一允许的强调色：低饱和灰蓝（深/浅主题）
+// The only allowed accent color: low-saturation grey-blue (dark/light themes)
 const ALLOWED_ACCENTS = new Set(['#ff2d55']);
 const BASE_COLORS = new Set(['#141414', '#f9f9f9', '#efefef', '#ff2d55']);
-// chroma = max(R,G,B)-min(R,G,B)；灰蓝为 71/89，黄色系与高饱和色远超此
+// chroma = max(R,G,B)-min(R,G,B); grey-blue is 71/89, yellows and high-saturation colors far exceed this
 const CHROMA_LIMIT = 95;
 const DECORATIVE_SYMBOLS = ['★', '☆', '⑂', '⚖', '✦', '✧'];
 
@@ -36,12 +36,12 @@ function hueAndChroma(r, g, b) {
 function checkColor(file, line, label, r, g, b) {
   const { hue, chroma } = hueAndChroma(r, g, b);
   if (hue >= 30 && hue <= 75 && chroma > 40)
-    report(file, line, '黄色系强调色', `${label}（hue ${Math.round(hue)}°）`);
+    report(file, line, 'yellow accent color', `${label} (hue ${Math.round(hue)} deg)`);
   else if (chroma > CHROMA_LIMIT && !ALLOWED_ACCENTS.has(label.toLowerCase()))
-    report(file, line, '高饱和强调色', `${label}（chroma ${chroma}，仅允许灰蓝 #7d9fc4/#3d6396）`);
+    report(file, line, 'high-saturation accent color', `${label} (chroma ${chroma}; only grey-blue #7d9fc4/#3d6396 allowed)`);
 }
 
-// 取出要检查的 CSS 文本段：.html 只取 <style> 块，保留行号偏移
+// Extract the CSS text segments to check: .html takes only <style> blocks, preserving line-number offsets
 function cssSegments(file, text) {
   if (!file.endsWith('.html')) return [{ text, lineOffset: 0 }];
   const segs = [];
@@ -56,12 +56,12 @@ function checkFile(file) {
   const text = readFileSync(file, 'utf8');
   const rel = file.startsWith(ROOT) ? file.slice(ROOT.length + 1) : file;
 
-  // 装饰符号：只查版式层（.html 全文；脚本中含 HTML 标签的行），
-  // RSS 描述等纯文本内容里的 ★ 是数据标注，不属版式装饰，不误报
+  // Decorative symbols: layout layer only (full text for .html; lines containing HTML tags in scripts);
+  // a star in plain-text content such as RSS descriptions is data annotation, not layout decoration, so it is not flagged
   text.split('\n').forEach((ln, i) => {
     if (!file.endsWith('.html') && !/<[a-zA-Z]/.test(ln)) return;
     for (const s of DECORATIVE_SYMBOLS)
-      if (ln.includes(s)) report(rel, i + 1, '装饰符号', `出现 ${s}，改纯文字标签`);
+      if (ln.includes(s)) report(rel, i + 1, 'decorative symbol', `found ${s}; use a plain-text label`);
   });
 
   let hasTransition = false;
@@ -81,57 +81,57 @@ function checkFile(file) {
         checkColor(rel, line, m[0], +m[1], +m[2], +m[3]);
 
       if (/(linear|radial|conic)-gradient\s*\(/.test(ln))
-        report(rel, line, '渐变/glow', ln.trim().slice(0, 80));
+        report(rel, line, 'gradient/glow', ln.trim().slice(0, 80));
       for (const m of ln.matchAll(/(box-shadow|text-shadow)\s*:\s*([^;}]+)/g)) {
         const v = m[2].trim();
         if (v === 'none') continue;
-        if (m[1] === 'text-shadow') report(rel, line, '阴影/glow', `text-shadow:${v.slice(0, 60)}`);
+        if (m[1] === 'text-shadow') report(rel, line, 'shadow/glow', `text-shadow:${v.slice(0, 60)}`);
         else { const px = [...v.matchAll(/(-?[\d.]+)px/g)].map(x => parseFloat(x[1]));
-          if (px.length >= 3 && px[2] < 8) report(rel, line, '仿线硬阴影', `box-shadow:${v.slice(0, 60)}（模糊 <8px）`); }
+          if (px.length >= 3 && px[2] < 8) report(rel, line, 'line-like hard shadow', `box-shadow:${v.slice(0, 60)} (blur < 8px)`); }
       }
       if (/drop-shadow\s*\(/.test(ln))
-        report(rel, line, '阴影/glow', 'filter drop-shadow');
+        report(rel, line, 'shadow/glow', 'filter drop-shadow');
 
-      // 强调边框：border/outline 声明里出现强调色变量、彩色 hex 或不透明 rgba
+      // Accent borders: an accent-color variable, a colored hex, or an opaque rgba in a border/outline declaration
       for (const m of ln.matchAll(/(border(?:-(?:top|bottom|left|right))?|outline)\s*:\s*([^;}]+)/g)) {
         const v = m[2];
         if (/var\(--accent/.test(v))
-          report(rel, line, '强调边框', `${m[1]}:${v.trim().slice(0, 60)}`);
+          report(rel, line, 'accent border', `${m[1]}:${v.trim().slice(0, 60)}`);
         const hex = v.match(/#([0-9a-fA-F]{6})\b/);
         if (hex) {
           const h = hex[1];
           const { chroma } = hueAndChroma(
             parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16));
           if (chroma > 40)
-            report(rel, line, '强调边框', `${m[1]} 使用彩色 #${h.toLowerCase()}`);
+            report(rel, line, 'accent border', `${m[1]} uses colored #${h.toLowerCase()}`);
         }
         const rgba = v.match(/rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)/);
         if (rgba && parseFloat(rgba[1]) > 0.12)
-          report(rel, line, '强调边框', `${m[1]} 边框不透明度 ${rgba[1]} > .12（仅允许弱中性 .06）`);
+          report(rel, line, 'accent border', `${m[1]} border opacity ${rgba[1]} > .12 (only weak neutral .06 allowed)`);
       }
 
-      // 亮反色块：纯白底或以文字色为底
+      // Bright inverted blocks: pure-white background or text color used as background
       if (/background(?:-color)?\s*:\s*(#fff(?:fff)?\b|white\b|var\(--text\))/.test(ln))
-        report(rel, line, '亮反色块', ln.trim().slice(0, 80));
+        report(rel, line, 'bright inverted block', ln.trim().slice(0, 80));
 
-      // 零实线：border/outline 只允许 0/none/transparent
+      // Zero solid lines: border/outline may only be 0/none/transparent
       for (const m of ln.matchAll(/(border(?:-(?:top|bottom|left|right))?|outline)\s*:\s*([^;}]+)/g)) {
         const v = m[2].trim();
         if (!/^(0|none|transparent)\b/.test(v) && !/transparent/.test(v))
-          report(rel, line, '实线', `${m[1]}:${v.slice(0, 60)}（零实线，用留白/色块/柔和投影）`);
+          report(rel, line, 'solid line', `${m[1]}:${v.slice(0, 60)} (zero solid lines; use whitespace/color blocks/soft shadow)`);
       }
       if (/text-decoration\s*:\s*underline/.test(ln))
-        report(rel, line, '下划线', ln.trim().slice(0, 80));
+        report(rel, line, 'underline', ln.trim().slice(0, 80));
       for (const m of ln.matchAll(/border-radius\s*:\s*([^;}]+)/g))
         for (const r of m[1].matchAll(/([\d.]+)(px|%)/g))
           if ((r[2] === 'px' && parseFloat(r[1]) > 12) || (r[2] === '%' && parseFloat(r[1]) > 12))
-            report(rel, line, '圆角超限', `border-radius:${m[1].trim()} > 12px`);
-      // 四基色：hex 只允许墨/纸/块/强调（媒体原色不在样式层）
+            report(rel, line, 'radius over limit', `border-radius:${m[1].trim()} > 12px`);
+      // Four base colors: hex may only be ink/paper/block/accent (media original colors are not in the style layer)
       for (const m of ln.matchAll(/#([0-9a-fA-F]{6})\b/g))
         if (!BASE_COLORS.has('#' + m[1].toLowerCase()))
-          report(rel, line, '基色超限', `#${m[1].toLowerCase()} 不在四基色内（弱色用墨的透明度派生）`);
+          report(rel, line, 'base color over limit', `#${m[1].toLowerCase()} is not one of the four base colors (derive weak colors from ink opacity)`);
 
-      // 过渡：120–250ms；位移/缩放可轻弹一次（cubic-bezier y≤1.2）
+      // Transitions: 120-250ms; translate/scale may ease with one slight overshoot (cubic-bezier y <= 1.2)
       for (const m of ln.matchAll(/(transition|animation)\s*:\s*([^;}]+)/g)) {
         const v = m[2].trim();
         if (v === 'none' || v.startsWith('none')) continue;
@@ -139,33 +139,33 @@ function checkFile(file) {
         for (const t of v.matchAll(/([\d.]+)(ms|s)\b/g)) {
           const ms = t[2] === 's' ? parseFloat(t[1]) * 1000 : parseFloat(t[1]);
           if (ms > 250)
-            report(rel, line, '过渡超时长', `${m[1]} ${ms}ms > 250ms`);
+            report(rel, line, 'transition too long', `${m[1]} ${ms}ms > 250ms`);
           else if (ms > 0 && ms < 120)
-            report(rel, line, '过渡过短近卡切', `${m[1]} ${ms}ms < 120ms`);
+            report(rel, line, 'transition too short, near hard cut', `${m[1]} ${ms}ms < 120ms`);
         }
         if (/cubic-bezier\(([^)]+)\)/.test(v)) {
           const nums = v.match(/cubic-bezier\(([^)]+)\)/)[1].split(',').map(Number);
           if (nums.some((n, i) => n < 0 || n > (i % 2 ? 1.2 : 1)))
-            report(rel, line, '弹跳缓动', `${m[1]} cubic-bezier(${nums.join(',')})`);
+            report(rel, line, 'bouncy easing', `${m[1]} cubic-bezier(${nums.join(',')})`);
         }
         if (/\b(bounce|elastic)\b/.test(v))
-          report(rel, line, '弹跳缓动', `${m[1]}:${v.slice(0, 60)}`);
+          report(rel, line, 'bouncy easing', `${m[1]}:${v.slice(0, 60)}`);
       }
     });
   }
 
-  // 旧 URL 跳转桩（meta refresh、无样式）不是页面，不查过渡
+  // Old-URL redirect stubs (meta refresh, no styles) are not pages; skip the transition check
   const isRedirectStub = file.endsWith('.html') && /http-equiv="refresh"/.test(text) && !/<style/.test(text);
   if (isRedirectStub) return;
   if (!hasTransition)
-    report(rel, 1, '过渡缺失/硬切', '未找到任何 transition/animation 声明，切换将卡切');
+    report(rel, 1, 'missing transition/hard cut', 'no transition/animation declaration found; switching will hard-cut');
   if (!hasReducedMotion)
-    report(rel, 1, 'reduced-motion 缺失', '未找到 prefers-reduced-motion 处理');
-  // 排版系统防回退：生成脚本必须带间距标尺 token 与页题字阶（DESIGN.md「排版系统」）
+    report(rel, 1, 'missing reduced-motion', 'no prefers-reduced-motion handling found');
+  // Typography-system anti-regression: generator scripts must carry the spacing-scale tokens and the page-title type step (DESIGN.md, Typography system)
   if (/scripts\/(generate|blog)\.mjs$/.test(rel)) {
-    if (!text.includes('--sp7:48px')) report(rel, 1, '排版标尺缺失', '未找到 --sp7:48px 间距 token');
+    if (!text.includes('--sp7:48px')) report(rel, 1, 'missing typography scale', '--sp7:48px spacing token not found');
     if (!text.includes('.page-title{font-size:36px;line-height:44px'))
-      report(rel, 1, '页题字阶回退', 'page-title 应为 36px/44px');
+      report(rel, 1, 'page-title type step regressed', 'page-title should be 36px/44px');
   }
 }
 
@@ -189,8 +189,8 @@ if (files.length === 0) {
 for (const f of files) checkFile(f);
 
 if (violations.length) {
-  console.log(`设计检查：${violations.length} 处违规（扫描 ${files.length} 个文件）`);
+  console.log(`design check: ${violations.length} violations (scanned ${files.length} files)`);
   for (const v of violations) console.log('  ' + v);
   process.exit(1);
 }
-console.log(`设计检查：干净（扫描 ${files.length} 个文件，无违规）`);
+console.log(`design check: clean (scanned ${files.length} files, no violations)`);
